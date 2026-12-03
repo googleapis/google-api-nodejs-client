@@ -4,15 +4,6 @@
 
 > Chrome Enterprise Premium is a secure enterprise browsing solution that provides secure access to applications and resources, and offers integrated threat and data protection. It adds an extra layer of security to safeguard your Chrome browser environment, including Data Loss Prevention (DLP), real-time URL and file scanning, and Context-Aware Access for SaaS and web apps.
 
-## Support status
-**Note**: Google provides multiple libraries for this service. This library is in
-maintenance mode, and will continue to be made available for users who have
-existing applications. If you're building a new application, or modernizing a
-legacy application, please use [@google-cloud/appconnections](https://www.npmjs.com/package/@google-cloud/appconnections) instead.
-The [@google-cloud/appconnections](https://www.npmjs.com/package/@google-cloud/appconnections) library is faster, easier to use, and better maintained.
-
-To learn more, see [Client Libraries Explained](https://cloud.google.com/apis/docs/client-libraries-explained).
-
 ## Installation
 
 ```sh
