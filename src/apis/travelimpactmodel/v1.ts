@@ -169,6 +169,32 @@ export namespace travelimpactmodel_v1 {
     modelVersion?: Schema$ModelVersion;
   }
   /**
+   * Input definition for the ComputeScope3DetailedFlightEmissions request.
+   */
+  export interface Schema$ComputeScope3DetailedFlightEmissionsRequest {
+    /**
+     * Required. Flights to return detailed emission estimates for.
+     */
+    flights?: Schema$Scope3FlightSegment[];
+    /**
+     * Optional. The model version under which emission estimates for all flights in this request were computed. If not specified, the latest supported Scope 3 model version is used. Only the major version is used to match the Scope 3 model version (e.g. `{"major": 2\}`); minor, patch, and dated fields are ignored. See [TIM versioning](https://github.com/google/travel-impact-model/blob/main/projects/scope3_cat6_flight_emissions.md#tim-versioning) for available Scope 3 model versions.
+     */
+    modelVersion?: Schema$ModelVersion;
+  }
+  /**
+   * Output definition for the ComputeScope3DetailedFlightEmissions response.
+   */
+  export interface Schema$ComputeScope3DetailedFlightEmissionsResponse {
+    /**
+     * List of flight segments with detailed emission estimates.
+     */
+    flightsDetailedEmissions?: Schema$Scope3FlightWithDetailedEmissions[];
+    /**
+     * The model version under which emission estimates for all flights in this response were computed.
+     */
+    modelVersion?: Schema$ModelVersion;
+  }
+  /**
    * A list of flight segments to request the Scope 3 emissions for.
    */
   export interface Schema$ComputeScope3FlightEmissionsRequest {
@@ -177,7 +203,7 @@ export namespace travelimpactmodel_v1 {
      */
     flights?: Schema$Scope3FlightSegment[];
     /**
-     * Optional. The model version under which emission estimates for all flights in this request were computed.
+     * Optional. The model version under which emission estimates for all flights in this request were computed. If not specified, the latest supported Scope 3 model version is used. Only the major version is used to match the Scope 3 model version (e.g. `{"major": 2\}`); minor, patch, and dated fields are ignored. See [TIM versioning](https://github.com/google/travel-impact-model/blob/main/projects/scope3_cat6_flight_emissions.md#tim-versioning) for available Scope 3 model versions.
      */
     modelVersion?: Schema$ModelVersion;
   }
@@ -426,6 +452,10 @@ export namespace travelimpactmodel_v1 {
      */
     emissionsMetadata?: Schema$EmissionsMetadata;
     /**
+     * Output only. Errors detailing why detailed emission estimates could not be returned for the flight. Empty when emission estimates are present.
+     */
+    errors?: Schema$Status[];
+    /**
      * Output only. Matches the flight identifiers in the request. Note: all IATA codes are capitalized.
      */
     flight?: Schema$Flight;
@@ -450,6 +480,10 @@ export namespace travelimpactmodel_v1 {
      * Optional. Per-passenger emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions.
      */
     emissionsGramsPerPax?: Schema$EmissionsGramsPerPax;
+    /**
+     * Output only. Errors detailing why emission estimates could not be returned for the flight. Empty when emission estimates are present.
+     */
+    errors?: Schema$Status[];
     /**
      * Identifier. Matches the flight identifiers in the request. Note: all IATA codes are capitalized.
      */
@@ -492,6 +526,19 @@ export namespace travelimpactmodel_v1 {
      * Patch versions: Implementation changes meant to address bugs or inaccuracies in the model implementation.
      */
     patch?: number | null;
+  }
+  /**
+   * Additional metadata about the Scope 3 flight emissions calculation.
+   */
+  export interface Schema$Scope3EmissionsMetadata {
+    /**
+     * Details about the provenance of data used to calculate the emissions data, including the contributing factors with their data sources.
+     */
+    emissionsProvenance?: Schema$EmissionsProvenance;
+    /**
+     * Output only. Link to the `travelimpactmodel.org` Emissions Calculator website. Example: https://travelimpactmodel.org/lookup/scope3-flight?itinerary=ZRH-BOS-LX-52-20241225-1.
+     */
+    timWebsiteEmissionsCalculatorUrl?: string | null;
   }
   /**
    * Scope 3 flight with emission estimates.
@@ -543,7 +590,7 @@ export namespace travelimpactmodel_v1 {
      */
     destination?: string | null;
     /**
-     * Optional. Distance in kilometers, e.g. `2423`, from [`1`, `1e12`) km. This is used to match a flight to distance-based emissions when origin and destination are not provided or there are no matching typical flights.
+     * Optional. Distance in kilometers, e.g. `2423`, from `1`, `1e12`) km. This is used to match a flight to distance-based emissions when origin and destination are not provided or there are no matching TIM-based or typical flight emissions. Note that distance is not computed from [origin and destination, so this field must be explicitly provided if you want to request or fall back to distance-based emissions.
      */
     distanceKm?: string | null;
     /**
@@ -556,6 +603,36 @@ export namespace travelimpactmodel_v1 {
     origin?: string | null;
   }
   /**
+   * Scope 3 flight segment with detailed emission estimates.
+   */
+  export interface Schema$Scope3FlightWithDetailedEmissions {
+    /**
+     * Additional metadata about the flight emissions calculation, including data provenance and external references.
+     */
+    emissionsMetadata?: Schema$Scope3EmissionsMetadata;
+    /**
+     * All the flight emissions data.
+     */
+    flightEmissions?: Schema$Scope3FlightEmissions;
+  }
+  /**
+   * Represents an error encountered while processing an individual flight or market in a request. When emission estimates cannot be computed for a requested item, the `errors` field contains one or more `Status` objects describing why: * `INVALID_ARGUMENT` (`code` `3`): Reports input errors on the requested item, such as missing or invalid airport codes, operating carrier codes, flight numbers, or departure dates. Multiple `Status` entries may be returned if multiple input fields are invalid. * `NOT_FOUND` (`code` `5`): Indicates that no emission estimates matched the requested flight or market inputs.
+   */
+  export interface Schema$Status {
+    /**
+     * The numeric status code corresponding to a `google.rpc.Code` enum value: * `3` (`INVALID_ARGUMENT`): Input error (for example, a missing or invalid airport or carrier code). * `5` (`NOT_FOUND`): No emission estimates matched the requested inputs.
+     */
+    code?: number | null;
+    /**
+     * Additional structured error details, when available.
+     */
+    details?: Array<{[key: string]: any}> | null;
+    /**
+     * A human-readable error message in English describing why emission estimates could not be returned for the requested item.
+     */
+    message?: string | null;
+  }
+  /**
    * Typical flight emission estimates for a certain market
    */
   export interface Schema$TypicalFlightEmissions {
@@ -563,6 +640,10 @@ export namespace travelimpactmodel_v1 {
      * Optional. Typical flight emissions per passenger for requested market. Will not be present if a typical emissions could not be computed. For the list of reasons why typical flight emissions could not be computed, see [GitHub](https://github.com/google/travel-impact-model/blob/main/projects/typical_flight_emissions.md#step-7-validate-dataset).
      */
     emissionsGramsPerPax?: Schema$EmissionsGramsPerPax;
+    /**
+     * Output only. Errors detailing why typical flight emission estimates could not be returned for the market. Empty when emission estimates are present.
+     */
+    errors?: Schema$Status[];
     /**
      * Identifier. Matches the flight identifiers in the request. Note: all IATA codes are capitalized.
      */
@@ -879,7 +960,163 @@ export namespace travelimpactmodel_v1 {
     }
 
     /**
-     * Retrieves GHG emissions estimates for a set of flight segments for Scope 3 reporting. The response will contain all entries that match the input Scope3FlightSegment flight segments, in the same order provided. The estimates will be computed using the following cascading logic (using the first one that is available): 1. TIM-based emissions given origin, destination, carrier, flightNumber, departureDate, and cabinClass. 2. Typical flight emissions given origin, destination, year in departureDate, and cabinClass. 3. Distance-based emissions calculated using distanceKm, year in departureDate, and cabinClass. If there is a future flight requested in this calendar year, we do not support Tier 1 emissions and will fallback to Tier 2 or 3 emissions. If the requested future flight is in not in this calendar year, we will return an empty response. We recommend that for future flights, computeFlightEmissions API is used instead. If there are no estimates available for a certain flight with any of the three methods, the response will return a Scope3FlightEmissions object with empty emission fields. The request will still be considered successful. Generally, missing emissions estimates occur when the flight is unknown to the server (e.g. no specific flight exists, or typical flight emissions are not available for the requested pair). The request will fail with an `INVALID_ARGUMENT` error if: * The request contains more than 1,000 flight legs. * The input flight leg is missing one or more identifiers. For example, missing origin/destination without a valid distance for TIM_EMISSIONS or TYPICAL_FLIGHT_EMISSIONS type matching, or missing distance for a DISTANCE_BASED_EMISSIONS type matching (if you want to fallback to distance-based emissions or want a distance-based emissions estimate, you need to specify a distance). * The flight date is before 2019 (Scope 3 data is only available for 2019 and after). * The flight distance is 0 or lower. * Missing cabin class. Because the request is processed with fallback logic, it is possible that misconfigured requests return valid emissions estimates using fallback methods. For example, if a request has the wrong flight number but specifies the origin and destination, the request will still succeed, but the returned emissions will be based solely on the typical flight emissions. Similarly, if a request is missing the origin for a typical flight emissions request, but specifies a valid distance, the request could succeed based solely on the distance-based emissions. Consequently, one should check the source of the returned emissions (source) to confirm the results are as expected.
+     * Retrieves detailed GHG emissions estimates for a set of flight segments for Scope 3 reporting. The response will contain all entries that match the input Scope3FlightSegment flight segments, in the same order provided. For each flight segment, the estimates will be computed using the following cascading logic (using the first one that is available): 1. TIM-based emissions given origin, destination, carrier, flightNumber, departureDate, and cabinClass (Tier 1). 2. Typical flight emissions given origin, destination, year in departureDate, and cabinClass (Tier 2). 3. Distance-based emissions calculated using distanceKm, year in departureDate, and cabinClass (Tier 3). Note that distanceKm must be explicitly provided to allow fallback to Tier 3 (it is not computed from origin and destination). Detailed Flight Emissions are transparent per-passenger greenhouse gas emission estimates supplemented by comprehensive metadata detailing the calculation methodology, emissions breakdown, and data provenance. They are available only for Tier 1 emissions (TIM-based). Details on how emission estimates are computed are available on [GitHub](https://github.com/google/travel-impact-model). If there is a future flight requested in this calendar year, we do not support Tier 1 emissions and will fallback to Tier 2 or 3 emissions. If the requested future flight is not in this calendar year, we will return an empty response. We recommend that for future flights, computeDetailedFlightEmissions API is used instead. If there are no estimates available for a certain flight with any of the three methods, the response will return a Scope3FlightWithDetailedEmissions object with empty emission fields. The request will still be considered successful. Generally, missing emissions estimates occur when the flight is unknown to the server (e.g. no specific flight exists, or typical flight emissions are not available for the requested origin/destination pair). The request will fail with an `INVALID_ARGUMENT` error with a message describing the issue if: * The request contains more than 100 flight segments. * The input flight segment is missing one or more identifiers. For example, missing origin/destination without a valid distance for TIM_EMISSIONS or TYPICAL_FLIGHT_EMISSIONS type matching, or missing distance for a DISTANCE_BASED_EMISSIONS type matching (if you want to fallback to distance-based emissions or want a distance-based emissions estimate, you need to specify a distance). * The flight date is before 2019 (Scope 3 data is only available for 2019 and after). * The flight distance is 0 or lower. * Missing cabin class. Because the request is processed with fallback logic, it is possible that misconfigured requests return valid emissions estimates using fallback methods. Consequently, one should check the source of the returned emissions (source) to confirm the results are as expected.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/travelimpactmodel.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const travelimpactmodel = google.travelimpactmodel('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res =
+     *     await travelimpactmodel.flights.computeScope3DetailedFlightEmissions({
+     *       // Request body metadata
+     *       requestBody: {
+     *         // request body parameters
+     *         // {
+     *         //   "flights": [],
+     *         //   "modelVersion": {}
+     *         // }
+     *       },
+     *     });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "flightsDetailedEmissions": [],
+     *   //   "modelVersion": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    computeScope3DetailedFlightEmissions(
+      params: Params$Resource$Flights$Computescope3detailedflightemissions,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    computeScope3DetailedFlightEmissions(
+      params?: Params$Resource$Flights$Computescope3detailedflightemissions,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$ComputeScope3DetailedFlightEmissionsResponse>
+    >;
+    computeScope3DetailedFlightEmissions(
+      params: Params$Resource$Flights$Computescope3detailedflightemissions,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    computeScope3DetailedFlightEmissions(
+      params: Params$Resource$Flights$Computescope3detailedflightemissions,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$ComputeScope3DetailedFlightEmissionsResponse>,
+      callback: BodyResponseCallback<Schema$ComputeScope3DetailedFlightEmissionsResponse>
+    ): void;
+    computeScope3DetailedFlightEmissions(
+      params: Params$Resource$Flights$Computescope3detailedflightemissions,
+      callback: BodyResponseCallback<Schema$ComputeScope3DetailedFlightEmissionsResponse>
+    ): void;
+    computeScope3DetailedFlightEmissions(
+      callback: BodyResponseCallback<Schema$ComputeScope3DetailedFlightEmissionsResponse>
+    ): void;
+    computeScope3DetailedFlightEmissions(
+      paramsOrCallback?:
+        | Params$Resource$Flights$Computescope3detailedflightemissions
+        | BodyResponseCallback<Schema$ComputeScope3DetailedFlightEmissionsResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ComputeScope3DetailedFlightEmissionsResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ComputeScope3DetailedFlightEmissionsResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$ComputeScope3DetailedFlightEmissionsResponse>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Flights$Computescope3detailedflightemissions;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Flights$Computescope3detailedflightemissions;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl =
+        options.rootUrl || 'https://travelimpactmodel.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl + '/v1/flights:computeScope3DetailedFlightEmissions'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: [],
+        pathParams: [],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ComputeScope3DetailedFlightEmissionsResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ComputeScope3DetailedFlightEmissionsResponse>(
+          parameters
+        );
+      }
+    }
+
+    /**
+     * Retrieves GHG emissions estimates for a set of flight segments for Scope 3 reporting. The response will contain all entries that match the input Scope3FlightSegment flight segments, in the same order provided. The estimates will be computed using the following cascading logic (using the first one that is available): 1. TIM-based emissions given origin, destination, carrier, flightNumber, departureDate, and cabinClass (Tier 1). 2. Typical flight emissions given origin, destination, year in departureDate, and cabinClass (Tier 2). 3. Distance-based emissions calculated using distanceKm, year in departureDate, and cabinClass (Tier 3). Note that distanceKm must be explicitly provided to allow fallback to Tier 3 (it is not computed from origin and destination). If there is a future flight requested in this calendar year, we do not support Tier 1 emissions and will fallback to Tier 2 or 3 emissions. If the requested future flight is in not in this calendar year, we will return an empty response. We recommend that for future flights, computeFlightEmissions API is used instead. If there are no estimates available for a certain flight with any of the three methods, the response will return a Scope3FlightEmissions object with empty emission fields. The request will still be considered successful. Generally, missing emissions estimates occur when the flight is unknown to the server (e.g. no specific flight exists, or typical flight emissions are not available for the requested origin/destination pair). The request will fail with an `INVALID_ARGUMENT` error if: * The request contains more than 1,000 flight segments. * The input flight segment is missing one or more identifiers. For example, missing origin/destination without a valid distance for TIM_EMISSIONS or TYPICAL_FLIGHT_EMISSIONS type matching, or missing distance for a DISTANCE_BASED_EMISSIONS type matching (if you want to fallback to distance-based emissions or want a distance-based emissions estimate, you need to specify a distance). * The flight date is before 2019 (Scope 3 data is only available for 2019 and after). * The flight distance is 0 or lower. * Missing cabin class. Because the request is processed with fallback logic, it is possible that misconfigured requests return valid emissions estimates using fallback methods. For example, if a request has the wrong flight number but specifies the origin and destination, the request will still succeed, but the returned emissions will be based solely on the typical flight emissions. Similarly, if a request is missing the origin for a typical flight emissions request, but specifies a valid distance, the request could succeed based solely on the distance-based emissions. Consequently, one should check the source of the returned emissions (source) to confirm the results are as expected.
      * @example
      * ```js
      * // Before running the sample:
@@ -1198,6 +1435,12 @@ export namespace travelimpactmodel_v1 {
      * Request body metadata
      */
     requestBody?: Schema$ComputeFlightEmissionsRequest;
+  }
+  export interface Params$Resource$Flights$Computescope3detailedflightemissions extends StandardParameters {
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$ComputeScope3DetailedFlightEmissionsRequest;
   }
   export interface Params$Resource$Flights$Computescope3flightemissions extends StandardParameters {
     /**
