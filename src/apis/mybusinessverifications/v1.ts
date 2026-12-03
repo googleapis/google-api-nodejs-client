@@ -245,6 +245,15 @@ export namespace mybusinessverifications_v1 {
     verifications?: Schema$Verification[];
   }
   /**
+   * Display data for verifications through offline video.
+   */
+  export interface Schema$OfflineVideoVerificationData {
+    /**
+     * Output only. Actionable URL directing the user to the first-party video capture flow.
+     */
+    videoCaptureUrl?: string | null;
+  }
+  /**
    * Represents a postal address, such as for postal delivery or payments addresses. With a postal address, a postal service can deliver items to a premise, P.O. box, or similar. A postal address is not intended to model geographical locations like roads, towns, or mountains. In typical usage, an address would be created by user input or from importing existing data, depending on the type of process. Advice on address input or editing: - Use an internationalization-ready address widget such as https://github.com/google/libaddressinput. - Users should not be presented with UI elements for input or editing of fields outside countries where that field is used. For more guidance on how to use this schema, see: https://support.google.com/business/answer/6397478.
    */
   export interface Schema$PostalAddress {
@@ -347,6 +356,10 @@ export namespace mybusinessverifications_v1 {
      * Set only if the method is EMAIL.
      */
     emailData?: Schema$EmailVerificationData;
+    /**
+     * Set only if the method is `OFFLINE_VIDEO`.
+     */
+    offlineVideoData?: Schema$OfflineVideoVerificationData;
     /**
      * Set only if the method is PHONE_CALL or SMS. Phone number that the PIN will be sent to.
      */
