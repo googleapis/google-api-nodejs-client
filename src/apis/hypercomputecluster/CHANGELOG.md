@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/hypercomputecluster-v6.0.1...hypercomputecluster-v6.1.0) (2026-12-03)
+
+
+### Features
+
+* **hypercomputecluster:** update the API ([ad02dff](https://github.com/googleapis/google-api-nodejs-client/commit/ad02dffa83dbfdda699bc95bb14a9f60b25229e6))
+
 ## [6.0.1](https://github.com/googleapis/google-api-nodejs-client/compare/hypercomputecluster-v6.0.0...hypercomputecluster-v6.0.1) (2026-09-23)
 
 

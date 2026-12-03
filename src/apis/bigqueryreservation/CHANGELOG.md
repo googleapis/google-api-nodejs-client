@@ -1,5 +1,12 @@
 # Changelog
 
+## [10.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/bigqueryreservation-v10.1.0...bigqueryreservation-v10.2.0) (2026-12-03)
+
+
+### Features
+
+* **bigqueryreservation:** update the API ([e224b67](https://github.com/googleapis/google-api-nodejs-client/commit/e224b67bca3104d624a38578fed2e1f1f7842461))
+
 ## [10.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/bigqueryreservation-v10.0.1...bigqueryreservation-v10.1.0) (2026-11-12)
 
 

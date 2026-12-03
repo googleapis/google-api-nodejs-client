@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/auditmanager-v2.2.0...auditmanager-v2.3.0) (2026-12-03)
+
+
+### Features
+
+* **auditmanager:** update the API ([4eaa945](https://github.com/googleapis/google-api-nodejs-client/commit/4eaa94576f0137a0db6489a07f46760daae872c3))
+
 ## [2.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/auditmanager-v2.1.0...auditmanager-v2.2.0) (2026-11-12)
 
 

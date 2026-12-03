@@ -1,6 +1,6 @@
 {
   "name": "@googleapis/ces",
-  "version": "6.2.0",
+  "version": "6.2.1",
   "description": "ces",
   "main": "build/index.js",
   "types": "build/index.d.ts",

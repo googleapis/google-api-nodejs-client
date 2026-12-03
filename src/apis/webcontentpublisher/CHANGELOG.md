@@ -1,5 +1,17 @@
 # Changelog
 
+## [6.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/webcontentpublisher-v6.0.0...webcontentpublisher-v6.1.0) (2026-12-03)
+
+
+### Features
+
+* **webcontentpublisher:** update the API ([68694a4](https://github.com/googleapis/google-api-nodejs-client/commit/68694a44327a6ba2e8fae4feced9c0eab07a9a94))
+
+
+### Bug Fixes
+
+* **webcontentpublisher:** update the API ([f213c9b](https://github.com/googleapis/google-api-nodejs-client/commit/f213c9bee70050f45cb0460d82b570fcfd953924))
+
 ## [6.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/webcontentpublisher-v5.1.0...webcontentpublisher-v6.0.0) (2026-11-12)
 
 
