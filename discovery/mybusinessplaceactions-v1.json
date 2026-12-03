@@ -281,7 +281,7 @@
       }
     }
   },
-  "revision": "20261111",
+  "revision": "20261130",
   "rootUrl": "https://mybusinessplaceactions.googleapis.com/",
   "schemas": {
     "Empty": {
@@ -375,7 +375,7 @@
             "The action type is ordering food for delivery.",
             "The action type is ordering food for takeout.",
             "The action type is shopping, that can be delivery and/or pickup.",
-            "The action type is booking an appointment with a Solopneuer partner."
+            "The action type is booking an appointment with a solopreneur partner."
           ],
           "type": "string"
         },
@@ -437,7 +437,7 @@
             "The action type is ordering food for delivery.",
             "The action type is ordering food for takeout.",
             "The action type is shopping, that can be delivery and/or pickup.",
-            "The action type is booking an appointment with a Solopneuer partner."
+            "The action type is booking an appointment with a solopreneur partner."
           ],
           "type": "string"
         }

@@ -72,26 +72,6 @@
     "package": "@google-cloud/batch"
   },
   {
-    "api": "beyondcorp",
-    "package": "@google-cloud/appconnections"
-  },
-  {
-    "api": "beyondcorp",
-    "package": "@google-cloud/appconnectors"
-  },
-  {
-    "api": "beyondcorp",
-    "package": "@google-cloud/appgateways"
-  },
-  {
-    "api": "beyondcorp",
-    "package": "@google-cloud/clientconnectorservices"
-  },
-  {
-    "api": "beyondcorp",
-    "package": "@google-cloud/clientgateways"
-  },
-  {
     "api": "bigqueryconnection",
     "package": "@google-cloud/bigquery-connection"
   },
