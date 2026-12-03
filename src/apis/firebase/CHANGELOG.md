@@ -1,5 +1,12 @@
 # Changelog
 
+## [17.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/firebase-v17.0.1...firebase-v17.1.0) (2026-12-03)
+
+
+### Features
+
+* **firebase:** update the API ([633379f](https://github.com/googleapis/google-api-nodejs-client/commit/633379f15d940970c1f2389dfe172e9106225485))
+
 ## [17.0.1](https://github.com/googleapis/google-api-nodejs-client/compare/firebase-v17.0.0...firebase-v17.0.1) (2026-09-23)
 
 

@@ -1,6 +1,6 @@
 {
   "name": "@googleapis/testing",
-  "version": "24.0.1",
+  "version": "24.1.0",
   "description": "testing",
   "main": "build/index.js",
   "types": "build/index.d.ts",

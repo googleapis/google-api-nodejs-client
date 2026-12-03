@@ -1,5 +1,12 @@
 # Changelog
 
+## [40.1.1](https://github.com/googleapis/google-api-nodejs-client/compare/youtube-v40.1.0...youtube-v40.1.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **youtube:** update the API ([522de5d](https://github.com/googleapis/google-api-nodejs-client/commit/522de5d1f85d384721cc8855c299e76db706d31b))
+
 ## [40.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/youtube-v40.0.2...youtube-v40.1.0) (2026-11-12)
 
 

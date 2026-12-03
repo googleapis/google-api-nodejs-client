@@ -1,5 +1,12 @@
 # Changelog
 
+## [26.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/dataflow-v26.1.0...dataflow-v26.2.0) (2026-12-03)
+
+
+### Features
+
+* **dataflow:** update the API ([c213ee9](https://github.com/googleapis/google-api-nodejs-client/commit/c213ee9ae2daf09c93061457e2149153c0c99c1e))
+
 ## [26.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/dataflow-v26.0.2...dataflow-v26.1.0) (2026-10-29)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [12.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/mybusinessverifications-v12.0.2...mybusinessverifications-v12.1.0) (2026-12-03)
+
+
+### Features
+
+* **mybusinessverifications:** update the API ([7a08942](https://github.com/googleapis/google-api-nodejs-client/commit/7a08942921b7a6c2984d7c1cc2ff768574056179))
+
 ## [12.0.2](https://github.com/googleapis/google-api-nodejs-client/compare/mybusinessverifications-v12.0.1...mybusinessverifications-v12.0.2) (2026-11-12)
 
 

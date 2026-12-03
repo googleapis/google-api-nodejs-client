@@ -1,5 +1,12 @@
 # Changelog
 
+## [33.0.1](https://github.com/googleapis/google-api-nodejs-client/compare/beyondcorp-v33.0.0...beyondcorp-v33.0.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **beyondcorp:** update the API ([974e26f](https://github.com/googleapis/google-api-nodejs-client/commit/974e26fb888a56dd6888b9aee03357ba92c45026))
+
 ## [33.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/beyondcorp-v32.0.1...beyondcorp-v33.0.0) (2026-10-29)
 
 

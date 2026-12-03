@@ -1,5 +1,12 @@
 # Changelog
 
+## [30.4.1](https://github.com/googleapis/google-api-nodejs-client/compare/androidmanagement-v30.4.0...androidmanagement-v30.4.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **androidmanagement:** update the API ([cc8e904](https://github.com/googleapis/google-api-nodejs-client/commit/cc8e904f47435d44dd5ba4f0fcb9b10ca033040e))
+
 ## [30.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/androidmanagement-v30.3.0...androidmanagement-v30.4.0) (2026-11-12)
 
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## [14.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/observability-v14.1.0...observability-v14.2.0) (2026-12-03)
+
+
+### Features
+
+* **observability:** update the API ([3d8d00a](https://github.com/googleapis/google-api-nodejs-client/commit/3d8d00a091f8060cad65580b48d2cb26c6201959))
+
+
+### Bug Fixes
+
+* **observability:** update the API ([24b2381](https://github.com/googleapis/google-api-nodejs-client/commit/24b23819a0bb171239ea784e01cb68c139851851))
+
 ## [14.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/observability-v14.0.2...observability-v14.1.0) (2026-11-12)
 
 

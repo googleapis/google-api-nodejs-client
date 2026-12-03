@@ -1,5 +1,12 @@
 # Changelog
 
+## [9.0.4](https://github.com/googleapis/google-api-nodejs-client/compare/mybusinessnotifications-v9.0.3...mybusinessnotifications-v9.0.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* **mybusinessnotifications:** update the API ([12cc0c0](https://github.com/googleapis/google-api-nodejs-client/commit/12cc0c0417a4738a0f36a3c31d71a87970f09558))
+
 ## [9.0.3](https://github.com/googleapis/google-api-nodejs-client/compare/mybusinessnotifications-v9.0.2...mybusinessnotifications-v9.0.3) (2026-11-12)
 
 

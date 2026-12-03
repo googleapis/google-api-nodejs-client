@@ -1,5 +1,16 @@
 # Changelog
 
+## [14.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/dataportability-v13.0.1...dataportability-v14.0.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **dataportability:** This release has breaking changes.
+
+### Features
+
+* **dataportability:** update the API ([38a5983](https://github.com/googleapis/google-api-nodejs-client/commit/38a5983345720dd9d2333f6d659773086ef39d1b))
+
 ## [13.0.1](https://github.com/googleapis/google-api-nodejs-client/compare/dataportability-v13.0.0...dataportability-v13.0.1) (2026-09-23)
 
 

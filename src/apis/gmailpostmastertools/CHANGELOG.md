@@ -1,5 +1,12 @@
 # Changelog
 
+## [10.0.2](https://github.com/googleapis/google-api-nodejs-client/compare/gmailpostmastertools-v10.0.1...gmailpostmastertools-v10.0.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **gmailpostmastertools:** update the API ([37f858f](https://github.com/googleapis/google-api-nodejs-client/commit/37f858f89ac3b4ec229f577326710bfc9e77419f))
+
 ## [10.0.1](https://github.com/googleapis/google-api-nodejs-client/compare/gmailpostmastertools-v10.0.0...gmailpostmastertools-v10.0.1) (2026-09-23)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [16.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/saasservicemgmt-v16.0.0...saasservicemgmt-v16.1.0) (2026-12-03)
+
+
+### Features
+
+* **saasservicemgmt:** update the API ([c718948](https://github.com/googleapis/google-api-nodejs-client/commit/c7189487c802b0e5345dfc065c117c3e2b1fa4f5))
+
 ## [16.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/saasservicemgmt-v15.0.0...saasservicemgmt-v16.0.0) (2026-11-12)
 
 

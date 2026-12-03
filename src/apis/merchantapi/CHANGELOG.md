@@ -1,5 +1,12 @@
 # Changelog
 
+## [25.3.2](https://github.com/googleapis/google-api-nodejs-client/compare/merchantapi-v25.3.1...merchantapi-v25.3.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **merchantapi:** update the API ([d0aedf2](https://github.com/googleapis/google-api-nodejs-client/commit/d0aedf2181fba911db78504939faccb43c7a37f3))
+
 ## [25.3.1](https://github.com/googleapis/google-api-nodejs-client/compare/merchantapi-v25.3.0...merchantapi-v25.3.1) (2026-11-12)
 
 

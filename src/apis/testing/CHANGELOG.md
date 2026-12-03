@@ -1,5 +1,12 @@
 # Changelog
 
+## [24.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/testing-v24.0.1...testing-v24.1.0) (2026-12-03)
+
+
+### Features
+
+* **testing:** update the API ([d5fdeb1](https://github.com/googleapis/google-api-nodejs-client/commit/d5fdeb19c85155d331dfcb0c9febf249e9b78e6f))
+
 ## [24.0.1](https://github.com/googleapis/google-api-nodejs-client/compare/testing-v24.0.0...testing-v24.0.1) (2026-09-23)
 
 
