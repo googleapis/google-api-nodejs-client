@@ -2393,7 +2393,7 @@ export namespace androidmanagement_v1 {
      */
     ttl?: string | null;
     /**
-     * Required. Immutable. The user id of the Managed Google Play account on the device, as in the Play EMM API. This corresponds to the userId parameter in Play EMM API's Devices.get (https://developers.google.com/android/work/play/emm-api/v1/devices/get#parameters) call.
+     * Required. Immutable. The user ID of the account on the device, as in the Play EMM API. This is either a managed Google Play Account (https://developers.google.com/android/work/terminology#managed_google_play_account), for devices belonging to a managed Google Play Accounts enterprise, or a managed Google Account (https://developers.google.com/android/work/terminology#managed_google_account), for devices belonging to a managed Google domain. This corresponds to the userId parameter in Play EMM API's Devices.get (https://developers.google.com/android/work/play/emm-api/v1/devices/get#parameters) call. For a managed Google Account, the user ID can be looked up by email address using Play EMM API's Users.list (https://developers.google.com/android/work/play/emm-api/v1/users/list) call.
      */
     userId?: string | null;
     /**
@@ -2424,7 +2424,7 @@ export namespace androidmanagement_v1 {
    */
   export interface Schema$NetworkInfo {
     /**
-     * IMEI number of the GSM device. For example, A1000031212.
+     * IMEI number of the GSM device. For example, A1000031212. This value corresponds to the result of TelephonyManager.getImei()(https://developer.android.com/reference/android/telephony/TelephonyManager#getImei()). On dual-SIM devices, reports the IMEI associated with the default active subscription, such as the IMEI of the eSIM slot when only an eSIM is active.
      */
     imei?: string | null;
     /**
@@ -3893,7 +3893,7 @@ export namespace androidmanagement_v1 {
    */
   export interface Schema$UnifiedUpdatePolicy {
     /**
-     * Optional. When the policy is evaluated for a given target, all rules which refer to that target are evaluated in sequence. The first rule for which the predicate evaluates to true is considered, and its outcome is used. If no rule matches, the default update behavior applies. In other words, this behaves like a chained if-else statement.However, if an update has been available for more than a certain amount of time, any outcome of BLOCK is automatically changed to the default update behavior. At most 100 rules are allowed.
+     * Optional. When the policy is evaluated for a given target, all rules which refer to that target are evaluated in sequence. The first rule for which the predicate evaluates to true is considered, and its outcome is used. If no rule matches, the default update behavior applies. In other words, this behaves like a chained if-else statement.However, each update can only be deferred for a limited time. After an update has been available for longer than its maximum deferral period, rules with an outcome of BLOCK or USER_PROMPT no longer delay it. The update then follows a matching rule with an outcome of FORCE or the default update behavior. The maximum deferral period depends on the target type and, for OS updates, the management mode.At most 100 rules are allowed.
      */
     rules?: Schema$Rule[];
   }
