@@ -281,7 +281,7 @@
       }
     }
   },
-  "revision": "20261110",
+  "revision": "20261130",
   "rootUrl": "https://merchantapi.googleapis.com/",
   "schemas": {
     "AutomatedDiscounts": {
@@ -1295,7 +1295,7 @@
           "type": "string"
         },
         "offerId": {
-          "description": "Output only. Your unique identifier for the product. This is the same for the product input and processed product. Leading and trailing whitespaces are stripped and multiple whitespaces are replaced by a single whitespace upon submission. See the [product data specification](https://support.google.com/merchants/answer/188494#id) for details.",
+          "description": "Output only. Your unique identifier for the product. This is the same for the product input and processed product. Leading and trailing whitespaces are stripped and multiple whitespaces are replaced by a single whitespace upon submission. This field corresponds to the [ID `[id]` attribute](https://support.google.com/merchants/answer/6324405) in the [Product data specification](https://support.google.com/merchants/answer/7052112).",
           "readOnly": true,
           "type": "string"
         },
@@ -2838,7 +2838,7 @@
           "type": "string"
         },
         "offerId": {
-          "description": "Required. Immutable. Your unique identifier for the product. This is the same for the product input and processed product. Leading and trailing whitespaces are stripped and multiple whitespaces are replaced by a single whitespace upon submission. See the [products data specification](https://support.google.com/merchants/answer/188494#id) for details.",
+          "description": "Required. Immutable. Your unique identifier for the product. This is the same for the product input and processed product. Leading and trailing whitespaces are stripped and multiple whitespaces are replaced by a single whitespace upon submission. This field corresponds to the [ID `[id]` attribute](https://support.google.com/merchants/answer/6324405) in the [Product data specification](https://support.google.com/merchants/answer/7052112).",
           "type": "string"
         },
         "product": {
@@ -3093,11 +3093,11 @@
       "id": "QuestionAndAnswer",
       "properties": {
         "answer": {
-          "description": "Required. The answer text.",
+          "description": "Required. The [answer](https://support.google.com/merchants/answer/17085211) text.",
           "type": "string"
         },
         "question": {
-          "description": "Required. The question text.",
+          "description": "Required. The [question](https://support.google.com/merchants/answer/17085211) text.",
           "type": "string"
         }
       },
@@ -3108,11 +3108,11 @@
       "id": "RelatedProduct",
       "properties": {
         "id": {
-          "description": "Required. The identifier of the related product.",
+          "description": "Required. The [identifier](https://support.google.com/merchants/answer/17085213) of the related product.",
           "type": "string"
         },
         "idType": {
-          "description": "Required. The type of the identifier of the related product. For example, [GTIN](https://support.google.com/merchants/answer/6219078) or [product ID](https://support.google.com/merchants/answer/6324405).",
+          "description": "Required. The [type of the identifier](https://support.google.com/merchants/answer/17085213) of the related product. For example, [GTIN](https://support.google.com/merchants/answer/6219078) or [product ID](https://support.google.com/merchants/answer/6324405).",
           "enum": [
             "ID_TYPE_UNSPECIFIED",
             "GTIN",
@@ -3126,7 +3126,7 @@
           "type": "string"
         },
         "relationshipType": {
-          "description": "Required. The type of the relationship between this product and the related product.",
+          "description": "Required. The [type of the relationship](https://support.google.com/merchants/answer/17085213) between this product and the related product.",
           "enum": [
             "RELATIONSHIP_TYPE_UNSPECIFIED",
             "PART_OF_SET",
@@ -3541,11 +3541,11 @@
       "id": "VariantOption",
       "properties": {
         "name": {
-          "description": "Required. The name of the variant. For example, \"Color\", \"Memory\", \"Size\", \"Length\"",
+          "description": "Required. The [name of the variant](https://support.google.com/merchants/answer/17085214). For example, \"Color\", \"Memory\", \"Size\", \"Length\"",
           "type": "string"
         },
         "value": {
-          "description": "Required. The value of the variant. For example, \"Red\", \"128GB\", \"XL\", \"100cm\"",
+          "description": "Required. The [value of the variant](https://support.google.com/merchants/answer/17085214). For example, \"Red\", \"128GB\", \"XL\", \"100cm\"",
           "type": "string"
         }
       },

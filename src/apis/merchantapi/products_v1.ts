@@ -602,7 +602,7 @@ export namespace merchantapi_products_v1 {
      */
     name?: string | null;
     /**
-     * Output only. Your unique identifier for the product. This is the same for the product input and processed product. Leading and trailing whitespaces are stripped and multiple whitespaces are replaced by a single whitespace upon submission. See the [product data specification](https://support.google.com/merchants/answer/188494#id) for details.
+     * Output only. Your unique identifier for the product. This is the same for the product input and processed product. Leading and trailing whitespaces are stripped and multiple whitespaces are replaced by a single whitespace upon submission. This field corresponds to the [ID `[id]` attribute](https://support.google.com/merchants/answer/6324405) in the [Product data specification](https://support.google.com/merchants/answer/7052112).
      */
     offerId?: string | null;
     /**
@@ -1329,7 +1329,7 @@ export namespace merchantapi_products_v1 {
      */
     name?: string | null;
     /**
-     * Required. Immutable. Your unique identifier for the product. This is the same for the product input and processed product. Leading and trailing whitespaces are stripped and multiple whitespaces are replaced by a single whitespace upon submission. See the [products data specification](https://support.google.com/merchants/answer/188494#id) for details.
+     * Required. Immutable. Your unique identifier for the product. This is the same for the product input and processed product. Leading and trailing whitespaces are stripped and multiple whitespaces are replaced by a single whitespace upon submission. This field corresponds to the [ID `[id]` attribute](https://support.google.com/merchants/answer/6324405) in the [Product data specification](https://support.google.com/merchants/answer/7052112).
      */
     offerId?: string | null;
     /**
@@ -1500,11 +1500,11 @@ export namespace merchantapi_products_v1 {
    */
   export interface Schema$QuestionAndAnswer {
     /**
-     * Required. The answer text.
+     * Required. The [answer](https://support.google.com/merchants/answer/17085211) text.
      */
     answer?: string | null;
     /**
-     * Required. The question text.
+     * Required. The [question](https://support.google.com/merchants/answer/17085211) text.
      */
     question?: string | null;
   }
@@ -1513,15 +1513,15 @@ export namespace merchantapi_products_v1 {
    */
   export interface Schema$RelatedProduct {
     /**
-     * Required. The identifier of the related product.
+     * Required. The [identifier](https://support.google.com/merchants/answer/17085213) of the related product.
      */
     id?: string | null;
     /**
-     * Required. The type of the identifier of the related product. For example, [GTIN](https://support.google.com/merchants/answer/6219078) or [product ID](https://support.google.com/merchants/answer/6324405).
+     * Required. The [type of the identifier](https://support.google.com/merchants/answer/17085213) of the related product. For example, [GTIN](https://support.google.com/merchants/answer/6219078) or [product ID](https://support.google.com/merchants/answer/6324405).
      */
     idType?: string | null;
     /**
-     * Required. The type of the relationship between this product and the related product.
+     * Required. The [type of the relationship](https://support.google.com/merchants/answer/17085213) between this product and the related product.
      */
     relationshipType?: string | null;
   }
@@ -1765,11 +1765,11 @@ export namespace merchantapi_products_v1 {
    */
   export interface Schema$VariantOption {
     /**
-     * Required. The name of the variant. For example, "Color", "Memory", "Size", "Length"
+     * Required. The [name of the variant](https://support.google.com/merchants/answer/17085214). For example, "Color", "Memory", "Size", "Length"
      */
     name?: string | null;
     /**
-     * Required. The value of the variant. For example, "Red", "128GB", "XL", "100cm"
+     * Required. The [value of the variant](https://support.google.com/merchants/answer/17085214). For example, "Red", "128GB", "XL", "100cm"
      */
     value?: string | null;
   }
