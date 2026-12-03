@@ -1,5 +1,13 @@
 # Changelog
 
+## [25.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/workstations-v25.2.0...workstations-v25.3.0) (2026-12-03)
+
+
+### Features
+
+* **workstations:** update the API ([fd2adc8](https://github.com/googleapis/google-api-nodejs-client/commit/fd2adc8cd1230d5361d4d38d8cde7c32dcf0da52))
+* **workstations:** update the API ([e36c8d1](https://github.com/googleapis/google-api-nodejs-client/commit/e36c8d1f0cf4febad4c460592478ff853ce0d80d))
+
 ## [25.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/workstations-v25.1.0...workstations-v25.2.0) (2026-10-29)
 
 

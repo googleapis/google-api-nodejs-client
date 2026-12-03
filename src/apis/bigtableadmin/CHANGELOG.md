@@ -1,5 +1,12 @@
 # Changelog
 
+## [40.0.1](https://github.com/googleapis/google-api-nodejs-client/compare/bigtableadmin-v40.0.0...bigtableadmin-v40.0.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **bigtableadmin:** update the API ([3f7b568](https://github.com/googleapis/google-api-nodejs-client/commit/3f7b568b90081dac31279bf8d47a0eace071f798))
+
 ## [40.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/bigtableadmin-v39.2.0...bigtableadmin-v40.0.0) (2026-10-29)
 
 

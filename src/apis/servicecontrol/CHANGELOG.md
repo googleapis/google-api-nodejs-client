@@ -1,5 +1,16 @@
 # Changelog
 
+## [20.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/servicecontrol-v19.3.0...servicecontrol-v20.0.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **servicecontrol:** This release has breaking changes.
+
+### Features
+
+* **servicecontrol:** update the API ([52e3185](https://github.com/googleapis/google-api-nodejs-client/commit/52e31855fccb21bcaa2cf01c3ffc570deb304b3a))
+
 ## [19.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/servicecontrol-v19.2.0...servicecontrol-v19.3.0) (2026-11-12)
 
 

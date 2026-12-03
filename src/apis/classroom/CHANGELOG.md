@@ -1,5 +1,12 @@
 # Changelog
 
+## [19.2.1](https://github.com/googleapis/google-api-nodejs-client/compare/classroom-v19.2.0...classroom-v19.2.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **classroom:** update the API ([cba9a14](https://github.com/googleapis/google-api-nodejs-client/commit/cba9a14010bbd8f95498bc5c6a3c9621b68d5b04))
+
 ## [19.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/classroom-v19.1.0...classroom-v19.2.0) (2026-11-12)
 
 

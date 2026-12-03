@@ -1,5 +1,12 @@
 # Changelog
 
+## [38.6.1](https://github.com/googleapis/google-api-nodejs-client/compare/run-v38.6.0...run-v38.6.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **run:** update the API ([50873b8](https://github.com/googleapis/google-api-nodejs-client/commit/50873b8f0177fd846ee013ad207f40b3963f0a2c))
+
 ## [38.6.0](https://github.com/googleapis/google-api-nodejs-client/compare/run-v38.5.0...run-v38.6.0) (2026-11-12)
 
 

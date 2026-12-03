@@ -1,5 +1,16 @@
 # Changelog
 
+## [18.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/searchads360-v17.0.1...searchads360-v18.0.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **searchads360:** This release has breaking changes.
+
+### Features
+
+* **searchads360:** update the API ([4c2c6c8](https://github.com/googleapis/google-api-nodejs-client/commit/4c2c6c8e54b7dcd22fbcbe61efc56a6418f21561))
+
 ## [17.0.1](https://github.com/googleapis/google-api-nodejs-client/compare/searchads360-v17.0.0...searchads360-v17.0.1) (2026-09-23)
 
 

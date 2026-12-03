@@ -1,5 +1,12 @@
 # Changelog
 
+## [11.4.1](https://github.com/googleapis/google-api-nodejs-client/compare/cloudresourcemanager-v11.4.0...cloudresourcemanager-v11.4.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **cloudresourcemanager:** update the API ([0f2acd6](https://github.com/googleapis/google-api-nodejs-client/commit/0f2acd664db88f5e3eb2540b1e0d8041d9b6bc40))
+
 ## [11.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/cloudresourcemanager-v11.3.0...cloudresourcemanager-v11.4.0) (2026-11-12)
 
 

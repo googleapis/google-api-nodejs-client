@@ -1,5 +1,13 @@
 # Changelog
 
+## [24.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/deploymentmanager-v24.1.0...deploymentmanager-v24.2.0) (2026-12-03)
+
+
+### Features
+
+* **deploymentmanager:** update the API ([323880d](https://github.com/googleapis/google-api-nodejs-client/commit/323880d7ec959ac36634da3e6e0269e5ac6793f9))
+* **deploymentmanager:** update the API ([17471b3](https://github.com/googleapis/google-api-nodejs-client/commit/17471b31ace8a1242d43bc81ec2e7ab4a6843e2e))
+
 ## [24.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/deploymentmanager-v24.0.0...deploymentmanager-v24.1.0) (2026-09-23)
 
 

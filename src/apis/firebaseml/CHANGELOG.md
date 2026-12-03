@@ -1,5 +1,12 @@
 # Changelog
 
+## [31.6.0](https://github.com/googleapis/google-api-nodejs-client/compare/firebaseml-v31.5.0...firebaseml-v31.6.0) (2026-12-03)
+
+
+### Features
+
+* **firebaseml:** update the API ([50d9f1b](https://github.com/googleapis/google-api-nodejs-client/commit/50d9f1b56b0e0e37e7aef5b629f411255ec8c2a6))
+
 ## [31.5.0](https://github.com/googleapis/google-api-nodejs-client/compare/firebaseml-v31.4.0...firebaseml-v31.5.0) (2026-11-12)
 
 

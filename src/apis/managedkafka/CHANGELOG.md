@@ -1,5 +1,12 @@
 # Changelog
 
+## [13.0.3](https://github.com/googleapis/google-api-nodejs-client/compare/managedkafka-v13.0.2...managedkafka-v13.0.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **managedkafka:** update the API ([bc0df0f](https://github.com/googleapis/google-api-nodejs-client/commit/bc0df0f43dc14d9d982c6c4f5188b5c73b620a83))
+
 ## [13.0.2](https://github.com/googleapis/google-api-nodejs-client/compare/managedkafka-v13.0.1...managedkafka-v13.0.2) (2026-11-12)
 
 

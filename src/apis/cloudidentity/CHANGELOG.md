@@ -1,5 +1,12 @@
 # Changelog
 
+## [29.1.2](https://github.com/googleapis/google-api-nodejs-client/compare/cloudidentity-v29.1.1...cloudidentity-v29.1.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **cloudidentity:** update the API ([803cf71](https://github.com/googleapis/google-api-nodejs-client/commit/803cf71f739f10b626639c3422144ee57ba06370))
+
 ## [29.1.1](https://github.com/googleapis/google-api-nodejs-client/compare/cloudidentity-v29.1.0...cloudidentity-v29.1.1) (2026-10-03)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [42.4.1](https://github.com/googleapis/google-api-nodejs-client/compare/iam-v42.4.0...iam-v42.4.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **iam:** update the API ([6203dd8](https://github.com/googleapis/google-api-nodejs-client/commit/6203dd8d0cd978676fb0086369fb37d748a59308))
+
 ## [42.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/iam-v42.3.0...iam-v42.4.0) (2026-11-12)
 
 
