@@ -576,7 +576,7 @@
       }
     }
   },
-  "revision": "20261110",
+  "revision": "20261201",
   "rootUrl": "https://tasks.googleapis.com/",
   "schemas": {
     "AssignmentInfo": {
@@ -628,7 +628,7 @@
           "type": "string"
         },
         "resourceKey": {
-          "description": "Output only. Resource key required to access files shared via a shared link. Not required for all files. See also developers.google.com/drive/api/guides/resource-keys.",
+          "description": "Output only. Resource key required to access files shared via a shared link. Not required for all files. See also https://developers.google.com/drive/api/guides/resource-keys.",
           "readOnly": true,
           "type": "string"
         }
@@ -648,6 +648,7 @@
       "type": "object"
     },
     "Task": {
+      "description": "A task in a task list.",
       "id": "Task",
       "properties": {
         "assignmentInfo": {
@@ -747,6 +748,7 @@
       "type": "object"
     },
     "TaskList": {
+      "description": "A list of tasks.",
       "id": "TaskList",
       "properties": {
         "etag": {
@@ -780,6 +782,7 @@
       "type": "object"
     },
     "TaskLists": {
+      "description": "A page of task lists.",
       "id": "TaskLists",
       "properties": {
         "etag": {
@@ -805,6 +808,7 @@
       "type": "object"
     },
     "Tasks": {
+      "description": "A page of tasks.",
       "id": "Tasks",
       "properties": {
         "etag": {
