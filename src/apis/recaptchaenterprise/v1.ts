@@ -355,6 +355,19 @@ export namespace recaptchaenterprise_v1 {
      * Optional. Enumerated string value that indicates the identity of the bot, formatted in kebab-case. Current example values include the following: * google-agent - AI_AGENT * browser-base - AI_AGENT * chat-gpt - AI_AGENT * aws-bedrock - AI_AGENT * cybaa-bot - AI_AGENT * cloudflare - AI_AGENT * payhawk - AI_AGENT * duck-duck-go - AI_AGENT * mediaboard - CONTENT_SCRAPER * marker-io - AI_AGENT * anchor-browser - AI_AGENT * shopify - AI_AGENT * stackscope - CONTENT_SCRAPER * manus - AI_AGENT * kernel-sh - AI_AGENT * zvelo - SEARCH_INDEXER * meta-muse - AI_AGENT * duck-duck-bot - SEARCH_INDEXER * my-porta - SEARCH_INDEXER * ison-search - SEARCH_INDEXER * rokt - SEARCH_INDEXER Ensure that your applications can handle identifier values not explicitly listed here. Deprecated values might take some time to stop showing up in responses. New values can be pushed so this list should be taken as non exhaustive.
      */
     name?: string | null;
+    /**
+     * Optional. Verification details and confidence tier for the bot's claimed or detected identity.
+     */
+    verificationInfo?: Schema$GoogleCloudRecaptchaenterpriseV1BotVerificationInfo;
+  }
+  /**
+   * Verification metadata and trust assessment for a detected bot.
+   */
+  export interface Schema$GoogleCloudRecaptchaenterpriseV1BotVerificationInfo {
+    /**
+     * Optional. The verification level indicating reCAPTCHA's confidence in the bot's identity.
+     */
+    verificationLevel?: string | null;
   }
   /**
    * Metrics related to challenges.
@@ -382,7 +395,7 @@ export namespace recaptchaenterprise_v1 {
    */
   export interface Schema$GoogleCloudRecaptchaenterpriseV1ChallengeRule {
     /**
-     * Present a challenge to the user.
+     * Indicates that a challenge should be presented to the user.
      */
     challenge?: Schema$GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome;
     /**
@@ -390,12 +403,12 @@ export namespace recaptchaenterprise_v1 {
      */
     condition?: string | null;
     /**
-     * Do not present a challenge to the user.
+     * Indicates that no challenge should be presented to the user.
      */
     noChallenge?: Schema$GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome;
   }
   /**
-   * An outcome that indicates that a challenge of a specified difficulty should be presented to the user.
+   * Indicates that a challenge should be presented to the user.
    */
   export interface Schema$GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome {
     /**
@@ -421,7 +434,7 @@ export namespace recaptchaenterprise_v1 {
     challengeRules?: Schema$GoogleCloudRecaptchaenterpriseV1ChallengeRule[];
   }
   /**
-   * An outcome that indicates that no challenge should be presented to the user.
+   * Indicates that no challenge should be presented to the user.
    */
   export interface Schema$GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome {}
   /**
@@ -1070,6 +1083,10 @@ export namespace recaptchaenterprise_v1 {
      * Output only. Challenge information for Universal, `POLICY_BASED_CHALLENGE` and `INVISIBLE` keys.
      */
     challenge?: string | null;
+    /**
+     * Output only. Bots detected in the event, ordered from highest to lowest trust and confidence in the bot's identity (`VERIFIED`, `SELF_IDENTIFIED`, `UNDECLARED`, `SUSPECTED`). Empty when no bots are detected, and typically contains at most one entry unless multiple bot signatures match the event.
+     */
+    detectedBots?: Schema$GoogleCloudRecaptchaenterpriseV1Bot[];
     /**
      * Output only. Additional reasons contributing to the risk analysis verdict. These reasons are available to Enterprise tier projects only. Contact sales for more information. The set of reasons is subject to change.
      */
