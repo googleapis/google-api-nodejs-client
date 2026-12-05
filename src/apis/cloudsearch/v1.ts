@@ -3299,7 +3299,7 @@ export namespace cloudsearch_v1 {
     start?: number | null;
   }
   /**
-   * The search API response. NEXT ID: 21
+   * The search API response. NEXT ID: 22
    */
   export interface Schema$SearchResponse {
     /**
