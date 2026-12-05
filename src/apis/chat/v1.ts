@@ -574,7 +574,7 @@ export namespace chat_v1 {
      */
     invokedFunction?: string | null;
     /**
-     * Any additional parameters you supply to an action using [`actionParameters`](https://developers.google.com/workspace/add-ons/reference/rpc/google.apps.card.v1#google.apps.card.v1.Action.ActionParameter) or [`Action.setParameters()`](https://developers.google.com/apps-script/reference/card-service/action#setparametersparameters). **Developer Preview:** For [add-ons that extend Google Chat](https://developers.google.com/workspace/add-ons/chat), to suggest items based on what the users type in multiselect menus, use the value of the `"autocomplete_widget_query"` key (`event.commonEventObject.parameters["autocomplete_widget_query"]`). You can use this value to query a database and suggest selectable items to users as they type. For details, see [Collect and process information from Google Chat users](https://developers.google.com/workspace/add-ons/chat/collect-information).
+     * Any additional parameters you supply to an action using [`actionParameters`](https://developers.google.com/workspace/add-ons/reference/rpc/google.apps.card.v1#google.apps.card.v1.Action.ActionParameter) or [`Action.setParameters()`](https://developers.google.com/apps-script/reference/card-service/action#setparametersparameters). In addition to developer-supplied parameters, the system populates the following keys for specific widget interactions: * `autocomplete_widget_query`: **Developer Preview:** For [add-ons that extend Google Chat](https://developers.google.com/workspace/add-ons/chat), when users type in a `SelectionInput` configured with an `external_data_source`, the value of `event.commonEventObject.parameters["autocomplete_widget_query"]` contains the user's query string. You can use this value to query a database and suggest selectable items to users as they type. For details, see [Collect and process information from Google Chat users](https://developers.google.com/workspace/add-ons/chat/collect-information). * `grid_item_identifier`: When a user clicks a `GridItem` inside a `Grid` widget that has an `on_click` callback, the clicked item's `GridItem.id` is passed in `event.commonEventObject.parameters["grid_item_identifier"]`.
      */
     parameters?: {[key: string]: string} | null;
     /**
@@ -1442,7 +1442,7 @@ export namespace chat_v1 {
    */
   export interface Schema$GoogleAppsCardV1GridItem {
     /**
-     * A user-specified identifier for this grid item. This identifier is returned in the parent grid's `onClick` callback parameters.
+     * A user-specified identifier for this grid item. This identifier is returned in the parent grid's `onClick` callback parameters under the key `"grid_item_identifier"` (`CommonEventObject.parameters["grid_item_identifier"]`).
      */
     id?: string | null;
     /**
@@ -1699,7 +1699,7 @@ export namespace chat_v1 {
      */
     dataSourceConfigs?: Schema$GoogleAppsCardV1DataSourceConfig[];
     /**
-     * An external data source, such as a relational database.
+     * An external data source, such as a relational database. When users type in the widget, the query string is passed to this action in `CommonEventObject.parameters["autocomplete_widget_query"]`.
      */
     externalDataSource?: Schema$GoogleAppsCardV1Action;
     /**

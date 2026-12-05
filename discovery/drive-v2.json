@@ -3923,11 +3923,11 @@
       }
     }
   },
-  "revision": "20260916",
+  "revision": "20261123",
   "rootUrl": "https://www.googleapis.com/",
   "schemas": {
     "About": {
-      "description": "An item with user information and settings.",
+      "description": "Information about the user, the user's Drive, and system capabilities.",
       "id": "About",
       "properties": {
         "additionalRoleInfo": {
@@ -4041,7 +4041,7 @@
           "type": "array"
         },
         "folderColorPalette": {
-          "description": "The palette of allowable folder colors as RGB hex strings.",
+          "description": "The currently supported folder colors as RGB hex strings.",
           "items": {
             "type": "string"
           },
@@ -4073,7 +4073,7 @@
         },
         "kind": {
           "default": "drive#about",
-          "description": "This is always `drive#about`.",
+          "description": "Identifies what kind of resource this is. Value: the fixed string `\"drive#about\"`.",
           "type": "string"
         },
         "languageCode": {
@@ -4887,7 +4887,7 @@
       "id": "Drive",
       "properties": {
         "backgroundImageFile": {
-          "description": "An image file and cropping parameters from which a background image for this shared drive is set. This is a write only field; it can only be set on `drive.drives.update` requests that don't set `themeId`. When specified, all fields of the `backgroundImageFile` must be set.",
+          "description": "An image file and cropping parameters from which a background image for a shared drive is set.",
           "properties": {
             "id": {
               "description": "The ID of an image file in Google Drive to use for the background image.",
@@ -4916,7 +4916,7 @@
           "type": "string"
         },
         "capabilities": {
-          "description": "Output only. Capabilities the current user has on this shared drive.",
+          "description": "Capabilities a user has on a shared drive.",
           "properties": {
             "canAddChildren": {
               "description": "Output only. Whether the current user can add children to folders in this shared drive.",
@@ -5020,7 +5020,7 @@
         },
         "kind": {
           "default": "drive#drive",
-          "description": "Output only. This is always `drive#drive`",
+          "description": "Output only. Identifies what kind of resource this is. Value: the fixed string `\"drive#drive\"`.",
           "type": "string"
         },
         "name": {
@@ -5037,7 +5037,7 @@
           "type": "string"
         },
         "restrictions": {
-          "description": "A set of restrictions that apply to this shared drive or items inside this shared drive.",
+          "description": "A set of restrictions that apply to a shared drive or items inside a shared drive.",
           "properties": {
             "adminManagedRestrictions": {
               "description": "Whether administrative privileges on this shared drive are required to modify restrictions.",
@@ -5063,7 +5063,7 @@
           "type": "object"
         },
         "themeId": {
-          "description": "The ID of the theme from which the background image and color will be set. The set of possible `driveThemes` can be retrieved from a `drive.about.get` response. When not specified on a `drive.drives.insert` request, a random theme is chosen from which the background image and color are set. This is a write-only field; it can only be set on requests that don't set `colorRgb` or `backgroundImageFile`.",
+          "description": "The ID of the theme from which the background image and color will be set. The set of possible `driveThemes` can be retrieved from a `drive.about.get` response. When not specified on a `drive.drives.create` request, a random theme is chosen from which the background image and color are set. This is a write-only field; it can only be set on requests that don't set `colorRgb` or `backgroundImageFile`.",
           "type": "string"
         }
       },
@@ -5082,11 +5082,11 @@
         },
         "kind": {
           "default": "drive#driveList",
-          "description": "This is always `drive#driveList`",
+          "description": "Identifies what kind of resource this is. Value: the fixed string `\"drive#driveList\"`.",
           "type": "string"
         },
         "nextPageToken": {
-          "description": "The page token for the next page of shared drives. This will be absent if the end of the list has been reached. If the token is rejected for any reason, it should be discarded, and pagination should be restarted from the first page of results.",
+          "description": "The page token for the next page of shared drives. This will be absent if the end of the list has been reached. If the token is rejected for any reason, it should be discarded, and pagination should be restarted from the first page of results. The page token is typically valid for several hours. However, if new items are added or removed, your expected results might differ.",
           "type": "string"
         }
       },

@@ -331,7 +331,7 @@ export namespace policytroubleshooter_v1beta {
     }
 
     /**
-     * Checks whether a member has a specific permission for a specific resource, and explains why the member does or does not have that permission.
+     * Checks whether a member has a specific permission for a specific resource, and explains why the member does or does not have that permission. # IAM Permissions To troubleshoot allow policies for a resource, the caller requires the following [IAM](https://cloud.google.com/iam/docs/) permission on the target resource specified in `access_tuple.full_resource_name` and on its ancestor resources (project, folder, and organization), which is included in the Security Reviewer role (`roles/iam.securityReviewer`): - `..getIamPolicy` (for example, `resourcemanager.projects.getIamPolicy` or `resourcemanager.organizations.getIamPolicy`) If the role binding contains certain elements (such as custom roles, conditions, or Google Groups), additional read permissions may be required. For more information, see [Required permissions for Policy Troubleshooter](https://cloud.google.com/policy-intelligence/docs/troubleshoot-access#required-permissions).
      * @example
      * ```js
      * // Before running the sample:
