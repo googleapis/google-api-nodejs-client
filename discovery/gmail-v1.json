@@ -347,7 +347,6 @@
               "path": "gmail/v1/users/{userId}/drafts/{id}",
               "scopes": [
                 "https://mail.google.com/",
-                "https://www.googleapis.com/auth/gmail.addons.current.action.compose",
                 "https://www.googleapis.com/auth/gmail.compose",
                 "https://www.googleapis.com/auth/gmail.drafts",
                 "https://www.googleapis.com/auth/gmail.modify"
@@ -503,7 +502,6 @@
               },
               "scopes": [
                 "https://mail.google.com/",
-                "https://www.googleapis.com/auth/gmail.addons.current.action.compose",
                 "https://www.googleapis.com/auth/gmail.compose",
                 "https://www.googleapis.com/auth/gmail.modify"
               ],
@@ -558,7 +556,6 @@
               },
               "scopes": [
                 "https://mail.google.com/",
-                "https://www.googleapis.com/auth/gmail.addons.current.action.compose",
                 "https://www.googleapis.com/auth/gmail.compose",
                 "https://www.googleapis.com/auth/gmail.drafts",
                 "https://www.googleapis.com/auth/gmail.modify"
@@ -3180,7 +3177,7 @@
       }
     }
   },
-  "revision": "20261106",
+  "revision": "20261201",
   "rootUrl": "https://gmail.googleapis.com/",
   "schemas": {
     "AutoForwarding": {
