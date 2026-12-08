@@ -2116,7 +2116,7 @@
       }
     }
   },
-  "revision": "20261106",
+  "revision": "20261202",
   "rootUrl": "https://cloudsearch.googleapis.com/",
   "schemas": {
     "Action": {
@@ -7353,7 +7353,7 @@
       "type": "object"
     },
     "SearchResponse": {
-      "description": "The search API response. NEXT ID: 21",
+      "description": "The search API response. NEXT ID: 22",
       "id": "SearchResponse",
       "properties": {
         "debugInfo": {
