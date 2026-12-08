@@ -8833,7 +8833,6 @@ export namespace redis_v1beta1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
-     *       'https://www.googleapis.com/auth/redis.read-only',
      *       'https://www.googleapis.com/auth/redis.read-write',
      *     ],
      *   });

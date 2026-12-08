@@ -1610,7 +1610,6 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/redis.read-only",
                     "https://www.googleapis.com/auth/redis.read-write"
                   ]
                 },
@@ -1910,7 +1909,7 @@
       }
     }
   },
-  "revision": "20261016",
+  "revision": "20261123",
   "rootUrl": "https://redis.googleapis.com/",
   "schemas": {
     "AOFConfig": {
