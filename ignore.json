@@ -17,6 +17,11 @@
     "aiplatform:v1",
     "aiplatform:v1beta1",
     "analytics:v3",
-    "apigeeregistry:v1"
+    "apigeeregistry:v1",
+    "videointelligence:v1",
+    "videointelligence:v1beta2",
+    "videointelligence:v1p1beta1",
+    "videointelligence:v1p2beta1",
+    "videointelligence:v1p3beta1"
   ]
 }
