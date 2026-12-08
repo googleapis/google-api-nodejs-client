@@ -173,7 +173,7 @@ export namespace storage_v1 {
      */
     createTime?: string | null;
     /**
-     * The ID of the resource, including the project number, bucket name and anywhere cache ID.
+     * The ID of the resource, including the bucket name and Anywhere Cache ID, in the format {bucket\}/{anywhereCacheId\}. For example, example-bucket/us-east1-b.
      */
     id?: string | null;
     /**
@@ -1342,7 +1342,7 @@ export namespace storage_v1 {
      */
     createTime?: string | null;
     /**
-     * The ID of the resource, including the project number, bucket name and rapid cache ID.
+     * The ID of the resource, including the bucket name and Rapid Cache ID, in the format {bucket\}/{rapidCacheId\}. For example, example-bucket/us-east1-b.
      */
     id?: string | null;
     /**
