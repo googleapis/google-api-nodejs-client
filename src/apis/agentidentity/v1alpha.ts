@@ -178,13 +178,17 @@ export namespace agentidentity_v1alpha {
    */
   export interface Schema$AgentIdentityPool {}
   /**
-   * Configuration for API key authentication.
+   * Provides configuration for API key authentication.
    */
   export interface Schema$ApiKeyParams {
     /**
      * Optional. Input only. The API key for this auth provider.
      */
     apiKey?: string | null;
+    /**
+     * Optional. Secret Manager secret version for the API key. This field is mutually exclusive with `api_key`. If both are provided, the request will fail.
+     */
+    apiKeySecretVersion?: string | null;
   }
   /**
    * Specifies the audit configuration for a service. The configuration determines which permission types are logged, and what identities, if any, are exempted from logging. An AuditConfig must have one or more AuditLogConfigs. If there are AuditConfigs for both `allServices` and a specific service, the union of the two AuditConfigs is used for that service: the log_types specified in each AuditConfig are enabled, and the exempted_members in each AuditLogConfig are exempted. Example Policy with multiple AuditConfigs: { "audit_configs": [ { "service": "allServices", "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] \}, { "log_type": "DATA_WRITE" \}, { "log_type": "ADMIN_READ" \} ] \}, { "service": "sampleservice.googleapis.com", "audit_log_configs": [ { "log_type": "DATA_READ" \}, { "log_type": "DATA_WRITE", "exempted_members": [ "user:aliya@example.com" ] \} ] \} ] \} For sampleservice, this policy enables DATA_READ, DATA_WRITE and ADMIN_READ logging. It also exempts `jose@example.com` from DATA_READ logging, and `aliya@example.com` from DATA_WRITE logging.
@@ -282,6 +286,10 @@ export namespace agentidentity_v1alpha {
      */
     name?: string | null;
     /**
+     * Output only. The IAM principal identifiers for this auth provider's resource identity, used to represent this resource in IAM policies.
+     */
+    policyMember?: Schema$ResourcePolicyMember;
+    /**
      * Output only. The state of the auth provider.
      */
     state?: string | null;
@@ -341,7 +349,7 @@ export namespace agentidentity_v1alpha {
     role?: string | null;
   }
   /**
-   * Configuration for client ID and client assertion JWT authentication.
+   * Provides configuration for client ID and client assertion JWT authentication.
    */
   export interface Schema$ClientAssertionJwtAuth {
     /**
@@ -350,7 +358,7 @@ export namespace agentidentity_v1alpha {
     clientId?: string | null;
   }
   /**
-   * Configuration for client ID and client secret authentication.
+   * Provides configuration for client ID and client secret authentication.
    */
   export interface Schema$ClientSecretAuth {
     /**
@@ -363,7 +371,7 @@ export namespace agentidentity_v1alpha {
     clientSecret?: string | null;
   }
   /**
-   * Configuration parameters for the Connector Reference auth provider.
+   * Provides configuration parameters for the Connector Reference auth provider.
    */
   export interface Schema$ConnectorReferenceAuthProvider {
     /**
@@ -371,12 +379,12 @@ export namespace agentidentity_v1alpha {
      */
     authorizationDetails?: Array<{[key: string]: any}> | null;
     /**
-     * Required. The name of the referenced connector.
+     * Required. The name of the referenced connector. For Gemini Enterprise, this is either a Data Connector name (`projects/{project\}/locations/{location\}/collections/{collection\}/dataConnector`) or an Authorization name (`projects/{project\}/locations/{location\}/authorizations/{authorization\}`).
      */
     connector?: string | null;
   }
   /**
-   * Configuration parameters for the Cross-App Access auth provider.
+   * Provides configuration parameters for the Cross-App Access auth provider.
    */
   export interface Schema$CrossAppAccessAuthProvider {
     /**
@@ -473,7 +481,7 @@ export namespace agentidentity_v1alpha {
     title?: string | null;
   }
   /**
-   * Configuration for Gemini Enterprise authentication.
+   * Provides configuration for Gemini Enterprise authentication.
    */
   export interface Schema$GeminiEnterpriseAuthProviderParams {}
   /**
@@ -652,6 +660,19 @@ export namespace agentidentity_v1alpha {
     authorization?: string | null;
   }
   /**
+   * Output-only policy member strings of a Google Cloud resource's built-in identity.
+   */
+  export interface Schema$ResourcePolicyMember {
+    /**
+     * Output only. IAM policy binding member referring to a Google Cloud resource by user-assigned name (https://google.aip.dev/122). If a resource is deleted and recreated with the same name, the binding will be applicable to the new resource. Example: `principal://parametermanager.googleapis.com/projects/12345/name/locations/us-central1-a/parameters/my-parameter`
+     */
+    iamPolicyNamePrincipal?: string | null;
+    /**
+     * Output only. IAM policy binding member referring to a Google Cloud resource by system-assigned unique identifier (https://google.aip.dev/148#uid). If a resource is deleted and recreated with the same name, the binding will not be applicable to the new resource Example: `principal://parametermanager.googleapis.com/projects/12345/uid/locations/us-central1-a/parameters/a918fed5`
+     */
+    iamPolicyUidPrincipal?: string | null;
+  }
+  /**
    * Request message for `RevokeAuthorization`.
    */
   export interface Schema$RevokeAuthorizationRequest {
@@ -696,7 +717,7 @@ export namespace agentidentity_v1alpha {
     permissions?: string[] | null;
   }
   /**
-   * Configuration for 3-legged OAuth (3LO) authentication.
+   * Provides configuration for 3-legged OAuth (3LO) authentication.
    */
   export interface Schema$ThreeLeggedOAuth {
     /**
@@ -711,6 +732,10 @@ export namespace agentidentity_v1alpha {
      * Optional. Input only. The client secret of the OAuth client.
      */
     clientSecret?: string | null;
+    /**
+     * Optional. Secret Manager secret version for the client secret. This field is mutually exclusive with `client_secret`. If both are provided, the request will fail.
+     */
+    clientSecretSecretVersion?: string | null;
     /**
      * Optional. The default continue URI for the 3LO flow, used when no continue URI is provided in the RetrieveCredentials request.
      */
@@ -729,7 +754,7 @@ export namespace agentidentity_v1alpha {
     tokenUrl?: string | null;
   }
   /**
-   * Configuration for 2-legged OAuth (2LO) authentication.
+   * Provides configuration for 2-legged OAuth (2LO) authentication.
    */
   export interface Schema$TwoLeggedOAuth {
     /**
@@ -740,6 +765,10 @@ export namespace agentidentity_v1alpha {
      * Optional. Input only. The client secret of the OAuth client.
      */
     clientSecret?: string | null;
+    /**
+     * Optional. Secret Manager secret version for the client secret. This field is mutually exclusive with `client_secret`. If both are provided, the request will fail.
+     */
+    clientSecretSecretVersion?: string | null;
     /**
      * Optional. The token endpoint of the OAuth client.
      */
@@ -1493,6 +1522,7 @@ export namespace agentidentity_v1alpha {
      *       //   "expireTime": "my_expireTime",
      *       //   "labels": {},
      *       //   "name": "my_name",
+     *       //   "policyMember": {},
      *       //   "state": "my_state",
      *       //   "updateTime": "my_updateTime",
      *       //   "workloadIds": []
@@ -1512,6 +1542,7 @@ export namespace agentidentity_v1alpha {
      *   //   "expireTime": "my_expireTime",
      *   //   "labels": {},
      *   //   "name": "my_name",
+     *   //   "policyMember": {},
      *   //   "state": "my_state",
      *   //   "updateTime": "my_updateTime",
      *   //   "workloadIds": []
@@ -1803,6 +1834,7 @@ export namespace agentidentity_v1alpha {
      *   //   "expireTime": "my_expireTime",
      *   //   "labels": {},
      *   //   "name": "my_name",
+     *   //   "policyMember": {},
      *   //   "state": "my_state",
      *   //   "updateTime": "my_updateTime",
      *   //   "workloadIds": []
@@ -1960,6 +1992,7 @@ export namespace agentidentity_v1alpha {
      *   //   "expireTime": "my_expireTime",
      *   //   "labels": {},
      *   //   "name": "my_name",
+     *   //   "policyMember": {},
      *   //   "state": "my_state",
      *   //   "updateTime": "my_updateTime",
      *   //   "workloadIds": []
@@ -2109,6 +2142,7 @@ export namespace agentidentity_v1alpha {
      *   //   "expireTime": "my_expireTime",
      *   //   "labels": {},
      *   //   "name": "my_name",
+     *   //   "policyMember": {},
      *   //   "state": "my_state",
      *   //   "updateTime": "my_updateTime",
      *   //   "workloadIds": []
@@ -2558,6 +2592,7 @@ export namespace agentidentity_v1alpha {
      *       //   "expireTime": "my_expireTime",
      *       //   "labels": {},
      *       //   "name": "my_name",
+     *       //   "policyMember": {},
      *       //   "state": "my_state",
      *       //   "updateTime": "my_updateTime",
      *       //   "workloadIds": []
@@ -2577,6 +2612,7 @@ export namespace agentidentity_v1alpha {
      *   //   "expireTime": "my_expireTime",
      *   //   "labels": {},
      *   //   "name": "my_name",
+     *   //   "policyMember": {},
      *   //   "state": "my_state",
      *   //   "updateTime": "my_updateTime",
      *   //   "workloadIds": []
@@ -3636,6 +3672,7 @@ export namespace agentidentity_v1alpha {
      *   //   "expireTime": "my_expireTime",
      *   //   "labels": {},
      *   //   "name": "my_name",
+     *   //   "policyMember": {},
      *   //   "state": "my_state",
      *   //   "updateTime": "my_updateTime",
      *   //   "workloadIds": []
