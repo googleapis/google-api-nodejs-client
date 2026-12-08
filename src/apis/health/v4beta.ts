@@ -716,6 +716,10 @@ export namespace health_v4beta {
      */
     hydrationLog?: Schema$HydrationLogRollupValue;
     /**
+     * Returned by default when rolling up data points from the `mindfulness-session` data type.
+     */
+    mindfulnessSession?: Schema$MindfulnessSessionRollupValue;
+    /**
      * Returned by default when rolling up data points from the `nutrition-log` data type, or when requested explicitly using the `nutrition-log` rollup type identifier.
      */
     nutritionLog?: Schema$NutritionLogRollupValue;
@@ -723,6 +727,10 @@ export namespace health_v4beta {
      * Returned by default when rolling up data points from the `daily-resting-heart-rate` data type, or when requested explicitly using the `resting-heart-rate-personal-range` rollup type identifier.
      */
     restingHeartRatePersonalRange?: Schema$RestingHeartRatePersonalRangeRollupValue;
+    /**
+     * Returned by default when rolling up data points from the `running-vertical-oscillation` data type.
+     */
+    runningVerticalOscillation?: Schema$RunningVerticalOscillationRollupValue;
     /**
      * Returned by default when rolling up data points from the `run-vo2-max` data type, or when requested explicitly using the `run-vo2-max` rollup type identifier.
      */
@@ -732,9 +740,21 @@ export namespace health_v4beta {
      */
     sedentaryPeriod?: Schema$SedentaryPeriodRollupValue;
     /**
+     * Returned by default when rolling up data points from the `speed` data type.
+     */
+    speed?: Schema$SpeedRollupValue;
+    /**
+     * Returned by default when rolling up data points from the `step-cadence` data type.
+     */
+    stepCadence?: Schema$StepCadenceRollupValue;
+    /**
      * Returned by default when rolling up data points from the `steps` data type, or when requested explicitly using the `steps` rollup type identifier.
      */
     steps?: Schema$StepsRollupValue;
+    /**
+     * Returned by default when rolling up data points from the `stride-length` data type.
+     */
+    strideLength?: Schema$StrideLengthRollupValue;
     /**
      * Returned by default when rolling up data points from the `swim-lengths-data` data type, or when requested explicitly using the `swim-lengths-data` rollup type identifier.
      */
@@ -937,6 +957,10 @@ export namespace health_v4beta {
      */
     heartRate?: Schema$HeartRate;
     /**
+     * Optional. Data for points in the `heart-rate-notification` interval data type collection.
+     */
+    heartRateNotification?: Schema$HeartRateNotification;
+    /**
      * Optional. Data for points in the `heart-rate-variability` sample data type collection.
      */
     heartRateVariability?: Schema$HeartRateVariability;
@@ -957,11 +981,15 @@ export namespace health_v4beta {
      */
     menstrualPeriod?: Schema$MenstrualPeriod;
     /**
+     * Optional. Data for points in the `mindfulness-session` session data type collection.
+     */
+    mindfulnessSession?: Schema$MindfulnessSession;
+    /**
      * Optional. Data for points in the `moods` sample data type collection.
      */
     moods?: Schema$Moods;
     /**
-     * Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/{user\}/dataTypes/{data_type\}/dataPoints/{data_point\}` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `{user\}` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type\}` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point\}` ID can be client-provided or system-generated. If client-provided, it must be a string of 4-63 characters, containing only lowercase letters, numbers, and hyphens.
+     * Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/{user\}/dataTypes/{data_type\}/dataPoints/{data_point\}` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `{user\}` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type\}` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point\}` ID is system-generated.
      */
     name?: string | null;
     /**
@@ -981,6 +1009,10 @@ export namespace health_v4beta {
      */
     respiratoryRateSleepSummary?: Schema$RespiratoryRateSleepSummary;
     /**
+     * Optional. Data for points in the `running-vertical-oscillation` sample data type collection.
+     */
+    runningVerticalOscillation?: Schema$RunningVerticalOscillation;
+    /**
      * Optional. Data for points in the `run-vo2-max` sample data type collection.
      */
     runVo2Max?: Schema$RunVO2Max;
@@ -997,9 +1029,21 @@ export namespace health_v4beta {
      */
     sleep?: Schema$Sleep;
     /**
+     * Optional. Data for points in the `speed` sample data type collection.
+     */
+    speed?: Schema$Speed;
+    /**
+     * Optional. Data for points in the `step-cadence` sample data type collection.
+     */
+    stepCadence?: Schema$StepCadence;
+    /**
      * Optional. Data for points in the `steps` interval data type collection.
      */
     steps?: Schema$Steps;
+    /**
+     * Optional. Data for points in the `stride-length` sample data type collection.
+     */
+    strideLength?: Schema$StrideLength;
     /**
      * Optional. Data for points in the `swim-lengths-data` interval data type collection.
      */
@@ -1542,6 +1586,27 @@ export namespace health_v4beta {
     sensorLocation?: string | null;
   }
   /**
+   * A high or low heart rate notification: an alert sent to the user when their heart rate stayed above their high threshold or below their low threshold while they were inactive.
+   */
+  export interface Schema$HeartRateNotification {
+    /**
+     * Required. The start and end time of the heart rate episode that triggered the notification.
+     */
+    interval?: Schema$ObservationTimeInterval;
+    /**
+     * Required. Whether the notification was triggered by a high or a low heart rate.
+     */
+    notificationType?: string | null;
+    /**
+     * Required. The heart rate threshold, in beats per minute, that the heart rate went above (for a high notification) or below (for a low notification).
+     */
+    thresholdBeatsPerMinute?: string | null;
+    /**
+     * Required. The heart rate, in beats per minute, that triggered the notification.
+     */
+    triggerValueBeatsPerMinute?: string | null;
+  }
+  /**
    * Represents the result of the rollup of the heart rate data type.
    */
   export interface Schema$HeartRateRollupValue {
@@ -1557,6 +1622,23 @@ export namespace health_v4beta {
      * The minimum heart rate value in the interval.
      */
     beatsPerMinuteMin?: number | null;
+  }
+  /**
+   * Heart rate summary for the duration of a mindfulness session.
+   */
+  export interface Schema$HeartRateSummary {
+    /**
+     * Required. Average heart rate during the session, in beats per minute.
+     */
+    averageBeatsPerMinute?: string | null;
+    /**
+     * Required. Heart rate at the end of the session, in beats per minute.
+     */
+    endBeatsPerMinute?: string | null;
+    /**
+     * Required. Heart rate at the start of the session, in beats per minute.
+     */
+    startBeatsPerMinute?: string | null;
   }
   /**
    * Captures user's heart rate variability (HRV) as measured by the root mean square of successive differences (RMSSD) between normal heartbeats or by standard deviation of the inter-beat intervals (SDNN).
@@ -1939,6 +2021,32 @@ export namespace health_v4beta {
      * Optional. Number of full pool lengths completed during the exercise. Only present in the swimming exercises at the top level as in the summary of the whole exercise.
      */
     totalSwimLengths?: number | null;
+  }
+  /**
+   * A mindfulness session, such as a meditation or a guided breathing exercise.
+   */
+  export interface Schema$MindfulnessSession {
+    /**
+     * Optional. Heart rate summary for the duration of the session.
+     */
+    heartRateSummary?: Schema$HeartRateSummary;
+    /**
+     * Required. Observed interval.
+     */
+    interval?: Schema$SessionTimeInterval;
+    /**
+     * Optional. Time intervals during which the user paused the session. `start_time` is always set. `end_time` is unset if the session ended while paused.
+     */
+    pauseIntervals?: Schema$Interval[];
+  }
+  /**
+   * Represents the result of the rollup of the mindfulness session data type.
+   */
+  export interface Schema$MindfulnessSessionRollupValue {
+    /**
+     * Number of mindfulness sessions in the interval.
+     */
+    sessionCount?: string | null;
   }
   /**
    * Mobility workouts specific metrics
@@ -2352,7 +2460,7 @@ export namespace health_v4beta {
      */
     dailyVo2Max?: Schema$DailyVO2Max;
     /**
-     * Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/{user\}/dataTypes/{data_type\}/dataPoints/{data_point\}` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `{user\}` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type\}` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point\}` ID can be client-provided or system-generated. If client-provided, it must be a string of 4-63 characters, containing only lowercase letters, numbers, and hyphens.
+     * Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/{user\}/dataTypes/{data_type\}/dataPoints/{data_point\}` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `{user\}` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type\}` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point\}` ID is system-generated.
      */
     dataPointName?: string | null;
     /**
@@ -2384,6 +2492,10 @@ export namespace health_v4beta {
      */
     hydrationLog?: Schema$HydrationLog;
     /**
+     * Data for points in the `mindfulness-session` session data type collection.
+     */
+    mindfulnessSession?: Schema$MindfulnessSession;
+    /**
      * Data for points in the `nutrition-log` session data type collection.
      */
     nutritionLog?: Schema$NutritionLog;
@@ -2395,6 +2507,10 @@ export namespace health_v4beta {
      * Data for points in the `respiratory-rate-sleep-summary` sample data type collection.
      */
     respiratoryRateSleepSummary?: Schema$RespiratoryRateSleepSummary;
+    /**
+     * Data for points in the `running-vertical-oscillation` sample data type collection.
+     */
+    runningVerticalOscillation?: Schema$RunningVerticalOscillation;
     /**
      * Data for points in the `run-vo2-max` sample data type collection.
      */
@@ -2412,9 +2528,21 @@ export namespace health_v4beta {
      */
     sleep?: Schema$Sleep;
     /**
+     * Data for points in the `speed` sample data type collection.
+     */
+    speed?: Schema$Speed;
+    /**
+     * Data for points in the `step-cadence` sample data type collection.
+     */
+    stepCadence?: Schema$StepCadence;
+    /**
      * Data for points in the `steps` interval data type collection.
      */
     steps?: Schema$Steps;
+    /**
+     * Data for points in the `stride-length` sample data type collection.
+     */
+    strideLength?: Schema$StrideLength;
     /**
      * Data for points in the `swim-lengths-data` interval data type collection.
      */
@@ -2548,9 +2676,17 @@ export namespace health_v4beta {
      */
     hydrationLog?: Schema$HydrationLogRollupValue;
     /**
+     * Returned by default when rolling up data points from the `mindfulness-session` data type.
+     */
+    mindfulnessSession?: Schema$MindfulnessSessionRollupValue;
+    /**
      * Returned by default when rolling up data points from the `nutrition-log` data type, or when requested explicitly using the `nutrition-log` rollup type identifier.
      */
     nutritionLog?: Schema$NutritionLogRollupValue;
+    /**
+     * Returned by default when rolling up data points from the `running-vertical-oscillation` data type.
+     */
+    runningVerticalOscillation?: Schema$RunningVerticalOscillationRollupValue;
     /**
      * Returned by default when rolling up data points from the `run-vo2-max` data type, or when requested explicitly using the `run-vo2-max` rollup type identifier.
      */
@@ -2560,13 +2696,25 @@ export namespace health_v4beta {
      */
     sedentaryPeriod?: Schema$SedentaryPeriodRollupValue;
     /**
+     * Returned by default when rolling up data points from the `speed` data type.
+     */
+    speed?: Schema$SpeedRollupValue;
+    /**
      * Start time of the window this value aggregates over
      */
     startTime?: string | null;
     /**
+     * Returned by default when rolling up data points from the `step-cadence` data type.
+     */
+    stepCadence?: Schema$StepCadenceRollupValue;
+    /**
      * Returned by default when rolling up data points from the `steps` data type, or when requested explicitly using the `steps` rollup type identifier.
      */
     steps?: Schema$StepsRollupValue;
+    /**
+     * Returned by default when rolling up data points from the `stride-length` data type.
+     */
+    strideLength?: Schema$StrideLengthRollupValue;
     /**
      * Returned by default when rolling up data points from the `swim-lengths-data` data type, or when requested explicitly using the `swim-lengths-data` rollup type identifier.
      */
@@ -2621,6 +2769,28 @@ export namespace health_v4beta {
      * Values for each aggregation time window.
      */
     rollupDataPoints?: Schema$RollupDataPoint[];
+  }
+  /**
+   * A measurement of the user's running vertical oscillation, the vertical distance the user's center of mass moves with each step while running. A data point can hold the average over a short period, for example one second.
+   */
+  export interface Schema$RunningVerticalOscillation {
+    /**
+     * Required. Running vertical oscillation in millimeters.
+     */
+    millimeters?: number | null;
+    /**
+     * Required. The time at which the running vertical oscillation was measured.
+     */
+    sampleTime?: Schema$ObservationSampleTime;
+  }
+  /**
+   * Represents the result of the rollup of the running vertical oscillation data type.
+   */
+  export interface Schema$RunningVerticalOscillationRollupValue {
+    /**
+     * Average running vertical oscillation in the interval, in millimeters.
+     */
+    millimetersAvg?: number | null;
   }
   /**
    * VO2 max value calculated based on the user's running activity. Value stored in ml/kg/min.
@@ -2957,6 +3127,28 @@ export namespace health_v4beta {
     stagesSummary?: Schema$StageSummary[];
   }
   /**
+   * An instantaneous measurement of the user's speed.
+   */
+  export interface Schema$Speed {
+    /**
+     * Required. Speed in millimeters per second.
+     */
+    millimetersPerSecond?: string | null;
+    /**
+     * Required. The time at which the speed was measured.
+     */
+    sampleTime?: Schema$ObservationSampleTime;
+  }
+  /**
+   * Represents the result of the rollup of the speed data type.
+   */
+  export interface Schema$SpeedRollupValue {
+    /**
+     * Average speed in the interval, in millimeters per second.
+     */
+    millimetersPerSecondAvg?: number | null;
+  }
+  /**
    * Represents splits or laps recorded within an exercise. Lap events partition a workout into segments based on criteria like distance, time, or calories.
    */
   export interface Schema$SplitSummary {
@@ -3024,6 +3216,28 @@ export namespace health_v4beta {
     message?: string | null;
   }
   /**
+   * An instantaneous measurement of the user's step cadence, the frequency of their foot strikes.
+   */
+  export interface Schema$StepCadence {
+    /**
+     * Required. The time at which the step cadence was measured.
+     */
+    sampleTime?: Schema$ObservationSampleTime;
+    /**
+     * Required. Step cadence in steps per minute.
+     */
+    stepsPerMinute?: string | null;
+  }
+  /**
+   * Represents the result of the rollup of the step cadence data type.
+   */
+  export interface Schema$StepCadenceRollupValue {
+    /**
+     * Average step cadence in the interval, in steps per minute.
+     */
+    stepsPerMinuteAvg?: number | null;
+  }
+  /**
    * Step count over the time interval.
    */
   export interface Schema$Steps {
@@ -3044,6 +3258,28 @@ export namespace health_v4beta {
      * Total number of steps in the interval.
      */
     countSum?: string | null;
+  }
+  /**
+   * An instantaneous measurement of the user's stride length, the distance covered by a single stride.
+   */
+  export interface Schema$StrideLength {
+    /**
+     * Required. Stride length in millimeters.
+     */
+    millimeters?: string | null;
+    /**
+     * Required. The time at which the stride length was measured.
+     */
+    sampleTime?: Schema$ObservationSampleTime;
+  }
+  /**
+   * Represents the result of the rollup of the stride length data type.
+   */
+  export interface Schema$StrideLengthRollupValue {
+    /**
+     * Average stride length in the interval, in millimeters.
+     */
+    millimetersAvg?: number | null;
   }
   /**
    * -- Resource Messages -- A subscriber receives notifications from Google Health API.
@@ -5722,7 +5958,7 @@ export namespace health_v4beta {
     }
 
     /**
-     * Updates the user's settings details.
+     * Updates the user's settings details. Setting enum fields to `*_UNSPECIFIED` values is not supported and returns an `INVALID_ARGUMENT` error.
      * @example
      * ```js
      * // Before running the sample:
@@ -6189,11 +6425,13 @@ export namespace health_v4beta {
      *       //   "food": {},
      *       //   "foodMeasurementUnit": {},
      *       //   "heartRate": {},
+     *       //   "heartRateNotification": {},
      *       //   "heartRateVariability": {},
      *       //   "height": {},
      *       //   "hydrationLog": {},
      *       //   "irregularRhythmNotification": {},
      *       //   "menstrualPeriod": {},
+     *       //   "mindfulnessSession": {},
      *       //   "moods": {},
      *       //   "name": "my_name",
      *       //   "nutritionLog": {},
@@ -6201,10 +6439,14 @@ export namespace health_v4beta {
      *       //   "oxygenSaturation": {},
      *       //   "respiratoryRateSleepSummary": {},
      *       //   "runVo2Max": {},
+     *       //   "runningVerticalOscillation": {},
      *       //   "sedentaryPeriod": {},
      *       //   "skinTemperatureSensors": {},
      *       //   "sleep": {},
+     *       //   "speed": {},
+     *       //   "stepCadence": {},
      *       //   "steps": {},
+     *       //   "strideLength": {},
      *       //   "swimLengthsData": {},
      *       //   "symptoms": {},
      *       //   "timeInHeartRateZone": {},
@@ -6717,11 +6959,13 @@ export namespace health_v4beta {
      *   //   "food": {},
      *   //   "foodMeasurementUnit": {},
      *   //   "heartRate": {},
+     *   //   "heartRateNotification": {},
      *   //   "heartRateVariability": {},
      *   //   "height": {},
      *   //   "hydrationLog": {},
      *   //   "irregularRhythmNotification": {},
      *   //   "menstrualPeriod": {},
+     *   //   "mindfulnessSession": {},
      *   //   "moods": {},
      *   //   "name": "my_name",
      *   //   "nutritionLog": {},
@@ -6729,10 +6973,14 @@ export namespace health_v4beta {
      *   //   "oxygenSaturation": {},
      *   //   "respiratoryRateSleepSummary": {},
      *   //   "runVo2Max": {},
+     *   //   "runningVerticalOscillation": {},
      *   //   "sedentaryPeriod": {},
      *   //   "skinTemperatureSensors": {},
      *   //   "sleep": {},
+     *   //   "speed": {},
+     *   //   "stepCadence": {},
      *   //   "steps": {},
+     *   //   "strideLength": {},
      *   //   "swimLengthsData": {},
      *   //   "symptoms": {},
      *   //   "timeInHeartRateZone": {},
@@ -7035,7 +7283,7 @@ export namespace health_v4beta {
      *
      *   // Do the magic
      *   const res = await health.users.dataTypes.dataPoints.patch({
-     *     // Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/{user\}/dataTypes/{data_type\}/dataPoints/{data_point\}` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `{user\}` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type\}` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point\}` ID can be client-provided or system-generated. If client-provided, it must be a string of 4-63 characters, containing only lowercase letters, numbers, and hyphens.
+     *     // Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/{user\}/dataTypes/{data_type\}/dataPoints/{data_point\}` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `{user\}` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type\}` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point\}` ID is system-generated.
      *     name: 'users/my-user/dataTypes/my-dataType/dataPoints/my-dataPoint',
      *
      *     // Request body metadata
@@ -7066,11 +7314,13 @@ export namespace health_v4beta {
      *       //   "food": {},
      *       //   "foodMeasurementUnit": {},
      *       //   "heartRate": {},
+     *       //   "heartRateNotification": {},
      *       //   "heartRateVariability": {},
      *       //   "height": {},
      *       //   "hydrationLog": {},
      *       //   "irregularRhythmNotification": {},
      *       //   "menstrualPeriod": {},
+     *       //   "mindfulnessSession": {},
      *       //   "moods": {},
      *       //   "name": "my_name",
      *       //   "nutritionLog": {},
@@ -7078,10 +7328,14 @@ export namespace health_v4beta {
      *       //   "oxygenSaturation": {},
      *       //   "respiratoryRateSleepSummary": {},
      *       //   "runVo2Max": {},
+     *       //   "runningVerticalOscillation": {},
      *       //   "sedentaryPeriod": {},
      *       //   "skinTemperatureSensors": {},
      *       //   "sleep": {},
+     *       //   "speed": {},
+     *       //   "stepCadence": {},
      *       //   "steps": {},
+     *       //   "strideLength": {},
      *       //   "swimLengthsData": {},
      *       //   "symptoms": {},
      *       //   "timeInHeartRateZone": {},
@@ -7604,7 +7858,7 @@ export namespace health_v4beta {
   }
   export interface Params$Resource$Users$Datatypes$Datapoints$Patch extends StandardParameters {
     /**
-     * Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/{user\}/dataTypes/{data_type\}/dataPoints/{data_point\}` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `{user\}` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type\}` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point\}` ID can be client-provided or system-generated. If client-provided, it must be a string of 4-63 characters, containing only lowercase letters, numbers, and hyphens.
+     * Identifier. Data point name, only supported for the subset of identifiable data types. For the majority of the data types, individual data points do not need to be identified and this field would be empty. Format: `users/{user\}/dataTypes/{data_type\}/dataPoints/{data_point\}` ## Examples: ## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` `users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef` The `{user\}` can be either the alias `me` or the authenticated user's numeric Health User ID, which can be retrieved by calling GetIdentity (see Identity.health_user_id). The `{data_type\}` ID corresponds to the kebab-case version of the field names in the DataPoint data union field, e.g. `heart-rate` for the `heart_rate` field. The `{data_point\}` ID is system-generated.
      */
     name?: string;
 
