@@ -2451,6 +2451,19 @@ export namespace sheets_v4 {
     startIndex?: number | null;
   }
   /**
+   * A drawing in a sheet.
+   */
+  export interface Schema$Drawing {
+    /**
+     * The ID of the drawing.
+     */
+    drawingId?: number | null;
+    /**
+     * The position of the drawing. Note that drawing can be positioned only on existing sheet. Also, width and height of drawing can be automatically adjusted to keep it within permitted limits.
+     */
+    position?: Schema$EmbeddedObjectPosition;
+  }
+  /**
    * Duplicates a particular filter view.
    */
   export interface Schema$DuplicateFilterViewRequest {
@@ -2537,6 +2550,19 @@ export namespace sheets_v4 {
     spec?: Schema$ChartSpec;
   }
   /**
+   * An image embedded in a sheet. Embedded images appear over the sheet's grid.
+   */
+  export interface Schema$EmbeddedImage {
+    /**
+     * The ID of the embedded image.
+     */
+    embeddedImageId?: number | null;
+    /**
+     * The position of the embedded image.
+     */
+    position?: Schema$EmbeddedObjectPosition;
+  }
+  /**
    * A border along an embedded object.
    */
   export interface Schema$EmbeddedObjectBorder {
@@ -2621,7 +2647,7 @@ export namespace sheets_v4 {
      */
     visibleBackgroundColor?: Schema$Color;
     /**
-     * The background fill color to filter by; only cells with this fill color are shown. This field is mutually exclusive with visible_foreground_color, and must be set to an RGB-type color. If visible_background_color is also set, this field takes precedence.
+     * The background fill color to filter by; only cells with this fill color are shown. This field is mutually exclusive with visible_foreground_color, and must be set to an RGB-type color. If visible_background_color is also set, this field takes precedence. Theme colors can be used by converting them to RGB colors before setting based on SpreadsheetTheme.
      */
     visibleBackgroundColorStyle?: Schema$ColorStyle;
     /**
@@ -2629,7 +2655,7 @@ export namespace sheets_v4 {
      */
     visibleForegroundColor?: Schema$Color;
     /**
-     * The foreground color to filter by; only cells with this foreground color are shown. This field is mutually exclusive with visible_background_color, and must be set to an RGB-type color. If visible_foreground_color is also set, this field takes precedence.
+     * The foreground color to filter by; only cells with this foreground color are shown. This field is mutually exclusive with visible_background_color, and must be set to an RGB-type color. If visible_foreground_color is also set, this field takes precedence. Theme colors can be used by converting them to RGB colors before setting based on SpreadsheetTheme.
      */
     visibleForegroundColorStyle?: Schema$ColorStyle;
   }
@@ -4316,6 +4342,14 @@ export namespace sheets_v4 {
      */
     developerMetadata?: Schema$DeveloperMetadata[];
     /**
+     * The drawings on this sheet. This field is read-only.
+     */
+    drawings?: Schema$Drawing[];
+    /**
+     * The embedded images on this sheet. This field is read-only.
+     */
+    embeddedImages?: Schema$EmbeddedImage[];
+    /**
      * The filter views in this sheet.
      */
     filterViews?: Schema$FilterView[];
@@ -4469,7 +4503,7 @@ export namespace sheets_v4 {
      */
     backgroundColor?: Schema$Color;
     /**
-     * The background fill color to sort by; cells with this fill color are sorted to the top. Mutually exclusive with foreground_color, and must be an RGB-type color. If background_color is also set, this field takes precedence.
+     * The background fill color to sort by; cells with this fill color are sorted to the top. Mutually exclusive with foreground_color, and must be an RGB-type color. If background_color is also set, this field takes precedence. Theme colors can be used by converting them to RGB colors before setting based on SpreadsheetTheme.
      */
     backgroundColorStyle?: Schema$ColorStyle;
     /**
@@ -4485,7 +4519,7 @@ export namespace sheets_v4 {
      */
     foregroundColor?: Schema$Color;
     /**
-     * The foreground color to sort by; cells with this foreground color are sorted to the top. Mutually exclusive with background_color, and must be an RGB-type color. If foreground_color is also set, this field takes precedence.
+     * The foreground color to sort by; cells with this foreground color are sorted to the top. Mutually exclusive with background_color, and must be an RGB-type color. If foreground_color is also set, this field takes precedence. Theme colors can be used by converting them to RGB colors before setting based on SpreadsheetTheme.
      */
     foregroundColorStyle?: Schema$ColorStyle;
     /**
