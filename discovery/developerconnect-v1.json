@@ -4,6 +4,12 @@
       "scopes": {
         "https://www.googleapis.com/auth/cloud-platform": {
           "description": "See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account."
+        },
+        "https://www.googleapis.com/auth/developerconnect.read-only": {
+          "description": "See your Google Cloud Developer Connect data and the email address of your Google Account"
+        },
+        "https://www.googleapis.com/auth/developerconnect.read-write": {
+          "description": "See, edit, configure, and delete your Google Cloud Developer Connect data and see the email address for your Google Account"
         }
       }
     }
@@ -951,7 +957,8 @@
                     "$ref": "Operation"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/developerconnect.read-write"
                   ]
                 },
                 "delete": {
@@ -1123,7 +1130,9 @@
                     "$ref": "ListConnectionsResponse"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/developerconnect.read-only",
+                    "https://www.googleapis.com/auth/developerconnect.read-write"
                   ]
                 },
                 "patch": {
@@ -1229,7 +1238,8 @@
                         "$ref": "PullRequestComment"
                       },
                       "scopes": [
-                        "https://www.googleapis.com/auth/cloud-platform"
+                        "https://www.googleapis.com/auth/cloud-platform",
+                        "https://www.googleapis.com/auth/developerconnect.read-write"
                       ]
                     },
                     "addPullRequestReviewComment": {
@@ -1257,7 +1267,8 @@
                         "$ref": "PullRequestReviewComment"
                       },
                       "scopes": [
-                        "https://www.googleapis.com/auth/cloud-platform"
+                        "https://www.googleapis.com/auth/cloud-platform",
+                        "https://www.googleapis.com/auth/developerconnect.read-write"
                       ]
                     },
                     "create": {
@@ -1300,7 +1311,8 @@
                         "$ref": "Operation"
                       },
                       "scopes": [
-                        "https://www.googleapis.com/auth/cloud-platform"
+                        "https://www.googleapis.com/auth/cloud-platform",
+                        "https://www.googleapis.com/auth/developerconnect.read-write"
                       ]
                     },
                     "delete": {
@@ -1381,7 +1393,9 @@
                         "$ref": "DiffGitRepositoryLinkCommitResponse"
                       },
                       "scopes": [
-                        "https://www.googleapis.com/auth/cloud-platform"
+                        "https://www.googleapis.com/auth/cloud-platform",
+                        "https://www.googleapis.com/auth/developerconnect.read-only",
+                        "https://www.googleapis.com/auth/developerconnect.read-write"
                       ]
                     },
                     "fetchCommit": {
@@ -1432,7 +1446,9 @@
                         "$ref": "FetchGitRepositoryLinkCommitResponse"
                       },
                       "scopes": [
-                        "https://www.googleapis.com/auth/cloud-platform"
+                        "https://www.googleapis.com/auth/cloud-platform",
+                        "https://www.googleapis.com/auth/developerconnect.read-only",
+                        "https://www.googleapis.com/auth/developerconnect.read-write"
                       ]
                     },
                     "fetchCommitList": {
@@ -1488,7 +1504,9 @@
                         "$ref": "FetchGitRepositoryLinkCommitListResponse"
                       },
                       "scopes": [
-                        "https://www.googleapis.com/auth/cloud-platform"
+                        "https://www.googleapis.com/auth/cloud-platform",
+                        "https://www.googleapis.com/auth/developerconnect.read-only",
+                        "https://www.googleapis.com/auth/developerconnect.read-write"
                       ]
                     },
                     "fetchFileBlame": {
@@ -1535,7 +1553,9 @@
                         "$ref": "FetchGitRepositoryLinkFileBlameResponse"
                       },
                       "scopes": [
-                        "https://www.googleapis.com/auth/cloud-platform"
+                        "https://www.googleapis.com/auth/cloud-platform",
+                        "https://www.googleapis.com/auth/developerconnect.read-only",
+                        "https://www.googleapis.com/auth/developerconnect.read-write"
                       ]
                     },
                     "fetchGitRefs": {
@@ -1616,7 +1636,9 @@
                         "$ref": "PullRequest"
                       },
                       "scopes": [
-                        "https://www.googleapis.com/auth/cloud-platform"
+                        "https://www.googleapis.com/auth/cloud-platform",
+                        "https://www.googleapis.com/auth/developerconnect.read-only",
+                        "https://www.googleapis.com/auth/developerconnect.read-write"
                       ]
                     },
                     "fetchPullRequestList": {
@@ -1657,7 +1679,9 @@
                         "$ref": "FetchGitRepositoryLinkPullRequestListResponse"
                       },
                       "scopes": [
-                        "https://www.googleapis.com/auth/cloud-platform"
+                        "https://www.googleapis.com/auth/cloud-platform",
+                        "https://www.googleapis.com/auth/developerconnect.read-only",
+                        "https://www.googleapis.com/auth/developerconnect.read-write"
                       ]
                     },
                     "fetchReadToken": {
@@ -1784,7 +1808,9 @@
                         "$ref": "ListGitRepositoryLinksResponse"
                       },
                       "scopes": [
-                        "https://www.googleapis.com/auth/cloud-platform"
+                        "https://www.googleapis.com/auth/cloud-platform",
+                        "https://www.googleapis.com/auth/developerconnect.read-only",
+                        "https://www.googleapis.com/auth/developerconnect.read-write"
                       ]
                     },
                     "modifyPullRequest": {
@@ -1812,7 +1838,8 @@
                         "$ref": "PullRequest"
                       },
                       "scopes": [
-                        "https://www.googleapis.com/auth/cloud-platform"
+                        "https://www.googleapis.com/auth/cloud-platform",
+                        "https://www.googleapis.com/auth/developerconnect.read-write"
                       ]
                     },
                     "openPullRequest": {
@@ -1840,7 +1867,8 @@
                         "$ref": "PullRequest"
                       },
                       "scopes": [
-                        "https://www.googleapis.com/auth/cloud-platform"
+                        "https://www.googleapis.com/auth/cloud-platform",
+                        "https://www.googleapis.com/auth/developerconnect.read-write"
                       ]
                     },
                     "processBitbucketCloudWebhook": {
@@ -2247,7 +2275,8 @@
                     "$ref": "Empty"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/developerconnect.read-write"
                   ]
                 },
                 "delete": {
@@ -2272,7 +2301,8 @@
                     "$ref": "Empty"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/developerconnect.read-write"
                   ]
                 },
                 "get": {
@@ -2297,7 +2327,9 @@
                     "$ref": "Operation"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/developerconnect.read-only",
+                    "https://www.googleapis.com/auth/developerconnect.read-write"
                   ]
                 },
                 "list": {
@@ -2343,7 +2375,9 @@
                     "$ref": "ListOperationsResponse"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/developerconnect.read-only",
+                    "https://www.googleapis.com/auth/developerconnect.read-write"
                   ]
                 }
               }
@@ -2353,7 +2387,7 @@
       }
     }
   },
-  "revision": "20261109",
+  "revision": "20261202",
   "rootUrl": "https://developerconnect.googleapis.com/",
   "schemas": {
     "AccountConnector": {
@@ -3299,14 +3333,16 @@
             "DEVELOPER_CONNECT",
             "FIREBASE",
             "GEMINI_CODE_ASSIST",
-            "DATAFORM"
+            "DATAFORM",
+            "CX_AGENT_STUDIO"
           ],
           "enumDescriptions": [
             "GitHub App not specified.",
             "The Developer Connect GitHub Application.",
             "The Firebase GitHub Application.",
             "The Gemini Code Assist Application.",
-            "The Dataform GitHub Application."
+            "The Dataform GitHub Application.",
+            "The CX Agent Studio GitHub Application."
           ],
           "type": "string"
         },
@@ -4408,7 +4444,7 @@
           "type": "string"
         },
         "commitId": {
-          "description": "Output only. The commit SHA the comment was actually applied to. Ignored in requests; to choose the commit to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id`.",
+          "description": "Output only. The commit SHA the comment was actually applied to. Ignored in requests; to choose the commit to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id` or `BatchAddGitRepositoryLinkPullRequestReviewCommentsRequest.commit_id`.",
           "readOnly": true,
           "type": "string"
         },
@@ -4429,12 +4465,12 @@
           "type": "string"
         },
         "lastLine": {
-          "description": "Required. The last line of the comment range (inclusive). If `first_line` is not specified, the comment applies only to this line.",
+          "description": "Optional. The last line of the comment range (inclusive). If `first_line` is not specified, the comment applies only to this line. Required when adding a new review comment on a diff.",
           "format": "int32",
           "type": "integer"
         },
         "path": {
-          "description": "Required. The file path to comment on.",
+          "description": "Optional. The file path to comment on. Required when adding a new review comment on a diff.",
           "type": "string"
         },
         "side": {
