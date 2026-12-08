@@ -492,7 +492,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "list": {
@@ -717,7 +719,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "list": {
@@ -800,7 +804,9 @@
               },
               "scopes": [
                 "https://www.googleapis.com/auth/cloud-platform",
-                "https://www.googleapis.com/auth/dataplex.read-write"
+                "https://www.googleapis.com/auth/cloud-platform.read-only",
+                "https://www.googleapis.com/auth/dataplex.read-write",
+                "https://www.googleapis.com/auth/dataplex.readonly"
               ]
             },
             "list": {
@@ -852,7 +858,7 @@
               ]
             },
             "lookupContext": {
-              "description": "Looks up LLM Context for the specified resources.",
+              "description": "Looks up LLM Context for the specified resources.Note: For each resource, LookupContext retrieves up to 5 linked Business Glossary terms (definition entry links) and includes up to 25 top-level schema fields by default (when all_schema_fields is false, subject to context_budget). On wide tables with many column-level glossary terms, some linked terms may not be returned.",
               "flatPath": "v1/projects/{projectsId}/locations/{locationsId}:lookupContext",
               "httpMethod": "POST",
               "id": "dataplex.projects.locations.lookupContext",
@@ -1138,7 +1144,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "setIamPolicy": {
@@ -1330,7 +1338,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "list": {
@@ -1599,7 +1609,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "list": {
@@ -1804,7 +1816,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "setIamPolicy": {
@@ -1989,7 +2003,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "list": {
@@ -2417,7 +2433,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "list": {
@@ -2969,7 +2987,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "list": {
@@ -3332,7 +3352,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "setIamPolicy": {
@@ -3426,7 +3448,9 @@
                       },
                       "scopes": [
                         "https://www.googleapis.com/auth/cloud-platform",
-                        "https://www.googleapis.com/auth/dataplex.read-write"
+                        "https://www.googleapis.com/auth/cloud-platform.read-only",
+                        "https://www.googleapis.com/auth/dataplex.read-write",
+                        "https://www.googleapis.com/auth/dataplex.readonly"
                       ]
                     },
                     "setIamPolicy": {
@@ -3649,7 +3673,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "list": {
@@ -4138,6 +4164,48 @@
                         "https://www.googleapis.com/auth/dataplex.readonly"
                       ]
                     },
+                    "list": {
+                      "description": "Lists Entry Links within an Entry Group.",
+                      "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/entryGroups/{entryGroupsId}/entryLinks",
+                      "httpMethod": "GET",
+                      "id": "dataplex.projects.locations.entryGroups.entryLinks.list",
+                      "parameterOrder": [
+                        "parent"
+                      ],
+                      "parameters": {
+                        "filter": {
+                          "description": "A filter on the entry links to return. Filters are case-sensitive. You can filter the request by the following fields: entry_link_type: Filters all the entry links of the specified entry link type. entry_references.name: Filters all the entry links that have the specified entry as a reference.Example filter expressions: entry_link_type=\"projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}\" entry_references.name=\"projects/{project_number}/locations/{location_id}/entryGroups/{entry_group_id}/entries/{entry_id}\"Note that filter supports only project number in the filter expression. Project ID is not supported.",
+                          "location": "query",
+                          "type": "string"
+                        },
+                        "pageSize": {
+                          "description": "Maximum number of EntryLinks to return. The service may return fewer than this value. If unspecified, at most 10 EntryLinks will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.",
+                          "format": "int32",
+                          "location": "query",
+                          "type": "integer"
+                        },
+                        "pageToken": {
+                          "description": "Page token received from a previous ListEntryLinks call. Provide this to retrieve the subsequent page.",
+                          "location": "query",
+                          "type": "string"
+                        },
+                        "parent": {
+                          "description": "Required. The resource name of the EntryGroup, of the form: projects/{project_number}/locations/{location_id}/entryGroups/{entry_group_id}.",
+                          "location": "path",
+                          "pattern": "^projects/[^/]+/locations/[^/]+/entryGroups/[^/]+$",
+                          "required": true,
+                          "type": "string"
+                        }
+                      },
+                      "path": "v1/{+parent}/entryLinks",
+                      "response": {
+                        "$ref": "GoogleCloudDataplexV1ListEntryLinksResponse"
+                      },
+                      "scopes": [
+                        "https://www.googleapis.com/auth/cloud-platform",
+                        "https://www.googleapis.com/auth/dataplex.read-write"
+                      ]
+                    },
                     "patch": {
                       "description": "Updates an Entry Link.",
                       "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/entryGroups/{entryGroupsId}/entryLinks/{entryLinksId}",
@@ -4184,6 +4252,104 @@
             },
             "entryLinkTypes": {
               "methods": {
+                "create": {
+                  "description": "Creates an EntryLinkType",
+                  "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/entryLinkTypes",
+                  "httpMethod": "POST",
+                  "id": "dataplex.projects.locations.entryLinkTypes.create",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "entryLinkTypeId": {
+                      "description": "Required. EntryLinkType identifier. * Must contain only lowercase letters, numbers and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the Project.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "parent": {
+                      "description": "Required. The resource name of the parent Location, of the form: projects/{project_number}/locations/{location_id} where location_id refers to a Google Cloud region.",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    },
+                    "validateOnly": {
+                      "description": "Optional. The service validates the request without performing any mutations. The default is false.",
+                      "location": "query",
+                      "type": "boolean"
+                    }
+                  },
+                  "path": "v1/{+parent}/entryLinkTypes",
+                  "request": {
+                    "$ref": "GoogleCloudDataplexV1EntryLinkType"
+                  },
+                  "response": {
+                    "$ref": "GoogleLongrunningOperation"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/dataplex.read-write"
+                  ]
+                },
+                "delete": {
+                  "description": "Deletes an EntryLinkType resource.",
+                  "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/entryLinkTypes/{entryLinkTypesId}",
+                  "httpMethod": "DELETE",
+                  "id": "dataplex.projects.locations.entryLinkTypes.delete",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "etag": {
+                      "description": "Optional. If the client provided etag value does not match the current etag value, the DeleteEntryLinkType method returns an ABORTED error response.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "name": {
+                      "description": "Required. The resource name of the EntryLinkType: projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+/entryLinkTypes/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1/{+name}",
+                  "response": {
+                    "$ref": "GoogleLongrunningOperation"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/dataplex.read-write"
+                  ]
+                },
+                "get": {
+                  "description": "Retrieves an EntryLinkType resource.",
+                  "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/entryLinkTypes/{entryLinkTypesId}",
+                  "httpMethod": "GET",
+                  "id": "dataplex.projects.locations.entryLinkTypes.get",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. The resource name of the EntryLinkType: projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+/entryLinkTypes/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1/{+name}",
+                  "response": {
+                    "$ref": "GoogleCloudDataplexV1EntryLinkType"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
+                  ]
+                },
                 "getIamPolicy": {
                   "description": "Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/entryLinkTypes/{entryLinkTypesId}:getIamPolicy",
@@ -4210,6 +4376,97 @@
                   "path": "v1/{+resource}:getIamPolicy",
                   "response": {
                     "$ref": "GoogleIamV1Policy"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
+                  ]
+                },
+                "list": {
+                  "description": "Lists EntryLinkType resources in a project and location.",
+                  "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/entryLinkTypes",
+                  "httpMethod": "GET",
+                  "id": "dataplex.projects.locations.entryLinkTypes.list",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "filter": {
+                      "description": "Optional. Filter request. Filters are case-sensitive. The service supports the following formats: labels.key1 = \"value1\" labels:key1 name = \"value\"These restrictions can be combined using logical operators AND and OR, and negation operators NOT and -.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "orderBy": {
+                      "description": "Optional. Orders the result by name or create_time fields. If not specified, the ordering is undefined.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "pageSize": {
+                      "description": "Optional. Maximum number of EntryLinkTypes to return. The service may return fewer than this value. If unspecified, the service returns at most 10 EntryLinkTypes. The maximum value is 1000; values above 1000 will be coerced to 1000.",
+                      "format": "int32",
+                      "location": "query",
+                      "type": "integer"
+                    },
+                    "pageToken": {
+                      "description": "Optional. Page token received from a previous ListEntryLinkTypes call. Provide this to retrieve the subsequent page. When paginating, all other parameters you provided to ListEntryLinkTypes must match the call that provided the page token.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "parent": {
+                      "description": "Required. The resource name of the EntryLinkType location, of the form: projects/{project_number}/locations/{location_id} where location_id refers to a Google Cloud region.",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1/{+parent}/entryLinkTypes",
+                  "response": {
+                    "$ref": "GoogleCloudDataplexV1ListEntryLinkTypesResponse"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
+                  ]
+                },
+                "patch": {
+                  "description": "Updates an EntryLinkType resource.",
+                  "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/entryLinkTypes/{entryLinkTypesId}",
+                  "httpMethod": "PATCH",
+                  "id": "dataplex.projects.locations.entryLinkTypes.patch",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Output only. Immutable. Identifier. The relative resource name of EntryLinkType, of the form: projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+/entryLinkTypes/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    },
+                    "updateMask": {
+                      "description": "Required. Mask of fields to update.",
+                      "format": "google-fieldmask",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "validateOnly": {
+                      "description": "Optional. Only validate the request, but do not perform mutations. The default is false.",
+                      "location": "query",
+                      "type": "boolean"
+                    }
+                  },
+                  "path": "v1/{+name}",
+                  "request": {
+                    "$ref": "GoogleCloudDataplexV1EntryLinkType"
+                  },
+                  "response": {
+                    "$ref": "GoogleLongrunningOperation"
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
@@ -4405,7 +4662,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "list": {
@@ -4686,7 +4945,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "list": {
@@ -4957,7 +5218,9 @@
                       },
                       "scopes": [
                         "https://www.googleapis.com/auth/cloud-platform",
-                        "https://www.googleapis.com/auth/dataplex.read-write"
+                        "https://www.googleapis.com/auth/cloud-platform.read-only",
+                        "https://www.googleapis.com/auth/dataplex.read-write",
+                        "https://www.googleapis.com/auth/dataplex.readonly"
                       ]
                     },
                     "list": {
@@ -5223,7 +5486,9 @@
                       },
                       "scopes": [
                         "https://www.googleapis.com/auth/cloud-platform",
-                        "https://www.googleapis.com/auth/dataplex.read-write"
+                        "https://www.googleapis.com/auth/cloud-platform.read-only",
+                        "https://www.googleapis.com/auth/dataplex.read-write",
+                        "https://www.googleapis.com/auth/dataplex.readonly"
                       ]
                     },
                     "list": {
@@ -5403,7 +5668,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "setIamPolicy": {
@@ -5590,7 +5857,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "list": {
@@ -5909,7 +6178,9 @@
                       },
                       "scopes": [
                         "https://www.googleapis.com/auth/cloud-platform",
-                        "https://www.googleapis.com/auth/dataplex.read-write"
+                        "https://www.googleapis.com/auth/cloud-platform.read-only",
+                        "https://www.googleapis.com/auth/dataplex.read-write",
+                        "https://www.googleapis.com/auth/dataplex.readonly"
                       ]
                     },
                     "list": {
@@ -6316,7 +6587,9 @@
                       },
                       "scopes": [
                         "https://www.googleapis.com/auth/cloud-platform",
-                        "https://www.googleapis.com/auth/dataplex.read-write"
+                        "https://www.googleapis.com/auth/cloud-platform.read-only",
+                        "https://www.googleapis.com/auth/dataplex.read-write",
+                        "https://www.googleapis.com/auth/dataplex.readonly"
                       ]
                     },
                     "list": {
@@ -6635,7 +6908,9 @@
                           },
                           "scopes": [
                             "https://www.googleapis.com/auth/cloud-platform",
-                            "https://www.googleapis.com/auth/dataplex.read-write"
+                            "https://www.googleapis.com/auth/cloud-platform.read-only",
+                            "https://www.googleapis.com/auth/dataplex.read-write",
+                            "https://www.googleapis.com/auth/dataplex.readonly"
                           ]
                         },
                         "list": {
@@ -7586,7 +7861,9 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/dataplex.read-write"
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/dataplex.read-write",
+                    "https://www.googleapis.com/auth/dataplex.readonly"
                   ]
                 },
                 "list": {
@@ -7643,7 +7920,7 @@
       }
     }
   },
-  "revision": "20261106",
+  "revision": "20261202",
   "rootUrl": "https://dataplex.googleapis.com/",
   "schemas": {
     "Empty": {
@@ -8594,7 +8871,7 @@
       "id": "GoogleCloudDataplexV1BatchChangeMetadataRequestDescriptionJob",
       "properties": {
         "name": {
-          "description": "Optional. The name of the job that created the batch change. For example: projects/{project_number}/locations/{location_id}/enrichmentTasks/{enrichment_task_id}/runs/{enrichment_run_id}",
+          "description": "Optional. The name of the job that created the batch change. For example: projects/{project_number}/locations/{location_id}/agentTasks/{agent_task_id}/runs/{agent_run_id}",
           "type": "string"
         },
         "runTime": {
@@ -12636,6 +12913,147 @@
       },
       "type": "object"
     },
+    "GoogleCloudDataplexV1EntryLinkType": {
+      "description": "Entry Link Type is a template for creating Entry Links.",
+      "id": "GoogleCloudDataplexV1EntryLinkType",
+      "properties": {
+        "authorization": {
+          "$ref": "GoogleCloudDataplexV1EntryLinkTypeAuthorization",
+          "description": "Optional. Immutable. Authorization defined for this type."
+        },
+        "createTime": {
+          "description": "Output only. The time when the EntryLinkType was created.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        },
+        "description": {
+          "description": "Optional. Description of the EntryLinkType.",
+          "type": "string"
+        },
+        "directed": {
+          "$ref": "GoogleCloudDataplexV1EntryLinkTypeDirectedConfig",
+          "description": "Defines the configuration of a directional EntryLinkType."
+        },
+        "displayName": {
+          "description": "Optional. The display name of the EntryLinkType.",
+          "type": "string"
+        },
+        "etag": {
+          "description": "This checksum is computed by the service, and might be sent on update and delete requests to ensure the client has an up-to-date value before proceeding.",
+          "type": "string"
+        },
+        "labels": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Optional. User-defined labels for the EntryLinkType.",
+          "type": "object"
+        },
+        "name": {
+          "description": "Output only. Immutable. Identifier. The relative resource name of EntryLinkType, of the form: projects/{project_number}/locations/{location_id}/entryLinkTypes/{entry_link_type}.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "requiredAspects": {
+          "description": "List of AspectInfo containing the resource names of Aspect Types that are considered required for entry links of this type. Currently, only a single Dataplex-owned Aspect Type is allowed.",
+          "items": {
+            "$ref": "GoogleCloudDataplexV1EntryLinkTypeAspectInfo"
+          },
+          "type": "array"
+        },
+        "uid": {
+          "description": "Output only. System generated globally unique ID for the EntryLinkType. This ID will be different if the EntryLinkType is deleted and re-created with the same name.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "undirected": {
+          "$ref": "GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig",
+          "description": "Defines the configuration of a non-directional EntryLinkType."
+        },
+        "updateTime": {
+          "description": "Output only. The time when the EntryLinkType was last updated.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDataplexV1EntryLinkTypeAspectInfo": {
+      "description": "Defines the information about an aspect that is required for the entry link type.",
+      "id": "GoogleCloudDataplexV1EntryLinkTypeAspectInfo",
+      "properties": {
+        "type": {
+          "description": "Required. Resource name of the aspect type that is required for the entry link type.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDataplexV1EntryLinkTypeAuthorization": {
+      "description": "Authorization for an EntryLinkType.",
+      "id": "GoogleCloudDataplexV1EntryLinkTypeAuthorization",
+      "properties": {
+        "alternateUsePermission": {
+          "description": "Optional. Immutable. The IAM permission grantable on the EntryGroup to allow access to instantiate EntryLinks of Knowledge Catalog owned EntryLinkTypes, only settable for Knowledge Catalog owned Types.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDataplexV1EntryLinkTypeDirectedConfig": {
+      "description": "Defines the configuration of a directional EntryLinkType.",
+      "id": "GoogleCloudDataplexV1EntryLinkTypeDirectedConfig",
+      "properties": {
+        "source": {
+          "$ref": "GoogleCloudDataplexV1EntryLinkTypeEntryConfig",
+          "description": "Required. Entry configuration for the source entry."
+        },
+        "target": {
+          "$ref": "GoogleCloudDataplexV1EntryLinkTypeEntryConfig",
+          "description": "Required. Entry configuration for the target entry."
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDataplexV1EntryLinkTypeEntryConfig": {
+      "description": "Defines the type of entries that are allowed to be referenced in the entry links.",
+      "id": "GoogleCloudDataplexV1EntryLinkTypeEntryConfig",
+      "properties": {
+        "allowAllTypes": {
+          "description": "Optional. If true, all Entry Types are allowed. Explicitly setting this to false is not supported.",
+          "type": "boolean"
+        },
+        "allowedTypes": {
+          "$ref": "GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList",
+          "description": "Optional. List of allowed Entry Types."
+        },
+        "disableAuthorizedRetrieval": {
+          "description": "Optional. Immutable. If set to true, source system read permission check is skipped on the underlying source system resource represented by the Entry when looking up EntryLinks.",
+          "type": "boolean"
+        },
+        "disablePermissionCheck": {
+          "description": "Optional. Immutable. If set to true, IAM permission validation on the authorizing target is bypassed when creating an EntryLink.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList": {
+      "description": "List of Entry Types.",
+      "id": "GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList",
+      "properties": {
+        "names": {
+          "description": "Optional. The list of Entry Types. Must be non-empty on create, with a maximum of 100 elements. Each referenced EntryType must be in global or in the same location as the EntryLinkType. Updates are additive-only (existing EntryTypes cannot be removed). The EntryTypes must be specified in the format: \"projects/{project_id_or_number}/locations/{location_id}/entryTypes/{entry_type_id}\".",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudDataplexV1EntryLinkTypeEvent": {
       "description": "Payload associated with EntryLinkType related log events.",
       "id": "GoogleCloudDataplexV1EntryLinkTypeEvent",
@@ -12663,6 +13081,17 @@
         "message": {
           "description": "The log message.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig": {
+      "description": "Defines the configuration of a non-directional EntryLinkType.",
+      "id": "GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig",
+      "properties": {
+        "entries": {
+          "$ref": "GoogleCloudDataplexV1EntryLinkTypeEntryConfig",
+          "description": "Required. Entry configuration for the referenced entries."
         }
       },
       "type": "object"
@@ -13782,6 +14211,49 @@
             "type": "string"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDataplexV1ListEntryLinkTypesResponse": {
+      "description": "List EntryLinkTypes response.",
+      "id": "GoogleCloudDataplexV1ListEntryLinkTypesResponse",
+      "properties": {
+        "entryLinkTypes": {
+          "description": "EntryLinkTypes under the given parent location.",
+          "items": {
+            "$ref": "GoogleCloudDataplexV1EntryLinkType"
+          },
+          "type": "array"
+        },
+        "nextPageToken": {
+          "description": "Token to retrieve the next page of results, or empty if there are no more results in the list.",
+          "type": "string"
+        },
+        "unreachableLocations": {
+          "description": "Unordered list. Locations that the service couldn't reach.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDataplexV1ListEntryLinksResponse": {
+      "description": "Response message for ListEntryLinks.",
+      "id": "GoogleCloudDataplexV1ListEntryLinksResponse",
+      "properties": {
+        "entryLinks": {
+          "description": "List of entry links under the specified parent.",
+          "items": {
+            "$ref": "GoogleCloudDataplexV1EntryLink"
+          },
+          "type": "array"
+        },
+        "nextPageToken": {
+          "description": "Token to retrieve the next page of results, or empty if there are no more results in the list.",
+          "type": "string"
         }
       },
       "type": "object"
