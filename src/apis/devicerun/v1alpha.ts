@@ -714,7 +714,7 @@ export namespace devicerun_v1alpha {
    */
   export interface Schema$ExecutionReport {
     /**
-     * Output only. The display_name set by users in the ExecutionConfig.
+     * Output only. The display name of the execution, e.g. `execution-000` or `execution-001-rerun-000`, which is unique within the job. It is based on the shard index and the retry attempt of the execution, and is also the name of the execution directory in the output directory if set.
      */
     displayName?: string | null;
     /**
@@ -1003,7 +1003,7 @@ export namespace devicerun_v1alpha {
    */
   export interface Schema$JobReport {
     /**
-     * Output only. The display_name set by users in the JobConfig.
+     * Output only. The display name of the job, which is unique within the session. It is the display_name set by users in the JobConfig, or `job-{index\}` (e.g. `job-000`) based on the position of the job in the session if it is not set.
      */
     displayName?: string | null;
     /**
