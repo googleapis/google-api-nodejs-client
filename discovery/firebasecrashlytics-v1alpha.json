@@ -949,7 +949,7 @@
       }
     }
   },
-  "revision": "20261119",
+  "revision": "20261202",
   "rootUrl": "https://firebasecrashlytics.googleapis.com/",
   "schemas": {
     "BatchGetEventsResponse": {
@@ -1482,7 +1482,7 @@
           "type": "string"
         },
         "channelFormat": {
-          "description": "Optional. Channel format to generate the alert policy for, which determines both the template format and language. `EMAIL` always uses the requester's language preference with a rich HTML template, and `INTEGRATION` always uses en-US with a concise Markdown template. Defaults to EMAIL behavior when unspecified.",
+          "description": "Optional. Channel format to generate the alert policy for. `EMAIL` renders a rich HTML template (using `language`, defaulting to the requester's language preference), and `INTEGRATION` always uses en-US with a concise Markdown template. Defaults to EMAIL behavior when unspecified.",
           "enum": [
             "CHANNEL_FORMAT_UNSPECIFIED",
             "EMAIL",
@@ -1490,14 +1490,13 @@
           ],
           "enumDescriptions": [
             "Unspecified format. Defaults to EMAIL behavior.",
-            "Format for email notifications. Uses the requester's language preference and renders a rich HTML template.",
-            "Format for external integration channels, such as Slack, Jira, and PagerDuty. Always uses en-US and renders a concise Markdown template."
+            "Format for email notifications (including email-based integrations such as PagerDuty). Renders a rich HTML template in the requested `language`.",
+            "Format for external integration channels that do not render HTML, such as Slack and Jira. Always uses en-US and renders a concise Markdown template."
           ],
           "type": "string"
         },
         "language": {
-          "deprecated": true,
-          "description": "Optional. Deprecated: Prefer `channel_format`, which determines both the template format and language (`EMAIL` always uses the requester's language preference with a rich HTML template, and `INTEGRATION` always uses en-US with a concise Markdown template). Optional. Language to use for the alert policy. Defaults to USER_PREFERENCE.",
+          "description": "Optional. Language to use for the alert policy. Defaults to USER_PREFERENCE for `EMAIL` policies (can be set to `EN_US` for shared email channels such as PagerDuty email integrations). `INTEGRATION` policies always use `en-US`.",
           "enum": [
             "USER_PREFERENCE",
             "EN_US"
