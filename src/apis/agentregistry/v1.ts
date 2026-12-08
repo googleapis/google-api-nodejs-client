@@ -1665,7 +1665,7 @@ export namespace agentregistry_v1 {
     }
 
     /**
-     * ========================================================================= # Skill Encryption Spec Service Methods Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific project and location.
+     * Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific project and location.
      * @example
      * ```js
      * // Before running the sample:
@@ -8567,7 +8567,7 @@ export namespace agentregistry_v1 {
     }
 
     /**
-     * ========================================================================= # Skills Collection APIs Creates a Skill resource container, optionally publishing the initial SkillRevision inline in a single, atomic CRUD roundtrip.
+     * Creates a Skill resource container, optionally publishing the initial SkillRevision inline in a single, atomic CRUD roundtrip.
      * @example
      * ```js
      * // Before running the sample:
