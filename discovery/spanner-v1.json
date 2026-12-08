@@ -3441,7 +3441,7 @@
       }
     }
   },
-  "revision": "20261115",
+  "revision": "20261203",
   "rootUrl": "https://spanner.googleapis.com/",
   "schemas": {
     "Ack": {
@@ -5866,6 +5866,22 @@
       "properties": {
         "location": {
           "description": "Required. Name of the location of the replicas (for example, \"us-central1\").",
+          "type": "string"
+        },
+        "replicaType": {
+          "description": "Optional. The type of replica.",
+          "enum": [
+            "REPLICA_TYPE_UNSPECIFIED",
+            "READ_WRITE",
+            "READ_ONLY",
+            "WITNESS"
+          ],
+          "enumDescriptions": [
+            "Not specified.",
+            "Read-write replicas support both reads and writes. These replicas: * Maintain a full copy of your data. * Serve reads. * Can vote whether to commit a write. * Participate in leadership election. * Are eligible to become a leader.",
+            "Read-only replicas only support reads (not writes). Read-only replicas: * Maintain a full copy of your data. * Serve reads. * Do not participate in voting to commit writes. * Are not eligible to become a leader.",
+            "Witness replicas don't support reads but do participate in voting to commit writes. Witness replicas: * Do not maintain a full copy of data. * Do not serve reads. * Vote whether to commit writes. * Participate in leader election but are not eligible to become leader."
+          ],
           "type": "string"
         }
       },
