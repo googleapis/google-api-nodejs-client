@@ -152,12 +152,15 @@ export namespace securitycenter_v1beta1 {
   export interface Schema$AdcApplication {
     attributes?: Schema$GoogleCloudSecuritycenterV1ResourceApplicationAttributes;
     name?: string | null;
+    targetResource?: string | null;
   }
   export interface Schema$AdcApplicationTemplateRevision {
     name?: string | null;
+    targetResource?: string | null;
   }
   export interface Schema$AdcSharedTemplateRevision {
     name?: string | null;
+    targetResource?: string | null;
   }
   export interface Schema$AffectedResources {
     count?: string | null;
@@ -420,6 +423,9 @@ export namespace securitycenter_v1beta1 {
     principalEmail?: string | null;
     violatedLocation?: string | null;
   }
+  export interface Schema$Dataproc {
+    clusters?: Schema$GoogleCloudSecuritycenterV1DataprocCluster[];
+  }
   export interface Schema$DataRetentionDeletionEvent {
     dataObjectCount?: string | null;
     eventDetectionTime?: string | null;
@@ -492,16 +498,29 @@ export namespace securitycenter_v1beta1 {
   export interface Schema$ExternalExposure {
     backendBucket?: string | null;
     backendService?: string | null;
+    detector?: string | null;
     exposedApplication?: string | null;
     exposedEndpoint?: string | null;
     exposedService?: string | null;
+    firewallDirection?: string | null;
+    firewallPolicyPriority?: number | null;
+    firewallPriority?: number | null;
+    firewallRuleType?: string | null;
+    firewallSecureTargetTags?: string[] | null;
+    firewallServiceAccount?: string | null;
+    firewallSourceRanges?: string[] | null;
+    firewallTargetTags?: string[] | null;
+    firewallTargetType?: string | null;
     forwardingRule?: string | null;
     hostnameUri?: string | null;
     httpResponse?: Schema$HttpResponse[];
+    iapEnabled?: boolean | null;
     instanceGroup?: string | null;
     internalBackendService?: string | null;
     loadBalancerFirewallPolicy?: string | null;
+    loadBalancerType?: string | null;
     networkEndpointGroup?: string | null;
+    networkEndpointGroupType?: string | null;
     networkIngressFirewallPolicy?: string | null;
     networkPathInsightsGenerationTime?: string | null;
     privateIpAddress?: string | null;
@@ -554,6 +573,7 @@ export namespace securitycenter_v1beta1 {
     dataAccessEvents?: Schema$DataAccessEvent[];
     database?: Schema$Database;
     dataFlowEvents?: Schema$DataFlowEvent[];
+    dataproc?: Schema$Dataproc;
     dataRetentionDeletionEvents?: Schema$DataRetentionDeletionEvent[];
     description?: string | null;
     discoveredWorkload?: Schema$DiscoveredWorkload;
@@ -680,6 +700,9 @@ export namespace securitycenter_v1beta1 {
   export interface Schema$GoogleCloudSecuritycenterV1CustomOutputSpec {
     properties?: Schema$GoogleCloudSecuritycenterV1Property[];
   }
+  export interface Schema$GoogleCloudSecuritycenterV1DataprocCluster {
+    name?: string | null;
+  }
   export interface Schema$GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule {
     cloudProvider?: string | null;
     customConfig?: Schema$GoogleCloudSecuritycenterV1CustomConfig;
@@ -706,6 +729,9 @@ export namespace securitycenter_v1beta1 {
   export interface Schema$GoogleCloudSecuritycenterV1IamRolePermission {
     name?: string | null;
     role?: string | null;
+  }
+  export interface Schema$GoogleCloudSecuritycenterV1KubernetesCluster {
+    name?: string | null;
   }
   export interface Schema$GoogleCloudSecuritycenterV1MuteConfig {
     createTime?: string | null;
@@ -872,12 +898,15 @@ export namespace securitycenter_v1beta1 {
   export interface Schema$GoogleCloudSecuritycenterV2AdcApplication {
     attributes?: Schema$GoogleCloudSecuritycenterV2ResourceApplicationAttributes;
     name?: string | null;
+    targetResource?: string | null;
   }
   export interface Schema$GoogleCloudSecuritycenterV2AdcApplicationTemplateRevision {
     name?: string | null;
+    targetResource?: string | null;
   }
   export interface Schema$GoogleCloudSecuritycenterV2AdcSharedTemplateRevision {
     name?: string | null;
+    targetResource?: string | null;
   }
   export interface Schema$GoogleCloudSecuritycenterV2AffectedResources {
     count?: string | null;
@@ -1130,6 +1159,12 @@ export namespace securitycenter_v1beta1 {
     principalEmail?: string | null;
     violatedLocation?: string | null;
   }
+  export interface Schema$GoogleCloudSecuritycenterV2Dataproc {
+    clusters?: Schema$GoogleCloudSecuritycenterV2DataprocCluster[];
+  }
+  export interface Schema$GoogleCloudSecuritycenterV2DataprocCluster {
+    name?: string | null;
+  }
   export interface Schema$GoogleCloudSecuritycenterV2DataRetentionDeletionEvent {
     dataObjectCount?: string | null;
     eventDetectionTime?: string | null;
@@ -1190,16 +1225,29 @@ export namespace securitycenter_v1beta1 {
   export interface Schema$GoogleCloudSecuritycenterV2ExternalExposure {
     backendBucket?: string | null;
     backendService?: string | null;
+    detector?: string | null;
     exposedApplication?: string | null;
     exposedEndpoint?: string | null;
     exposedService?: string | null;
+    firewallDirection?: string | null;
+    firewallPolicyPriority?: number | null;
+    firewallPriority?: number | null;
+    firewallRuleType?: string | null;
+    firewallSecureTargetTags?: string[] | null;
+    firewallServiceAccount?: string | null;
+    firewallSourceRanges?: string[] | null;
+    firewallTargetTags?: string[] | null;
+    firewallTargetType?: string | null;
     forwardingRule?: string | null;
     hostnameUri?: string | null;
     httpResponse?: Schema$GoogleCloudSecuritycenterV2HttpResponse[];
+    iapEnabled?: boolean | null;
     instanceGroup?: string | null;
     internalBackendService?: string | null;
     loadBalancerFirewallPolicy?: string | null;
+    loadBalancerType?: string | null;
     networkEndpointGroup?: string | null;
+    networkEndpointGroupType?: string | null;
     networkIngressFirewallPolicy?: string | null;
     networkPathInsightsGenerationTime?: string | null;
     privateIpAddress?: string | null;
@@ -1268,6 +1316,7 @@ export namespace securitycenter_v1beta1 {
     dataAccessEvents?: Schema$GoogleCloudSecuritycenterV2DataAccessEvent[];
     database?: Schema$GoogleCloudSecuritycenterV2Database;
     dataFlowEvents?: Schema$GoogleCloudSecuritycenterV2DataFlowEvent[];
+    dataproc?: Schema$GoogleCloudSecuritycenterV2Dataproc;
     dataRetentionDeletionEvents?: Schema$GoogleCloudSecuritycenterV2DataRetentionDeletionEvent[];
     description?: string | null;
     discoveredWorkload?: Schema$GoogleCloudSecuritycenterV2DiscoveredWorkload;
@@ -1508,11 +1557,15 @@ export namespace securitycenter_v1beta1 {
   export interface Schema$GoogleCloudSecuritycenterV2Kubernetes {
     accessReviews?: Schema$GoogleCloudSecuritycenterV2AccessReview[];
     bindings?: Schema$GoogleCloudSecuritycenterV2Binding[];
+    clusters?: Schema$GoogleCloudSecuritycenterV2KubernetesCluster[];
     nodePools?: Schema$GoogleCloudSecuritycenterV2NodePool[];
     nodes?: Schema$GoogleCloudSecuritycenterV2Node[];
     objects?: Schema$GoogleCloudSecuritycenterV2Object[];
     pods?: Schema$GoogleCloudSecuritycenterV2Pod[];
     roles?: Schema$GoogleCloudSecuritycenterV2Role[];
+  }
+  export interface Schema$GoogleCloudSecuritycenterV2KubernetesCluster {
+    name?: string | null;
   }
   export interface Schema$GoogleCloudSecuritycenterV2Label {
     name?: string | null;
@@ -1888,6 +1941,7 @@ export namespace securitycenter_v1beta1 {
   export interface Schema$Kubernetes {
     accessReviews?: Schema$AccessReview[];
     bindings?: Schema$GoogleCloudSecuritycenterV1Binding[];
+    clusters?: Schema$GoogleCloudSecuritycenterV1KubernetesCluster[];
     nodePools?: Schema$NodePool[];
     nodes?: Schema$Node[];
     objects?: Schema$Object[];
