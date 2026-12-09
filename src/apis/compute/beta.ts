@@ -1961,7 +1961,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -5991,7 +5990,7 @@ export namespace compute_beta {
      * resource types.
      *
      *  The type must be one of the following:ACCELERATOR_OPTIMIZED, ACCELERATOR_OPTIMIZED_A3,ACCELERATOR_OPTIMIZED_A3_MEGA,COMPUTE_OPTIMIZED, COMPUTE_OPTIMIZED_C2D,
-     *  COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_N2, GENERAL_PURPOSE_N2D,GENERAL_PURPOSE_N4, GENERAL_PURPOSE_T2D,GRAPHICS_OPTIMIZED, GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3,STORAGE_OPTIMIZED_Z4DS, STORAGE_OPTIMIZED_Z4DH,STORAGE_OPTIMIZED_Z4D4T,STORAGE_OPTIMIZED_Z4M. For
+     *  COMPUTE_OPTIMIZED_C3, COMPUTE_OPTIMIZED_C3D,COMPUTE_OPTIMIZED_H3, GENERAL_PURPOSE,GENERAL_PURPOSE_C4, GENERAL_PURPOSE_E2,GENERAL_PURPOSE_E4A, GENERAL_PURPOSE_N2,GENERAL_PURPOSE_N2D, GENERAL_PURPOSE_N4,GENERAL_PURPOSE_T2D, GRAPHICS_OPTIMIZED,GRAPHICS_OPTIMIZED_G4,GRAPHICS_OPTIMIZED_G4_VGPU,MEMORY_OPTIMIZED, MEMORY_OPTIMIZED_M3,MEMORY_OPTIMIZED_X4, STORAGE_OPTIMIZED_Z3,STORAGE_OPTIMIZED_Z4DS, STORAGE_OPTIMIZED_Z4DH,STORAGE_OPTIMIZED_Z4D4T,STORAGE_OPTIMIZED_Z4M. For
      * example, type MEMORY_OPTIMIZED specifies a commitment that
      * applies only to eligible resources of memory optimized M1 and M2 machine
      * series. Type GENERAL_PURPOSE specifies a commitment that
@@ -6513,7 +6512,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -7020,7 +7018,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -7415,9 +7412,9 @@ export namespace compute_beta {
      * values:
      *
      *
-     *      - https://www.googleapis.com/compute/v1/projects/project/global/machineImages/machineImage
-     *    - projects/project/global/machineImages/machineImage
-     *      - global/machineImages/machineImage
+     *      - `https://www.googleapis.com/compute/v1/projects/{project\}/global/machineImages/{machineImage\}`
+     *      - `projects/{project\}/global/machineImages/{machineImage\}`
+     *      - `global/machineImages/{machineImage\}`
      */
     sourceMachineImage?: string | null;
     /**
@@ -12340,7 +12337,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -13041,7 +13037,7 @@ export namespace compute_beta {
      * Image optimization policy for this URL Map's route. Available only for
      * Global EXTERNAL_MANAGED load balancer schemes.
      * Either Cloud CDN must be enabled on the backend service or backend bucket
-     * serving the route, or cache policy must be configured on the same route
+     * serving the route, or cache policy must be configured on the same route.
      */
     imageOptimizationPolicy?: Schema$ImageOptimizationPolicy;
     /**
@@ -18371,8 +18367,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface:
-     * MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -19117,7 +19111,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -19829,9 +19822,6 @@ export namespace compute_beta {
    * Response for the InterconnectsGetMacsecConfigRequest.
    */
   export interface Schema$InterconnectsGetMacsecConfigResponse {
-    /**
-     * end_interface: MixerGetResponseWithEtagBuilder
-     */
     etag?: string | null;
     result?: Schema$InterconnectMacsecConfig;
   }
@@ -20209,7 +20199,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -20252,7 +20241,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -23467,7 +23455,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -24047,7 +24034,7 @@ export namespace compute_beta {
      *    - *[Default]* RESTART_NODE_ON_ANY_SERVER:
      *    Restarts VMs on any available
      *    physical server
-     *    - RESTART_NODE_ON_MINIMAL_SERVER: Restarts VMs on the same
+     *    - RESTART_NODE_ON_MINIMAL_SERVERS: Restarts VMs on the same
      *    physical server whenever possible
      *
      *
@@ -24811,7 +24798,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -25834,7 +25820,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -26689,7 +26674,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -27335,7 +27319,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -27891,7 +27874,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -29648,7 +29630,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -29893,7 +29874,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -31193,9 +31173,6 @@ export namespace compute_beta {
     resourceManagerTags?: {[key: string]: string} | null;
   }
   export interface Schema$RoutersGetNamedSetResponse {
-    /**
-     * end_interface: MixerGetResponseWithEtagBuilder
-     */
     etag?: string | null;
     resource?: Schema$NamedSet;
   }
@@ -33139,17 +33116,18 @@ export namespace compute_beta {
      */
     producerForwardingRule?: string | null;
     /**
-     * The number of consumer spokes that connected Private Service Connect
-     * endpoints can be propagated to through Network Connectivity Center. This
-     * limit lets the service producer limit how many propagated Private Service
-     * Connect connections can be established to this service attachment from a
-     * single consumer.
+     * The maximum number of propagated Private Service Connect connections that
+     * can be established to this service attachment from the following resources:
      *
-     * If the connection preference of the service attachment is ACCEPT_MANUAL,
-     * the limit applies to each project or network that is listed in the consumer
-     * accept list. If the connection preference of the service attachment is
-     * ACCEPT_AUTOMATIC, the limit applies to each project that contains a
-     * connected endpoint.
+     *
+     *
+     *     - If the connection preference is ACCEPT_MANUAL, the limit
+     *     applies to each project, network, or endpoint that is listed in the
+     *     consumer accept list.
+     *     - If the connection preference is ACCEPT_AUTOMATIC, the
+     *     limit applies to each project that contains a connected endpoint.
+     *
+     *
      *
      * If unspecified, the default propagated connection limit is 250.
      */
@@ -35131,7 +35109,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -35172,7 +35149,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -35722,6 +35698,17 @@ export namespace compute_beta {
      * the total number of allocated and free IPs in each range.
      */
     utilizationDetails?: Schema$SubnetworkUtilizationDetails;
+    /**
+     * Immutable. URL of the zone to which the Subnetwork is restricted. This field can be
+     * set only at resource creation time and only when purpose is set toCUSTOM_HARDWARE_LINK.
+     * Use one of the following formats to specify the zone:
+     * Full resource URL, as in
+     * https://www.googleapis.com/compute/v1/projects/projectId/zones/zone
+     * Partial URL: Two options are available:
+     * projects/projectId/zones/zone
+     * zones/zone
+     */
+    zoneRestriction?: string | null;
   }
   export interface Schema$SubnetworkAggregatedList {
     /**
@@ -36595,8 +36582,8 @@ export namespace compute_beta {
      *
      * Certificate Manager Certificates accepted formats are:
      *
-     *    - //certificatemanager.googleapis.com/projects/{project\}/locations/{location\}/certificates/{resourceName\}.
-     *    - https://certificatemanager.{universeDomain\}/v1alpha1/projects/{project\}/locations/{location\}/certificates/{resourceName\}.
+     *    - `//certificatemanager.googleapis.com/projects/{project\}/locations/{location\}/certificates/{resourceName\}`.
+     *    - `https://certificatemanager.{universeDomain\}/v1alpha1/projects/{project\}/locations/{location\}/certificates/{resourceName\}`.
      */
     sslCertificates?: string[] | null;
     /**
@@ -39800,7 +39787,6 @@ export namespace compute_beta {
     selfLink?: string | null;
     /**
      * Output only. [Output Only] Unreachable resources.
-     * end_interface: MixerListResponseWithEtagBuilder
      */
     unreachables?: string[] | null;
     /**
@@ -40200,6 +40186,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -40224,8 +40213,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -40608,6 +40603,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -40624,8 +40622,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -40813,6 +40817,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -40843,8 +40850,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -40946,6 +40959,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -40966,8 +40982,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -41097,6 +41119,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -41121,8 +41146,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -41906,6 +41937,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -41922,8 +41956,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -42655,6 +42695,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -42685,8 +42728,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -42849,6 +42898,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -42869,8 +42921,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -43798,6 +43856,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -43822,8 +43883,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -44596,6 +44663,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -44612,8 +44682,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -45373,6 +45449,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -45403,8 +45482,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -45567,6 +45652,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -45587,8 +45675,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -46002,6 +46096,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -46026,8 +46123,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -47135,6 +47238,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -47151,8 +47257,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -47369,6 +47481,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -47385,8 +47500,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -48528,6 +48649,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -48558,8 +48682,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -48755,6 +48885,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -48775,8 +48908,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -48859,6 +48998,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -48879,8 +49021,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -49325,6 +49473,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -49349,8 +49500,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -50856,6 +51013,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -50872,8 +51032,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -51094,6 +51260,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -51110,8 +51279,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -52523,6 +52698,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -52553,8 +52731,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -52775,6 +52959,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -52795,8 +52982,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -52879,6 +53072,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -52899,8 +53095,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -53138,7 +53340,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *   });
      *   console.log(res.data);
@@ -53470,7 +53671,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *     // [Input Only] Validate the new configuration, but don't create it.
      *     validateOnly: 'placeholder-value',
@@ -53710,6 +53910,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -53726,8 +53929,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -53910,7 +54119,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *     // update_mask indicates fields to be updated as part of this request.
      *     updateMask: 'placeholder-value',
@@ -54083,7 +54291,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
   }
@@ -54116,7 +54323,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
     /**
@@ -54189,6 +54395,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -54209,8 +54418,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -54256,7 +54471,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
     /**
@@ -54334,7 +54548,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *   });
      *   console.log(res.data);
@@ -54682,7 +54895,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *
      *     // Request body metadata
@@ -54932,6 +55144,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -54948,8 +55163,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -55136,7 +55357,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *     // update_mask indicates fields to be updated as part of this request.
      *     updateMask: 'placeholder-value',
@@ -55480,7 +55700,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
   }
@@ -55521,7 +55740,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
 
@@ -55590,6 +55808,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -55610,8 +55831,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -55665,7 +55892,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
     /**
@@ -55995,6 +56221,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -56019,8 +56248,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -57663,6 +57898,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -57679,8 +57917,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -59826,6 +60070,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -59856,8 +60103,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -60148,6 +60401,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -60168,8 +60424,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -61006,6 +61268,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -61030,8 +61295,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -61410,6 +61681,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -61426,8 +61700,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -61614,6 +61894,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -61644,8 +61927,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -61747,6 +62036,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -61767,8 +62059,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -62434,6 +62732,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -62450,8 +62751,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -63037,6 +63344,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -63057,8 +63367,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -65163,6 +65479,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -65179,8 +65498,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -67390,6 +67715,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -67410,8 +67738,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -68319,6 +68653,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -68335,8 +68672,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -69164,6 +69507,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -69184,8 +69530,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -69388,6 +69740,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -69412,8 +69767,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -70251,6 +70612,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -70267,8 +70631,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -71242,6 +71612,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -71272,8 +71645,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -71440,6 +71819,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -71460,8 +71842,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -71715,6 +72103,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -71739,8 +72130,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -72743,6 +73140,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -72759,8 +73159,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -73182,6 +73588,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -73212,8 +73621,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -73406,6 +73821,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -73426,8 +73844,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -74148,6 +74572,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -74164,8 +74591,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -74939,6 +75372,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -74959,8 +75395,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -75749,6 +76191,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -75765,8 +76210,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -76783,6 +77234,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -76803,8 +77257,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -78333,6 +78793,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -78349,8 +78812,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -78569,6 +79038,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -78588,8 +79060,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -78913,6 +79391,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -78933,8 +79414,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -79017,6 +79504,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -79042,8 +79532,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -79169,6 +79665,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -79193,8 +79692,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -79727,6 +80232,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -79743,8 +80251,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -80115,6 +80629,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -80145,8 +80662,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -80256,6 +80779,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -80276,8 +80802,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -80717,6 +81249,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -80733,8 +81268,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -80940,6 +81481,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -80960,8 +81504,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -81640,6 +82190,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -81656,8 +82209,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -82122,6 +82681,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -82142,8 +82704,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -82301,6 +82869,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -82325,8 +82896,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -83117,6 +83694,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -83133,8 +83713,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -83529,6 +84115,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -83559,8 +84148,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -83716,6 +84311,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -83736,8 +84334,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -83895,6 +84499,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -83919,8 +84526,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -84701,6 +85314,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -84717,8 +85333,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -85484,6 +86106,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -85514,8 +86139,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -85666,6 +86297,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -85686,8 +86320,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -86239,6 +86879,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -86255,8 +86898,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -86507,6 +87156,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -86527,8 +87179,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -87197,6 +87855,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -87213,8 +87874,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -88028,6 +88695,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -88048,8 +88718,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -88791,6 +89467,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -88807,8 +89486,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -89623,6 +90308,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -89643,8 +90331,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -91131,6 +91825,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -91147,8 +91844,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -91274,8 +91977,8 @@ export namespace compute_beta {
 
     /**
      * Patches the specified image with the data included in the request.
-     * Only the following fields can be modified: family, description,
-     * deprecation status.
+     * Only the following fields can be modified: family, description, and
+     * architecture.
      * @example
      * ```js
      * // Before running the sample:
@@ -92172,6 +92875,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -92192,8 +92898,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -92542,6 +93254,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -92558,8 +93273,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -92763,6 +93484,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -92783,8 +93507,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -93717,6 +94447,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The name of the managed instance group. The name should conform to RFC1035.
      *     instanceGroupManager: 'placeholder-value',
@@ -93735,8 +94468,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -94069,6 +94808,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -94093,8 +94835,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -94433,6 +95181,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -94457,8 +95208,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -96452,6 +97209,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -96468,8 +97228,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -96693,6 +97459,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The name of the managed instance group.
      *     // It must be a string that meets the requirements in RFC1035, or an
@@ -96714,8 +97483,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -96951,6 +97726,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The name of the managed instance group.
      *     instanceGroupManager: 'placeholder-value',
@@ -96969,8 +97747,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -97199,6 +97983,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The name of the managed instance group. It should conform to RFC1035.
      *     instanceGroupManager: 'placeholder-value',
@@ -97217,8 +98004,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -100582,6 +101375,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -100612,8 +101408,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -100959,6 +101761,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -100979,8 +101784,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -101068,6 +101879,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -101095,8 +101909,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -101185,6 +102005,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -101209,8 +102032,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -101298,6 +102127,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -101322,8 +102154,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -102190,6 +103028,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -102214,8 +103055,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -103004,6 +103851,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -103020,8 +103870,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -103245,6 +104101,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The name of the instance group from which you want to generate a list
      *     // of included instances.
@@ -103264,8 +104123,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -104055,6 +104920,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -104085,8 +104953,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -104252,6 +105126,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -104272,8 +105149,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -104361,6 +105244,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -104386,8 +105272,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -105234,6 +106126,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -105258,8 +106153,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -106385,7 +107286,9 @@ export namespace compute_beta {
     }
 
     /**
-     * Detaches a disk from an instance.
+     * Detaches a disk from an instance. To prevent issues on subsequent reboots
+     * of the instance, you must remove or comment out the disk's entry from
+     * the `/etc/fstab` file, if one exists, after detaching the disk.
      * @example
      * ```js
      * // Before running the sample:
@@ -108524,6 +109427,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -108540,8 +109446,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -108766,6 +109678,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Name of the target instance scoping this request, or '-' if the
      *     // request should span over all instances in the container.
@@ -108785,8 +109700,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -109010,6 +109931,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Name of the target instance scoping this request.
      *     instance: '[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}',
@@ -109028,8 +109952,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -115946,6 +116876,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -115976,8 +116909,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -116526,6 +117465,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -116546,8 +117488,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -116638,6 +117586,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -116663,8 +117614,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -116751,6 +117708,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -116775,8 +117735,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -118463,6 +119429,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -118487,8 +119456,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -119407,6 +120382,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -119423,8 +120401,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -119924,6 +120908,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -119954,8 +120941,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -120124,6 +121117,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -120144,8 +121140,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -120754,7 +121756,7 @@ export namespace compute_beta {
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
      *     requestId: 'placeholder-value',
-     *     // begin_interface: MixerMutationRequestBuilder
+     *
      *     sourceConsistencyGroup: 'placeholder-value',
      *     // Name of the zone for this request.
      *     zone: '[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?',
@@ -121001,6 +122003,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -121017,8 +122022,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -121550,7 +122561,7 @@ export namespace compute_beta {
      */
     requestId?: string;
     /**
-     * begin_interface: MixerMutationRequestBuilder
+     *
      */
     sourceConsistencyGroup?: string;
     /**
@@ -121623,6 +122634,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -121643,8 +122657,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -121812,6 +122832,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -121836,8 +122859,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -122788,6 +123817,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -122804,8 +123836,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -123504,6 +124542,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -123534,8 +124575,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -123716,6 +124763,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -123736,8 +124786,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -123897,7 +124953,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *   });
      *   console.log(res.data);
@@ -124549,7 +125604,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *
      *     // Request body metadata
@@ -124793,6 +125847,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -124809,8 +125866,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -125003,7 +126066,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *     // The list of fields to update.
      *     updateMask: 'placeholder-value',
@@ -125493,7 +126555,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
   }
@@ -125550,7 +126611,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
 
@@ -125619,6 +126679,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -125639,8 +126702,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -125686,7 +126755,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
     /**
@@ -125832,6 +126900,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -125856,8 +126927,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -126710,6 +127787,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -126726,8 +127806,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -127515,6 +128601,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -127545,8 +128634,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -127713,6 +128808,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -127733,8 +128831,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -128087,7 +129191,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *   });
      *   console.log(res.data);
@@ -128729,7 +129832,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *
      *     // Request body metadata
@@ -128972,6 +130074,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -128988,8 +130093,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -129177,7 +130288,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *     // The list of fields to update.
      *     updateMask: 'placeholder-value',
@@ -129679,7 +130789,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
   }
@@ -129736,7 +130845,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
 
@@ -129805,6 +130913,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -129825,8 +130936,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -129872,7 +130989,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
     /**
@@ -130181,6 +131297,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -130197,8 +131316,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -130395,6 +131520,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -130415,8 +131543,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -130709,6 +131843,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -130725,8 +131862,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -130928,6 +132071,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -130948,8 +132094,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -131982,6 +133134,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -131998,8 +133153,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -133025,6 +134186,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -133045,8 +134209,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -134682,6 +135852,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -134698,8 +135871,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -135493,6 +136672,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -135513,8 +136695,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -136414,6 +137602,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -136430,8 +137621,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -137187,6 +138384,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -137207,8 +138407,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -137379,6 +138585,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -137403,8 +138612,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -137790,6 +139005,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -137806,8 +139024,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -137995,6 +139219,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -138025,8 +139252,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -138128,6 +139361,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -138148,8 +139384,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -138427,6 +139669,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -138443,8 +139688,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -138638,6 +139889,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -138658,8 +139912,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -138786,6 +140046,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -138810,8 +140073,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -138999,7 +140268,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *   });
      *   console.log(res.data);
@@ -139495,7 +140763,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *
      *     // Request body metadata
@@ -139742,6 +141009,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -139758,8 +141028,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -139944,7 +141220,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *
      *     // Request body metadata
@@ -140474,6 +141749,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -140504,8 +141782,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -140560,7 +141844,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
   }
@@ -140619,7 +141902,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
 
@@ -140688,6 +141970,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -140708,8 +141993,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -140763,7 +142054,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
 
@@ -140914,6 +142204,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -140938,8 +142231,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -141896,6 +143195,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -141926,8 +143228,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -142180,6 +143488,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -142204,8 +143515,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -143421,6 +144738,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -143437,8 +144757,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -143660,6 +144986,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -143679,8 +145008,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -144045,6 +145380,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -144075,8 +145413,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -144318,6 +145662,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -144338,8 +145685,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -144427,6 +145780,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -144452,8 +145808,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -145239,6 +146601,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -145263,8 +146628,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -146862,6 +148233,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -146878,8 +148252,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -148683,6 +150063,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -148713,8 +150096,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -148951,6 +150340,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -148971,8 +150363,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -149470,6 +150868,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -149486,8 +150887,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -149689,6 +151096,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -149709,8 +151119,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -150928,6 +152344,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -150944,8 +152363,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -151163,6 +152588,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -151181,8 +152609,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -152637,6 +154071,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -152657,8 +154094,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -152745,6 +154188,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -152769,8 +154215,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -153264,6 +154716,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -153288,8 +154743,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -154416,6 +155877,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -154432,8 +155896,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -154652,6 +156122,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -154670,8 +156143,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -156000,6 +157479,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -156030,8 +157512,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -156251,6 +157739,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -156271,8 +157762,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -156359,6 +157856,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -156383,8 +157883,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -156693,6 +158199,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -156717,8 +158226,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -157648,6 +159163,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -157664,8 +159182,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -158168,6 +159692,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -158198,8 +159725,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -158380,6 +159913,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -158400,8 +159936,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -158569,6 +160111,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -158593,8 +160138,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -158975,6 +160526,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -158991,8 +160545,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -159179,6 +160739,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -159209,8 +160772,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -159312,6 +160881,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -159332,8 +160904,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -159988,6 +161566,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -160004,8 +161585,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Organization ID for this request.
      *     organization: 'organizations/[0-9]{0,20}',
@@ -160254,6 +161841,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -160274,8 +161864,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -161109,6 +162705,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -161125,8 +162724,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Required. Organization ID for this request.
      *     organization: 'organizations/[0-9]{1,19}',
@@ -161792,6 +163397,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -161812,8 +163420,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -163496,6 +165110,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -163512,8 +165129,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -163889,6 +165512,9 @@ export namespace compute_beta {
      *       //
      *       // You cannot combine constraints on multiple fields using regular
      *       // expressions.
+     *       //
+     *       // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *       // combined in the same request.
      *       filter: 'placeholder-value',
      *       // The maximum number of results per page that should be returned.
      *       // If the number of available results is larger than `maxResults`,
@@ -163905,8 +165531,14 @@ export namespace compute_beta {
      *       // reverse chronological order (newest result first). Use this to sort
      *       // resources like operations so that the newest operation is returned first.
      *       //
-     *       // Currently, only sorting by `name` or
-     *       // `creationTimestamp desc` is supported.
+     *       // Currently, only sorting by `name` (or `name asc`) and
+     *       // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *       // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *       //
+     *       // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *       // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *       // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *       // be combined with `filter` in the same request.
      *       orderBy: 'placeholder-value',
      *       // Specifies a page token to use. Set `pageToken` to the
      *       // `nextPageToken` returned by a previous list request to get
@@ -165250,6 +166882,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -165270,8 +166905,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -165361,6 +167002,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -165381,8 +167025,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -166026,6 +167676,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -166050,8 +167703,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -166827,6 +168486,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -166843,8 +168505,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -167397,6 +169065,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -167427,8 +169098,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -167591,6 +169268,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -167611,8 +169291,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -167945,6 +169631,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -167961,8 +169650,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -168359,6 +170054,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -168379,8 +170077,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -169591,6 +171295,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -169607,8 +171314,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -169824,6 +171537,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -169840,8 +171556,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -171508,6 +173230,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -171528,8 +173253,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -171612,6 +173343,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -171632,8 +173366,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -172851,6 +174591,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -172867,8 +174610,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -173539,6 +175288,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -173559,8 +175311,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -173744,6 +175502,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -173768,8 +175529,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -174749,6 +176516,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -174765,8 +176535,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -175358,6 +177134,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -175388,8 +177167,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -175583,6 +177368,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -175603,8 +177391,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -176285,6 +178079,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -176301,8 +178098,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -177043,6 +178846,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -177063,8 +178869,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -177802,6 +179614,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -177818,8 +179633,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -178656,6 +180477,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -178676,8 +180500,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -178836,10 +180666,6 @@ export namespace compute_beta {
      *   const res = await compute.regionBackendBuckets.delete({
      *     // Name of the BackendBucket resource to delete.
      *     backendBucket: '[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}',
-     *     // Force delete the backend bucket even if it is still in use by other
-     *     // resources. It's intended to be used internally only for requests from
-     *     // wipeout.
-     *     forceDelete: 'placeholder-value',
      *     // Project ID for this request.
      *     project:
      *       '(?:(?:[-a-z0-9]{1,63}&#92;.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))',
@@ -178858,7 +180684,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *   });
      *   console.log(res.data);
@@ -179603,6 +181428,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -179619,8 +181447,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -179841,6 +181675,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -179857,8 +181694,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -180046,7 +181889,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *
      *     // Request body metadata
@@ -180523,12 +182365,6 @@ export namespace compute_beta {
      */
     backendBucket?: string;
     /**
-     * Force delete the backend bucket even if it is still in use by other
-     * resources. It's intended to be used internally only for requests from
-     * wipeout.
-     */
-    forceDelete?: boolean;
-    /**
      * Project ID for this request.
      */
     project?: string;
@@ -180550,7 +182386,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
   }
@@ -180677,6 +182512,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -180697,8 +182535,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -180785,6 +182629,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -180805,8 +182652,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -180861,7 +182714,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
 
@@ -181948,6 +183800,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -181964,8 +183819,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -182188,6 +184049,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -182204,8 +184068,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -183517,6 +185387,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -183537,8 +185410,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -183625,6 +185504,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -183645,8 +185527,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -183921,6 +185809,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -183945,8 +185836,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -184557,6 +186454,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -184573,8 +186473,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -185336,6 +187242,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -185366,8 +187275,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -185500,6 +187415,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -185520,8 +187438,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -185749,6 +187673,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -185773,8 +187700,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -186703,6 +188636,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -186719,8 +188655,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -187274,6 +189216,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -187304,8 +189249,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -187482,6 +189433,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -187502,8 +189456,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -189104,6 +191064,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -189120,8 +191083,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -191431,6 +193400,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -191451,8 +193423,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -192442,6 +194420,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -192458,8 +194439,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -192661,6 +194648,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -192681,8 +194671,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -192813,6 +194809,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -192837,8 +194836,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -193619,6 +195624,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -193635,8 +195643,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -194194,6 +196208,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -194224,8 +196241,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -194388,6 +196411,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -194408,8 +196434,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -195155,6 +197187,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -195171,8 +197206,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -196022,6 +198063,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -196042,8 +198086,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -196263,6 +198313,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -196287,8 +198340,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -197070,6 +199129,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -197086,8 +199148,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -197643,6 +199711,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -197673,8 +199744,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -197839,6 +199916,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -197859,8 +199939,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -198046,6 +200132,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -198070,8 +200159,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -198990,6 +201085,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -199006,8 +201104,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -199560,6 +201664,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -199590,8 +201697,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -199768,6 +201881,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -199788,8 +201904,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -200776,6 +202898,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The name of the managed instance group. The name should conform to RFC1035.
      *     instanceGroupManager: 'placeholder-value',
@@ -200794,8 +202919,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -201129,6 +203260,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -201153,8 +203287,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -203085,6 +205225,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -203101,8 +205244,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -203329,6 +205478,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The name of the managed instance group.
      *     // It must be a string that meets the requirements in RFC1035, or an
@@ -203350,8 +205502,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -203583,6 +205741,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The name of the managed instance group.
      *     instanceGroupManager: 'placeholder-value',
@@ -203601,8 +205762,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -203830,6 +205997,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The name of the managed instance group. It should conform to RFC1035.
      *     instanceGroupManager: 'placeholder-value',
@@ -203848,8 +206018,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -207422,6 +209598,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -207442,8 +209621,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -207530,6 +209715,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -207557,8 +209745,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -207646,6 +209840,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -207670,8 +209867,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -207758,6 +209961,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -207782,8 +209988,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -208592,6 +210804,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -208608,8 +210823,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -208833,6 +211054,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Name of the regional instance group for which we want to list the
      *     // instances.
@@ -208852,8 +211076,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -209425,6 +211655,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -209445,8 +211678,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -209533,6 +211772,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -209558,8 +211800,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -210528,6 +212776,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -210544,8 +212795,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -210815,6 +213072,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -210835,8 +213095,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -211422,7 +213688,7 @@ export namespace compute_beta {
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
      *     requestId: 'placeholder-value',
-     *     // begin_interface: MixerMutationRequestBuilder
+     *
      *     sourceConsistencyGroup: 'placeholder-value',
      *
      *     // Request body metadata
@@ -211667,6 +213933,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -211683,8 +213952,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -212221,7 +214496,7 @@ export namespace compute_beta {
      */
     requestId?: string;
     /**
-     * begin_interface: MixerMutationRequestBuilder
+     *
      */
     sourceConsistencyGroup?: string;
 
@@ -212290,6 +214565,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -212310,8 +214588,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -213199,6 +215483,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -213215,8 +215502,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -214009,6 +216302,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -214029,8 +216325,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -214386,6 +216688,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -214405,8 +216710,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -214613,6 +216924,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -214638,8 +216952,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -215303,6 +217623,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -215319,8 +217642,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -215583,6 +217912,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -215603,8 +217935,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -216082,7 +218420,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *
      *     // Request body metadata
@@ -216715,6 +219052,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -216731,8 +219071,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -216954,6 +219300,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -216973,8 +219322,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -217213,7 +219568,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
 
@@ -217330,6 +219684,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -217350,8 +219707,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -217439,6 +219802,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -217464,8 +219830,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -219393,6 +221765,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -219409,8 +221784,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -221178,6 +223559,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -221198,8 +223582,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -221943,6 +224333,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -221967,8 +224360,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -223058,6 +225457,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -223074,8 +225476,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -224123,6 +226531,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -224153,8 +226564,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -224353,6 +226770,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -224373,8 +226793,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -224645,6 +227071,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -224669,8 +227098,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -225441,6 +227876,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -225457,8 +227895,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -225805,6 +228249,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -225835,8 +228282,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -225999,6 +228452,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -226019,8 +228475,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -226479,6 +228941,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -226495,8 +228960,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -226902,6 +229373,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -226922,8 +229396,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -227252,6 +229732,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -227268,8 +229751,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -227463,6 +229952,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -227483,8 +229975,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -228538,6 +231036,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -228554,8 +231055,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -229654,6 +232161,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -229674,8 +232184,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -230686,6 +233202,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -230702,8 +233221,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -231689,6 +234214,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -231709,8 +234237,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -232889,6 +235423,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -232905,8 +235442,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -233326,6 +235869,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -233346,8 +235892,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -234197,6 +236749,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -234213,8 +236768,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -234435,6 +236996,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -234451,8 +237015,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -235262,6 +237832,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -235282,8 +237855,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -235370,6 +237949,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -235390,8 +237972,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -236138,6 +238726,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -236154,8 +238745,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -236769,6 +239366,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -236789,8 +239389,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -237535,6 +240141,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -237551,8 +240160,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -238578,6 +241193,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -238598,8 +241216,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -239395,6 +242019,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -239411,8 +242038,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -239833,6 +242466,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -239853,8 +242489,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -239946,7 +242588,6 @@ export namespace compute_beta {
      *       '(?:(?:[-a-z0-9]{1,63}&#92;.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))',
      *     // Name of the region scoping this request.
      *     region: '[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?',
-     *     // begin_interface: MixerMutationRequestBuilder
      *     // Request ID to support idempotency.
      *     requestId: 'placeholder-value',
      *     // Name of the UrlMap resource to delete.
@@ -240282,7 +242923,6 @@ export namespace compute_beta {
      *       '(?:(?:[-a-z0-9]{1,63}&#92;.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))',
      *     // Name of the region scoping this request.
      *     region: '[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?',
-     *     // begin_interface: MixerMutationRequestBuilder
      *     // Request ID to support idempotency.
      *     requestId: 'placeholder-value',
      *
@@ -240482,7 +243122,6 @@ export namespace compute_beta {
      *       '(?:(?:[-a-z0-9]{1,63}&#92;.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))',
      *     // Name of the region scoping this request.
      *     region: '[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?',
-     *     // begin_interface: MixerMutationRequestBuilder
      *     // Request ID to support idempotency.
      *     requestId: 'placeholder-value',
      *     // Name of the UrlMap scoping this request.
@@ -240724,6 +243363,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -240740,8 +243382,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -240909,7 +243557,6 @@ export namespace compute_beta {
      *       '(?:(?:[-a-z0-9]{1,63}&#92;.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))',
      *     // Name of the region scoping this request.
      *     region: '[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?',
-     *     // begin_interface: MixerMutationRequestBuilder
      *     // Request ID to support idempotency.
      *     requestId: 'placeholder-value',
      *     // Name of the UrlMap resource to patch.
@@ -241265,7 +243912,6 @@ export namespace compute_beta {
      *       '(?:(?:[-a-z0-9]{1,63}&#92;.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?))',
      *     // Name of the region scoping this request.
      *     region: '[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?',
-     *     // begin_interface: MixerMutationRequestBuilder
      *     // Request ID to support idempotency.
      *     requestId: 'placeholder-value',
      *     // Name of the UrlMap resource to update.
@@ -241593,7 +244239,6 @@ export namespace compute_beta {
      */
     region?: string;
     /**
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      */
     requestId?: string;
@@ -241626,7 +244271,6 @@ export namespace compute_beta {
      */
     region?: string;
     /**
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      */
     requestId?: string;
@@ -241646,7 +244290,6 @@ export namespace compute_beta {
      */
     region?: string;
     /**
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      */
     requestId?: string;
@@ -241720,6 +244363,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -241740,8 +244386,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -241778,7 +244430,6 @@ export namespace compute_beta {
      */
     region?: string;
     /**
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      */
     requestId?: string;
@@ -241821,7 +244472,6 @@ export namespace compute_beta {
      */
     region?: string;
     /**
-     * begin_interface: MixerMutationRequestBuilder
      * Request ID to support idempotency.
      */
     requestId?: string;
@@ -241955,6 +244605,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -241971,8 +244624,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -242158,6 +244817,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -242178,8 +244840,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -242458,6 +245126,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -242474,8 +245145,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -242678,6 +245355,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -242698,8 +245378,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -243132,6 +245818,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -243148,8 +245837,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -243906,6 +246601,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -243926,8 +246624,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -244149,6 +246853,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -244173,8 +246880,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -245129,6 +247842,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -245145,8 +247861,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -246261,6 +248983,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -246291,8 +249016,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -246473,6 +249204,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -246493,8 +249227,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -247302,6 +250042,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -247318,8 +250061,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -247795,6 +250544,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -247815,8 +250567,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -248493,6 +251251,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -248509,8 +251270,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -249515,6 +252282,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -249535,8 +252305,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -249794,6 +252570,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -249818,8 +252597,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -250748,6 +253533,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -250764,8 +253552,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -251477,6 +254271,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -251507,8 +254304,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -251689,6 +254492,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -251709,8 +254515,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -252444,6 +255256,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -252460,8 +255275,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -252711,6 +255532,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -252731,8 +255555,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -253566,6 +256396,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -253582,8 +256415,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -254240,6 +257079,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -254260,8 +257102,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -254451,6 +257299,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -254475,8 +257326,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -255729,6 +258586,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -255749,8 +258609,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -256488,6 +259354,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -256504,8 +259373,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -256727,6 +259602,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -256743,8 +259621,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -256982,6 +259866,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -256998,8 +259885,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -257228,6 +260121,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -257244,8 +260140,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -258981,6 +261883,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -259011,8 +261916,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -259259,6 +262170,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -259285,8 +262199,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -259442,6 +262362,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -259462,8 +262385,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -259558,6 +262487,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -259578,8 +262510,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -259686,6 +262624,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -259706,8 +262647,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -259799,6 +262746,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -259819,8 +262769,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -260762,6 +263718,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -260778,8 +263737,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -261180,6 +264145,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -261200,8 +264168,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -261538,6 +264512,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -261562,8 +264539,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -262517,6 +265500,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -262533,8 +265519,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -262752,6 +265744,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -262768,8 +265763,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -263905,6 +266906,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -263935,8 +266939,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -264105,6 +267115,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -264125,8 +267138,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -264209,6 +267228,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -264229,8 +267251,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -264463,6 +267491,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -264487,8 +267518,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -265436,6 +268473,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -265452,8 +268492,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -266176,6 +269222,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -266206,8 +269255,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -266392,6 +269447,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -266412,8 +269470,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -267300,6 +270364,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -267316,8 +270383,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -267892,6 +270965,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -267912,8 +270988,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -268445,6 +271527,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -268469,8 +271554,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -269603,6 +272694,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -269619,8 +272713,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -270486,6 +273586,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -270516,8 +273619,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -270692,6 +273801,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -270712,8 +273824,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -271296,6 +274414,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -271320,8 +274441,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -272093,6 +275220,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -272109,8 +275239,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -272451,6 +275587,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -272481,8 +275620,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -272633,6 +275778,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -272653,8 +275801,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -272796,6 +275950,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -272820,8 +275977,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -273740,6 +276903,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -273756,8 +276922,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -273974,6 +277146,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -273990,8 +277165,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -274698,6 +277879,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -274728,8 +277912,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -274896,6 +278086,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -274916,8 +278109,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -275000,6 +278199,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -275020,8 +278222,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -275209,6 +278417,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -275233,8 +278444,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -276181,6 +279398,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -276197,8 +279417,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -276420,6 +279646,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -276436,8 +279665,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -277167,6 +280402,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -277197,8 +280435,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -277379,6 +280623,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -277399,8 +280646,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -277487,6 +280740,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -277507,8 +280763,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -277719,6 +280981,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -277743,8 +281008,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -278134,6 +281405,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -278150,8 +281424,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -278339,6 +281619,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -278369,8 +281652,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -278472,6 +281761,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -278492,8 +281784,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -278623,6 +281921,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -278647,8 +281948,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -279250,7 +282557,8 @@ export namespace compute_beta {
      *   //   "state": "my_state",
      *   //   "systemReservedExternalIpv6Ranges": [],
      *   //   "systemReservedInternalIpv6Ranges": [],
-     *   //   "utilizationDetails": {}
+     *   //   "utilizationDetails": {},
+     *   //   "zoneRestriction": "my_zoneRestriction"
      *   // }
      * }
      *
@@ -279590,7 +282898,8 @@ export namespace compute_beta {
      *       //   "state": "my_state",
      *       //   "systemReservedExternalIpv6Ranges": [],
      *       //   "systemReservedInternalIpv6Ranges": [],
-     *       //   "utilizationDetails": {}
+     *       //   "utilizationDetails": {},
+     *       //   "zoneRestriction": "my_zoneRestriction"
      *       // }
      *     },
      *   });
@@ -279817,6 +283126,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -279833,8 +283145,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -280059,6 +283377,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -280075,8 +283396,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -280320,7 +283647,8 @@ export namespace compute_beta {
      *       //   "state": "my_state",
      *       //   "systemReservedExternalIpv6Ranges": [],
      *       //   "systemReservedInternalIpv6Ranges": [],
-     *       //   "utilizationDetails": {}
+     *       //   "utilizationDetails": {},
+     *       //   "zoneRestriction": "my_zoneRestriction"
      *       // }
      *     },
      *   });
@@ -281025,6 +284353,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -281055,8 +284386,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -281288,6 +284625,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -281308,8 +284648,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -281404,6 +284750,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -281424,8 +284773,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -282209,6 +285564,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -282225,8 +285583,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -282833,6 +286197,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -282853,8 +286220,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -283027,6 +286400,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -283051,8 +286427,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -283820,6 +287202,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -283836,8 +287221,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -284574,6 +287965,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -284604,8 +287998,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -284756,6 +288156,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -284776,8 +288179,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -284981,6 +288390,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -285005,8 +288417,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -285792,6 +289210,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -285808,8 +289229,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -287328,6 +290755,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -287358,8 +290788,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -287510,6 +290946,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -287530,8 +290969,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -287863,6 +291308,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -287887,8 +291335,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -288660,6 +292114,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -288676,8 +292133,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -289218,6 +292681,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -289248,8 +292714,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -289412,6 +292884,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -289432,8 +292907,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -290004,6 +293485,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -290028,8 +293512,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -290959,6 +294449,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -290975,8 +294468,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -292167,6 +295666,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -292197,8 +295699,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -292380,6 +295888,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -292400,8 +295911,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -293230,6 +296747,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -293246,8 +296766,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -294613,6 +298139,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -294633,8 +298162,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -294935,6 +298470,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -294959,8 +298497,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -295726,6 +299270,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -295742,8 +299289,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -296467,6 +300020,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -296497,8 +300053,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -296649,6 +300211,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -296669,8 +300234,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -296874,6 +300445,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -296898,8 +300472,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -297677,6 +301257,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -297693,8 +301276,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -298235,6 +301824,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -298265,8 +301857,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -298429,6 +302027,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -298449,8 +302050,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -298635,6 +302242,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -298659,8 +302269,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -299629,6 +303245,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -299645,8 +303264,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -300556,6 +304181,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -300586,8 +304214,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -300769,6 +304403,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -300789,8 +304426,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -301008,6 +304651,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -301032,8 +304678,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -301958,6 +305610,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -301974,8 +305629,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -302514,6 +306175,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -302544,8 +306208,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -302722,6 +306392,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -302742,8 +306415,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -302927,6 +306606,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // Indicates whether every visible scope for each scope type (zone, region,
      *     // global) should be included in the response. For new resource types added
@@ -302951,8 +306633,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -303750,6 +307438,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -303766,8 +307457,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -304306,6 +308003,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -304336,8 +308036,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -304500,6 +308206,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -304520,8 +308229,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -304660,7 +308375,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *     // Name of the wire group resource to delete.
      *     wireGroup: 'placeholder-value',
@@ -305001,7 +308715,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *     // [Input Only] Validate the new configuration, but don't create it.
      *     validateOnly: 'placeholder-value',
@@ -305249,6 +308962,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -305265,8 +308981,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -305446,7 +309168,6 @@ export namespace compute_beta {
      *     // The request ID must be
      *     // a valid UUID with the exception that zero UUID is not supported
      *     // (00000000-0000-0000-0000-000000000000).
-     *     // end_interface: MixerMutationRequestBuilder
      *     requestId: 'placeholder-value',
      *     // update_mask indicates fields to be updated as part of this request.
      *     updateMask: 'placeholder-value',
@@ -305627,7 +309348,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
     /**
@@ -305672,7 +309392,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
     /**
@@ -305749,6 +309468,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -305769,8 +309491,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -305816,7 +309544,6 @@ export namespace compute_beta {
      * The request ID must be
      * a valid UUID with the exception that zero UUID is not supported
      * (00000000-0000-0000-0000-000000000000).
-     * end_interface: MixerMutationRequestBuilder
      */
     requestId?: string;
     /**
@@ -306250,6 +309977,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -306266,8 +309996,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -306672,6 +310408,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -306692,8 +310431,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -306987,6 +310732,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -307003,8 +310751,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -307198,6 +310952,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -307218,8 +310975,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
@@ -307890,6 +311653,9 @@ export namespace compute_beta {
      *     //
      *     // You cannot combine constraints on multiple fields using regular
      *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
      *     filter: 'placeholder-value',
      *     // The maximum number of results per page that should be returned.
      *     // If the number of available results is larger than `maxResults`,
@@ -307906,8 +311672,14 @@ export namespace compute_beta {
      *     // reverse chronological order (newest result first). Use this to sort
      *     // resources like operations so that the newest operation is returned first.
      *     //
-     *     // Currently, only sorting by `name` or
-     *     // `creationTimestamp desc` is supported.
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
      *     orderBy: 'placeholder-value',
      *     // Specifies a page token to use. Set `pageToken` to the
      *     // `nextPageToken` returned by a previous list request to get
@@ -308379,6 +312151,9 @@ export namespace compute_beta {
      *
      * You cannot combine constraints on multiple fields using regular
      * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
      */
     filter?: string;
     /**
@@ -308399,8 +312174,14 @@ export namespace compute_beta {
      * reverse chronological order (newest result first). Use this to sort
      * resources like operations so that the newest operation is returned first.
      *
-     * Currently, only sorting by `name` or
-     * `creationTimestamp desc` is supported.
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
      */
     orderBy?: string;
     /**
