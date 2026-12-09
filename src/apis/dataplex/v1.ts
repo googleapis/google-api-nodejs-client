@@ -806,7 +806,7 @@ export namespace dataplex_v1 {
    */
   export interface Schema$GoogleCloudDataplexV1BatchChangeMetadataRequestDescriptionJob {
     /**
-     * Optional. The name of the job that created the batch change. For example: projects/{project_number\}/locations/{location_id\}/enrichmentTasks/{enrichment_task_id\}/runs/{enrichment_run_id\}
+     * Optional. The name of the job that created the batch change. For example: projects/{project_number\}/locations/{location_id\}/agentTasks/{agent_task_id\}/runs/{agent_run_id\}
      */
     name?: string | null;
     /**
@@ -3597,6 +3597,120 @@ export namespace dataplex_v1 {
     resource?: string | null;
   }
   /**
+   * Entry Link Type is a template for creating Entry Links.
+   */
+  export interface Schema$GoogleCloudDataplexV1EntryLinkType {
+    /**
+     * Optional. Immutable. Authorization defined for this type.
+     */
+    authorization?: Schema$GoogleCloudDataplexV1EntryLinkTypeAuthorization;
+    /**
+     * Output only. The time when the EntryLinkType was created.
+     */
+    createTime?: string | null;
+    /**
+     * Optional. Description of the EntryLinkType.
+     */
+    description?: string | null;
+    /**
+     * Defines the configuration of a directional EntryLinkType.
+     */
+    directed?: Schema$GoogleCloudDataplexV1EntryLinkTypeDirectedConfig;
+    /**
+     * Optional. The display name of the EntryLinkType.
+     */
+    displayName?: string | null;
+    /**
+     * This checksum is computed by the service, and might be sent on update and delete requests to ensure the client has an up-to-date value before proceeding.
+     */
+    etag?: string | null;
+    /**
+     * Optional. User-defined labels for the EntryLinkType.
+     */
+    labels?: {[key: string]: string} | null;
+    /**
+     * Output only. Immutable. Identifier. The relative resource name of EntryLinkType, of the form: projects/{project_number\}/locations/{location_id\}/entryLinkTypes/{entry_link_type\}.
+     */
+    name?: string | null;
+    /**
+     * List of AspectInfo containing the resource names of Aspect Types that are considered required for entry links of this type. Currently, only a single Dataplex-owned Aspect Type is allowed.
+     */
+    requiredAspects?: Schema$GoogleCloudDataplexV1EntryLinkTypeAspectInfo[];
+    /**
+     * Output only. System generated globally unique ID for the EntryLinkType. This ID will be different if the EntryLinkType is deleted and re-created with the same name.
+     */
+    uid?: string | null;
+    /**
+     * Defines the configuration of a non-directional EntryLinkType.
+     */
+    undirected?: Schema$GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig;
+    /**
+     * Output only. The time when the EntryLinkType was last updated.
+     */
+    updateTime?: string | null;
+  }
+  /**
+   * Defines the information about an aspect that is required for the entry link type.
+   */
+  export interface Schema$GoogleCloudDataplexV1EntryLinkTypeAspectInfo {
+    /**
+     * Required. Resource name of the aspect type that is required for the entry link type.
+     */
+    type?: string | null;
+  }
+  /**
+   * Authorization for an EntryLinkType.
+   */
+  export interface Schema$GoogleCloudDataplexV1EntryLinkTypeAuthorization {
+    /**
+     * Optional. Immutable. The IAM permission grantable on the EntryGroup to allow access to instantiate EntryLinks of Knowledge Catalog owned EntryLinkTypes, only settable for Knowledge Catalog owned Types.
+     */
+    alternateUsePermission?: string | null;
+  }
+  /**
+   * Defines the configuration of a directional EntryLinkType.
+   */
+  export interface Schema$GoogleCloudDataplexV1EntryLinkTypeDirectedConfig {
+    /**
+     * Required. Entry configuration for the source entry.
+     */
+    source?: Schema$GoogleCloudDataplexV1EntryLinkTypeEntryConfig;
+    /**
+     * Required. Entry configuration for the target entry.
+     */
+    target?: Schema$GoogleCloudDataplexV1EntryLinkTypeEntryConfig;
+  }
+  /**
+   * Defines the type of entries that are allowed to be referenced in the entry links.
+   */
+  export interface Schema$GoogleCloudDataplexV1EntryLinkTypeEntryConfig {
+    /**
+     * Optional. If true, all Entry Types are allowed. Explicitly setting this to false is not supported.
+     */
+    allowAllTypes?: boolean | null;
+    /**
+     * Optional. List of allowed Entry Types.
+     */
+    allowedTypes?: Schema$GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList;
+    /**
+     * Optional. Immutable. If set to true, source system read permission check is skipped on the underlying source system resource represented by the Entry when looking up EntryLinks.
+     */
+    disableAuthorizedRetrieval?: boolean | null;
+    /**
+     * Optional. Immutable. If set to true, IAM permission validation on the authorizing target is bypassed when creating an EntryLink.
+     */
+    disablePermissionCheck?: boolean | null;
+  }
+  /**
+   * List of Entry Types.
+   */
+  export interface Schema$GoogleCloudDataplexV1EntryLinkTypeEntryConfigEntryTypeList {
+    /**
+     * Optional. The list of Entry Types. Must be non-empty on create, with a maximum of 100 elements. Each referenced EntryType must be in global or in the same location as the EntryLinkType. Updates are additive-only (existing EntryTypes cannot be removed). The EntryTypes must be specified in the format: "projects/{project_id_or_number\}/locations/{location_id\}/entryTypes/{entry_type_id\}".
+     */
+    names?: string[] | null;
+  }
+  /**
    * Payload associated with EntryLinkType related log events.
    */
   export interface Schema$GoogleCloudDataplexV1EntryLinkTypeEvent {
@@ -3612,6 +3726,15 @@ export namespace dataplex_v1 {
      * The log message.
      */
     message?: string | null;
+  }
+  /**
+   * Defines the configuration of a non-directional EntryLinkType.
+   */
+  export interface Schema$GoogleCloudDataplexV1EntryLinkTypeUndirectedConfig {
+    /**
+     * Required. Entry configuration for the referenced entries.
+     */
+    entries?: Schema$GoogleCloudDataplexV1EntryLinkTypeEntryConfig;
   }
   /**
    * Information related to the source system of the data resource that is represented by the entry.
@@ -4344,6 +4467,36 @@ export namespace dataplex_v1 {
     nextPageToken?: string | null;
     /**
      * Locations that the service couldn't reach.
+     */
+    unreachableLocations?: string[] | null;
+  }
+  /**
+   * Response message for ListEntryLinks.
+   */
+  export interface Schema$GoogleCloudDataplexV1ListEntryLinksResponse {
+    /**
+     * List of entry links under the specified parent.
+     */
+    entryLinks?: Schema$GoogleCloudDataplexV1EntryLink[];
+    /**
+     * Token to retrieve the next page of results, or empty if there are no more results in the list.
+     */
+    nextPageToken?: string | null;
+  }
+  /**
+   * List EntryLinkTypes response.
+   */
+  export interface Schema$GoogleCloudDataplexV1ListEntryLinkTypesResponse {
+    /**
+     * EntryLinkTypes under the given parent location.
+     */
+    entryLinkTypes?: Schema$GoogleCloudDataplexV1EntryLinkType[];
+    /**
+     * Token to retrieve the next page of results, or empty if there are no more results in the list.
+     */
+    nextPageToken?: string | null;
+    /**
+     * Unordered list. Locations that the service couldn't reach.
      */
     unreachableLocations?: string[] | null;
   }
@@ -6532,7 +6685,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -7709,7 +7864,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -8138,7 +8295,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -8419,7 +8578,7 @@ export namespace dataplex_v1 {
     }
 
     /**
-     * Looks up LLM Context for the specified resources.
+     * Looks up LLM Context for the specified resources.Note: For each resource, LookupContext retrieves up to 5 linked Business Glossary terms (definition entry links) and includes up to 25 top-level schema fields by default (when all_schema_fields is false, subject to context_budget). On wide tables with many column-level glossary terms, some linked terms may not be returned.
      * @example
      * ```js
      * // Before running the sample:
@@ -9398,7 +9557,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -10375,7 +10536,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -11788,7 +11951,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -12932,7 +13097,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -13908,7 +14075,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -15975,7 +16144,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -18601,7 +18772,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -20389,7 +20562,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -20895,7 +21070,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -22043,7 +22220,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -24485,6 +24664,165 @@ export namespace dataplex_v1 {
     }
 
     /**
+     * Lists Entry Links within an Entry Group.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/dataplex.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const dataplex = google.dataplex('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await dataplex.projects.locations.entryGroups.entryLinks.list({
+     *     // A filter on the entry links to return. Filters are case-sensitive. You can filter the request by the following fields: entry_link_type: Filters all the entry links of the specified entry link type. entry_references.name: Filters all the entry links that have the specified entry as a reference.Example filter expressions: entry_link_type="projects/{project_number\}/locations/{location_id\}/entryLinkTypes/{entry_link_type\}" entry_references.name="projects/{project_number\}/locations/{location_id\}/entryGroups/{entry_group_id\}/entries/{entry_id\}"Note that filter supports only project number in the filter expression. Project ID is not supported.
+     *     filter: 'placeholder-value',
+     *     // Maximum number of EntryLinks to return. The service may return fewer than this value. If unspecified, at most 10 EntryLinks will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.
+     *     pageSize: 'placeholder-value',
+     *     // Page token received from a previous ListEntryLinks call. Provide this to retrieve the subsequent page.
+     *     pageToken: 'placeholder-value',
+     *     // Required. The resource name of the EntryGroup, of the form: projects/{project_number\}/locations/{location_id\}/entryGroups/{entry_group_id\}.
+     *     parent:
+     *       'projects/my-project/locations/my-location/entryGroups/my-entryGroup',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "entryLinks": [],
+     *   //   "nextPageToken": "my_nextPageToken"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    list(
+      params: Params$Resource$Projects$Locations$Entrygroups$Entrylinks$List,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    list(
+      params?: Params$Resource$Projects$Locations$Entrygroups$Entrylinks$List,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$GoogleCloudDataplexV1ListEntryLinksResponse>
+    >;
+    list(
+      params: Params$Resource$Projects$Locations$Entrygroups$Entrylinks$List,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    list(
+      params: Params$Resource$Projects$Locations$Entrygroups$Entrylinks$List,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ListEntryLinksResponse>,
+      callback: BodyResponseCallback<Schema$GoogleCloudDataplexV1ListEntryLinksResponse>
+    ): void;
+    list(
+      params: Params$Resource$Projects$Locations$Entrygroups$Entrylinks$List,
+      callback: BodyResponseCallback<Schema$GoogleCloudDataplexV1ListEntryLinksResponse>
+    ): void;
+    list(
+      callback: BodyResponseCallback<Schema$GoogleCloudDataplexV1ListEntryLinksResponse>
+    ): void;
+    list(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Entrygroups$Entrylinks$List
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ListEntryLinksResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ListEntryLinksResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ListEntryLinksResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$GoogleCloudDataplexV1ListEntryLinksResponse>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Entrygroups$Entrylinks$List;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Entrygroups$Entrylinks$List;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://dataplex.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+parent}/entryLinks').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$GoogleCloudDataplexV1ListEntryLinksResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$GoogleCloudDataplexV1ListEntryLinksResponse>(
+          parameters
+        );
+      }
+    }
+
+    /**
      * Updates an Entry Link.
      * @example
      * ```js
@@ -24678,6 +25016,24 @@ export namespace dataplex_v1 {
      */
     name?: string;
   }
+  export interface Params$Resource$Projects$Locations$Entrygroups$Entrylinks$List extends StandardParameters {
+    /**
+     * A filter on the entry links to return. Filters are case-sensitive. You can filter the request by the following fields: entry_link_type: Filters all the entry links of the specified entry link type. entry_references.name: Filters all the entry links that have the specified entry as a reference.Example filter expressions: entry_link_type="projects/{project_number\}/locations/{location_id\}/entryLinkTypes/{entry_link_type\}" entry_references.name="projects/{project_number\}/locations/{location_id\}/entryGroups/{entry_group_id\}/entries/{entry_id\}"Note that filter supports only project number in the filter expression. Project ID is not supported.
+     */
+    filter?: string;
+    /**
+     * Maximum number of EntryLinks to return. The service may return fewer than this value. If unspecified, at most 10 EntryLinks will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.
+     */
+    pageSize?: number;
+    /**
+     * Page token received from a previous ListEntryLinks call. Provide this to retrieve the subsequent page.
+     */
+    pageToken?: string;
+    /**
+     * Required. The resource name of the EntryGroup, of the form: projects/{project_number\}/locations/{location_id\}/entryGroups/{entry_group_id\}.
+     */
+    parent?: string;
+  }
   export interface Params$Resource$Projects$Locations$Entrygroups$Entrylinks$Patch extends StandardParameters {
     /**
      * Optional. If set to true and the entry link doesn't exist, the service will create it.
@@ -24705,7 +25061,7 @@ export namespace dataplex_v1 {
     }
 
     /**
-     * Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
+     * Creates an EntryLinkType
      * @example
      * ```js
      * // Before running the sample:
@@ -24729,6 +25085,484 @@ export namespace dataplex_v1 {
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await dataplex.projects.locations.entryLinkTypes.create({
+     *     // Required. EntryLinkType identifier. * Must contain only lowercase letters, numbers and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the Project.
+     *     entryLinkTypeId: 'placeholder-value',
+     *     // Required. The resource name of the parent Location, of the form: projects/{project_number\}/locations/{location_id\} where location_id refers to a Google Cloud region.
+     *     parent: 'projects/my-project/locations/my-location',
+     *     // Optional. The service validates the request without performing any mutations. The default is false.
+     *     validateOnly: 'placeholder-value',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "authorization": {},
+     *       //   "createTime": "my_createTime",
+     *       //   "description": "my_description",
+     *       //   "directed": {},
+     *       //   "displayName": "my_displayName",
+     *       //   "etag": "my_etag",
+     *       //   "labels": {},
+     *       //   "name": "my_name",
+     *       //   "requiredAspects": [],
+     *       //   "uid": "my_uid",
+     *       //   "undirected": {},
+     *       //   "updateTime": "my_updateTime"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "done": false,
+     *   //   "error": {},
+     *   //   "metadata": {},
+     *   //   "name": "my_name",
+     *   //   "response": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    create(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Create,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    create(
+      params?: Params$Resource$Projects$Locations$Entrylinktypes$Create,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$GoogleLongrunningOperation>>;
+    create(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Create,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    create(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Create,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$GoogleLongrunningOperation>,
+      callback: BodyResponseCallback<Schema$GoogleLongrunningOperation>
+    ): void;
+    create(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Create,
+      callback: BodyResponseCallback<Schema$GoogleLongrunningOperation>
+    ): void;
+    create(
+      callback: BodyResponseCallback<Schema$GoogleLongrunningOperation>
+    ): void;
+    create(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Entrylinktypes$Create
+        | BodyResponseCallback<Schema$GoogleLongrunningOperation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$GoogleLongrunningOperation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$GoogleLongrunningOperation>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$GoogleLongrunningOperation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Entrylinktypes$Create;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Entrylinktypes$Create;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://dataplex.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+parent}/entryLinkTypes').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$GoogleLongrunningOperation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$GoogleLongrunningOperation>(parameters);
+      }
+    }
+
+    /**
+     * Deletes an EntryLinkType resource.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/dataplex.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const dataplex = google.dataplex('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await dataplex.projects.locations.entryLinkTypes.delete({
+     *     // Optional. If the client provided etag value does not match the current etag value, the DeleteEntryLinkType method returns an ABORTED error response.
+     *     etag: 'placeholder-value',
+     *     // Required. The resource name of the EntryLinkType: projects/{project_number\}/locations/{location_id\}/entryLinkTypes/{entry_link_type\}
+     *     name: 'projects/my-project/locations/my-location/entryLinkTypes/my-entryLinkType',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "done": false,
+     *   //   "error": {},
+     *   //   "metadata": {},
+     *   //   "name": "my_name",
+     *   //   "response": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    delete(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Delete,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    delete(
+      params?: Params$Resource$Projects$Locations$Entrylinktypes$Delete,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$GoogleLongrunningOperation>>;
+    delete(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Delete,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    delete(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Delete,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$GoogleLongrunningOperation>,
+      callback: BodyResponseCallback<Schema$GoogleLongrunningOperation>
+    ): void;
+    delete(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Delete,
+      callback: BodyResponseCallback<Schema$GoogleLongrunningOperation>
+    ): void;
+    delete(
+      callback: BodyResponseCallback<Schema$GoogleLongrunningOperation>
+    ): void;
+    delete(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Entrylinktypes$Delete
+        | BodyResponseCallback<Schema$GoogleLongrunningOperation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$GoogleLongrunningOperation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$GoogleLongrunningOperation>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$GoogleLongrunningOperation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Entrylinktypes$Delete;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Entrylinktypes$Delete;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://dataplex.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'DELETE',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$GoogleLongrunningOperation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$GoogleLongrunningOperation>(parameters);
+      }
+    }
+
+    /**
+     * Retrieves an EntryLinkType resource.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/dataplex.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const dataplex = google.dataplex('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await dataplex.projects.locations.entryLinkTypes.get({
+     *     // Required. The resource name of the EntryLinkType: projects/{project_number\}/locations/{location_id\}/entryLinkTypes/{entry_link_type\}.
+     *     name: 'projects/my-project/locations/my-location/entryLinkTypes/my-entryLinkType',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "authorization": {},
+     *   //   "createTime": "my_createTime",
+     *   //   "description": "my_description",
+     *   //   "directed": {},
+     *   //   "displayName": "my_displayName",
+     *   //   "etag": "my_etag",
+     *   //   "labels": {},
+     *   //   "name": "my_name",
+     *   //   "requiredAspects": [],
+     *   //   "uid": "my_uid",
+     *   //   "undirected": {},
+     *   //   "updateTime": "my_updateTime"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    get(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Get,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    get(
+      params?: Params$Resource$Projects$Locations$Entrylinktypes$Get,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$GoogleCloudDataplexV1EntryLinkType>
+    >;
+    get(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Get,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    get(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Get,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1EntryLinkType>,
+      callback: BodyResponseCallback<Schema$GoogleCloudDataplexV1EntryLinkType>
+    ): void;
+    get(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Get,
+      callback: BodyResponseCallback<Schema$GoogleCloudDataplexV1EntryLinkType>
+    ): void;
+    get(
+      callback: BodyResponseCallback<Schema$GoogleCloudDataplexV1EntryLinkType>
+    ): void;
+    get(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Entrylinktypes$Get
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1EntryLinkType>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1EntryLinkType>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1EntryLinkType>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$GoogleCloudDataplexV1EntryLinkType>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Entrylinktypes$Get;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Entrylinktypes$Get;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://dataplex.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$GoogleCloudDataplexV1EntryLinkType>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$GoogleCloudDataplexV1EntryLinkType>(
+          parameters
+        );
+      }
+    }
+
+    /**
+     * Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/dataplex.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const dataplex = google.dataplex('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -24850,6 +25684,335 @@ export namespace dataplex_v1 {
         );
       } else {
         return createAPIRequest<Schema$GoogleIamV1Policy>(parameters);
+      }
+    }
+
+    /**
+     * Lists EntryLinkType resources in a project and location.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/dataplex.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const dataplex = google.dataplex('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await dataplex.projects.locations.entryLinkTypes.list({
+     *     // Optional. Filter request. Filters are case-sensitive. The service supports the following formats: labels.key1 = "value1" labels:key1 name = "value"These restrictions can be combined using logical operators AND and OR, and negation operators NOT and -.
+     *     filter: 'placeholder-value',
+     *     // Optional. Orders the result by name or create_time fields. If not specified, the ordering is undefined.
+     *     orderBy: 'placeholder-value',
+     *     // Optional. Maximum number of EntryLinkTypes to return. The service may return fewer than this value. If unspecified, the service returns at most 10 EntryLinkTypes. The maximum value is 1000; values above 1000 will be coerced to 1000.
+     *     pageSize: 'placeholder-value',
+     *     // Optional. Page token received from a previous ListEntryLinkTypes call. Provide this to retrieve the subsequent page. When paginating, all other parameters you provided to ListEntryLinkTypes must match the call that provided the page token.
+     *     pageToken: 'placeholder-value',
+     *     // Required. The resource name of the EntryLinkType location, of the form: projects/{project_number\}/locations/{location_id\} where location_id refers to a Google Cloud region.
+     *     parent: 'projects/my-project/locations/my-location',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "entryLinkTypes": [],
+     *   //   "nextPageToken": "my_nextPageToken",
+     *   //   "unreachableLocations": []
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    list(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$List,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    list(
+      params?: Params$Resource$Projects$Locations$Entrylinktypes$List,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$GoogleCloudDataplexV1ListEntryLinkTypesResponse>
+    >;
+    list(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$List,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    list(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$List,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ListEntryLinkTypesResponse>,
+      callback: BodyResponseCallback<Schema$GoogleCloudDataplexV1ListEntryLinkTypesResponse>
+    ): void;
+    list(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$List,
+      callback: BodyResponseCallback<Schema$GoogleCloudDataplexV1ListEntryLinkTypesResponse>
+    ): void;
+    list(
+      callback: BodyResponseCallback<Schema$GoogleCloudDataplexV1ListEntryLinkTypesResponse>
+    ): void;
+    list(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Entrylinktypes$List
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ListEntryLinkTypesResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ListEntryLinkTypesResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ListEntryLinkTypesResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$GoogleCloudDataplexV1ListEntryLinkTypesResponse>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Entrylinktypes$List;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Entrylinktypes$List;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://dataplex.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+parent}/entryLinkTypes').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$GoogleCloudDataplexV1ListEntryLinkTypesResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$GoogleCloudDataplexV1ListEntryLinkTypesResponse>(
+          parameters
+        );
+      }
+    }
+
+    /**
+     * Updates an EntryLinkType resource.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/dataplex.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const dataplex = google.dataplex('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await dataplex.projects.locations.entryLinkTypes.patch({
+     *     // Output only. Immutable. Identifier. The relative resource name of EntryLinkType, of the form: projects/{project_number\}/locations/{location_id\}/entryLinkTypes/{entry_link_type\}.
+     *     name: 'projects/my-project/locations/my-location/entryLinkTypes/my-entryLinkType',
+     *     // Required. Mask of fields to update.
+     *     updateMask: 'placeholder-value',
+     *     // Optional. Only validate the request, but do not perform mutations. The default is false.
+     *     validateOnly: 'placeholder-value',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "authorization": {},
+     *       //   "createTime": "my_createTime",
+     *       //   "description": "my_description",
+     *       //   "directed": {},
+     *       //   "displayName": "my_displayName",
+     *       //   "etag": "my_etag",
+     *       //   "labels": {},
+     *       //   "name": "my_name",
+     *       //   "requiredAspects": [],
+     *       //   "uid": "my_uid",
+     *       //   "undirected": {},
+     *       //   "updateTime": "my_updateTime"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "done": false,
+     *   //   "error": {},
+     *   //   "metadata": {},
+     *   //   "name": "my_name",
+     *   //   "response": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    patch(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Patch,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    patch(
+      params?: Params$Resource$Projects$Locations$Entrylinktypes$Patch,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$GoogleLongrunningOperation>>;
+    patch(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Patch,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    patch(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Patch,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$GoogleLongrunningOperation>,
+      callback: BodyResponseCallback<Schema$GoogleLongrunningOperation>
+    ): void;
+    patch(
+      params: Params$Resource$Projects$Locations$Entrylinktypes$Patch,
+      callback: BodyResponseCallback<Schema$GoogleLongrunningOperation>
+    ): void;
+    patch(
+      callback: BodyResponseCallback<Schema$GoogleLongrunningOperation>
+    ): void;
+    patch(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Entrylinktypes$Patch
+        | BodyResponseCallback<Schema$GoogleLongrunningOperation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$GoogleLongrunningOperation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$GoogleLongrunningOperation>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$GoogleLongrunningOperation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Entrylinktypes$Patch;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Entrylinktypes$Patch;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://dataplex.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'PATCH',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$GoogleLongrunningOperation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$GoogleLongrunningOperation>(parameters);
       }
     }
 
@@ -25171,6 +26334,41 @@ export namespace dataplex_v1 {
     }
   }
 
+  export interface Params$Resource$Projects$Locations$Entrylinktypes$Create extends StandardParameters {
+    /**
+     * Required. EntryLinkType identifier. * Must contain only lowercase letters, numbers and hyphens. * Must start with a letter. * Must be between 1-63 characters. * Must end with a number or a letter. * Must be unique within the Project.
+     */
+    entryLinkTypeId?: string;
+    /**
+     * Required. The resource name of the parent Location, of the form: projects/{project_number\}/locations/{location_id\} where location_id refers to a Google Cloud region.
+     */
+    parent?: string;
+    /**
+     * Optional. The service validates the request without performing any mutations. The default is false.
+     */
+    validateOnly?: boolean;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$GoogleCloudDataplexV1EntryLinkType;
+  }
+  export interface Params$Resource$Projects$Locations$Entrylinktypes$Delete extends StandardParameters {
+    /**
+     * Optional. If the client provided etag value does not match the current etag value, the DeleteEntryLinkType method returns an ABORTED error response.
+     */
+    etag?: string;
+    /**
+     * Required. The resource name of the EntryLinkType: projects/{project_number\}/locations/{location_id\}/entryLinkTypes/{entry_link_type\}
+     */
+    name?: string;
+  }
+  export interface Params$Resource$Projects$Locations$Entrylinktypes$Get extends StandardParameters {
+    /**
+     * Required. The resource name of the EntryLinkType: projects/{project_number\}/locations/{location_id\}/entryLinkTypes/{entry_link_type\}.
+     */
+    name?: string;
+  }
   export interface Params$Resource$Projects$Locations$Entrylinktypes$Getiampolicy extends StandardParameters {
     /**
      * Optional. The maximum policy version that will be used to format the policy.Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected.Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset.The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1.To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies).
@@ -25180,6 +26378,47 @@ export namespace dataplex_v1 {
      * REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field.
      */
     resource?: string;
+  }
+  export interface Params$Resource$Projects$Locations$Entrylinktypes$List extends StandardParameters {
+    /**
+     * Optional. Filter request. Filters are case-sensitive. The service supports the following formats: labels.key1 = "value1" labels:key1 name = "value"These restrictions can be combined using logical operators AND and OR, and negation operators NOT and -.
+     */
+    filter?: string;
+    /**
+     * Optional. Orders the result by name or create_time fields. If not specified, the ordering is undefined.
+     */
+    orderBy?: string;
+    /**
+     * Optional. Maximum number of EntryLinkTypes to return. The service may return fewer than this value. If unspecified, the service returns at most 10 EntryLinkTypes. The maximum value is 1000; values above 1000 will be coerced to 1000.
+     */
+    pageSize?: number;
+    /**
+     * Optional. Page token received from a previous ListEntryLinkTypes call. Provide this to retrieve the subsequent page. When paginating, all other parameters you provided to ListEntryLinkTypes must match the call that provided the page token.
+     */
+    pageToken?: string;
+    /**
+     * Required. The resource name of the EntryLinkType location, of the form: projects/{project_number\}/locations/{location_id\} where location_id refers to a Google Cloud region.
+     */
+    parent?: string;
+  }
+  export interface Params$Resource$Projects$Locations$Entrylinktypes$Patch extends StandardParameters {
+    /**
+     * Output only. Immutable. Identifier. The relative resource name of EntryLinkType, of the form: projects/{project_number\}/locations/{location_id\}/entryLinkTypes/{entry_link_type\}.
+     */
+    name?: string;
+    /**
+     * Required. Mask of fields to update.
+     */
+    updateMask?: string;
+    /**
+     * Optional. Only validate the request, but do not perform mutations. The default is false.
+     */
+    validateOnly?: boolean;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$GoogleCloudDataplexV1EntryLinkType;
   }
   export interface Params$Resource$Projects$Locations$Entrylinktypes$Setiampolicy extends StandardParameters {
     /**
@@ -25708,7 +26947,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -27095,7 +28336,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -28470,7 +29713,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -29843,7 +31088,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -30747,7 +31994,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -31726,7 +32975,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -33277,7 +34528,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -35314,7 +36567,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -36877,7 +38132,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
@@ -41395,7 +42652,9 @@ export namespace dataplex_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
      *     ],
      *   });
      *
