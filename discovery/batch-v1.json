@@ -600,7 +600,7 @@
       }
     }
   },
-  "revision": "20261103",
+  "revision": "20261126",
   "rootUrl": "https://batch.googleapis.com/",
   "schemas": {
     "Accelerator": {
@@ -1381,6 +1381,17 @@
       "description": "Defines an instance selection for a given instance flexibility policy.",
       "id": "InstanceSelection",
       "properties": {
+        "bootDisk": {
+          "$ref": "Disk",
+          "description": "Optional. Boot disk to be created and attached to instances created from this selection. It overrides the boot disk specified in the instance properties. (e.g., overriding `boot` disk type to Hyperdisk for 4th-gen machine types)"
+        },
+        "disks": {
+          "description": "Optional. List of disks to be attached to instances created from this selection. They override the disks specified in the instance properties.",
+          "items": {
+            "$ref": "AttachedDisk"
+          },
+          "type": "array"
+        },
         "machineTypes": {
           "description": "Required. The Compute Engine machine type IDs. Only the machine type ID is supported, such as `n1-standard-16`. Full or partial URLs are not accepted. The total maximum number of machine types across all instance selections is 200. Exceeding this limit results in a validation error with code `INVALID_ARGUMENT`.",
           "items": {
