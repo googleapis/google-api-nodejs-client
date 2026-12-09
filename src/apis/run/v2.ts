@@ -3043,6 +3043,10 @@ export namespace run_v2 {
      */
     machineType?: string | null;
     /**
+     * Optional. Custom build metrics configuration.
+     */
+    metrics?: Schema$GoogleDevtoolsCloudbuildV1Metrics;
+    /**
      * Optional. Specification for execution on a `WorkerPool`. See [running builds in a private pool](https://cloud.google.com/build/docs/private-pools/run-builds-in-private-pool) for more information.
      */
     pool?: Schema$GoogleDevtoolsCloudbuildV1PoolOption;
@@ -3486,6 +3490,15 @@ export namespace run_v2 {
      * Maven `version` value used when uploading the artifact to Artifact Registry.
      */
     version?: string | null;
+  }
+  /**
+   * Configuration for custom build metrics.
+   */
+  export interface Schema$GoogleDevtoolsCloudbuildV1Metrics {
+    /**
+     * Optional. Configures the rate at which metrics are sampled during a build. Valid values are between 5s to 60s.
+     */
+    samplingInterval?: string | null;
   }
   /**
    * Npm package to upload to Artifact Registry upon successful completion of all build steps.
