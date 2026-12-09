@@ -1614,7 +1614,6 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/redis.read-only",
                     "https://www.googleapis.com/auth/redis.read-write"
                   ]
                 },
@@ -1914,7 +1913,7 @@
       }
     }
   },
-  "revision": "20261016",
+  "revision": "20261203",
   "rootUrl": "https://redis.googleapis.com/",
   "schemas": {
     "AOFConfig": {
@@ -5514,7 +5513,7 @@
         },
         "cpuCount": {
           "deprecated": true,
-          "description": "The number of CPUs. Deprecated. Use vcpu_count instead. TODO(b/342344482) add proto validations again after bug fix.",
+          "description": "The number of CPUs. Deprecated. Use vcpu_count instead.",
           "format": "int32",
           "type": "integer"
         },
@@ -5524,7 +5523,7 @@
           "type": "string"
         },
         "memorySizeInBytes": {
-          "description": "Memory size in bytes. TODO(b/342344482) add proto validations again after bug fix.",
+          "description": "Memory size in bytes.",
           "format": "int64",
           "type": "string"
         },
@@ -5534,7 +5533,7 @@
           "type": "integer"
         },
         "vcpuCount": {
-          "description": "Optional. The number of vCPUs. TODO(b/342344482) add proto validations again after bug fix.",
+          "description": "Optional. The number of vCPUs.",
           "format": "double",
           "type": "number"
         }
