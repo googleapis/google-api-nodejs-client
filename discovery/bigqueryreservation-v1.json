@@ -1255,7 +1255,7 @@
                       ]
                     },
                     "patch": {
-                      "description": "Updates an existing assignment. Only the `priority` field can be updated.",
+                      "description": "Updates an existing assignment. You can update only the `scheduling_policy` field on scheduling policy assignments.",
                       "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/reservations/{reservationsId}/assignments/{assignmentsId}",
                       "httpMethod": "PATCH",
                       "id": "bigqueryreservation.projects.locations.reservations.assignments.patch",
@@ -1356,7 +1356,7 @@
       }
     }
   },
-  "revision": "20261116",
+  "revision": "20261203",
   "rootUrl": "https://bigqueryreservation.googleapis.com/",
   "schemas": {
     "Assignment": {
@@ -1743,6 +1743,18 @@
       },
       "type": "object"
     },
+    "FailoverEvent": {
+      "description": "Describes the most recent failover operation on a reservation, including one that is still in progress.",
+      "id": "FailoverEvent",
+      "properties": {
+        "softFailoverStatus": {
+          "$ref": "SoftFailoverStatus",
+          "description": "Output only. Status of the most recent soft failover. Retained after completion until the next failover operation overwrites it.",
+          "readOnly": true
+        }
+      },
+      "type": "object"
+    },
     "FailoverReservationRequest": {
       "description": "The request for ReservationService.FailoverReservation.",
       "id": "FailoverReservationRequest",
@@ -1965,6 +1977,11 @@
           ],
           "type": "string"
         },
+        "failoverEvent": {
+          "$ref": "FailoverEvent",
+          "description": "Output only. Information about the most recent failover operation on this reservation.",
+          "readOnly": true
+        },
         "ignoreIdleSlots": {
           "description": "Optional. If false, any query or pipeline job using this reservation will use idle slots from other reservations within the same admin project. If true, a query or pipeline job using this reservation will execute with the slot capacity specified in the slot_capacity field at most.",
           "type": "boolean"
@@ -2146,6 +2163,42 @@
         "updateMask": {
           "description": "OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: \"bindings, etag\"`",
           "format": "google-fieldmask",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "SoftFailoverStatus": {
+      "description": "Status of a soft failover operation on a reservation.",
+      "id": "SoftFailoverStatus",
+      "properties": {
+        "currentState": {
+          "description": "Output only. The current stage of the soft failover.",
+          "enum": [
+            "STATE_UNSPECIFIED",
+            "INITIATING_FAILOVER",
+            "REPLICATING_DATASET",
+            "ACTIVATING_RESERVATION",
+            "UPDATING_ROUTING",
+            "FINALIZING_FAILOVER",
+            "COMPLETED"
+          ],
+          "enumDescriptions": [
+            "Default value. This value is unused.",
+            "The failover has been initiated and is being processed.",
+            "Datasets are being replicated to the new primary. This is typically the longest stage; its duration depends on the volume of data.",
+            "The current secondary reservation is being promoted to new primary.",
+            "Query routing is being switched to the new primary.",
+            "The last stage of the soft failover process.",
+            "The failover completed successfully."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "lastStateChangeTime": {
+          "description": "Output only. The time at which the reservation entered the current stage.",
+          "format": "google-datetime",
+          "readOnly": true,
           "type": "string"
         }
       },
