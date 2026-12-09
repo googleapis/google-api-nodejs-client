@@ -1,5 +1,24 @@
 # Changelog
 
+## [42.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/bigtableadmin-v41.0.0...bigtableadmin-v42.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **bigtableadmin:** This release has breaking changes.
+* **bigtableadmin:** This release has breaking changes.
+
+### Features
+
+* **bigtableadmin:** update the API ([aff0ee9](https://github.com/googleapis/google-api-nodejs-client/commit/aff0ee902bc55a3df90bc89d874ae26fe06b6e36))
+* **bigtableadmin:** update the API ([0555799](https://github.com/googleapis/google-api-nodejs-client/commit/055579975bebc48f3e0e913f091f3ab81713a583))
+* **bigtableadmin:** update the API ([d6ff5db](https://github.com/googleapis/google-api-nodejs-client/commit/d6ff5dba64c1276c91a000f5aa0141cbe325f933))
+
+
+### Bug Fixes
+
+* **bigtableadmin:** update the API ([3f7b568](https://github.com/googleapis/google-api-nodejs-client/commit/3f7b568b90081dac31279bf8d47a0eace071f798))
+
 ## [41.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/bigtableadmin-v40.0.1...bigtableadmin-v41.0.0) (2026-12-09)
 
 

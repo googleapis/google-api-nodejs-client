@@ -1,5 +1,23 @@
 # Changelog
 
+## [19.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/tasks-v18.1.0...tasks-v19.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **tasks:** This release has breaking changes.
+
+### Features
+
+* **tasks:** update the API ([57e6ae7](https://github.com/googleapis/google-api-nodejs-client/commit/57e6ae744bb5eed3cb3a01e01c9666e6dc005df7))
+* **tasks:** update the API ([d0b7e5f](https://github.com/googleapis/google-api-nodejs-client/commit/d0b7e5f20ef5cde80b5006cfbd1b1ad188e54944))
+* **tasks:** update the API ([e5530cc](https://github.com/googleapis/google-api-nodejs-client/commit/e5530ccf65d78f510efcc8cde33a43c0c9be3cd5))
+
+
+### Bug Fixes
+
+* **tasks:** update the API ([6e68263](https://github.com/googleapis/google-api-nodejs-client/commit/6e6826318e8d81bf385529928fb1a5f768da01ee))
+
 ## [18.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/tasks-v18.0.1...tasks-v18.1.0) (2026-12-09)
 
 

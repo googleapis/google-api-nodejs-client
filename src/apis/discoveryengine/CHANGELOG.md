@@ -1,5 +1,22 @@
 # Changelog
 
+## [40.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/discoveryengine-v39.1.0...discoveryengine-v40.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **discoveryengine:** This release has breaking changes.
+* **discoveryengine:** This release has breaking changes.
+
+### Features
+
+* **discoveryengine:** update the API ([e9c65c0](https://github.com/googleapis/google-api-nodejs-client/commit/e9c65c05337af2ecd9cbdc8346b7ff009a37c991))
+* **discoveryengine:** update the API ([391f0cb](https://github.com/googleapis/google-api-nodejs-client/commit/391f0cbba6f813a5ec4b8a9e2b736f87e29f8c65))
+* **discoveryengine:** update the API ([717e105](https://github.com/googleapis/google-api-nodejs-client/commit/717e1053228e5c1728161bde76cddaac7522e162))
+* **discoveryengine:** update the API ([6ae61c8](https://github.com/googleapis/google-api-nodejs-client/commit/6ae61c88597a2d50fa7084a537fbe2c0dc984c4f))
+* **discoveryengine:** update the API ([f88bb5f](https://github.com/googleapis/google-api-nodejs-client/commit/f88bb5ffc0ae64841a75ad291af15862cdd650c7))
+* **discoveryengine:** update the API ([eedfa25](https://github.com/googleapis/google-api-nodejs-client/commit/eedfa2597f0fdc69cbfbc444df39cf04ca9a6536))
+
 ## [39.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/discoveryengine-v39.0.0...discoveryengine-v39.1.0) (2026-12-09)
 
 

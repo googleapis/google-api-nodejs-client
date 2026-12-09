@@ -1,5 +1,15 @@
 # Changelog
 
+## [27.7.0](https://github.com/googleapis/google-api-nodejs-client/compare/alloydb-v27.6.0...alloydb-v27.7.0) (2026-12-09)
+
+
+### Features
+
+* **alloydb:** update the API ([dddde84](https://github.com/googleapis/google-api-nodejs-client/commit/dddde84f0257c20652d50c68b64034cb5605151d))
+* **alloydb:** update the API ([0d7ab54](https://github.com/googleapis/google-api-nodejs-client/commit/0d7ab54a18dcc7d9490e36105700ae0646dad52d))
+* **alloydb:** update the API ([5041a89](https://github.com/googleapis/google-api-nodejs-client/commit/5041a891e254e98b9fbe2306a6134e2f74ac09f3))
+* **alloydb:** update the API ([93251d6](https://github.com/googleapis/google-api-nodejs-client/commit/93251d68a7a35c035fddf27a178e3b3251340337))
+
 ## [27.6.0](https://github.com/googleapis/google-api-nodejs-client/compare/alloydb-v27.5.0...alloydb-v27.6.0) (2026-12-09)
 
 

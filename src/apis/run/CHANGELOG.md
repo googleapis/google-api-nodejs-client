@@ -1,5 +1,22 @@
 # Changelog
 
+## [38.8.0](https://github.com/googleapis/google-api-nodejs-client/compare/run-v38.7.0...run-v38.8.0) (2026-12-09)
+
+
+### Features
+
+* **run:** update the API ([8099f93](https://github.com/googleapis/google-api-nodejs-client/commit/8099f939ea34494b3f9a06fdd3dbdb323ffb4c14))
+* **run:** update the API ([682b0a7](https://github.com/googleapis/google-api-nodejs-client/commit/682b0a71f019e8ba83a8b63600aa87758cb12f68))
+* **run:** update the API ([76414e4](https://github.com/googleapis/google-api-nodejs-client/commit/76414e46977c765f0f891c76f177e7dd496c29e2))
+* **run:** update the API ([37e8fcf](https://github.com/googleapis/google-api-nodejs-client/commit/37e8fcfe80b9e6c1f22a9cdfebe1995a8fa8cf58))
+* **run:** update the API ([673f9ae](https://github.com/googleapis/google-api-nodejs-client/commit/673f9aeca0d4ad46d3eb2a3533640c7d7f16228e))
+* **run:** update the API ([421e6bd](https://github.com/googleapis/google-api-nodejs-client/commit/421e6bd4af2494926113cf459e03de928d978131))
+
+
+### Bug Fixes
+
+* **run:** update the API ([50873b8](https://github.com/googleapis/google-api-nodejs-client/commit/50873b8f0177fd846ee013ad207f40b3963f0a2c))
+
 ## [38.7.0](https://github.com/googleapis/google-api-nodejs-client/compare/run-v38.6.1...run-v38.7.0) (2026-12-09)
 
 

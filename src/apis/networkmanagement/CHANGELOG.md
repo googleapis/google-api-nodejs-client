@@ -1,5 +1,23 @@
 # Changelog
 
+## [28.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/networkmanagement-v27.3.0...networkmanagement-v28.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **networkmanagement:** This release has breaking changes.
+* **networkmanagement:** This release has breaking changes.
+
+### Features
+
+* **networkmanagement:** update the API ([f8ed547](https://github.com/googleapis/google-api-nodejs-client/commit/f8ed54755496b3f21ef4e8094ac151296ff4c5f8))
+* **networkmanagement:** update the API ([f2b22da](https://github.com/googleapis/google-api-nodejs-client/commit/f2b22da78d429ee5f855a4ebf5866f30d6f491ff))
+* **networkmanagement:** update the API ([74c4c74](https://github.com/googleapis/google-api-nodejs-client/commit/74c4c74223e98ec1a9fa58c535173f410a712484))
+* **networkmanagement:** update the API ([64a7f6f](https://github.com/googleapis/google-api-nodejs-client/commit/64a7f6fccb14a628f77af89ec13fb67d6f2c460e))
+* **networkmanagement:** update the API ([d867993](https://github.com/googleapis/google-api-nodejs-client/commit/d867993cf5edbd7053b571ca57bdaacbb7708a76))
+* **networkmanagement:** update the API ([7799add](https://github.com/googleapis/google-api-nodejs-client/commit/7799add9079616a1153286e19e22618f7732116f))
+* regenerate index files ([319a40f](https://github.com/googleapis/google-api-nodejs-client/commit/319a40ff98d8e0545ba4581acce6d88a1522af89))
+
 ## [27.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/networkmanagement-v27.2.0...networkmanagement-v27.3.0) (2026-12-09)
 
 

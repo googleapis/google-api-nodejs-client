@@ -1,5 +1,27 @@
 # Changelog
 
+## [40.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/networkservices-v39.1.0...networkservices-v40.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **networkservices:** This release has breaking changes.
+
+### Features
+
+* **networkservices:** update the API ([d38ffc6](https://github.com/googleapis/google-api-nodejs-client/commit/d38ffc6b06202fca7b2d9b7fcb67c4511670cef0))
+* **networkservices:** update the API ([39ec1f1](https://github.com/googleapis/google-api-nodejs-client/commit/39ec1f16073fbcf513a4c41e52bca38fcdd63174))
+* **networkservices:** update the API ([44cac5c](https://github.com/googleapis/google-api-nodejs-client/commit/44cac5ce9ee08a68a581aa49abdda88f00ac9d2a))
+* **networkservices:** update the API ([2c5e00f](https://github.com/googleapis/google-api-nodejs-client/commit/2c5e00fbc228b94dac05bbe03f44dfc15752f8ce))
+* **networkservices:** update the API ([418bad9](https://github.com/googleapis/google-api-nodejs-client/commit/418bad9ced9c419b16b0269dfc447e95815a7bbc))
+* **networkservices:** update the API ([5765b45](https://github.com/googleapis/google-api-nodejs-client/commit/5765b4530c8f9425b507c22e87b37f05ac7b3f5c))
+* **networkservices:** update the API ([476f865](https://github.com/googleapis/google-api-nodejs-client/commit/476f865ff40f300f3453b4a71d8547c75b69783f))
+
+
+### Bug Fixes
+
+* **networkservices:** update the API ([c8b93fe](https://github.com/googleapis/google-api-nodejs-client/commit/c8b93fe4c9875ff5709de67de832281bd05cacf9))
+
 ## [39.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/networkservices-v39.0.0...networkservices-v39.1.0) (2026-12-09)
 
 

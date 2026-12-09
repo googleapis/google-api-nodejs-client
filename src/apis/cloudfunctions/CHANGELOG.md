@@ -1,5 +1,13 @@
 # Changelog
 
+## [18.0.4](https://github.com/googleapis/google-api-nodejs-client/compare/cloudfunctions-v18.0.3...cloudfunctions-v18.0.4) (2026-12-09)
+
+
+### Bug Fixes
+
+* **cloudfunctions:** update the API ([7cadeda](https://github.com/googleapis/google-api-nodejs-client/commit/7cadeda67f42302cb733310efbc9850d319a59b2))
+* **cloudfunctions:** update the API ([bb932c4](https://github.com/googleapis/google-api-nodejs-client/commit/bb932c4c9affd0cec96c258a58d74cbdcf1d5753))
+
 ## [18.0.3](https://github.com/googleapis/google-api-nodejs-client/compare/cloudfunctions-v18.0.2...cloudfunctions-v18.0.3) (2026-12-09)
 
 

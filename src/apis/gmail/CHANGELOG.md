@@ -1,5 +1,18 @@
 # Changelog
 
+## [22.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/gmail-v22.1.1...gmail-v22.2.0) (2026-12-09)
+
+
+### Features
+
+* **gmail:** update the API ([849e474](https://github.com/googleapis/google-api-nodejs-client/commit/849e474541fe5f20b939253000d7c4f241059577))
+
+
+### Bug Fixes
+
+* **gmail:** update the API ([ad90f3f](https://github.com/googleapis/google-api-nodejs-client/commit/ad90f3f5b97b584cda964e97ac8a7c493ea7d64d))
+* **gmail:** update the API ([5f666f2](https://github.com/googleapis/google-api-nodejs-client/commit/5f666f2920c7378d04838ab0c17b728ae580d87e))
+
 ## [22.1.1](https://github.com/googleapis/google-api-nodejs-client/compare/gmail-v22.1.0...gmail-v22.1.1) (2026-12-09)
 
 

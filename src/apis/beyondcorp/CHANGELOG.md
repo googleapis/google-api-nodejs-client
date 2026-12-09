@@ -1,5 +1,23 @@
 # Changelog
 
+## [35.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/beyondcorp-v34.0.0...beyondcorp-v35.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **beyondcorp:** This release has breaking changes.
+* **beyondcorp:** This release has breaking changes.
+
+### Features
+
+* **beyondcorp:** update the API ([e99d56a](https://github.com/googleapis/google-api-nodejs-client/commit/e99d56a97f5db9061c10a8cb4260eb8d9bbae580))
+* **beyondcorp:** update the API ([92614ea](https://github.com/googleapis/google-api-nodejs-client/commit/92614ea3e79cc5a277568c4e017938686c505133))
+
+
+### Bug Fixes
+
+* **beyondcorp:** update the API ([974e26f](https://github.com/googleapis/google-api-nodejs-client/commit/974e26fb888a56dd6888b9aee03357ba92c45026))
+
 ## [34.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/beyondcorp-v33.0.1...beyondcorp-v34.0.0) (2026-12-09)
 
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## [19.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/batch-v19.2.0...batch-v19.3.0) (2026-12-09)
+
+
+### Features
+
+* **batch:** update the API ([e3acb6e](https://github.com/googleapis/google-api-nodejs-client/commit/e3acb6e4f9bbb405e1ab0f79a714637492891cfa))
+* **batch:** update the API ([57299ff](https://github.com/googleapis/google-api-nodejs-client/commit/57299ff92967e4ec81d8b87d642915031faa3bc1))
+
 ## [19.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/batch-v19.1.0...batch-v19.2.0) (2026-12-09)
 
 

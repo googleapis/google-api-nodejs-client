@@ -1,5 +1,19 @@
 # Changelog
 
+## [19.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/recaptchaenterprise-v19.2.0...recaptchaenterprise-v19.3.0) (2026-12-09)
+
+
+### Features
+
+* **recaptchaenterprise:** update the API ([501719e](https://github.com/googleapis/google-api-nodejs-client/commit/501719e3ba5e5ad60284942dc2376e45b50e63a2))
+* **recaptchaenterprise:** update the API ([dd46434](https://github.com/googleapis/google-api-nodejs-client/commit/dd4643497457478f59fa71b3efe17f1461781735))
+* regenerate index files ([319a40f](https://github.com/googleapis/google-api-nodejs-client/commit/319a40ff98d8e0545ba4581acce6d88a1522af89))
+
+
+### Bug Fixes
+
+* **recaptchaenterprise:** update the API ([3b38d17](https://github.com/googleapis/google-api-nodejs-client/commit/3b38d1714198f2d4257fe5fa80ea7453b6ac0037))
+
 ## [19.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/recaptchaenterprise-v19.1.1...recaptchaenterprise-v19.2.0) (2026-12-09)
 
 

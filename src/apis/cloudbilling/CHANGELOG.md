@@ -1,5 +1,16 @@
 # Changelog
 
+## [16.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/cloudbilling-v15.0.0...cloudbilling-v16.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **cloudbilling:** This release has breaking changes.
+
+### Features
+
+* **cloudbilling:** update the API ([0288c11](https://github.com/googleapis/google-api-nodejs-client/commit/0288c11f99b8423532d35895be9d11689915d5db))
+
 ## [15.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/cloudbilling-v14.0.1...cloudbilling-v15.0.0) (2026-12-09)
 
 

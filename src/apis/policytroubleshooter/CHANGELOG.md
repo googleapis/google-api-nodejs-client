@@ -1,5 +1,14 @@
 # Changelog
 
+## [10.0.5](https://github.com/googleapis/google-api-nodejs-client/compare/policytroubleshooter-v10.0.4...policytroubleshooter-v10.0.5) (2026-12-09)
+
+
+### Bug Fixes
+
+* **policytroubleshooter:** update the API ([545e491](https://github.com/googleapis/google-api-nodejs-client/commit/545e491a223f5d60d22999fa305e396fa690a9e6))
+* **policytroubleshooter:** update the API ([31da583](https://github.com/googleapis/google-api-nodejs-client/commit/31da58324ad0523a27f1ca6d45bfb5fb0ea8a6ba))
+* **policytroubleshooter:** update the API ([fd16c5f](https://github.com/googleapis/google-api-nodejs-client/commit/fd16c5fc3e9e3ab3cb49a69ea36ea292af5c7974))
+
 ## [10.0.4](https://github.com/googleapis/google-api-nodejs-client/compare/policytroubleshooter-v10.0.3...policytroubleshooter-v10.0.4) (2026-12-09)
 
 

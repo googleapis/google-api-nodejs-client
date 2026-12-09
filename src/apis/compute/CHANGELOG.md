@@ -1,5 +1,21 @@
 # Changelog
 
+## [51.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/compute-v50.0.0...compute-v51.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **compute:** This release has breaking changes.
+* **compute:** This release has breaking changes.
+* **compute:** This release has breaking changes.
+
+### Features
+
+* **compute:** update the API ([e5d0227](https://github.com/googleapis/google-api-nodejs-client/commit/e5d0227f345437b51eca8d38886f7bd0350b55f3))
+* **compute:** update the API ([d374ed7](https://github.com/googleapis/google-api-nodejs-client/commit/d374ed73041b3dcc64e13724830e511d11418cfd))
+* **compute:** update the API ([f7e73fb](https://github.com/googleapis/google-api-nodejs-client/commit/f7e73fb76e775dc613c89041efed3782e57dee0c))
+* **compute:** update the API ([2a6ee83](https://github.com/googleapis/google-api-nodejs-client/commit/2a6ee834f19de26bd6bafbcaa6a4250b06f396e2))
+
 ## [50.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/compute-v49.1.0...compute-v50.0.0) (2026-12-09)
 
 

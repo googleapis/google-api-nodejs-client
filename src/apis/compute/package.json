@@ -1,6 +1,6 @@
 {
   "name": "@googleapis/compute",
-  "version": "50.0.0",
+  "version": "51.0.0",
   "description": "compute",
   "main": "build/index.js",
   "types": "build/index.d.ts",

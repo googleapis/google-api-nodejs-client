@@ -1,5 +1,14 @@
 # Changelog
 
+## [17.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/spanner-v17.3.0...spanner-v17.4.0) (2026-12-09)
+
+
+### Features
+
+* **spanner:** update the API ([b589edf](https://github.com/googleapis/google-api-nodejs-client/commit/b589edf3be7bcdc3422c9b822bc42e79e0b87f4e))
+* **spanner:** update the API ([576e776](https://github.com/googleapis/google-api-nodejs-client/commit/576e776d888a58632341158ce381e1ab762f8e87))
+* **spanner:** update the API ([4ed4fb1](https://github.com/googleapis/google-api-nodejs-client/commit/4ed4fb15685ea209d0e26990611c0b863e3fb803))
+
 ## [17.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/spanner-v17.2.0...spanner-v17.3.0) (2026-12-09)
 
 

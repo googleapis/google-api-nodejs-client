@@ -1,5 +1,17 @@
 # Changelog
 
+## [14.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/secretmanager-v13.1.0...secretmanager-v14.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **secretmanager:** This release has breaking changes.
+
+### Features
+
+* **secretmanager:** update the API ([c7bdf59](https://github.com/googleapis/google-api-nodejs-client/commit/c7bdf59bb9dcbdd4dea2685214726fde81f618a8))
+* **secretmanager:** update the API ([38d1285](https://github.com/googleapis/google-api-nodejs-client/commit/38d12857d3fbbd9635bf8a328bfe743d1c9305dc))
+
 ## [13.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/secretmanager-v13.0.0...secretmanager-v13.1.0) (2026-12-09)
 
 
