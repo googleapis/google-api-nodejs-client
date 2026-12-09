@@ -1094,6 +1094,10 @@ export namespace gkeonprem_v1 {
      * The worker node pool upgrade policy.
      */
     upgradePolicy?: Schema$BareMetalNodePoolUpgradePolicy;
+    /**
+     * Output only. The validation check for the node pool.
+     */
+    validationCheck?: Schema$ValidationCheck;
   }
   /**
    * BareMetalNodePoolConfig describes the configuration of all nodes within a given bare metal node pool.
@@ -7506,7 +7510,8 @@ export namespace gkeonprem_v1 {
      *           //   "status": {},
      *           //   "uid": "my_uid",
      *           //   "updateTime": "my_updateTime",
-     *           //   "upgradePolicy": {}
+     *           //   "upgradePolicy": {},
+     *           //   "validationCheck": {}
      *           // }
      *         },
      *       },
@@ -7976,7 +7981,8 @@ export namespace gkeonprem_v1 {
      *   //   "status": {},
      *   //   "uid": "my_uid",
      *   //   "updateTime": "my_updateTime",
-     *   //   "upgradePolicy": {}
+     *   //   "upgradePolicy": {},
+     *   //   "validationCheck": {}
      *   // }
      * }
      *
@@ -8432,7 +8438,8 @@ export namespace gkeonprem_v1 {
      *           //   "status": {},
      *           //   "uid": "my_uid",
      *           //   "updateTime": "my_updateTime",
-     *           //   "upgradePolicy": {}
+     *           //   "upgradePolicy": {},
+     *           //   "validationCheck": {}
      *           // }
      *         },
      *       },

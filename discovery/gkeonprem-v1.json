@@ -3163,7 +3163,7 @@
       }
     }
   },
-  "revision": "20261029",
+  "revision": "20261203",
   "rootUrl": "https://gkeonprem.googleapis.com/",
   "schemas": {
     "Authorization": {
@@ -4443,6 +4443,11 @@
         "upgradePolicy": {
           "$ref": "BareMetalNodePoolUpgradePolicy",
           "description": "The worker node pool upgrade policy."
+        },
+        "validationCheck": {
+          "$ref": "ValidationCheck",
+          "description": "Output only. The validation check for the node pool.",
+          "readOnly": true
         }
       },
       "type": "object"
