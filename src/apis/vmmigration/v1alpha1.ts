@@ -850,7 +850,7 @@ export namespace vmmigration_v1alpha1 {
      */
     secureBoot?: boolean | null;
     /**
-     * Optional. The service account to associate the VM with.
+     * Optional. The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account.
      */
     serviceAccount?: string | null;
     /**
@@ -959,7 +959,7 @@ export namespace vmmigration_v1alpha1 {
      */
     secureBoot?: boolean | null;
     /**
-     * The service account to associate the VM with.
+     * The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account.
      */
     serviceAccount?: string | null;
     /**
@@ -1430,7 +1430,7 @@ export namespace vmmigration_v1alpha1 {
      */
     secureBoot?: boolean | null;
     /**
-     * Optional. The service account to associate the VM with.
+     * Optional. The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account.
      */
     serviceAccount?: string | null;
     /**
@@ -2035,7 +2035,7 @@ export namespace vmmigration_v1alpha1 {
      */
     osAdaptationParameters?: Schema$ImageImportOsAdaptationParameters;
     /**
-     * Optional. The service account to assign to the instance created by the machine image.
+     * Optional. The service account to assign to the instance created by the machine image. The caller must have the `iam.serviceAccounts.actAs` permission on this service account.
      */
     serviceAccount?: Schema$ServiceAccount;
     /**
@@ -2747,7 +2747,7 @@ export namespace vmmigration_v1alpha1 {
      */
     secureBoot?: boolean | null;
     /**
-     * The service account to associate the VM with.
+     * The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account.
      */
     serviceAccount?: string | null;
     /**
