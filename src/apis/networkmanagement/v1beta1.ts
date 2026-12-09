@@ -283,6 +283,10 @@ export namespace networkmanagement_v1beta1 {
      * A [Cloud Run](https://cloud.google.com/run) [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get) URI. The format is: projects/{project\}/locations/{location\}/revisions/{revision\}
      */
     uri?: string | null;
+    /**
+     * Output only. The URI of the worker pool that the revision belongs to. The format is: projects/{project\}/locations/{location\}/workerPools/{workerPool\}. Mutually exclusive with service_uri.
+     */
+    workerPoolUri?: string | null;
   }
   /**
    * For display only. Metadata associated with a Cloud Run revision.
@@ -462,6 +466,35 @@ export namespace networkmanagement_v1beta1 {
     subnetworkUri?: string | null;
   }
   /**
+   * For display only. Metadata associated with resolving an endpoint supporting direct VPC ingress.
+   */
+  export interface Schema$DirectVpcIngressConnectionInfo {
+    /**
+     * URI of the endpoint to which the destination IP address is resolved.
+     */
+    endpointUri?: string | null;
+    /**
+     * URI of the VPC network for direct ingress. Format: `projects/{project\}/global/networks/{network\}`
+     */
+    networkUri?: string | null;
+    /**
+     * Region in which the Direct VPC ingress is deployed.
+     */
+    region?: string | null;
+    /**
+     * Selected destination IP address, from the selected IP range.
+     */
+    selectedIpAddress?: string | null;
+    /**
+     * Selected IP range.
+     */
+    selectedIpRange?: string | null;
+    /**
+     * URI of the subnetwork for direct ingress. Format: `projects/{project\}/regions/{region\}/subnetworks/{subnetwork\}`
+     */
+    subnetworkUri?: string | null;
+  }
+  /**
    * Details of the final state "drop" and associated resource.
    */
   export interface Schema$DropInfo {
@@ -536,7 +569,7 @@ export namespace networkmanagement_v1beta1 {
      */
     metadata?: string | null;
     /**
-     * Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA.
+     * Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).
      */
     metadataFields?: string[] | null;
     /**
@@ -585,7 +618,7 @@ export namespace networkmanagement_v1beta1 {
      */
     cloudRunJob?: string | null;
     /**
-     * A [Cloud Run](https://cloud.google.com/run) [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get) Applicable only to source endpoint.
+     * A [Cloud Run](https://cloud.google.com/run) [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get). Applicable to source endpoints for Cloud Run service and worker pool revisions, and to destination endpoints for Cloud Run worker pool revisions.
      */
     cloudRunRevision?: Schema$CloudRunRevisionEndpoint;
     /**
@@ -917,6 +950,27 @@ export namespace networkmanagement_v1beta1 {
      * URI of a GKE Pod. For Pods in regional Clusters, the URI format is: `projects/{project\}/locations/{location\}/clusters/{cluster\}/k8s/namespaces/{namespace\}/pods/{pod\}` For Pods in zonal Clusters, the URI format is: `projects/{project\}/zones/{zone\}/clusters/{cluster\}/k8s/namespaces/{namespace\}/pods/{pod\}`
      */
     podUri?: string | null;
+  }
+  /**
+   * For display only. Metadata associated with ARRIVE_AT_GOOGLE_MANAGED_SERVICE state.
+   */
+  export interface Schema$GoogleManagedServiceInfo {
+    /**
+     * IP address of the Google-managed service endpoint (if relevant).
+     */
+    ipAddress?: string | null;
+    /**
+     * URI of the Google-managed service endpoint network (if relevant). Format: `projects/{project\}/global/networks/{network\}`
+     */
+    networkUri?: string | null;
+    /**
+     * Type of a Google-managed service.
+     */
+    serviceType?: string | null;
+    /**
+     * URI of the Google-managed service. For example: * `"projects/{project\}/instances/{instance\}"` (Cloud SQL) * `"projects/{project\}/locations/{location\}/instances/{instance\}"` (Redis Instance)
+     */
+    serviceUri?: string | null;
   }
   /**
    * For display only. Details of a Google Service sending packets to a VPC network. Although the source IP might be a publicly routable address, some Google Services use special routes within Google production infrastructure to reach Compute Engine Instances. https://cloud.google.com/vpc/docs/routes#special_return_paths
@@ -1736,6 +1790,31 @@ export namespace networkmanagement_v1beta1 {
     uri?: string | null;
   }
   /**
+   * For display only. Metadata associated with ARRIVE_AT_SERVERLESS_ENDPOINT state.
+   */
+  export interface Schema$ServerlessEndpointInfo {
+    /**
+     * Type of the serverless endpoint.
+     */
+    endpointType?: string | null;
+    /**
+     * IP address of the serverless endpoint.
+     */
+    ipAddress?: string | null;
+    /**
+     * URI of the serverless endpoint network. Format: `projects/{project\}/global/networks/{network\}`
+     */
+    networkUri?: string | null;
+    /**
+     * URI of the serverless endpoint. Currently only Cloud Run worker pool revisions are supported, in format: `projects/{project\}/locations/{location\}/revisions/{revision\}`
+     */
+    uri?: string | null;
+    /**
+     * URI of the worker pool that is parent to the revision (if relevant).
+     */
+    workerPoolUri?: string | null;
+  }
+  /**
    * For display only. Metadata associated with a serverless public connection.
    */
   export interface Schema$ServerlessExternalConnectionInfo {
@@ -1878,6 +1957,10 @@ export namespace networkmanagement_v1beta1 {
      */
     directVpcEgressConnection?: Schema$DirectVpcEgressConnectionInfo;
     /**
+     * Display information of a serverless direct VPC ingress connection.
+     */
+    directVpcIngressConnection?: Schema$DirectVpcIngressConnectionInfo;
+    /**
      * Display information of a DMS Private Connection.
      */
     dmsPrivateConnection?: Schema$PrivateConnectionInfo;
@@ -1917,6 +2000,10 @@ export namespace networkmanagement_v1beta1 {
      * Display information of a Google Kubernetes Engine Pod.
      */
     gkePod?: Schema$GkePodInfo;
+    /**
+     * Display information of a Google-managed service.
+     */
+    googleManagedService?: Schema$GoogleManagedServiceInfo;
     /**
      * Display information of a Google service
      */
@@ -1977,6 +2064,10 @@ export namespace networkmanagement_v1beta1 {
      * Display information of a Compute Engine route.
      */
     route?: Schema$RouteInfo;
+    /**
+     * Display information of a Serverless endpoint.
+     */
+    serverlessEndpoint?: Schema$ServerlessEndpointInfo;
     /**
      * Display information of a serverless public (external) connection.
      */
@@ -2125,7 +2216,7 @@ export namespace networkmanagement_v1beta1 {
      */
     metadata?: string | null;
     /**
-     * Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA.
+     * Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).
      */
     metadataFields?: string[] | null;
     /**
