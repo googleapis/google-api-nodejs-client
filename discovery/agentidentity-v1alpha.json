@@ -15,6 +15,48 @@
   "description": "",
   "discoveryVersion": "v1",
   "documentationLink": "https://cloud.google.com/iam/docs/",
+  "endpoints": [
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://agentidentity.us.rep.googleapis.com/",
+      "location": "us"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://agentidentity.eu.rep.googleapis.com/",
+      "location": "eu"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://agentidentity.us-central1.rep.googleapis.com/",
+      "location": "us-central1"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://agentidentity.us-east1.rep.googleapis.com/",
+      "location": "us-east1"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://agentidentity.us-east4.rep.googleapis.com/",
+      "location": "us-east4"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://agentidentity.us-east7.rep.googleapis.com/",
+      "location": "us-east7"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://agentidentity.us-west1.rep.googleapis.com/",
+      "location": "us-west1"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://agentidentity.us-west8.rep.googleapis.com/",
+      "location": "us-west8"
+    }
+  ],
   "fullyEncodeReservedExpansion": true,
   "icons": {
     "x16": "http://www.google.com/images/icons/product/search-16.gif",
@@ -948,7 +990,7 @@
       }
     }
   },
-  "revision": "20261001",
+  "revision": "20261203",
   "rootUrl": "https://agentidentity.googleapis.com/",
   "schemas": {
     "AccessSummary": {
@@ -1046,11 +1088,15 @@
       "type": "object"
     },
     "ApiKeyParams": {
-      "description": "Configuration for API key authentication.",
+      "description": "Provides configuration for API key authentication.",
       "id": "ApiKeyParams",
       "properties": {
         "apiKey": {
           "description": "Optional. Input only. The API key for this auth provider.",
+          "type": "string"
+        },
+        "apiKeySecretVersion": {
+          "description": "Optional. Secret Manager secret version for the API key. This field is mutually exclusive with `api_key`. If both are provided, the request will fail.",
           "type": "string"
         }
       },
@@ -1157,6 +1203,11 @@
         "name": {
           "description": "Identifier. The full resource name of the auth provider. Format: projects/{project}/locations/{location}/authProviders/{auth_provider}",
           "type": "string"
+        },
+        "policyMember": {
+          "$ref": "ResourcePolicyMember",
+          "description": "Output only. The IAM principal identifiers for this auth provider's resource identity, used to represent this resource in IAM policies.",
+          "readOnly": true
         },
         "state": {
           "description": "Output only. The state of the auth provider.",
@@ -1294,7 +1345,7 @@
       "type": "object"
     },
     "ClientAssertionJwtAuth": {
-      "description": "Configuration for client ID and client assertion JWT authentication.",
+      "description": "Provides configuration for client ID and client assertion JWT authentication.",
       "id": "ClientAssertionJwtAuth",
       "properties": {
         "clientId": {
@@ -1305,7 +1356,7 @@
       "type": "object"
     },
     "ClientSecretAuth": {
-      "description": "Configuration for client ID and client secret authentication.",
+      "description": "Provides configuration for client ID and client secret authentication.",
       "id": "ClientSecretAuth",
       "properties": {
         "clientId": {
@@ -1320,7 +1371,7 @@
       "type": "object"
     },
     "ConnectorReferenceAuthProvider": {
-      "description": "Configuration parameters for the Connector Reference auth provider.",
+      "description": "Provides configuration parameters for the Connector Reference auth provider.",
       "id": "ConnectorReferenceAuthProvider",
       "properties": {
         "authorizationDetails": {
@@ -1335,14 +1386,14 @@
           "type": "array"
         },
         "connector": {
-          "description": "Required. The name of the referenced connector.",
+          "description": "Required. The name of the referenced connector. For Gemini Enterprise, this is either a Data Connector name (`projects/{project}/locations/{location}/collections/{collection}/dataConnector`) or an Authorization name (`projects/{project}/locations/{location}/authorizations/{authorization}`).",
           "type": "string"
         }
       },
       "type": "object"
     },
     "CrossAppAccessAuthProvider": {
-      "description": "Configuration parameters for the Cross-App Access auth provider.",
+      "description": "Provides configuration parameters for the Cross-App Access auth provider.",
       "id": "CrossAppAccessAuthProvider",
       "properties": {
         "additionalParameters": {
@@ -1456,7 +1507,7 @@
       "type": "object"
     },
     "GeminiEnterpriseAuthProviderParams": {
-      "description": "Configuration for Gemini Enterprise authentication.",
+      "description": "Provides configuration for Gemini Enterprise authentication.",
       "id": "GeminiEnterpriseAuthProviderParams",
       "properties": {},
       "type": "object"
@@ -1706,6 +1757,23 @@
       },
       "type": "object"
     },
+    "ResourcePolicyMember": {
+      "description": "Output-only policy member strings of a Google Cloud resource's built-in identity.",
+      "id": "ResourcePolicyMember",
+      "properties": {
+        "iamPolicyNamePrincipal": {
+          "description": "Output only. IAM policy binding member referring to a Google Cloud resource by user-assigned name (https://google.aip.dev/122). If a resource is deleted and recreated with the same name, the binding will be applicable to the new resource. Example: `principal://parametermanager.googleapis.com/projects/12345/name/locations/us-central1-a/parameters/my-parameter`",
+          "readOnly": true,
+          "type": "string"
+        },
+        "iamPolicyUidPrincipal": {
+          "description": "Output only. IAM policy binding member referring to a Google Cloud resource by system-assigned unique identifier (https://google.aip.dev/148#uid). If a resource is deleted and recreated with the same name, the binding will not be applicable to the new resource Example: `principal://parametermanager.googleapis.com/projects/12345/uid/locations/us-central1-a/parameters/a918fed5`",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "RevokeAuthorizationRequest": {
       "description": "Request message for `RevokeAuthorization`.",
       "id": "RevokeAuthorizationRequest",
@@ -1768,7 +1836,7 @@
       "type": "object"
     },
     "ThreeLeggedOAuth": {
-      "description": "Configuration for 3-legged OAuth (3LO) authentication.",
+      "description": "Provides configuration for 3-legged OAuth (3LO) authentication.",
       "id": "ThreeLeggedOAuth",
       "properties": {
         "authorizationUrl": {
@@ -1781,6 +1849,10 @@
         },
         "clientSecret": {
           "description": "Optional. Input only. The client secret of the OAuth client.",
+          "type": "string"
+        },
+        "clientSecretSecretVersion": {
+          "description": "Optional. Secret Manager secret version for the client secret. This field is mutually exclusive with `client_secret`. If both are provided, the request will fail.",
           "type": "string"
         },
         "defaultContinueUri": {
@@ -1804,7 +1876,7 @@
       "type": "object"
     },
     "TwoLeggedOAuth": {
-      "description": "Configuration for 2-legged OAuth (2LO) authentication.",
+      "description": "Provides configuration for 2-legged OAuth (2LO) authentication.",
       "id": "TwoLeggedOAuth",
       "properties": {
         "clientId": {
@@ -1813,6 +1885,10 @@
         },
         "clientSecret": {
           "description": "Optional. Input only. The client secret of the OAuth client.",
+          "type": "string"
+        },
+        "clientSecretSecretVersion": {
+          "description": "Optional. Secret Manager secret version for the client secret. This field is mutually exclusive with `client_secret`. If both are provided, the request will fail.",
           "type": "string"
         },
         "tokenUrl": {
