@@ -16289,7 +16289,7 @@ export namespace androidpublisher_v3 {
     }
 
     /**
-     * Creates a new external transaction.
+     * Creates a new external transaction. See [Configure Play Console permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-permissions) for required Play Console permissions to use this API.
      * @example
      * ```js
      * // Before running the sample:
@@ -16470,7 +16470,7 @@ export namespace androidpublisher_v3 {
     }
 
     /**
-     * Gets an existing external transaction.
+     * Gets an existing external transaction. See [Configure Play Console permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-permissions) for required Play Console permissions to use this API.
      * @example
      * ```js
      * // Before running the sample:
@@ -16627,7 +16627,7 @@ export namespace androidpublisher_v3 {
     }
 
     /**
-     * Refunds or partially refunds an existing external transaction.
+     * Refunds or partially refunds an existing external transaction. See [Configure Play Console permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-permissions) for required Play Console permissions to use this API.
      * @example
      * ```js
      * // Before running the sample:
