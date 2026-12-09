@@ -3863,7 +3863,7 @@
       }
     }
   },
-  "revision": "20261111",
+  "revision": "20261130",
   "rootUrl": "https://backupdr.googleapis.com/",
   "schemas": {
     "AbandonBackupRequest": {
@@ -5878,6 +5878,14 @@
       "description": "Properties for a compute instance backup plan.",
       "id": "ComputeInstanceBackupPlanProperties",
       "properties": {
+        "bootDiskOnly": {
+          "description": "Optional. If true, only the boot disk will be backed up.",
+          "type": "boolean"
+        },
+        "diskExclusionLabels": {
+          "$ref": "DiskExclusionLabels",
+          "description": "Optional. Labels used to identify disks for exclusion from the backup. If a disk carries any of these labels, it will be excluded (OR logic)."
+        },
         "guestFlush": {
           "description": "Optional. Indicates whether to perform a guest flush operation before taking a compute backup. When set to false, the system will create crash-consistent backups. Default value is false.",
           "type": "boolean"
@@ -5904,6 +5912,13 @@
           },
           "type": "array"
         },
+        "excludedDisks": {
+          "description": "Optional. List of disks excluded from the backup.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "guestAccelerator": {
           "description": "A list of guest accelerator cards' type and count to use for instances created from these properties.",
           "items": {
@@ -5914,6 +5929,13 @@
         "guestFlush": {
           "description": "Optional. Indicates whether to perform a guest flush operation before taking a compute backup. When set to false, the system will create crash-consistent backups. Default value is false.",
           "type": "boolean"
+        },
+        "includedDisks": {
+          "description": "Optional. List of disks included in the backup.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
         "keyRevocationActionType": {
           "description": "KeyRevocationActionType of the instance. Supported options are \"STOP\" and \"NONE\". The default value is \"NONE\" if it is not specified.",
@@ -6676,6 +6698,20 @@
         "type": {
           "description": "The type of the disk.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "DiskExclusionLabels": {
+      "description": "Message for selective disk backup exclusion labels.",
+      "id": "DiskExclusionLabels",
+      "properties": {
+        "labels": {
+          "description": "Optional. Labels used to identify disks for exclusion from the backup. If a disk carries any this label.",
+          "items": {
+            "$ref": "LabelKeyValPair"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -7479,6 +7515,21 @@
             "type": "string"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "LabelKeyValPair": {
+      "description": "Message for a label key-value pair.",
+      "id": "LabelKeyValPair",
+      "properties": {
+        "key": {
+          "description": "Required. Key of the label. The key must follow the format: `\\p{Ll}\\p{Lo}{0,62}`. This means the key must start with a lowercase letter or a lowercase international character, followed by zero or more lowercase letters, lowercase international characters, numbers, underscores, or dashes. The key must be at most 63 characters long. International characters are allowed.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Required. Value of the label. The value must follow the format: `[\\p{Ll}\\p{Lo}\\p{N}_-]{1,63}`. This means the value must be one or more lowercase letters, lowercase international characters, numbers, underscores, or dashes. The value must be at most 63 characters long. International characters are allowed.",
+          "type": "string"
         }
       },
       "type": "object"
@@ -9375,6 +9426,11 @@
       "description": "Message for rules config info.",
       "id": "RuleConfigInfo",
       "properties": {
+        "dataSource": {
+          "description": "Output only. The DataSource in the vault targeted by this rule. Format: projects/{project}/locations/{location}/backupVaults/{backup_vault}/dataSources/{data_source}",
+          "readOnly": true,
+          "type": "string"
+        },
         "lastBackupError": {
           "$ref": "Status",
           "description": "Output only. google.rpc.Status object to store the last backup error.",
