@@ -574,7 +574,7 @@ export namespace chat_v1 {
      */
     invokedFunction?: string | null;
     /**
-     * Any additional parameters you supply to an action using [`actionParameters`](https://developers.google.com/workspace/add-ons/reference/rpc/google.apps.card.v1#google.apps.card.v1.Action.ActionParameter) or [`Action.setParameters()`](https://developers.google.com/apps-script/reference/card-service/action#setparametersparameters). **Developer Preview:** For [add-ons that extend Google Chat](https://developers.google.com/workspace/add-ons/chat), to suggest items based on what the users type in multiselect menus, use the value of the `"autocomplete_widget_query"` key (`event.commonEventObject.parameters["autocomplete_widget_query"]`). You can use this value to query a database and suggest selectable items to users as they type. For details, see [Collect and process information from Google Chat users](https://developers.google.com/workspace/add-ons/chat/collect-information).
+     * Any additional parameters you supply to an action using [`actionParameters`](https://developers.google.com/workspace/add-ons/reference/rpc/google.apps.card.v1#google.apps.card.v1.Action.ActionParameter) or [`Action.setParameters()`](https://developers.google.com/apps-script/reference/card-service/action#setparametersparameters). In addition to developer-supplied parameters, the system populates the following keys for specific widget interactions: * `autocomplete_widget_query`: **Developer Preview:** For [add-ons that extend Google Chat](https://developers.google.com/workspace/add-ons/chat), when users type in a `SelectionInput` configured with an `external_data_source`, the value of `event.commonEventObject.parameters["autocomplete_widget_query"]` contains the user's query string. You can use this value to query a database and suggest selectable items to users as they type. For details, see [Collect and process information from Google Chat users](https://developers.google.com/workspace/add-ons/chat/collect-information). * `grid_item_identifier`: When a user clicks a `GridItem` inside a `Grid` widget that has an `on_click` callback, the clicked item's `GridItem.id` is passed in `event.commonEventObject.parameters["grid_item_identifier"]`.
      */
     parameters?: {[key: string]: string} | null;
     /**
@@ -1442,7 +1442,7 @@ export namespace chat_v1 {
    */
   export interface Schema$GoogleAppsCardV1GridItem {
     /**
-     * A user-specified identifier for this grid item. This identifier is returned in the parent grid's `onClick` callback parameters.
+     * A user-specified identifier for this grid item. This identifier is returned in the parent grid's `onClick` callback parameters under the key `"grid_item_identifier"` (`CommonEventObject.parameters["grid_item_identifier"]`).
      */
     id?: string | null;
     /**
@@ -1699,7 +1699,7 @@ export namespace chat_v1 {
      */
     dataSourceConfigs?: Schema$GoogleAppsCardV1DataSourceConfig[];
     /**
-     * An external data source, such as a relational database.
+     * An external data source, such as a relational database. When users type in the widget, the query string is passed to this action in `CommonEventObject.parameters["autocomplete_widget_query"]`.
      */
     externalDataSource?: Schema$GoogleAppsCardV1Action;
     /**
@@ -2008,6 +2008,19 @@ export namespace chat_v1 {
     textParagraph?: Schema$GoogleAppsCardV1TextParagraph;
   }
   /**
+   * An icon displayed in a prompt or thread.
+   */
+  export interface Schema$GoogleChatV1Icon {
+    /**
+     * Optional. The alternative text of this icon that's used for accessibility.
+     */
+    altText?: string | null;
+    /**
+     * Displays one of the [Google Material Icons](https://fonts.google.com/icons). For example, to display a [checkbox icon](https://fonts.google.com/icons?selected=Material%20Symbols%20Outlined%3Acheck_box%3AFILL%400%3Bwght%40400%3BGRAD%400%3Bopsz%4048), use ``` "material_icon": { "name": "check_box" \} ```
+     */
+    materialIcon?: Schema$GoogleAppsCardV1MaterialIcon;
+  }
+  /**
    * Represents a [section](https://support.google.com/chat/answer/16059854) in Google Chat. Sections help users organize their spaces. There are two types of sections: 1. **System Sections:** These are predefined sections managed by Google Chat. Their resource names are fixed, and they cannot be created, deleted, or have their `display_name` modified. Examples include: * `users/{user\}/sections/default-direct-messages` * `users/{user\}/sections/default-spaces` * `users/{user\}/sections/default-apps` 2. **Custom Sections:** These are sections created and managed by the user. Creating a custom section using `CreateSection` **requires** a `display_name`. Custom sections can be updated using `UpdateSection` and deleted using `DeleteSection`.
    */
   export interface Schema$GoogleChatV1Section {
@@ -2262,6 +2275,19 @@ export namespace chat_v1 {
      * List of spaces in the requested (or first) page. Note: The `permissionSettings` field is not returned in the Space object for list requests.
      */
     spaces?: Schema$Space[];
+  }
+  /**
+   * Response message for ListThreads.
+   */
+  export interface Schema$ListThreadsResponse {
+    /**
+     * A token that can be sent as `pageToken` to retrieve the next page of results. If empty, there are no subsequent pages.
+     */
+    nextPageToken?: string | null;
+    /**
+     * List of threads. Ordered in reverse chronological order based on the thread creation timestamp.
+     */
+    threads?: Schema$Thread[];
   }
   /**
    * Request message for the `MarkAsActive` method.
@@ -3139,6 +3165,14 @@ export namespace chat_v1 {
      */
     predefinedPermissionSettings?: string | null;
     /**
+     * Output only. Timestamp at which the space's session support status becomes supported. Unset if the space does not have session support enabled.
+     */
+    sessionEnableTime?: string | null;
+    /**
+     * Output only. Session state of the space.
+     */
+    sessionState?: string | null;
+    /**
      * Optional. Whether the space is a DM between a Chat app and a single human.
      */
     singleUserBotDm?: boolean | null;
@@ -3387,6 +3421,23 @@ export namespace chat_v1 {
      * Optional. Input for creating or updating a thread. Otherwise, output only. ID for the thread. Supports up to 4000 characters. This ID is unique to the Chat app that sets it. For example, if multiple Chat apps create a message using the same thread key, the messages are posted in different threads. To reply in a thread created by a person or another Chat app, specify the thread `name` field instead.
      */
     threadKey?: string | null;
+    /**
+     * Optional. Thread metadata for rendering and managing this thread as a session. For details, see [Organize conversations into sessions](https://developers.google.com/workspace/chat/sessions).
+     */
+    threadMetadata?: Schema$ThreadMetadata;
+  }
+  /**
+   * Thread metadata used to render and manage a session in Google Chat. Only applicable to agentic features enabled apps.
+   */
+  export interface Schema$ThreadMetadata {
+    /**
+     * Optional. Icon of the thread. An icon displayed next to the session title. Only material icons are supported. If not specified, it defaults to the [Notes](https://fonts.google.com/icons?selected=Material+Symbols+Outlined:notes) Material Icon.
+     */
+    icon?: Schema$GoogleChatV1Icon;
+    /**
+     * Optional. Title of the thread. A title describing the session's topic. The maximum length is 1024 characters. If not specified, it defaults to the first message in the session.
+     */
+    title?: string | null;
   }
   /**
    * A user's read state within a thread, used to identify read and unread messages.
@@ -4485,12 +4536,14 @@ export namespace chat_v1 {
     messagePins: Resource$Spaces$Messagepins;
     messages: Resource$Spaces$Messages;
     spaceEvents: Resource$Spaces$Spaceevents;
+    threads: Resource$Spaces$Threads;
     constructor(context: APIRequestContext) {
       this.context = context;
       this.members = new Resource$Spaces$Members(this.context);
       this.messagePins = new Resource$Spaces$Messagepins(this.context);
       this.messages = new Resource$Spaces$Messages(this.context);
       this.spaceEvents = new Resource$Spaces$Spaceevents(this.context);
+      this.threads = new Resource$Spaces$Threads(this.context);
     }
 
     /**
@@ -4697,6 +4750,8 @@ export namespace chat_v1 {
      *       //   "name": "my_name",
      *       //   "permissionSettings": {},
      *       //   "predefinedPermissionSettings": "my_predefinedPermissionSettings",
+     *       //   "sessionEnableTime": "my_sessionEnableTime",
+     *       //   "sessionState": "my_sessionState",
      *       //   "singleUserBotDm": false,
      *       //   "spaceDetails": {},
      *       //   "spaceHistoryState": "my_spaceHistoryState",
@@ -4725,6 +4780,8 @@ export namespace chat_v1 {
      *   //   "name": "my_name",
      *   //   "permissionSettings": {},
      *   //   "predefinedPermissionSettings": "my_predefinedPermissionSettings",
+     *   //   "sessionEnableTime": "my_sessionEnableTime",
+     *   //   "sessionState": "my_sessionState",
      *   //   "singleUserBotDm": false,
      *   //   "spaceDetails": {},
      *   //   "spaceHistoryState": "my_spaceHistoryState",
@@ -5018,6 +5075,8 @@ export namespace chat_v1 {
      *   //   "name": "my_name",
      *   //   "permissionSettings": {},
      *   //   "predefinedPermissionSettings": "my_predefinedPermissionSettings",
+     *   //   "sessionEnableTime": "my_sessionEnableTime",
+     *   //   "sessionState": "my_sessionState",
      *   //   "singleUserBotDm": false,
      *   //   "spaceDetails": {},
      *   //   "spaceHistoryState": "my_spaceHistoryState",
@@ -5333,6 +5392,8 @@ export namespace chat_v1 {
      *   //   "name": "my_name",
      *   //   "permissionSettings": {},
      *   //   "predefinedPermissionSettings": "my_predefinedPermissionSettings",
+     *   //   "sessionEnableTime": "my_sessionEnableTime",
+     *   //   "sessionState": "my_sessionState",
      *   //   "singleUserBotDm": false,
      *   //   "spaceDetails": {},
      *   //   "spaceHistoryState": "my_spaceHistoryState",
@@ -5636,6 +5697,8 @@ export namespace chat_v1 {
      *       //   "name": "my_name",
      *       //   "permissionSettings": {},
      *       //   "predefinedPermissionSettings": "my_predefinedPermissionSettings",
+     *       //   "sessionEnableTime": "my_sessionEnableTime",
+     *       //   "sessionState": "my_sessionState",
      *       //   "singleUserBotDm": false,
      *       //   "spaceDetails": {},
      *       //   "spaceHistoryState": "my_spaceHistoryState",
@@ -5664,6 +5727,8 @@ export namespace chat_v1 {
      *   //   "name": "my_name",
      *   //   "permissionSettings": {},
      *   //   "predefinedPermissionSettings": "my_predefinedPermissionSettings",
+     *   //   "sessionEnableTime": "my_sessionEnableTime",
+     *   //   "sessionState": "my_sessionState",
      *   //   "singleUserBotDm": false,
      *   //   "spaceDetails": {},
      *   //   "spaceHistoryState": "my_spaceHistoryState",
@@ -5976,6 +6041,8 @@ export namespace chat_v1 {
      *   //   "name": "my_name",
      *   //   "permissionSettings": {},
      *   //   "predefinedPermissionSettings": "my_predefinedPermissionSettings",
+     *   //   "sessionEnableTime": "my_sessionEnableTime",
+     *   //   "sessionState": "my_sessionState",
      *   //   "singleUserBotDm": false,
      *   //   "spaceDetails": {},
      *   //   "spaceHistoryState": "my_spaceHistoryState",
@@ -10096,6 +10163,473 @@ export namespace chat_v1 {
      * Required. Resource name of the [Google Chat space](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces) where the events occurred. Format: `spaces/{space\}`.
      */
     parent?: string;
+  }
+
+  export class Resource$Spaces$Threads {
+    context: APIRequestContext;
+    constructor(context: APIRequestContext) {
+      this.context = context;
+    }
+
+    /**
+     * Gets details about a thread in a 1:1 App DM space. Supports the following types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication will return an error.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/chat.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const chat = google.chat('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/chat.bot'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await chat.spaces.threads.get({
+     *     // Required. Resource name of the thread to retrieve. Format: `spaces/{space\}/threads/{thread\}`
+     *     name: 'spaces/my-space/threads/my-thread',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "name": "my_name",
+     *   //   "threadKey": "my_threadKey",
+     *   //   "threadMetadata": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    get(
+      params: Params$Resource$Spaces$Threads$Get,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    get(
+      params?: Params$Resource$Spaces$Threads$Get,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Thread>>;
+    get(
+      params: Params$Resource$Spaces$Threads$Get,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    get(
+      params: Params$Resource$Spaces$Threads$Get,
+      options: MethodOptions | BodyResponseCallback<Schema$Thread>,
+      callback: BodyResponseCallback<Schema$Thread>
+    ): void;
+    get(
+      params: Params$Resource$Spaces$Threads$Get,
+      callback: BodyResponseCallback<Schema$Thread>
+    ): void;
+    get(callback: BodyResponseCallback<Schema$Thread>): void;
+    get(
+      paramsOrCallback?:
+        | Params$Resource$Spaces$Threads$Get
+        | BodyResponseCallback<Schema$Thread>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Thread>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Thread> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Thread>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Spaces$Threads$Get;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Spaces$Threads$Get;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://chat.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Thread>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Thread>(parameters);
+      }
+    }
+
+    /**
+     * Lists threads in a 1:1 App DM space. Supports the following types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication will return an error.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/chat.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const chat = google.chat('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/chat.bot'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await chat.spaces.threads.list({
+     *     // Optional. The maximum number of threads to return. The service may return fewer than this value. If unspecified, at most 50 threads will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.
+     *     pageSize: 'placeholder-value',
+     *     // Optional. A page token received from a previous `ListThreads` call. Provide this to retrieve the subsequent page.
+     *     pageToken: 'placeholder-value',
+     *     // Required. The resource name of the space to list threads from. Format: `spaces/{space\}`
+     *     parent: 'spaces/my-space',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "nextPageToken": "my_nextPageToken",
+     *   //   "threads": []
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    list(
+      params: Params$Resource$Spaces$Threads$List,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    list(
+      params?: Params$Resource$Spaces$Threads$List,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$ListThreadsResponse>>;
+    list(
+      params: Params$Resource$Spaces$Threads$List,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    list(
+      params: Params$Resource$Spaces$Threads$List,
+      options: MethodOptions | BodyResponseCallback<Schema$ListThreadsResponse>,
+      callback: BodyResponseCallback<Schema$ListThreadsResponse>
+    ): void;
+    list(
+      params: Params$Resource$Spaces$Threads$List,
+      callback: BodyResponseCallback<Schema$ListThreadsResponse>
+    ): void;
+    list(callback: BodyResponseCallback<Schema$ListThreadsResponse>): void;
+    list(
+      paramsOrCallback?:
+        | Params$Resource$Spaces$Threads$List
+        | BodyResponseCallback<Schema$ListThreadsResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ListThreadsResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ListThreadsResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$ListThreadsResponse>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Spaces$Threads$List;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Spaces$Threads$List;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://chat.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+parent}/threads').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ListThreadsResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ListThreadsResponse>(parameters);
+      }
+    }
+
+    /**
+     * Updates a thread in a 1:1 App DM space. Supports the following types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication will return an error.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/chat.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const chat = google.chat('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/chat.bot'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await chat.spaces.threads.patch({
+     *     // Identifier. Resource name of the thread. Example: `spaces/{space\}/threads/{thread\}`
+     *     name: 'spaces/my-space/threads/my-thread',
+     *     // Required. The list of fields to update. Specifying `*` or `thread_metadata` replaces all `thread_metadata` fields, so the request must include both `title` and `icon`. To update a single field, specify `thread_metadata.title` or `thread_metadata.icon`. Currently supported field paths: - `thread_metadata` - `thread_metadata.title` - `thread_metadata.icon`
+     *     updateMask: 'placeholder-value',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "name": "my_name",
+     *       //   "threadKey": "my_threadKey",
+     *       //   "threadMetadata": {}
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "name": "my_name",
+     *   //   "threadKey": "my_threadKey",
+     *   //   "threadMetadata": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    patch(
+      params: Params$Resource$Spaces$Threads$Patch,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    patch(
+      params?: Params$Resource$Spaces$Threads$Patch,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Thread>>;
+    patch(
+      params: Params$Resource$Spaces$Threads$Patch,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    patch(
+      params: Params$Resource$Spaces$Threads$Patch,
+      options: MethodOptions | BodyResponseCallback<Schema$Thread>,
+      callback: BodyResponseCallback<Schema$Thread>
+    ): void;
+    patch(
+      params: Params$Resource$Spaces$Threads$Patch,
+      callback: BodyResponseCallback<Schema$Thread>
+    ): void;
+    patch(callback: BodyResponseCallback<Schema$Thread>): void;
+    patch(
+      paramsOrCallback?:
+        | Params$Resource$Spaces$Threads$Patch
+        | BodyResponseCallback<Schema$Thread>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Thread>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Thread> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Thread>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Spaces$Threads$Patch;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Spaces$Threads$Patch;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://chat.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'PATCH',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Thread>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Thread>(parameters);
+      }
+    }
+  }
+
+  export interface Params$Resource$Spaces$Threads$Get extends StandardParameters {
+    /**
+     * Required. Resource name of the thread to retrieve. Format: `spaces/{space\}/threads/{thread\}`
+     */
+    name?: string;
+  }
+  export interface Params$Resource$Spaces$Threads$List extends StandardParameters {
+    /**
+     * Optional. The maximum number of threads to return. The service may return fewer than this value. If unspecified, at most 50 threads will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.
+     */
+    pageSize?: number;
+    /**
+     * Optional. A page token received from a previous `ListThreads` call. Provide this to retrieve the subsequent page.
+     */
+    pageToken?: string;
+    /**
+     * Required. The resource name of the space to list threads from. Format: `spaces/{space\}`
+     */
+    parent?: string;
+  }
+  export interface Params$Resource$Spaces$Threads$Patch extends StandardParameters {
+    /**
+     * Identifier. Resource name of the thread. Example: `spaces/{space\}/threads/{thread\}`
+     */
+    name?: string;
+    /**
+     * Required. The list of fields to update. Specifying `*` or `thread_metadata` replaces all `thread_metadata` fields, so the request must include both `title` and `icon`. To update a single field, specify `thread_metadata.title` or `thread_metadata.icon`. Currently supported field paths: - `thread_metadata` - `thread_metadata.title` - `thread_metadata.icon`
+     */
+    updateMask?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$Thread;
   }
 
   export class Resource$Users {
