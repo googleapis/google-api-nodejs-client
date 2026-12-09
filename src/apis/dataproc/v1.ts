@@ -1387,6 +1387,19 @@ export namespace dataproc_v1 {
     fallbackReason?: string | null;
   }
   /**
+   * Visibility rules for individual tool parameters (fields). This allows producers to hide specific fields in tools/list and tools/call.
+   */
+  export interface Schema$FieldVisibility {
+    /**
+     * The visibility restriction labels for this field (comma-separated).
+     */
+    restriction?: string | null;
+    /**
+     * The name of the parameter in the input_schema or output_schema.
+     */
+    selector?: string | null;
+  }
+  /**
    * The configuration for High Obtainability (HO) flexible instance groups. Flexible instance group configs serve as the single source of truth for desired state.
    */
   export interface Schema$FlexibleInstanceGroupConfig {
@@ -2474,6 +2487,23 @@ export namespace dataproc_v1 {
      * Output only. The name of the Instance Template used for the Managed Instance Group.
      */
     instanceTemplateName?: string | null;
+  }
+  /**
+   * Profile describing the visibility restriction of an MCP tool. Key: "google.com/tool.profiles/visibility.restriction"
+   */
+  export interface Schema$McpToolVisibility {
+    /**
+     * A list of field-level visibility restrictions.
+     */
+    fieldVisibility?: Schema$FieldVisibility[];
+    /**
+     * The strategy used to enforce visibility restrictions. DO NOT USE. This field is not yet implemented.
+     */
+    visibilityEnforcementStrategy?: string | null;
+    /**
+     * The visibility restriction labels for the tool itself (e.g., "PRODUCER_DEFINED_PREVIEW"). Multiple labels can be provided as a comma-separated string.
+     */
+    visibilityRestriction?: string | null;
   }
   export interface Schema$MemoryMetrics {
     totalOffHeapStorageMemory?: string | null;
@@ -22212,7 +22242,7 @@ export namespace dataproc_v1 {
      *     region: 'placeholder-value',
      *     // Optional. A unique ID used to identify the request. If the server receives two UpdateClusterRequest (https://cloud.google.com/dataproc/docs/reference/rpc/google.cloud.dataproc.v1#google.cloud.dataproc.v1.UpdateClusterRequest)s with the same id, then the second request will be ignored and the first google.longrunning.Operation created and stored in the backend is returned.It is recommended to always set this value to a UUID (https://en.wikipedia.org/wiki/Universally_unique_identifier).The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (_), and hyphens (-). The maximum length is 40 characters.
      *     requestId: 'placeholder-value',
-     *     // Required. Specifies the path, relative to Cluster, of the field to update. For example, to change the number of workers in a cluster to 5, the update_mask parameter would be specified as config.worker_config.num_instances, and the PATCH request body would specify the new value, as follows: { "config":{ "workerConfig":{ "numInstances":"5" \} \} \} Similarly, to change the number of preemptible workers in a cluster to 5, the update_mask parameter would be config.secondary_worker_config.num_instances, and the PATCH request body would be set as follows: { "config":{ "secondaryWorkerConfig":{ "numInstances":"5" \} \} \} *Note:* Currently, only the following fields can be updated: *Mask* *Purpose* *labels* Update labels *config.worker_config.num_instances* Resize primary worker group *config.secondary_worker_config.num_instances* Resize secondary worker group config.autoscaling_config.policy_uri Use, stop using, or change autoscaling policies
+     *     // Required. Specifies the path, relative to Cluster, of the field to update. For example, to change the number of workers in a cluster to 5, the update_mask parameter would be specified as config.worker_config.num_instances, and the PATCH request body would specify the new value, as follows: { "config":{ "workerConfig":{ "numInstances":"5" \} \} \} Similarly, to change the number of preemptible workers in a cluster to 5, the update_mask parameter would be config.secondary_worker_config.num_instances, and the PATCH request body would be set as follows: { "config":{ "secondaryWorkerConfig":{ "numInstances":"5" \} \} \} Wildcard * is not supported. Currently, only the following fields can be updated: labels: Updates labels config.worker_config.num_instances: Resizes primary worker group config.secondary_worker_config.num_instances: Resizes secondary worker group config.autoscaling_config.policy_uri: Uses, stops using, or changes autoscaling policies
      *     updateMask: 'placeholder-value',
      *
      *     // Request body metadata
@@ -23268,7 +23298,7 @@ export namespace dataproc_v1 {
      */
     requestId?: string;
     /**
-     * Required. Specifies the path, relative to Cluster, of the field to update. For example, to change the number of workers in a cluster to 5, the update_mask parameter would be specified as config.worker_config.num_instances, and the PATCH request body would specify the new value, as follows: { "config":{ "workerConfig":{ "numInstances":"5" \} \} \} Similarly, to change the number of preemptible workers in a cluster to 5, the update_mask parameter would be config.secondary_worker_config.num_instances, and the PATCH request body would be set as follows: { "config":{ "secondaryWorkerConfig":{ "numInstances":"5" \} \} \} *Note:* Currently, only the following fields can be updated: *Mask* *Purpose* *labels* Update labels *config.worker_config.num_instances* Resize primary worker group *config.secondary_worker_config.num_instances* Resize secondary worker group config.autoscaling_config.policy_uri Use, stop using, or change autoscaling policies
+     * Required. Specifies the path, relative to Cluster, of the field to update. For example, to change the number of workers in a cluster to 5, the update_mask parameter would be specified as config.worker_config.num_instances, and the PATCH request body would specify the new value, as follows: { "config":{ "workerConfig":{ "numInstances":"5" \} \} \} Similarly, to change the number of preemptible workers in a cluster to 5, the update_mask parameter would be config.secondary_worker_config.num_instances, and the PATCH request body would be set as follows: { "config":{ "secondaryWorkerConfig":{ "numInstances":"5" \} \} \} Wildcard * is not supported. Currently, only the following fields can be updated: labels: Updates labels config.worker_config.num_instances: Resizes primary worker group config.secondary_worker_config.num_instances: Resizes secondary worker group config.autoscaling_config.policy_uri: Uses, stops using, or changes autoscaling policies
      */
     updateMask?: string;
 
