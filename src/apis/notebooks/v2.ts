@@ -147,6 +147,65 @@ export namespace notebooks_v2 {
     externalIp?: string | null;
   }
   /**
+   * An AI agent session started on the instance.
+   */
+  export interface Schema$AgentSessionStart {
+    /**
+     * Required. The agent.
+     */
+    agent?: string | null;
+    /**
+     * Required. Where the user started the session.
+     */
+    surface?: string | null;
+  }
+  /**
+   * A use of a feature of the BigQuery JupyterLab plugin.
+   */
+  export interface Schema$BigQueryFeatureUse {
+    /**
+     * Required. The feature that was used.
+     */
+    feature?: string | null;
+  }
+  /**
+   * A query that the BigQuery JupyterLab plugin ran.
+   */
+  export interface Schema$BigQueryJob {
+    /**
+     * Whether BigQuery answered from its cache of query results.
+     */
+    cacheHit?: boolean | null;
+    /**
+     * Optional. Time from submitting the query until it ended, in milliseconds.
+     */
+    durationMs?: string | null;
+    /**
+     * Optional. Why the query failed. Set only when it failed.
+     */
+    failureReason?: string | null;
+    /**
+     * Required. How the query ended.
+     */
+    outcome?: string | null;
+    /**
+     * Bytes that BigQuery reported as processed.
+     */
+    processedBytes?: string | null;
+    /**
+     * Whether the query editor ran only the selected text.
+     */
+    ranSelection?: boolean | null;
+    /**
+     * Optional. The kind of statement. Set whatever the outcome when the kind is known.
+     */
+    statementKind?: string | null;
+    /**
+     * Required. Where in the plugin the query ran.
+     */
+    surface?: string | null;
+  }
+  /**
    * Associates `members`, or principals, with a `role`.
    */
   export interface Schema$Binding {
@@ -188,6 +247,19 @@ export namespace notebooks_v2 {
    * The request message for Operations.CancelOperation.
    */
   export interface Schema$CancelOperationRequest {}
+  /**
+   * A notebook cell finished running.
+   */
+  export interface Schema$CellExecution {
+    /**
+     * Optional. Tags on the cell that are on a Google-maintained allowlist.
+     */
+    cellTags?: string[] | null;
+    /**
+     * Optional. Packages that the cell imports and that are on a Google-maintained allowlist.
+     */
+    importedPackages?: string[] | null;
+  }
   /**
    * Request message for checking authorization for the instance owner.
    */
@@ -351,6 +423,15 @@ export namespace notebooks_v2 {
     relativePath?: string | null;
   }
   /**
+   * A notebook was open in JupyterLab until the user closed it or left it idle.
+   */
+  export interface Schema$EditingSession {
+    /**
+     * Optional. How long the notebook was open, in milliseconds.
+     */
+    durationMs?: string | null;
+  }
+  /**
    * A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); \}
    */
   export interface Schema$Empty {}
@@ -391,6 +472,19 @@ export namespace notebooks_v2 {
      * Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression.
      */
     title?: string | null;
+  }
+  /**
+   * The user used a JupyterLab extension.
+   */
+  export interface Schema$ExtensionUsage {
+    /**
+     * Optional. How long the user worked in a panel that the extension adds, in milliseconds. Unset when the use was a command.
+     */
+    durationMs?: string | null;
+    /**
+     * Optional. Package name of the extension, when it is on a Google-maintained allowlist.
+     */
+    extensionName?: string | null;
   }
   /**
    * The definition of how to configure a VM instance outside of Resources and Identity.
@@ -538,6 +632,32 @@ export namespace notebooks_v2 {
     releaseName?: string | null;
   }
   /**
+   * An installed package.
+   */
+  export interface Schema$InstalledPackage {
+    /**
+     * Optional. The package manager that installed the package.
+     */
+    manager?: string | null;
+    /**
+     * Optional. The package name.
+     */
+    name?: string | null;
+    /**
+     * Optional. The public release version.
+     */
+    version?: string | null;
+  }
+  /**
+   * The packages installed in one kernel environment on the instance.
+   */
+  export interface Schema$InstalledPackages {
+    /**
+     * Optional. Packages whose names are on a Google-maintained allowlist.
+     */
+    packages?: Schema$InstalledPackage[];
+  }
+  /**
    * The definition of a notebook instance.
    */
   export interface Schema$Instance {
@@ -623,6 +743,19 @@ export namespace notebooks_v2 {
     upgradeHistory?: Schema$UpgradeHistoryEntry[];
   }
   /**
+   * A kernel.
+   */
+  export interface Schema$Kernel {
+    /**
+     * Optional. The kernel's language.
+     */
+    language?: string | null;
+    /**
+     * Optional. Where the kernel spec comes from.
+     */
+    origin?: string | null;
+  }
+  /**
    * Response for listing notebook instances.
    */
   export interface Schema$ListInstancesResponse {
@@ -635,7 +768,7 @@ export namespace notebooks_v2 {
      */
     nextPageToken?: string | null;
     /**
-     * Unordered list. Locations that could not be reached. For example, ['projects/{project_id\}/locations/us-west1-a', 'projects/{project_id\}/locations/us-central1-b']. A ListInstancesResponse will only contain either instances or unreachables,
+     * Unordered list. Locations that could not be reached. For example, ['us-west1-a', 'us-central1-b']. A ListInstancesResponse will only contain either instances or unreachables,
      */
     unreachable?: string[] | null;
   }
@@ -718,6 +851,24 @@ export namespace notebooks_v2 {
      * Optional. The name of the subnet that this VM instance is in. Format: `projects/{project_id\}/regions/{region\}/subnetworks/{subnetwork_id\}`
      */
     subnet?: string | null;
+  }
+  /**
+   * A file operation on a notebook (.ipynb) file in JupyterLab.
+   */
+  export interface Schema$NotebookFileAction {
+    /**
+     * Required. The operation.
+     */
+    action?: string | null;
+  }
+  /**
+   * Number of notebooks on the instance.
+   */
+  export interface Schema$NotebookInventory {
+    /**
+     * Notebook (.ipynb) files under the Jupyter root directory.
+     */
+    notebookCount?: number | null;
   }
   /**
    * This resource represents a long-running operation that is the result of a network API call.
@@ -812,6 +963,28 @@ export namespace notebooks_v2 {
     vmId?: string | null;
   }
   /**
+   * Request for a Workbench instance to report usage events.
+   */
+  export interface Schema$ReportInstanceTelemetryRequest {
+    /**
+     * Required. The events to report, in the order they happened. At most 1,000 per request.
+     */
+    events?: Schema$UsageEvent[];
+    /**
+     * Required. The VM identity token (a JWT) for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity
+     */
+    vmId?: string | null;
+  }
+  /**
+   * Response for a Workbench instance's report of usage events.
+   */
+  export interface Schema$ReportInstanceTelemetryResponse {
+    /**
+     * How long the instance should wait before its next report.
+     */
+    nextReportDelay?: string | null;
+  }
+  /**
    * A reservation that an instance can consume from.
    */
   export interface Schema$ReservationAffinity {
@@ -846,6 +1019,51 @@ export namespace notebooks_v2 {
     dataDisk?: Schema$DataDisk;
   }
   /**
+   * CPU, GPU and disk use on the instance over a window of time. Percentages are rounded to whole numbers.
+   */
+  export interface Schema$ResourceUsage {
+    /**
+     * Size of the boot disk's filesystem, in bytes.
+     */
+    bootDiskTotalBytes?: string | null;
+    /**
+     * Highest share of the boot disk's space in use, from 0 to 100.
+     */
+    bootDiskUsedPercent?: number | null;
+    /**
+     * The highest CPU utilization over a single sample, from 0 to 100.
+     */
+    cpuUtilizationMaxPercent?: number | null;
+    /**
+     * Share of the time that the vCPUs were busy, from 0 to 100.
+     */
+    cpuUtilizationPercent?: number | null;
+    /**
+     * Size of the data disk's filesystem, in bytes.
+     */
+    dataDiskTotalBytes?: string | null;
+    /**
+     * Highest share of the data disk's space in use, from 0 to 100.
+     */
+    dataDiskUsedPercent?: number | null;
+    /**
+     * Number of GPUs sampled. Unset when there are none.
+     */
+    gpuCount?: number | null;
+    /**
+     * Share of GPU memory in use, from 0 to 100, averaged over the GPUs.
+     */
+    gpuMemoryUsedPercent?: number | null;
+    /**
+     * GPU utilization, from 0 to 100, averaged over the GPUs.
+     */
+    gpuUtilizationPercent?: number | null;
+    /**
+     * Optional. Length of the window, in milliseconds.
+     */
+    windowMs?: string | null;
+  }
+  /**
    * Request for restoring the notebook instance from a BackupSource.
    */
   export interface Schema$RestoreInstanceRequest {
@@ -866,6 +1084,48 @@ export namespace notebooks_v2 {
      * Required. The snapshot for rollback. Example: "projects/test-project/global/snapshots/krwlzipynril".
      */
     targetSnapshot?: string | null;
+  }
+  /**
+   * A Jupyter Server session ended.
+   */
+  export interface Schema$RuntimeSession {
+    /**
+     * Optional. How long the session lasted, in milliseconds.
+     */
+    durationMs?: string | null;
+    /**
+     * Optional. Why the session ended.
+     */
+    endReason?: string | null;
+    /**
+     * Optional. The kernel when the session ended.
+     */
+    kernel?: Schema$Kernel;
+    /**
+     * Optional. What the session connects to the kernel.
+     */
+    type?: string | null;
+  }
+  /**
+   * JupyterLab tried to save a notebook.
+   */
+  export interface Schema$SaveAttempt {
+    /**
+     * Optional. Time from the save request until Jupyter Server responded or the request failed, in milliseconds.
+     */
+    durationMs?: string | null;
+    /**
+     * Optional. Why the save failed. Set only when it failed.
+     */
+    failureReason?: string | null;
+    /**
+     * Optional. Where the notebook is stored.
+     */
+    storageType?: string | null;
+    /**
+     * Whether the save succeeded.
+     */
+    succeeded?: boolean | null;
   }
   /**
    * A service account that acts as an identity.
@@ -1033,6 +1293,63 @@ export namespace notebooks_v2 {
      * Required. The VM hardware token for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity
      */
     vmId?: string | null;
+  }
+  /**
+   * A usage event from a Workbench instance.
+   */
+  export interface Schema$UsageEvent {
+    /**
+     * An AI agent session started on the instance.
+     */
+    agentSessionStart?: Schema$AgentSessionStart;
+    /**
+     * The user used a feature of the BigQuery JupyterLab plugin.
+     */
+    bigqueryFeatureUse?: Schema$BigQueryFeatureUse;
+    /**
+     * The BigQuery JupyterLab plugin ran a query.
+     */
+    bigqueryJob?: Schema$BigQueryJob;
+    /**
+     * A notebook cell finished running.
+     */
+    cellExecution?: Schema$CellExecution;
+    /**
+     * A notebook was open in JupyterLab.
+     */
+    editingSession?: Schema$EditingSession;
+    /**
+     * Required. When the event happened on the instance.
+     */
+    eventTime?: string | null;
+    /**
+     * The user used a JupyterLab extension.
+     */
+    extensionUsage?: Schema$ExtensionUsage;
+    /**
+     * The packages installed in one kernel environment.
+     */
+    installedPackages?: Schema$InstalledPackages;
+    /**
+     * A file operation on a notebook.
+     */
+    notebookFileAction?: Schema$NotebookFileAction;
+    /**
+     * Number of notebooks on the instance.
+     */
+    notebookInventory?: Schema$NotebookInventory;
+    /**
+     * CPU, GPU and disk use on the instance over a window of time.
+     */
+    resourceUsage?: Schema$ResourceUsage;
+    /**
+     * A Jupyter Server session ended.
+     */
+    runtimeSession?: Schema$RuntimeSession;
+    /**
+     * JupyterLab tried to save a notebook.
+     */
+    saveAttempt?: Schema$SaveAttempt;
   }
   /**
    * Definition of a custom Compute Engine virtual machine image for starting a notebook instance with the environment installed directly on the VM.
@@ -1586,6 +1903,7 @@ export namespace notebooks_v2 {
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
      *       'https://www.googleapis.com/auth/notebooks',
+     *       'https://www.googleapis.com/auth/notebooks.readonly',
      *     ],
      *   });
      *
@@ -2364,6 +2682,7 @@ export namespace notebooks_v2 {
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
      *       'https://www.googleapis.com/auth/notebooks',
+     *       'https://www.googleapis.com/auth/notebooks.readonly',
      *     ],
      *   });
      *
@@ -2519,6 +2838,7 @@ export namespace notebooks_v2 {
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
      *       'https://www.googleapis.com/auth/notebooks',
+     *       'https://www.googleapis.com/auth/notebooks.readonly',
      *     ],
      *   });
      *
@@ -2805,6 +3125,7 @@ export namespace notebooks_v2 {
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
      *       'https://www.googleapis.com/auth/notebooks',
+     *       'https://www.googleapis.com/auth/notebooks.readonly',
      *     ],
      *   });
      *
@@ -2822,7 +3143,7 @@ export namespace notebooks_v2 {
      *     pageSize: 'placeholder-value',
      *     // Optional. A previous returned page token that can be used to continue listing from the last result.
      *     pageToken: 'placeholder-value',
-     *     // Required. The parent of the instance. Formats: - `projects/{project_id\}/locations/{location\}` to list instances in a specific zone. - `projects/{project_id\}/locations/-` to list instances in all locations.
+     *     // Required. Format: `parent=projects/{project_id\}/locations/{location\}`
      *     parent: 'projects/my-project/locations/my-location',
      *   });
      *   console.log(res.data);
@@ -3252,6 +3573,162 @@ export namespace notebooks_v2 {
         );
       } else {
         return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+
+    /**
+     * Called by the telemetry agent on Workbench Instances to report usage events, such as notebook file actions in JupyterLab. Do not use this method directly. Design doc: go/wbi_telemetry
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/notebooks.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const notebooks = google.notebooks('v2');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/notebooks',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await notebooks.projects.locations.instances.reportTelemetry({
+     *     // Required. Format: `projects/{project_id\}/locations/{location\}/instances/{instance_id\}`
+     *     name: 'projects/my-project/locations/my-location/instances/my-instance',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "events": [],
+     *       //   "vmId": "my_vmId"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "nextReportDelay": "my_nextReportDelay"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    reportTelemetry(
+      params: Params$Resource$Projects$Locations$Instances$Reporttelemetry,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    reportTelemetry(
+      params?: Params$Resource$Projects$Locations$Instances$Reporttelemetry,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$ReportInstanceTelemetryResponse>>;
+    reportTelemetry(
+      params: Params$Resource$Projects$Locations$Instances$Reporttelemetry,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    reportTelemetry(
+      params: Params$Resource$Projects$Locations$Instances$Reporttelemetry,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$ReportInstanceTelemetryResponse>,
+      callback: BodyResponseCallback<Schema$ReportInstanceTelemetryResponse>
+    ): void;
+    reportTelemetry(
+      params: Params$Resource$Projects$Locations$Instances$Reporttelemetry,
+      callback: BodyResponseCallback<Schema$ReportInstanceTelemetryResponse>
+    ): void;
+    reportTelemetry(
+      callback: BodyResponseCallback<Schema$ReportInstanceTelemetryResponse>
+    ): void;
+    reportTelemetry(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Instances$Reporttelemetry
+        | BodyResponseCallback<Schema$ReportInstanceTelemetryResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ReportInstanceTelemetryResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ReportInstanceTelemetryResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$ReportInstanceTelemetryResponse>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Instances$Reporttelemetry;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Instances$Reporttelemetry;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://notebooks.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v2/{+name}:reportTelemetry').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ReportInstanceTelemetryResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ReportInstanceTelemetryResponse>(
+          parameters
+        );
       }
     }
 
@@ -4863,7 +5340,7 @@ export namespace notebooks_v2 {
      */
     pageToken?: string;
     /**
-     * Required. The parent of the instance. Formats: - `projects/{project_id\}/locations/{location\}` to list instances in a specific zone. - `projects/{project_id\}/locations/-` to list instances in all locations.
+     * Required. Format: `parent=projects/{project_id\}/locations/{location\}`
      */
     parent?: string;
   }
@@ -4896,6 +5373,17 @@ export namespace notebooks_v2 {
      * Request body metadata
      */
     requestBody?: Schema$ReportInstanceInfoSystemRequest;
+  }
+  export interface Params$Resource$Projects$Locations$Instances$Reporttelemetry extends StandardParameters {
+    /**
+     * Required. Format: `projects/{project_id\}/locations/{location\}/instances/{instance_id\}`
+     */
+    name?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$ReportInstanceTelemetryRequest;
   }
   export interface Params$Resource$Projects$Locations$Instances$Reset extends StandardParameters {
     /**
@@ -5313,6 +5801,7 @@ export namespace notebooks_v2 {
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
      *       'https://www.googleapis.com/auth/notebooks',
+     *       'https://www.googleapis.com/auth/notebooks.readonly',
      *     ],
      *   });
      *

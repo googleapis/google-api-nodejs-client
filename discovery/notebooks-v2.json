@@ -7,6 +7,9 @@
         },
         "https://www.googleapis.com/auth/notebooks": {
           "description": "See, edit, configure, and delete your Google Cloud Agent Platform Workbench Instances data and see the email address for your Google Account"
+        },
+        "https://www.googleapis.com/auth/notebooks.readonly": {
+          "description": "See your Google Cloud Agent Platform Workbench Instances data and the email address of your Google Account"
         }
       }
     }
@@ -242,7 +245,8 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/notebooks"
+                    "https://www.googleapis.com/auth/notebooks",
+                    "https://www.googleapis.com/auth/notebooks.readonly"
                   ]
                 },
                 "create": {
@@ -396,7 +400,8 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/notebooks"
+                    "https://www.googleapis.com/auth/notebooks",
+                    "https://www.googleapis.com/auth/notebooks.readonly"
                   ]
                 },
                 "getConfig": {
@@ -422,7 +427,8 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/notebooks"
+                    "https://www.googleapis.com/auth/notebooks",
+                    "https://www.googleapis.com/auth/notebooks.readonly"
                   ]
                 },
                 "getIamPolicy": {
@@ -488,7 +494,7 @@
                       "type": "string"
                     },
                     "parent": {
-                      "description": "Required. The parent of the instance. Formats: - `projects/{project_id}/locations/{location}` to list instances in a specific zone. - `projects/{project_id}/locations/-` to list instances in all locations.",
+                      "description": "Required. Format: `parent=projects/{project_id}/locations/{location}`",
                       "location": "path",
                       "pattern": "^projects/[^/]+/locations/[^/]+$",
                       "required": true,
@@ -501,7 +507,8 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/notebooks"
+                    "https://www.googleapis.com/auth/notebooks",
+                    "https://www.googleapis.com/auth/notebooks.readonly"
                   ]
                 },
                 "patch": {
@@ -567,6 +574,35 @@
                   },
                   "response": {
                     "$ref": "Operation"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/notebooks"
+                  ]
+                },
+                "reportTelemetry": {
+                  "description": "Called by the telemetry agent on Workbench Instances to report usage events, such as notebook file actions in JupyterLab. Do not use this method directly. Design doc: go/wbi_telemetry",
+                  "flatPath": "v2/projects/{projectsId}/locations/{locationsId}/instances/{instancesId}:reportTelemetry",
+                  "httpMethod": "POST",
+                  "id": "notebooks.projects.locations.instances.reportTelemetry",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. Format: `projects/{project_id}/locations/{location}/instances/{instance_id}`",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+/instances/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v2/{+name}:reportTelemetry",
+                  "request": {
+                    "$ref": "ReportInstanceTelemetryRequest"
+                  },
+                  "response": {
+                    "$ref": "ReportInstanceTelemetryResponse"
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
@@ -945,7 +981,8 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/notebooks"
+                    "https://www.googleapis.com/auth/notebooks",
+                    "https://www.googleapis.com/auth/notebooks.readonly"
                   ]
                 },
                 "list": {
@@ -1002,7 +1039,7 @@
       }
     }
   },
-  "revision": "20261006",
+  "revision": "20261130",
   "rootUrl": "https://notebooks.googleapis.com/",
   "schemas": {
     "AcceleratorConfig": {
@@ -1081,6 +1118,185 @@
       "properties": {
         "externalIp": {
           "description": "Optional. An external IP address associated with this instance. Specify an unused static external IP address available to the project or leave this field undefined to use an IP from a shared ephemeral IP address pool. If you specify a static external IP address, it must live in the same region as the zone of the instance.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AgentSessionStart": {
+      "description": "An AI agent session started on the instance.",
+      "id": "AgentSessionStart",
+      "properties": {
+        "agent": {
+          "description": "Required. The agent.",
+          "enum": [
+            "AGENT_UNSPECIFIED",
+            "ANTIGRAVITY"
+          ],
+          "enumDescriptions": [
+            "Not used.",
+            "The Antigravity CLI."
+          ],
+          "type": "string"
+        },
+        "surface": {
+          "description": "Required. Where the user started the session.",
+          "enum": [
+            "SURFACE_UNSPECIFIED",
+            "TERMINAL",
+            "NON_INTERACTIVE",
+            "NOTEBOOK_MAGIC"
+          ],
+          "enumDescriptions": [
+            "Not used.",
+            "An interactive session in a terminal.",
+            "A single request without the interactive interface.",
+            "A notebook cell that runs the %%agy magic."
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "BigQueryFeatureUse": {
+      "description": "A use of a feature of the BigQuery JupyterLab plugin.",
+      "id": "BigQueryFeatureUse",
+      "properties": {
+        "feature": {
+          "description": "Required. The feature that was used.",
+          "enum": [
+            "FEATURE_UNSPECIFIED",
+            "FORMAT_SQL",
+            "COPY_DATAFRAME_CODE",
+            "COPY_TABLE_ID",
+            "COPY_SELECT_STATEMENT",
+            "SEARCH",
+            "TABLE_PREVIEW",
+            "OPEN_DETAILS",
+            "OPEN_HISTORY",
+            "GENERATE_STATS",
+            "OTHER_FEATURE"
+          ],
+          "enumDescriptions": [
+            "Not used.",
+            "Format SQL in the query editor.",
+            "Copy code that runs the editor's query into a DataFrame.",
+            "Copy a table's ID.",
+            "Copy a SELECT statement for a table.",
+            "Search tables and datasets.",
+            "Load a table's preview rows.",
+            "Open a dataset's or table's details.",
+            "Open the query history panel.",
+            "Generate statistics for a table's columns.",
+            "Any other feature."
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "BigQueryJob": {
+      "description": "A query that the BigQuery JupyterLab plugin ran.",
+      "id": "BigQueryJob",
+      "properties": {
+        "cacheHit": {
+          "description": "Whether BigQuery answered from its cache of query results.",
+          "type": "boolean"
+        },
+        "durationMs": {
+          "description": "Optional. Time from submitting the query until it ended, in milliseconds.",
+          "format": "int64",
+          "type": "string"
+        },
+        "failureReason": {
+          "description": "Optional. Why the query failed. Set only when it failed.",
+          "enum": [
+            "FAILURE_REASON_UNSPECIFIED",
+            "ACCESS_DENIED",
+            "NOT_FOUND",
+            "INVALID_REQUEST",
+            "QUOTA_EXCEEDED",
+            "OTHER_FAILURE",
+            "RESOURCES_EXCEEDED",
+            "RESPONSE_TOO_LARGE",
+            "BILLING_NOT_ENABLED",
+            "POLICY_VIOLATION",
+            "BACKEND_ERROR"
+          ],
+          "enumDescriptions": [
+            "Not used.",
+            "Access was denied.",
+            "A resource was not found.",
+            "BigQuery rejected the request.",
+            "A quota or rate limit was exceeded.",
+            "Any other failure.",
+            "The query needed more resources than it was allowed.",
+            "The query's results were too large to return.",
+            "Billing isn't enabled for the project that runs the query.",
+            "A policy blocked the query.",
+            "An error inside BigQuery."
+          ],
+          "type": "string"
+        },
+        "outcome": {
+          "description": "Required. How the query ended.",
+          "enum": [
+            "OUTCOME_UNSPECIFIED",
+            "SUCCEEDED",
+            "FAILED",
+            "CANCELLED",
+            "TIMED_OUT"
+          ],
+          "enumDescriptions": [
+            "Not used.",
+            "The query succeeded.",
+            "The query failed.",
+            "The user cancelled the query.",
+            "The plugin stopped waiting for the query to finish."
+          ],
+          "type": "string"
+        },
+        "processedBytes": {
+          "description": "Bytes that BigQuery reported as processed.",
+          "format": "int64",
+          "type": "string"
+        },
+        "ranSelection": {
+          "description": "Whether the query editor ran only the selected text.",
+          "type": "boolean"
+        },
+        "statementKind": {
+          "description": "Optional. The kind of statement. Set whatever the outcome when the kind is known.",
+          "enum": [
+            "STATEMENT_KIND_UNSPECIFIED",
+            "SELECT",
+            "DML",
+            "DDL",
+            "SCRIPT",
+            "OTHER_STATEMENT"
+          ],
+          "enumDescriptions": [
+            "Not used.",
+            "A SELECT statement.",
+            "A data manipulation statement.",
+            "A data definition statement.",
+            "A multi-statement script.",
+            "Any other statement."
+          ],
+          "type": "string"
+        },
+        "surface": {
+          "description": "Required. Where in the plugin the query ran.",
+          "enum": [
+            "SURFACE_UNSPECIFIED",
+            "QUERY_EDITOR",
+            "TABLE_STATS"
+          ],
+          "enumDescriptions": [
+            "Not used.",
+            "The query editor.",
+            "Generate statistics in a table's details."
+          ],
           "type": "string"
         }
       },
@@ -1170,6 +1386,27 @@
       "description": "The request message for Operations.CancelOperation.",
       "id": "CancelOperationRequest",
       "properties": {},
+      "type": "object"
+    },
+    "CellExecution": {
+      "description": "A notebook cell finished running.",
+      "id": "CellExecution",
+      "properties": {
+        "cellTags": {
+          "description": "Optional. Tags on the cell that are on a Google-maintained allowlist.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "importedPackages": {
+          "description": "Optional. Packages that the cell imports and that are on a Google-maintained allowlist.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
       "type": "object"
     },
     "CheckAuthorizationRequest": {
@@ -1414,6 +1651,18 @@
       },
       "type": "object"
     },
+    "EditingSession": {
+      "description": "A notebook was open in JupyterLab until the user closed it or left it idle.",
+      "id": "EditingSession",
+      "properties": {
+        "durationMs": {
+          "description": "Optional. How long the notebook was open, in milliseconds.",
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "Empty": {
       "description": "A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }",
       "id": "Empty",
@@ -1477,6 +1726,22 @@
         },
         "title": {
           "description": "Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ExtensionUsage": {
+      "description": "The user used a JupyterLab extension.",
+      "id": "ExtensionUsage",
+      "properties": {
+        "durationMs": {
+          "description": "Optional. How long the user worked in a panel that the extension adds, in milliseconds. Unset when the use was a command.",
+          "format": "int64",
+          "type": "string"
+        },
+        "extensionName": {
+          "description": "Optional. Package name of the extension, when it is on a Google-maintained allowlist.",
           "type": "string"
         }
       },
@@ -1665,6 +1930,53 @@
       },
       "type": "object"
     },
+    "InstalledPackage": {
+      "description": "An installed package.",
+      "id": "InstalledPackage",
+      "properties": {
+        "manager": {
+          "description": "Optional. The package manager that installed the package.",
+          "enum": [
+            "MANAGER_UNSPECIFIED",
+            "PIP",
+            "CONDA",
+            "R",
+            "OTHER_MANAGER"
+          ],
+          "enumDescriptions": [
+            "Not used.",
+            "pip.",
+            "conda, mamba or micromamba.",
+            "R's own installer.",
+            "Any other package manager."
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "Optional. The package name.",
+          "type": "string"
+        },
+        "version": {
+          "description": "Optional. The public release version.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "InstalledPackages": {
+      "description": "The packages installed in one kernel environment on the instance.",
+      "id": "InstalledPackages",
+      "properties": {
+        "packages": {
+          "description": "Optional. Packages whose names are on a Google-maintained allowlist.",
+          "items": {
+            "$ref": "InstalledPackage"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "Instance": {
       "description": "The definition of a notebook instance.",
       "id": "Instance",
@@ -1821,6 +2133,53 @@
       },
       "type": "object"
     },
+    "Kernel": {
+      "description": "A kernel.",
+      "id": "Kernel",
+      "properties": {
+        "language": {
+          "description": "Optional. The kernel's language.",
+          "enum": [
+            "LANGUAGE_UNSPECIFIED",
+            "PYTHON",
+            "R",
+            "SCALA",
+            "JULIA",
+            "OTHER_LANGUAGE"
+          ],
+          "enumDescriptions": [
+            "Not used.",
+            "Python.",
+            "R.",
+            "Scala.",
+            "Julia.",
+            "Any other language."
+          ],
+          "type": "string"
+        },
+        "origin": {
+          "description": "Optional. Where the kernel spec comes from.",
+          "enum": [
+            "ORIGIN_UNSPECIFIED",
+            "IMAGE_PROVIDED",
+            "USER_CREATED",
+            "DATAPROC_CLUSTER",
+            "DATAPROC_SERVERLESS",
+            "OTHER_REMOTE"
+          ],
+          "enumDescriptions": [
+            "Not used.",
+            "The kernel spec ships with the Workbench image.",
+            "The kernel spec was added on the instance.",
+            "A Dataproc cluster runs the kernel.",
+            "Dataproc Serverless runs the kernel.",
+            "The kernel runs remotely somewhere else."
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "ListInstancesResponse": {
       "description": "Response for listing notebook instances.",
       "id": "ListInstancesResponse",
@@ -1837,7 +2196,7 @@
           "type": "string"
         },
         "unreachable": {
-          "description": "Unordered list. Locations that could not be reached. For example, ['projects/{project_id}/locations/us-west1-a', 'projects/{project_id}/locations/us-central1-b']. A ListInstancesResponse will only contain either instances or unreachables,",
+          "description": "Unordered list. Locations that could not be reached. For example, ['us-west1-a', 'us-central1-b']. A ListInstancesResponse will only contain either instances or unreachables,",
           "items": {
             "type": "string"
           },
@@ -1963,6 +2322,49 @@
       },
       "type": "object"
     },
+    "NotebookFileAction": {
+      "description": "A file operation on a notebook (.ipynb) file in JupyterLab.",
+      "id": "NotebookFileAction",
+      "properties": {
+        "action": {
+          "description": "Required. The operation.",
+          "enum": [
+            "ACTION_UNSPECIFIED",
+            "CREATE",
+            "UPLOAD",
+            "COPY",
+            "RENAME",
+            "SAVE",
+            "DELETE",
+            "OPEN"
+          ],
+          "enumDescriptions": [
+            "Not used.",
+            "The user created a new notebook.",
+            "The user uploaded a notebook from their computer.",
+            "The user copied or duplicated a notebook.",
+            "The user renamed or moved a notebook.",
+            "JupyterLab saved the notebook, because the user asked or through autosave.",
+            "The user deleted a notebook.",
+            "The user opened the notebook."
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "NotebookInventory": {
+      "description": "Number of notebooks on the instance.",
+      "id": "NotebookInventory",
+      "properties": {
+        "notebookCount": {
+          "description": "Notebook (.ipynb) files under the Jupyter root directory.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "Operation": {
       "description": "This resource represents a long-running operation that is the result of a network API call.",
       "id": "Operation",
@@ -2078,6 +2480,36 @@
       },
       "type": "object"
     },
+    "ReportInstanceTelemetryRequest": {
+      "description": "Request for a Workbench instance to report usage events.",
+      "id": "ReportInstanceTelemetryRequest",
+      "properties": {
+        "events": {
+          "description": "Required. The events to report, in the order they happened. At most 1,000 per request.",
+          "items": {
+            "$ref": "UsageEvent"
+          },
+          "type": "array"
+        },
+        "vmId": {
+          "description": "Required. The VM identity token (a JWT) for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ReportInstanceTelemetryResponse": {
+      "description": "Response for a Workbench instance's report of usage events.",
+      "id": "ReportInstanceTelemetryResponse",
+      "properties": {
+        "nextReportDelay": {
+          "description": "How long the instance should wait before its next report.",
+          "format": "google-duration",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "ReservationAffinity": {
       "description": "A reservation that an instance can consume from.",
       "id": "ReservationAffinity",
@@ -2133,6 +2565,63 @@
       },
       "type": "object"
     },
+    "ResourceUsage": {
+      "description": "CPU, GPU and disk use on the instance over a window of time. Percentages are rounded to whole numbers.",
+      "id": "ResourceUsage",
+      "properties": {
+        "bootDiskTotalBytes": {
+          "description": "Size of the boot disk's filesystem, in bytes.",
+          "format": "int64",
+          "type": "string"
+        },
+        "bootDiskUsedPercent": {
+          "description": "Highest share of the boot disk's space in use, from 0 to 100.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "cpuUtilizationMaxPercent": {
+          "description": "The highest CPU utilization over a single sample, from 0 to 100.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "cpuUtilizationPercent": {
+          "description": "Share of the time that the vCPUs were busy, from 0 to 100.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "dataDiskTotalBytes": {
+          "description": "Size of the data disk's filesystem, in bytes.",
+          "format": "int64",
+          "type": "string"
+        },
+        "dataDiskUsedPercent": {
+          "description": "Highest share of the data disk's space in use, from 0 to 100.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "gpuCount": {
+          "description": "Number of GPUs sampled. Unset when there are none.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "gpuMemoryUsedPercent": {
+          "description": "Share of GPU memory in use, from 0 to 100, averaged over the GPUs.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "gpuUtilizationPercent": {
+          "description": "GPU utilization, from 0 to 100, averaged over the GPUs.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "windowMs": {
+          "description": "Optional. Length of the window, in milliseconds.",
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "RestoreInstanceRequest": {
       "description": "Request for restoring the notebook instance from a BackupSource.",
       "id": "RestoreInstanceRequest",
@@ -2156,6 +2645,108 @@
         "targetSnapshot": {
           "description": "Required. The snapshot for rollback. Example: \"projects/test-project/global/snapshots/krwlzipynril\".",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RuntimeSession": {
+      "description": "A Jupyter Server session ended.",
+      "id": "RuntimeSession",
+      "properties": {
+        "durationMs": {
+          "description": "Optional. How long the session lasted, in milliseconds.",
+          "format": "int64",
+          "type": "string"
+        },
+        "endReason": {
+          "description": "Optional. Why the session ended.",
+          "enum": [
+            "END_REASON_UNSPECIFIED",
+            "SHUT_DOWN",
+            "SERVER_STOPPED"
+          ],
+          "enumDescriptions": [
+            "Not used.",
+            "The session closed while Jupyter Server kept running.",
+            "Jupyter Server stopped."
+          ],
+          "type": "string"
+        },
+        "kernel": {
+          "$ref": "Kernel",
+          "description": "Optional. The kernel when the session ended."
+        },
+        "type": {
+          "description": "Optional. What the session connects to the kernel.",
+          "enum": [
+            "TYPE_UNSPECIFIED",
+            "NOTEBOOK",
+            "CONSOLE",
+            "OTHER_TYPE"
+          ],
+          "enumDescriptions": [
+            "Not used.",
+            "A notebook.",
+            "A console.",
+            "Anything else."
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "SaveAttempt": {
+      "description": "JupyterLab tried to save a notebook.",
+      "id": "SaveAttempt",
+      "properties": {
+        "durationMs": {
+          "description": "Optional. Time from the save request until Jupyter Server responded or the request failed, in milliseconds.",
+          "format": "int64",
+          "type": "string"
+        },
+        "failureReason": {
+          "description": "Optional. Why the save failed. Set only when it failed.",
+          "enum": [
+            "FAILURE_REASON_UNSPECIFIED",
+            "NETWORK_ERROR",
+            "TIMEOUT",
+            "CONFLICT",
+            "PERMISSION_DENIED",
+            "DISK_FULL",
+            "OTHER_FAILURE"
+          ],
+          "enumDescriptions": [
+            "Not used.",
+            "Jupyter Server never responded.",
+            "The save timed out.",
+            "The file changed on disk after JupyterLab loaded it.",
+            "The notebook's folder isn't writable.",
+            "The disk is full.",
+            "Any other failure."
+          ],
+          "type": "string"
+        },
+        "storageType": {
+          "description": "Optional. Where the notebook is stored.",
+          "enum": [
+            "STORAGE_TYPE_UNSPECIFIED",
+            "LOCAL_DISK",
+            "GCS_FUSE",
+            "NFS",
+            "OTHER_STORAGE"
+          ],
+          "enumDescriptions": [
+            "Not used.",
+            "A disk attached to the instance.",
+            "A Cloud Storage bucket mounted with Cloud Storage FUSE.",
+            "An NFS share.",
+            "Any other storage."
+          ],
+          "type": "string"
+        },
+        "succeeded": {
+          "description": "Whether the save succeeded.",
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -2399,6 +2990,66 @@
         "vmId": {
           "description": "Required. The VM hardware token for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UsageEvent": {
+      "description": "A usage event from a Workbench instance.",
+      "id": "UsageEvent",
+      "properties": {
+        "agentSessionStart": {
+          "$ref": "AgentSessionStart",
+          "description": "An AI agent session started on the instance."
+        },
+        "bigqueryFeatureUse": {
+          "$ref": "BigQueryFeatureUse",
+          "description": "The user used a feature of the BigQuery JupyterLab plugin."
+        },
+        "bigqueryJob": {
+          "$ref": "BigQueryJob",
+          "description": "The BigQuery JupyterLab plugin ran a query."
+        },
+        "cellExecution": {
+          "$ref": "CellExecution",
+          "description": "A notebook cell finished running."
+        },
+        "editingSession": {
+          "$ref": "EditingSession",
+          "description": "A notebook was open in JupyterLab."
+        },
+        "eventTime": {
+          "description": "Required. When the event happened on the instance.",
+          "format": "google-datetime",
+          "type": "string"
+        },
+        "extensionUsage": {
+          "$ref": "ExtensionUsage",
+          "description": "The user used a JupyterLab extension."
+        },
+        "installedPackages": {
+          "$ref": "InstalledPackages",
+          "description": "The packages installed in one kernel environment."
+        },
+        "notebookFileAction": {
+          "$ref": "NotebookFileAction",
+          "description": "A file operation on a notebook."
+        },
+        "notebookInventory": {
+          "$ref": "NotebookInventory",
+          "description": "Number of notebooks on the instance."
+        },
+        "resourceUsage": {
+          "$ref": "ResourceUsage",
+          "description": "CPU, GPU and disk use on the instance over a window of time."
+        },
+        "runtimeSession": {
+          "$ref": "RuntimeSession",
+          "description": "A Jupyter Server session ended."
+        },
+        "saveAttempt": {
+          "$ref": "SaveAttempt",
+          "description": "JupyterLab tried to save a notebook."
         }
       },
       "type": "object"
