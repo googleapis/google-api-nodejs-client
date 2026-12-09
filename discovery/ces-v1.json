@@ -856,6 +856,21 @@
                           "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
                           "required": true,
                           "type": "string"
+                        },
+                        "view": {
+                          "description": "Optional. Specifies whether response should include all fields or just the metadata.",
+                          "enum": [
+                            "VIEW_UNSPECIFIED",
+                            "BASIC",
+                            "FULL"
+                          ],
+                          "enumDescriptions": [
+                            "Not specified. Treated as BASIC.",
+                            "Excludes large fields (original_resource, new_resource, dependent_resources).",
+                            "Includes all fields."
+                          ],
+                          "location": "query",
+                          "type": "string"
                         }
                       },
                       "path": "v1/{+parent}/changelogs",
@@ -2677,7 +2692,7 @@
       }
     }
   },
-  "revision": "20261114",
+  "revision": "20261204",
   "rootUrl": "https://ces.googleapis.com/",
   "schemas": {
     "Action": {
@@ -3999,6 +4014,10 @@
           "description": "Optional. Whether to disable DTMF (dual-tone multi-frequency).",
           "type": "boolean"
         },
+        "googleTelephonyConfig": {
+          "$ref": "ChannelProfileGoogleTelephonyConfig",
+          "description": "Optional. Configuration specific to Google Telephony Platform deployments."
+        },
         "instagramConfig": {
           "$ref": "ChannelProfileInstagramConfig",
           "description": "Optional. Configuration specific to Instagram deployments."
@@ -4022,6 +4041,63 @@
         "whatsappConfig": {
           "$ref": "ChannelProfileWhatsAppConfig",
           "description": "Optional. Configuration specific to WhatsApp deployments."
+        }
+      },
+      "type": "object"
+    },
+    "ChannelProfileGoogleTelephonyConfig": {
+      "description": "Configuration specific to Google Telephony Platform deployments.",
+      "id": "ChannelProfileGoogleTelephonyConfig",
+      "properties": {
+        "countryCode": {
+          "description": "Optional. The ITU country calling code for PSTN phone numbers (e.g. `1` for US). Defaults to `1` if unset.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "phoneNumber": {
+          "$ref": "ChannelProfileGoogleTelephonyConfigPhoneNumber",
+          "description": "Output only. The provisioned Dialogflow phone number details.",
+          "readOnly": true
+        },
+        "phoneNumberType": {
+          "description": "Required. The type of phone number to provision.",
+          "enum": [
+            "PHONE_NUMBER_TYPE_UNSPECIFIED",
+            "PSTN",
+            "VIRTUAL"
+          ],
+          "enumDescriptions": [
+            "Unspecified phone number type.",
+            "Public Switched Telephone Network (PSTN) phone number.",
+            "Virtual phone number."
+          ],
+          "type": "string"
+        },
+        "region": {
+          "description": "Optional. The GCP region to provision the telephony resources in (e.g. `europe-west1`). Defaults to the deployment's location if unset.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ChannelProfileGoogleTelephonyConfigPhoneNumber": {
+      "description": "Provisioned Dialogflow phone number details.",
+      "id": "ChannelProfileGoogleTelephonyConfigPhoneNumber",
+      "properties": {
+        "conversationProfile": {
+          "description": "Output only. The Dialogflow ConversationProfile resource name linked to the provisioned phone number. Format: `projects/{project}/locations/{location}/conversationProfiles/{conversation_profile}`.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "name": {
+          "description": "Output only. The Dialogflow PhoneNumber resource name. Format: `projects/{project}/locations/{location}/phoneNumbers/{phone_number}`.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "phoneNumber": {
+          "description": "Output only. The provisioned phone number in E.164 format.",
+          "readOnly": true,
+          "type": "string"
         }
       },
       "type": "object"
