@@ -156,7 +156,7 @@ export namespace tasks_v1 {
      */
     driveFileId?: string | null;
     /**
-     * Output only. Resource key required to access files shared via a shared link. Not required for all files. See also developers.google.com/drive/api/guides/resource-keys.
+     * Output only. Resource key required to access files shared via a shared link. Not required for all files. See also https://developers.google.com/drive/api/guides/resource-keys.
      */
     resourceKey?: string | null;
   }
@@ -169,6 +169,9 @@ export namespace tasks_v1 {
      */
     space?: string | null;
   }
+  /**
+   * A task in a task list.
+   */
   export interface Schema$Task {
     /**
      * Output only. Context information for assigned tasks. A task can be assigned to a user, currently possible from surfaces like Docs and Chat Spaces. This field is populated for tasks assigned to the current user and identifies where the task was assigned from. This field is read-only.
@@ -239,6 +242,9 @@ export namespace tasks_v1 {
      */
     webViewLink?: string | null;
   }
+  /**
+   * A list of tasks.
+   */
   export interface Schema$TaskList {
     /**
      * ETag of the resource.
@@ -265,6 +271,9 @@ export namespace tasks_v1 {
      */
     updated?: string | null;
   }
+  /**
+   * A page of task lists.
+   */
   export interface Schema$TaskLists {
     /**
      * ETag of the resource.
@@ -283,6 +292,9 @@ export namespace tasks_v1 {
      */
     nextPageToken?: string | null;
   }
+  /**
+   * A page of tasks.
+   */
   export interface Schema$Tasks {
     /**
      * ETag of the resource.
