@@ -483,7 +483,11 @@
           },
           "response": {
             "$ref": "GoogleAppsDriveLabelsV2betaLabel"
-          }
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/drive.admin.labels",
+            "https://www.googleapis.com/auth/drive.labels"
+          ]
         },
         "updatePermissions": {
           "description": "Updates a label's permissions. If a permission for the indicated principal doesn't exist, a label permission is created, otherwise the existing permission is updated. Permissions affect the label resource as a whole, aren't revisioned, and don't require publishing.",
@@ -1057,7 +1061,7 @@
       }
     }
   },
-  "revision": "20260628",
+  "revision": "20261206",
   "rootUrl": "https://drivelabels.googleapis.com/",
   "schemas": {
     "GoogleAppsDriveLabelsV2betaBadgeColors": {
