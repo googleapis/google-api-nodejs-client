@@ -142,7 +142,7 @@ export namespace alloydb_v1beta {
      */
     backupWindow?: string | null;
     /**
-     * Whether automated automated backups are enabled. If not set, defaults to true.
+     * Whether automated backups are enabled. Automated backups are disabled by default; if not set, defaults to false. Must be explicitly set to true to enable automated backups.
      */
     enabled?: boolean | null;
     /**
@@ -446,7 +446,7 @@ export namespace alloydb_v1beta {
      */
     annotations?: {[key: string]: string} | null;
     /**
-     * The automated backup policy for this cluster. If no policy is provided then the default policy will be used. If backups are supported for the cluster, the default policy takes one backup a day, has a backup window of 1 hour, and retains backups for 14 days. For more information on the defaults, consult the documentation for the message type.
+     * The automated backup policy for this cluster. Automated backups are disabled by default and must be explicitly enabled by setting `enabled` to true. If no policy is provided then the default policy (with `enabled` set to false) will be used. When enabled with default settings on a supported cluster, the policy takes one backup a day, has a backup window of 1 hour, and retains backups for 14 days. For more information on the defaults, consult the documentation for the message type.
      */
     automatedBackupPolicy?: Schema$AutomatedBackupPolicy;
     /**
@@ -864,11 +864,11 @@ export namespace alloydb_v1beta {
    */
   export interface Schema$DNSConfig {
     /**
-     * The fully qualified domain name (FQDN) of the DNS record, e.g., ".location.alloydb-psa.goog".
+     * Output only. The fully qualified domain name (FQDN) of the DNS record, e.g., ".location.alloydb-psa.goog".
      */
     dnsName?: string | null;
     /**
-     * The type of the DNS record, e.g., "A", "AAAA", "CNAME".
+     * Output only. The type of the DNS record, e.g., "A", "AAAA", "CNAME".
      */
     dnsRecordType?: string | null;
   }
@@ -903,7 +903,7 @@ export namespace alloydb_v1beta {
    */
   export interface Schema$Endpoint {
     /**
-     * Annotations to allow client tools to store small amount of arbitrary data. This is distinct from labels. https://google.aip.dev/128
+     * Optional. Annotations to allow client tools to store small amount of arbitrary data. This is distinct from labels. https://google.aip.dev/128
      */
     annotations?: {[key: string]: string} | null;
     /**
@@ -915,7 +915,7 @@ export namespace alloydb_v1beta {
      */
     deleteTime?: string | null;
     /**
-     * User-settable and human-readable display name for the Endpoint.
+     * Optional. User-settable and human-readable display name for the Endpoint.
      */
     displayName?: string | null;
     /**
@@ -927,7 +927,7 @@ export namespace alloydb_v1beta {
      */
     effectiveTargetInstances?: string[] | null;
     /**
-     * The type of the endpoint, either write or read.
+     * Required. Immutable. The type of the endpoint, either write or read.
      */
     endpointType?: string | null;
     /**
@@ -947,7 +947,7 @@ export namespace alloydb_v1beta {
      */
     state?: string | null;
     /**
-     * The names of the target instances for the endpoint, should be of format projects/{project\}/locations/{region\}/clusters/{cluster\}/instances/{instance\}. For write endpoint, there is only one target instance which has to be a primary instance. For read endpoint, there can be multiple target instances which can be read or secondary instances. After a cross-region failover or switchover operation, the endpoint will be associated with a different target instance. This change will be reflected in the effective_target_instances field.
+     * Required. The names of the target instances for the endpoint, should be of format projects/{project\}/locations/{region\}/clusters/{cluster\}/instances/{instance\}. For write endpoint, there is only one target instance which has to be a primary instance. For read endpoint, there can be multiple target instances which can be read or secondary instances. After a cross-region failover or switchover operation, the endpoint will be associated with a different target instance. This change will be reflected in the effective_target_instances field.
      */
     targetInstances?: string[] | null;
     /**
@@ -1624,7 +1624,7 @@ export namespace alloydb_v1beta {
      */
     preserveComments?: boolean | null;
     /**
-     * Number of query execution plans captured by Insights per minute for all queries combined. The default value is 200. Any integer between 0 to 200 is considered valid.
+     * Number of query execution plans captured by Insights per minute for all queries combined. The default value is 20. Any integer between 0 to 200 is considered valid.
      */
     queryPlansPerMinute?: number | null;
     /**
@@ -3279,11 +3279,11 @@ export namespace alloydb_v1beta {
    */
   export interface Schema$WeeklySchedule {
     /**
-     * The days of the week to perform a backup. If this field is left empty, the default of every day of the week is used.
+     * The days of the week to perform a backup. At least one day of the week is required when automated backups are enabled and `weekly_schedule` is set. Every day of the week is used by default only when `weekly_schedule` is omitted.
      */
     daysOfWeek?: string[] | null;
     /**
-     * The times during the day to start a backup. The start times are assumed to be in UTC and to be an exact hour (e.g., 04:00:00). If no start times are provided, a single fixed start time is chosen arbitrarily.
+     * The times during the day to start a backup. The start times are assumed to be in UTC and to be an exact hour (e.g., 04:00:00). At least one start time is required when automated backups are enabled and `weekly_schedule` is set. An arbitrary start time is chosen only when `weekly_schedule` is omitted.
      */
     startTimes?: Schema$GoogleTypeTimeOfDay[];
   }
@@ -4173,7 +4173,7 @@ export namespace alloydb_v1beta {
      *     pageSize: 'placeholder-value',
      *     // A token identifying a page of results the server should return.
      *     pageToken: 'placeholder-value',
-     *     // Required. Parent value for ListBackupsRequest
+     *     // Required. The name of the parent resource. For the required format, see the comment on the `Backup.name` field. Additionally, you can perform an aggregated list operation by specifying a value with the following format: * `projects/{project\}/locations/-`
      *     parent: 'projects/my-project/locations/my-location',
      *     // Optional. The view of the backup to return.
      *     view: 'placeholder-value',
@@ -4532,7 +4532,7 @@ export namespace alloydb_v1beta {
      */
     pageToken?: string;
     /**
-     * Required. Parent value for ListBackupsRequest
+     * Required. The name of the parent resource. For the required format, see the comment on the `Backup.name` field. Additionally, you can perform an aggregated list operation by specifying a value with the following format: * `projects/{project\}/locations/-`
      */
     parent?: string;
     /**
