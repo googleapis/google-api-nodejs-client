@@ -1,5 +1,21 @@
 # Changelog
 
+## [18.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/sheets-v18.2.0...sheets-v18.3.0) (2026-12-09)
+
+
+### Features
+
+* regenerate index files ([319a40f](https://github.com/googleapis/google-api-nodejs-client/commit/319a40ff98d8e0545ba4581acce6d88a1522af89))
+* **sheets:** update the API ([f0f019a](https://github.com/googleapis/google-api-nodejs-client/commit/f0f019aba00d75693b617ea29913c09a82a1920d))
+* **sheets:** update the API ([29ece60](https://github.com/googleapis/google-api-nodejs-client/commit/29ece60d77fe35cc501b903ed2e7a7d237148b2a))
+
+
+### Bug Fixes
+
+* **sheets:** update the API ([beb167f](https://github.com/googleapis/google-api-nodejs-client/commit/beb167f0d8986fc342fca049971c715a86e87019))
+* **sheets:** update the API ([63e25c6](https://github.com/googleapis/google-api-nodejs-client/commit/63e25c6a82c195be36542bf2e7837e7ea5f12a2d))
+* **sheets:** update the API ([dd9e4b3](https://github.com/googleapis/google-api-nodejs-client/commit/dd9e4b3943ce848a0cd787acfe4a67b0c228a736))
+
 ## [18.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/sheets-v18.1.3...sheets-v18.2.0) (2026-12-09)
 
 

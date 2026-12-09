@@ -1,5 +1,19 @@
 # Changelog
 
+## [14.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/travelimpactmodel-v14.3.0...travelimpactmodel-v14.4.0) (2026-12-09)
+
+
+### Features
+
+* **travelimpactmodel:** update the API ([e5f2a7e](https://github.com/googleapis/google-api-nodejs-client/commit/e5f2a7eea34c6b5a8bb014a17a0a074ad814d4ed))
+* **travelimpactmodel:** update the API ([569f97e](https://github.com/googleapis/google-api-nodejs-client/commit/569f97e87fbac9b2379f3b5f35128c01b56ff9e0))
+* **travelimpactmodel:** update the API ([08bfe07](https://github.com/googleapis/google-api-nodejs-client/commit/08bfe071ce7eca749593c89e4645bce26ac3279a))
+
+
+### Bug Fixes
+
+* **travelimpactmodel:** update the API ([346ece0](https://github.com/googleapis/google-api-nodejs-client/commit/346ece028a188355aa3f1268b979525e0c0a7371))
+
 ## [14.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/travelimpactmodel-v14.2.0...travelimpactmodel-v14.3.0) (2026-12-09)
 
 

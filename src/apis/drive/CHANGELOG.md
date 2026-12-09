@@ -1,5 +1,23 @@
 # Changelog
 
+## [28.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/drive-v27.1.1...drive-v28.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **drive:** This release has breaking changes.
+
+### Features
+
+* **drive:** update the API ([05a0f51](https://github.com/googleapis/google-api-nodejs-client/commit/05a0f519dc6b98ffc01a5ddca7ad11c9298871e1))
+* **drive:** update the API ([a907551](https://github.com/googleapis/google-api-nodejs-client/commit/a907551f5f1e2cf80a4047d17a1381ed0e017bcf))
+
+
+### Bug Fixes
+
+* **drive:** update the API ([d6cb48a](https://github.com/googleapis/google-api-nodejs-client/commit/d6cb48a5b10568ed6274bc0d065d24bdaa9e3417))
+* **drive:** update the API ([f140632](https://github.com/googleapis/google-api-nodejs-client/commit/f14063207c5c5b0ffbc51070ee928d0e868868e1))
+
 ## [27.1.1](https://github.com/googleapis/google-api-nodejs-client/compare/drive-v27.1.0...drive-v27.1.1) (2026-12-09)
 
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## [20.5.0](https://github.com/googleapis/google-api-nodejs-client/compare/composer-v20.4.0...composer-v20.5.0) (2026-12-09)
+
+
+### Features
+
+* **composer:** update the API ([d90dc4f](https://github.com/googleapis/google-api-nodejs-client/commit/d90dc4ff66dd27b438024aefaff5a49665b67ce9))
+* **composer:** update the API ([ad5491d](https://github.com/googleapis/google-api-nodejs-client/commit/ad5491dd0516b1e4f50946a199c99c6b7ea30449))
+* **composer:** update the API ([11e9dc0](https://github.com/googleapis/google-api-nodejs-client/commit/11e9dc03c54ca0d8768641a58db806812859495c))
+* **composer:** update the API ([2044460](https://github.com/googleapis/google-api-nodejs-client/commit/2044460dd3aab46d804b981d8b91f468038645e4))
+
 ## [20.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/composer-v20.3.0...composer-v20.4.0) (2026-12-09)
 
 

@@ -1,6 +1,6 @@
 {
   "name": "@googleapis/vmmigration",
-  "version": "25.0.2",
+  "version": "25.0.3",
   "description": "vmmigration",
   "main": "build/index.js",
   "types": "build/index.d.ts",

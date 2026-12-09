@@ -1,5 +1,13 @@
 # Changelog
 
+## [19.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/alertcenter-v19.2.0...alertcenter-v19.3.0) (2026-12-09)
+
+
+### Features
+
+* **alertcenter:** update the API ([67daa9f](https://github.com/googleapis/google-api-nodejs-client/commit/67daa9f14da187b5ef7ef7c7447d9f886e0313a5))
+* **alertcenter:** update the API ([df35d1e](https://github.com/googleapis/google-api-nodejs-client/commit/df35d1ebb52ad904059761ee7f21827ceef2b1a7))
+
 ## [19.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/alertcenter-v19.1.0...alertcenter-v19.2.0) (2026-12-09)
 
 

@@ -1,6 +1,6 @@
 {
   "name": "@googleapis/bigtableadmin",
-  "version": "41.0.0",
+  "version": "42.0.0",
   "description": "bigtableadmin",
   "main": "build/index.js",
   "types": "build/index.d.ts",

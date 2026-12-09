@@ -1,5 +1,18 @@
 # Changelog
 
+## [29.7.0](https://github.com/googleapis/google-api-nodejs-client/compare/ondemandscanning-v29.6.0...ondemandscanning-v29.7.0) (2026-12-09)
+
+
+### Features
+
+* **ondemandscanning:** update the API ([2fe2fa4](https://github.com/googleapis/google-api-nodejs-client/commit/2fe2fa4c26106ec254c4d78d7ebca49abe03dd84))
+* **ondemandscanning:** update the API ([9b907f2](https://github.com/googleapis/google-api-nodejs-client/commit/9b907f295ebb88fbf2e538f868e4440b2bd9d17b))
+* **ondemandscanning:** update the API ([72560e9](https://github.com/googleapis/google-api-nodejs-client/commit/72560e9d99e2eb467e150ca3afb3106d33a43f4c))
+* **ondemandscanning:** update the API ([deaf514](https://github.com/googleapis/google-api-nodejs-client/commit/deaf514aac3b89b9eef9a5ac8320fa593117cf26))
+* **ondemandscanning:** update the API ([025940f](https://github.com/googleapis/google-api-nodejs-client/commit/025940fff610ebe231289e6836856fef30395562))
+* **ondemandscanning:** update the API ([fb6abdf](https://github.com/googleapis/google-api-nodejs-client/commit/fb6abdf40b4bf95aa2ccfd89a6fe2ddee3f6ed9d))
+* regenerate index files ([319a40f](https://github.com/googleapis/google-api-nodejs-client/commit/319a40ff98d8e0545ba4581acce6d88a1522af89))
+
 ## [29.6.0](https://github.com/googleapis/google-api-nodejs-client/compare/ondemandscanning-v29.5.0...ondemandscanning-v29.6.0) (2026-12-09)
 
 

@@ -1,5 +1,20 @@
 # Changelog
 
+## [35.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/dataplex-v34.4.0...dataplex-v35.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **dataplex:** This release has breaking changes.
+
+### Features
+
+* **dataplex:** update the API ([e292622](https://github.com/googleapis/google-api-nodejs-client/commit/e29262214895b74a3ccd14d77724334e5d069951))
+* **dataplex:** update the API ([ff5603a](https://github.com/googleapis/google-api-nodejs-client/commit/ff5603a925cf32881a726a8d51cd7ed4299b5439))
+* **dataplex:** update the API ([4aeb097](https://github.com/googleapis/google-api-nodejs-client/commit/4aeb097a152359e22c64f6df33a30b7859d038e6))
+* **dataplex:** update the API ([9b6d7bc](https://github.com/googleapis/google-api-nodejs-client/commit/9b6d7bc8ed25e4514bf102fe7311344291763749))
+* **dataplex:** update the API ([8234318](https://github.com/googleapis/google-api-nodejs-client/commit/82343181d182ec9d554dadb75dc6fa1512645fc9))
+
 ## [34.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/dataplex-v34.3.0...dataplex-v34.4.0) (2026-12-09)
 
 

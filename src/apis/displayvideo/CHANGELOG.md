@@ -1,5 +1,27 @@
 # Changelog
 
+## [48.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/displayvideo-v47.2.0...displayvideo-v48.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **displayvideo:** This release has breaking changes.
+* **displayvideo:** This release has breaking changes.
+
+### Features
+
+* **displayvideo:** update the API ([ab190fc](https://github.com/googleapis/google-api-nodejs-client/commit/ab190fc2e0e49903764bdd184029d839ea7a664b))
+* **displayvideo:** update the API ([19204ac](https://github.com/googleapis/google-api-nodejs-client/commit/19204ac66b3dea9206bd67c266993dedb0c7b1ea))
+* **displayvideo:** update the API ([36a3ff3](https://github.com/googleapis/google-api-nodejs-client/commit/36a3ff3136dfac8ff3f8c1e1e40e9f06b8d9ccf3))
+* **displayvideo:** update the API ([c8dd8d0](https://github.com/googleapis/google-api-nodejs-client/commit/c8dd8d0fe8f0505987c0b903a08d62f7ea2b26ee))
+* regenerate index files ([319a40f](https://github.com/googleapis/google-api-nodejs-client/commit/319a40ff98d8e0545ba4581acce6d88a1522af89))
+
+
+### Bug Fixes
+
+* **displayvideo:** update the API ([56eb8f7](https://github.com/googleapis/google-api-nodejs-client/commit/56eb8f74543bd0ba2b07039403fa42751cba01bd))
+* **displayvideo:** update the API ([733c389](https://github.com/googleapis/google-api-nodejs-client/commit/733c389066820985f2e2c2d22131d21b445fb886))
+
 ## [47.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/displayvideo-v47.1.0...displayvideo-v47.2.0) (2026-12-09)
 
 

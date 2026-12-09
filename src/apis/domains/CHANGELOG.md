@@ -1,5 +1,16 @@
 # Changelog
 
+## [13.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/domains-v12.0.0...domains-v13.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **domains:** This release has breaking changes.
+
+### Features
+
+* **domains:** update the API ([da52272](https://github.com/googleapis/google-api-nodejs-client/commit/da5227210c0b3afe70a055f25d22e4676801b2e7))
+
 ## [12.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/domains-v11.0.1...domains-v12.0.0) (2026-12-09)
 
 

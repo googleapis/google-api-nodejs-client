@@ -1,5 +1,12 @@
 # Changelog
 
+## [25.0.3](https://github.com/googleapis/google-api-nodejs-client/compare/vmmigration-v25.0.2...vmmigration-v25.0.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* **vmmigration:** update the API ([25d10b5](https://github.com/googleapis/google-api-nodejs-client/commit/25d10b5e511dad1a23149b7f4d7f0822455e666d))
+
 ## [25.0.2](https://github.com/googleapis/google-api-nodejs-client/compare/vmmigration-v25.0.1...vmmigration-v25.0.2) (2026-12-09)
 
 

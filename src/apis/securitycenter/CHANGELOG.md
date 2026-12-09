@@ -1,5 +1,17 @@
 # Changelog
 
+## [22.6.0](https://github.com/googleapis/google-api-nodejs-client/compare/securitycenter-v22.5.0...securitycenter-v22.6.0) (2026-12-09)
+
+
+### Features
+
+* **securitycenter:** update the API ([7727bb0](https://github.com/googleapis/google-api-nodejs-client/commit/7727bb07860e536f348aa594f913479abf6bc05e))
+* **securitycenter:** update the API ([f276841](https://github.com/googleapis/google-api-nodejs-client/commit/f2768411ced6488d5ae1399965b27c07d5cde2b2))
+* **securitycenter:** update the API ([2cbf65e](https://github.com/googleapis/google-api-nodejs-client/commit/2cbf65e16f8892fe3610397ff183c58666af292d))
+* **securitycenter:** update the API ([13b7c56](https://github.com/googleapis/google-api-nodejs-client/commit/13b7c561149be70e24ddad36972e5c87002cf75a))
+* **securitycenter:** update the API ([2e25c5e](https://github.com/googleapis/google-api-nodejs-client/commit/2e25c5e95d2c098aba04e7218eb03e2c7a926a3e))
+* **securitycenter:** update the API ([9ee7614](https://github.com/googleapis/google-api-nodejs-client/commit/9ee7614ab630bc3577ceffc2e2558ee2a50f2b14))
+
 ## [22.5.0](https://github.com/googleapis/google-api-nodejs-client/compare/securitycenter-v22.4.0...securitycenter-v22.5.0) (2026-12-09)
 
 

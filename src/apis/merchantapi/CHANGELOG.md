@@ -1,5 +1,21 @@
 # Changelog
 
+## [25.5.0](https://github.com/googleapis/google-api-nodejs-client/compare/merchantapi-v25.4.0...merchantapi-v25.5.0) (2026-12-09)
+
+
+### Features
+
+* **merchantapi:** update the API ([8b11139](https://github.com/googleapis/google-api-nodejs-client/commit/8b11139e9de2cb2bdda8ce9762bfba28d091d2df))
+* **merchantapi:** update the API ([9f79647](https://github.com/googleapis/google-api-nodejs-client/commit/9f79647ac77ae7c59a693224ec1a90db883e5a6a))
+* **merchantapi:** update the API ([925421b](https://github.com/googleapis/google-api-nodejs-client/commit/925421b47debe8e6a9e4a6cf284ee901345137a2))
+
+
+### Bug Fixes
+
+* **merchantapi:** update the API ([d0aedf2](https://github.com/googleapis/google-api-nodejs-client/commit/d0aedf2181fba911db78504939faccb43c7a37f3))
+* **merchantapi:** update the API ([37e75d5](https://github.com/googleapis/google-api-nodejs-client/commit/37e75d59cf2fe4689e98f98ceac3931678e933dd))
+* **merchantapi:** update the API ([c2ea0ed](https://github.com/googleapis/google-api-nodejs-client/commit/c2ea0ed6556734ea2be2606a4bfeabfc52cadaa2))
+
 ## [25.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/merchantapi-v25.3.2...merchantapi-v25.4.0) (2026-12-09)
 
 

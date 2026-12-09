@@ -1,5 +1,13 @@
 # Changelog
 
+## [13.0.4](https://github.com/googleapis/google-api-nodejs-client/compare/config-v13.0.3...config-v13.0.4) (2026-12-09)
+
+
+### Bug Fixes
+
+* **config:** update the API ([0db998a](https://github.com/googleapis/google-api-nodejs-client/commit/0db998ab43a8a3b00540ae5cdb83282fafed0b64))
+* **config:** update the API ([1088e5e](https://github.com/googleapis/google-api-nodejs-client/commit/1088e5ee9e177867bbaa23a7ebdf92b8d1b82a59))
+
 ## [13.0.3](https://github.com/googleapis/google-api-nodejs-client/compare/config-v13.0.2...config-v13.0.3) (2026-12-09)
 
 
