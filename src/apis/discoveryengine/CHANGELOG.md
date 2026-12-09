@@ -1,5 +1,12 @@
 # Changelog
 
+## [39.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/discoveryengine-v39.0.0...discoveryengine-v39.1.0) (2026-12-09)
+
+
+### Features
+
+* **discoveryengine:** update the API ([e9c65c0](https://github.com/googleapis/google-api-nodejs-client/commit/e9c65c05337af2ecd9cbdc8346b7ff009a37c991))
+
 ## [39.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/discoveryengine-v38.2.0...discoveryengine-v39.0.0) (2026-12-03)
 
 

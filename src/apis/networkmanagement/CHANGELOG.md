@@ -1,5 +1,12 @@
 # Changelog
 
+## [27.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/networkmanagement-v27.2.0...networkmanagement-v27.3.0) (2026-12-09)
+
+
+### Features
+
+* **networkmanagement:** update the API ([f8ed547](https://github.com/googleapis/google-api-nodejs-client/commit/f8ed54755496b3f21ef4e8094ac151296ff4c5f8))
+
 ## [27.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/networkmanagement-v27.1.0...networkmanagement-v27.2.0) (2026-11-12)
 
 

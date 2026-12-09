@@ -1,5 +1,12 @@
 # Changelog
 
+## [15.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/blockchainnodeengine-v15.0.1...blockchainnodeengine-v15.1.0) (2026-12-09)
+
+
+### Features
+
+* **blockchainnodeengine:** update the API ([2d1bed0](https://github.com/googleapis/google-api-nodejs-client/commit/2d1bed09a0720a5fb4f51aa7fde084f6d3019d66))
+
 ## [15.0.1](https://github.com/googleapis/google-api-nodejs-client/compare/blockchainnodeengine-v15.0.0...blockchainnodeengine-v15.0.1) (2026-09-23)
 
 

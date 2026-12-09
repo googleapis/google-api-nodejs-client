@@ -1,5 +1,12 @@
 # Changelog
 
+## [26.1.1](https://github.com/googleapis/google-api-nodejs-client/compare/cloudsearch-v26.1.0...cloudsearch-v26.1.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **cloudsearch:** update the API ([407b931](https://github.com/googleapis/google-api-nodejs-client/commit/407b93124166884c914c8eb34ea261a55ce05430))
+
 ## [26.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/cloudsearch-v26.0.1...cloudsearch-v26.1.0) (2026-11-12)
 
 

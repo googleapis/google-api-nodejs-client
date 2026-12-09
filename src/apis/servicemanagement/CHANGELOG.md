@@ -1,5 +1,12 @@
 # Changelog
 
+## [12.1.1](https://github.com/googleapis/google-api-nodejs-client/compare/servicemanagement-v12.1.0...servicemanagement-v12.1.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **servicemanagement:** update the API ([0333708](https://github.com/googleapis/google-api-nodejs-client/commit/0333708f10af9a0cec8f3b639d1a8fe3bd6c76ae))
+
 ## [12.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/servicemanagement-v12.0.1...servicemanagement-v12.1.0) (2026-12-03)
 
 

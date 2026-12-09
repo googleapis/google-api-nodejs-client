@@ -1,5 +1,12 @@
 # Changelog
 
+## [47.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/displayvideo-v47.1.0...displayvideo-v47.2.0) (2026-12-09)
+
+
+### Features
+
+* **displayvideo:** update the API ([ab190fc](https://github.com/googleapis/google-api-nodejs-client/commit/ab190fc2e0e49903764bdd184029d839ea7a664b))
+
 ## [47.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/displayvideo-v47.0.0...displayvideo-v47.1.0) (2026-12-03)
 
 

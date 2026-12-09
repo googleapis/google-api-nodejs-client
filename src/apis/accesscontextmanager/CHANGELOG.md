@@ -1,5 +1,12 @@
 # Changelog
 
+## [19.0.4](https://github.com/googleapis/google-api-nodejs-client/compare/accesscontextmanager-v19.0.3...accesscontextmanager-v19.0.4) (2026-12-09)
+
+
+### Bug Fixes
+
+* **accesscontextmanager:** update the API ([0e8a025](https://github.com/googleapis/google-api-nodejs-client/commit/0e8a02553fa969b74029f57cb5df4df62a1694b8))
+
 ## [19.0.3](https://github.com/googleapis/google-api-nodejs-client/compare/accesscontextmanager-v19.0.2...accesscontextmanager-v19.0.3) (2026-11-12)
 
 

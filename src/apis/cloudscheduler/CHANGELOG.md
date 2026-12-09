@@ -1,5 +1,12 @@
 # Changelog
 
+## [12.0.3](https://github.com/googleapis/google-api-nodejs-client/compare/cloudscheduler-v12.0.2...cloudscheduler-v12.0.3) (2026-12-09)
+
+
+### Bug Fixes
+
+* **cloudscheduler:** update the API ([40892da](https://github.com/googleapis/google-api-nodejs-client/commit/40892da58d78d9e5ba6c5b3b466fb32ff3f1f2e7))
+
 ## [12.0.2](https://github.com/googleapis/google-api-nodejs-client/compare/cloudscheduler-v12.0.1...cloudscheduler-v12.0.2) (2026-10-29)
 
 

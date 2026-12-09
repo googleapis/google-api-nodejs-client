@@ -1,5 +1,12 @@
 # Changelog
 
+## [26.1.2](https://github.com/googleapis/google-api-nodejs-client/compare/cloudtasks-v26.1.1...cloudtasks-v26.1.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **cloudtasks:** update the API ([d5ee2e3](https://github.com/googleapis/google-api-nodejs-client/commit/d5ee2e3618413ea40a23b43c0a264978169a585a))
+
 ## [26.1.1](https://github.com/googleapis/google-api-nodejs-client/compare/cloudtasks-v26.1.0...cloudtasks-v26.1.1) (2026-10-19)
 
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## [17.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/binaryauthorization-v16.1.0...binaryauthorization-v17.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **binaryauthorization:** This release has breaking changes.
+
+### Features
+
+* **binaryauthorization:** update the API ([11afaab](https://github.com/googleapis/google-api-nodejs-client/commit/11afaababe14524d2c878ce75d0c346705debe26))
+
 ## [16.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/binaryauthorization-v16.0.1...binaryauthorization-v16.1.0) (2026-10-29)
 
 

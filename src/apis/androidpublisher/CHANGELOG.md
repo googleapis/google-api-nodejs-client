@@ -1,5 +1,12 @@
 # Changelog
 
+## [42.4.1](https://github.com/googleapis/google-api-nodejs-client/compare/androidpublisher-v42.4.0...androidpublisher-v42.4.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **androidpublisher:** update the API ([c0b6256](https://github.com/googleapis/google-api-nodejs-client/commit/c0b62564216db11206aebeaf5b56049a330ad40f))
+
 ## [42.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/androidpublisher-v42.3.1...androidpublisher-v42.4.0) (2026-12-03)
 
 

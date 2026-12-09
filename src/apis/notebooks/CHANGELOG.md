@@ -1,5 +1,16 @@
 # Changelog
 
+## [23.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/notebooks-v22.2.0...notebooks-v23.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **notebooks:** This release has breaking changes.
+
+### Features
+
+* **notebooks:** update the API ([7f13260](https://github.com/googleapis/google-api-nodejs-client/commit/7f13260722d12638de68f9bb913f92a0e6521204))
+
 ## [22.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/notebooks-v22.1.0...notebooks-v22.2.0) (2026-10-19)
 
 

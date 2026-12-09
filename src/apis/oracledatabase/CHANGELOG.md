@@ -1,5 +1,12 @@
 # Changelog
 
+## [14.4.1](https://github.com/googleapis/google-api-nodejs-client/compare/oracledatabase-v14.4.0...oracledatabase-v14.4.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **oracledatabase:** update the API ([0c0571e](https://github.com/googleapis/google-api-nodejs-client/commit/0c0571eac65ae658fdd0bfe2dc9d477b740b9950))
+
 ## [14.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/oracledatabase-v14.3.0...oracledatabase-v14.4.0) (2026-12-03)
 
 

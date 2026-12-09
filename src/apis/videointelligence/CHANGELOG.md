@@ -1,5 +1,12 @@
 # Changelog
 
+## [11.0.2](https://github.com/googleapis/google-api-nodejs-client/compare/videointelligence-v11.0.1...videointelligence-v11.0.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **videointelligence:** update the API ([ef1e9c6](https://github.com/googleapis/google-api-nodejs-client/commit/ef1e9c69f726387fb90398bf4634872cceae51b7))
+
 ## [11.0.1](https://github.com/googleapis/google-api-nodejs-client/compare/videointelligence-v11.0.0...videointelligence-v11.0.1) (2026-09-23)
 
 
