@@ -142,7 +142,7 @@
           ],
           "parameters": {
             "name": {
-              "description": "Output only. The resource name, in the format `projects/*/policy`. There is at most one policy per project.",
+              "description": "Identifier. The resource name, in the format `projects/*/policy`. There is at most one policy per project.",
               "location": "path",
               "pattern": "^projects/[^/]+/policy$",
               "required": true,
@@ -747,7 +747,7 @@
       }
     }
   },
-  "revision": "20260703",
+  "revision": "20261204",
   "rootUrl": "https://binaryauthorization.googleapis.com/",
   "schemas": {
     "AdmissionRule": {
@@ -1557,8 +1557,7 @@
           "type": "object"
         },
         "name": {
-          "description": "Output only. The resource name, in the format `projects/*/policy`. There is at most one policy per project.",
-          "readOnly": true,
+          "description": "Identifier. The resource name, in the format `projects/*/policy`. There is at most one policy per project.",
           "type": "string"
         },
         "updateTime": {
