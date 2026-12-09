@@ -1701,7 +1701,6 @@ export namespace gmail_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://mail.google.com/',
-     *       'https://www.googleapis.com/auth/gmail.addons.current.action.compose',
      *       'https://www.googleapis.com/auth/gmail.compose',
      *       'https://www.googleapis.com/auth/gmail.drafts',
      *       'https://www.googleapis.com/auth/gmail.modify',
@@ -2140,7 +2139,6 @@ export namespace gmail_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://mail.google.com/',
-     *       'https://www.googleapis.com/auth/gmail.addons.current.action.compose',
      *       'https://www.googleapis.com/auth/gmail.compose',
      *       'https://www.googleapis.com/auth/gmail.modify',
      *     ],
@@ -2306,7 +2304,6 @@ export namespace gmail_v1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://mail.google.com/',
-     *       'https://www.googleapis.com/auth/gmail.addons.current.action.compose',
      *       'https://www.googleapis.com/auth/gmail.compose',
      *       'https://www.googleapis.com/auth/gmail.drafts',
      *       'https://www.googleapis.com/auth/gmail.modify',
