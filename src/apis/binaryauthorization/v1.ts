@@ -676,7 +676,7 @@ export namespace binaryauthorization_v1 {
       [key: string]: Schema$AdmissionRule;
     } | null;
     /**
-     * Output only. The resource name, in the format `projects/x/policy`. There is at most one policy per project.
+     * Identifier. The resource name, in the format `projects/x/policy`. There is at most one policy per project.
      */
     name?: string | null;
     /**
@@ -1093,7 +1093,7 @@ export namespace binaryauthorization_v1 {
      *
      *   // Do the magic
      *   const res = await binaryauthorization.projects.updatePolicy({
-     *     // Output only. The resource name, in the format `projects/x/policy`. There is at most one policy per project.
+     *     // Identifier. The resource name, in the format `projects/x/policy`. There is at most one policy per project.
      *     name: 'projects/my-project/policy',
      *
      *     // Request body metadata
@@ -1233,7 +1233,7 @@ export namespace binaryauthorization_v1 {
   }
   export interface Params$Resource$Projects$Updatepolicy extends StandardParameters {
     /**
-     * Output only. The resource name, in the format `projects/x/policy`. There is at most one policy per project.
+     * Identifier. The resource name, in the format `projects/x/policy`. There is at most one policy per project.
      */
     name?: string;
 
