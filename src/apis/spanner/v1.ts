@@ -1781,6 +1781,10 @@ export namespace spanner_v1 {
      * Required. Name of the location of the replicas (for example, "us-central1").
      */
     location?: string | null;
+    /**
+     * Optional. The type of replica.
+     */
+    replicaType?: string | null;
   }
   /**
    * A split key.
