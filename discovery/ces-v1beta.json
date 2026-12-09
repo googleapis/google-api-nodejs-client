@@ -292,6 +292,64 @@
                     "https://www.googleapis.com/auth/cloud-platform"
                   ]
                 },
+                "commitAndPushAppConfig": {
+                  "description": "Commits local console changes and pushes them to the remote Git repository.",
+                  "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}:commitAndPushAppConfig",
+                  "httpMethod": "POST",
+                  "id": "ces.projects.locations.apps.commitAndPushAppConfig",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. The resource name of the app to commit and push. Format: projects/{project}/locations/{location}/apps/{app}",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta/{+name}:commitAndPushAppConfig",
+                  "request": {
+                    "$ref": "CommitAndPushAppConfigRequest"
+                  },
+                  "response": {
+                    "$ref": "Operation"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/ces",
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
+                "copyApp": {
+                  "description": "Copies an existing app.",
+                  "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}:copyApp",
+                  "httpMethod": "POST",
+                  "id": "ces.projects.locations.apps.copyApp",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. The resource name of the source app to copy. Format: projects/{project}/locations/{location}/apps/{app}",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta/{+name}:copyApp",
+                  "request": {
+                    "$ref": "CopyAppRequest"
+                  },
+                  "response": {
+                    "$ref": "Operation"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/ces",
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
                 "create": {
                   "description": "Creates a new app in the given project and location.",
                   "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps",
@@ -409,6 +467,32 @@
                   },
                   "response": {
                     "$ref": "Operation"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/ces",
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
+                "fetchGitStatus": {
+                  "description": "Fetches the Git status of the app configuration.",
+                  "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}:fetchGitStatus",
+                  "httpMethod": "GET",
+                  "id": "ces.projects.locations.apps.fetchGitStatus",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. The resource name of the app.",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta/{+name}:fetchGitStatus",
+                  "response": {
+                    "$ref": "FetchGitStatusResponse"
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/ces",
@@ -665,6 +749,35 @@
                     "https://www.googleapis.com/auth/cloud-platform"
                   ]
                 },
+                "resolveGitOpsConflicts": {
+                  "description": "Resolves SCM conflicts by transactionally applying merged configurations to Spanner and re-anchoring baseline commit pointers.",
+                  "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}:resolveGitOpsConflicts",
+                  "httpMethod": "POST",
+                  "id": "ces.projects.locations.apps.resolveGitOpsConflicts",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. The resource name of the app to resolve conflicts for. Format: projects/{project}/locations/{location}/apps/{app}",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta/{+name}:resolveGitOpsConflicts",
+                  "request": {
+                    "$ref": "ResolveGitOpsConflictsRequest"
+                  },
+                  "response": {
+                    "$ref": "ResolveGitOpsConflictsResponse"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/ces",
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
                 "retrieveToolSchema": {
                   "description": "Retrieve the schema of the given tool. The schema is computed on the fly for the given instance of the tool.",
                   "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}:retrieveToolSchema",
@@ -743,6 +856,35 @@
                   "path": "v1beta/{+app}:runEvaluation",
                   "request": {
                     "$ref": "RunEvaluationRequest"
+                  },
+                  "response": {
+                    "$ref": "Operation"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/ces",
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
+                "syncAppConfig": {
+                  "description": "Pulls the latest changes from the remote Git repository and applies them to the console.",
+                  "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}:syncAppConfig",
+                  "httpMethod": "POST",
+                  "id": "ces.projects.locations.apps.syncAppConfig",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. The resource name of the app to sync.",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta/{+name}:syncAppConfig",
+                  "request": {
+                    "$ref": "SyncAppConfigRequest"
                   },
                   "response": {
                     "$ref": "Operation"
@@ -1119,6 +1261,41 @@
                         "https://www.googleapis.com/auth/cloud-platform"
                       ]
                     },
+                    "patch": {
+                      "description": "Updates the specified assistant session.",
+                      "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}/assistantSessions/{assistantSessionsId}",
+                      "httpMethod": "PATCH",
+                      "id": "ces.projects.locations.apps.assistantSessions.patch",
+                      "parameterOrder": [
+                        "name"
+                      ],
+                      "parameters": {
+                        "name": {
+                          "description": "Required. Identifier. The unique identifier of the session. Format: `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{session}`",
+                          "location": "path",
+                          "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+/assistantSessions/[^/]+$",
+                          "required": true,
+                          "type": "string"
+                        },
+                        "updateMask": {
+                          "description": "Optional. Field mask is used to control which fields get updated. If the mask is not present, all mutable fields (`display_name`, `pinned`) will be updated.",
+                          "format": "google-fieldmask",
+                          "location": "query",
+                          "type": "string"
+                        }
+                      },
+                      "path": "v1beta/{+name}",
+                      "request": {
+                        "$ref": "AssistantSession"
+                      },
+                      "response": {
+                        "$ref": "AssistantSession"
+                      },
+                      "scopes": [
+                        "https://www.googleapis.com/auth/ces",
+                        "https://www.googleapis.com/auth/cloud-platform"
+                      ]
+                    },
                     "streamChatAiAssistant": {
                       "description": "Runs Arc, the AI assistant, for the specified assistant session in a streaming fashion.",
                       "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}/assistantSessions/{assistantSessionsId}:streamChatAiAssistant",
@@ -1142,6 +1319,128 @@
                       },
                       "response": {
                         "$ref": "StreamChatAiAssistantResponse"
+                      },
+                      "scopes": [
+                        "https://www.googleapis.com/auth/ces",
+                        "https://www.googleapis.com/auth/cloud-platform"
+                      ]
+                    }
+                  }
+                },
+                "branches": {
+                  "methods": {
+                    "create": {
+                      "description": "Creates a Branch for SCM integration.",
+                      "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}/branches",
+                      "httpMethod": "POST",
+                      "id": "ces.projects.locations.apps.branches.create",
+                      "parameterOrder": [
+                        "parent"
+                      ],
+                      "parameters": {
+                        "parent": {
+                          "description": "Required. The parent resource where this branch will be created. Format: `projects/{project}/locations/{location}/apps/{app}`",
+                          "location": "path",
+                          "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                          "required": true,
+                          "type": "string"
+                        }
+                      },
+                      "path": "v1beta/{+parent}/branches",
+                      "request": {
+                        "$ref": "CreateBranchRequest"
+                      },
+                      "response": {
+                        "$ref": "Branch"
+                      },
+                      "scopes": [
+                        "https://www.googleapis.com/auth/ces",
+                        "https://www.googleapis.com/auth/cloud-platform"
+                      ]
+                    },
+                    "delete": {
+                      "description": "Deletes a Branch for SCM integration.",
+                      "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}/branches/{branchesId}",
+                      "httpMethod": "DELETE",
+                      "id": "ces.projects.locations.apps.branches.delete",
+                      "parameterOrder": [
+                        "name"
+                      ],
+                      "parameters": {
+                        "name": {
+                          "description": "Required. The name of the branch to delete. Format: `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`",
+                          "location": "path",
+                          "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+/branches/[^/]+$",
+                          "required": true,
+                          "type": "string"
+                        }
+                      },
+                      "path": "v1beta/{+name}",
+                      "response": {
+                        "$ref": "Empty"
+                      },
+                      "scopes": [
+                        "https://www.googleapis.com/auth/ces",
+                        "https://www.googleapis.com/auth/cloud-platform"
+                      ]
+                    },
+                    "get": {
+                      "description": "Gets a Branch for SCM integration.",
+                      "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}/branches/{branchesId}",
+                      "httpMethod": "GET",
+                      "id": "ces.projects.locations.apps.branches.get",
+                      "parameterOrder": [
+                        "name"
+                      ],
+                      "parameters": {
+                        "name": {
+                          "description": "Required. The name of the branch resource to retrieve. Format: `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`",
+                          "location": "path",
+                          "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+/branches/[^/]+$",
+                          "required": true,
+                          "type": "string"
+                        }
+                      },
+                      "path": "v1beta/{+name}",
+                      "response": {
+                        "$ref": "Branch"
+                      },
+                      "scopes": [
+                        "https://www.googleapis.com/auth/ces",
+                        "https://www.googleapis.com/auth/cloud-platform"
+                      ]
+                    },
+                    "list": {
+                      "description": "Lists Branches for SCM integration.",
+                      "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}/branches",
+                      "httpMethod": "GET",
+                      "id": "ces.projects.locations.apps.branches.list",
+                      "parameterOrder": [
+                        "parent"
+                      ],
+                      "parameters": {
+                        "pageSize": {
+                          "description": "Optional. Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default.",
+                          "format": "int32",
+                          "location": "query",
+                          "type": "integer"
+                        },
+                        "pageToken": {
+                          "description": "Optional. A token identifying a page of results the server should return. Typically, this is the value of ListBranchesResponse.next_page_token returned from the previous call to `ListBranches` method.",
+                          "location": "query",
+                          "type": "string"
+                        },
+                        "parent": {
+                          "description": "Required. The parent resource, which owns this collection of branches. Format: `projects/{project}/locations/{location}/apps/{app}`",
+                          "location": "path",
+                          "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                          "required": true,
+                          "type": "string"
+                        }
+                      },
+                      "path": "v1beta/{+parent}/branches",
+                      "response": {
+                        "$ref": "ListBranchesResponse"
                       },
                       "scopes": [
                         "https://www.googleapis.com/auth/ces",
@@ -1213,6 +1512,21 @@
                           "location": "path",
                           "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
                           "required": true,
+                          "type": "string"
+                        },
+                        "view": {
+                          "description": "Optional. Specifies whether response should include all fields or just the metadata.",
+                          "enum": [
+                            "VIEW_UNSPECIFIED",
+                            "BASIC",
+                            "FULL"
+                          ],
+                          "enumDescriptions": [
+                            "Not specified. Treated as BASIC.",
+                            "Excludes large fields (original_resource, new_resource, dependent_resources).",
+                            "Includes all fields."
+                          ],
+                          "location": "query",
                           "type": "string"
                         }
                       },
@@ -3050,6 +3364,142 @@
                     }
                   }
                 },
+                "pullRequests": {
+                  "methods": {
+                    "create": {
+                      "description": "Creates a Pull Request (PR) for SCM integration.",
+                      "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}/pullRequests",
+                      "httpMethod": "POST",
+                      "id": "ces.projects.locations.apps.pullRequests.create",
+                      "parameterOrder": [
+                        "parent"
+                      ],
+                      "parameters": {
+                        "parent": {
+                          "description": "Required. The parent resource where this pull request will be created. Format: `projects/{project}/locations/{location}/apps/{app}`",
+                          "location": "path",
+                          "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                          "required": true,
+                          "type": "string"
+                        }
+                      },
+                      "path": "v1beta/{+parent}/pullRequests",
+                      "request": {
+                        "$ref": "PullRequest"
+                      },
+                      "response": {
+                        "$ref": "PullRequest"
+                      },
+                      "scopes": [
+                        "https://www.googleapis.com/auth/ces",
+                        "https://www.googleapis.com/auth/cloud-platform"
+                      ]
+                    },
+                    "get": {
+                      "description": "Gets a Pull Request (PR) for SCM integration.",
+                      "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}/pullRequests/{pullRequestsId}",
+                      "httpMethod": "GET",
+                      "id": "ces.projects.locations.apps.pullRequests.get",
+                      "parameterOrder": [
+                        "name"
+                      ],
+                      "parameters": {
+                        "name": {
+                          "description": "Required. The name of the pull request resource to retrieve. Format: `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`",
+                          "location": "path",
+                          "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+/pullRequests/[^/]+$",
+                          "required": true,
+                          "type": "string"
+                        }
+                      },
+                      "path": "v1beta/{+name}",
+                      "response": {
+                        "$ref": "PullRequest"
+                      },
+                      "scopes": [
+                        "https://www.googleapis.com/auth/ces",
+                        "https://www.googleapis.com/auth/cloud-platform"
+                      ]
+                    },
+                    "list": {
+                      "description": "Lists Pull Requests (PRs) for SCM integration.",
+                      "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}/pullRequests",
+                      "httpMethod": "GET",
+                      "id": "ces.projects.locations.apps.pullRequests.list",
+                      "parameterOrder": [
+                        "parent"
+                      ],
+                      "parameters": {
+                        "filter": {
+                          "description": "Optional. A filter to apply to the list. E.g. state=OPEN or state=CLOSED.",
+                          "location": "query",
+                          "type": "string"
+                        },
+                        "pageSize": {
+                          "description": "Optional. Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default.",
+                          "format": "int32",
+                          "location": "query",
+                          "type": "integer"
+                        },
+                        "pageToken": {
+                          "description": "Optional. A token identifying a page of results the server should return. Typically, this is the value of ListPullRequestsResponse.next_page_token returned from the previous call to `ListPullRequests` method.",
+                          "location": "query",
+                          "type": "string"
+                        },
+                        "parent": {
+                          "description": "Required. The parent resource, which owns this collection of pull requests. Format: `projects/{project}/locations/{location}/apps/{app}`",
+                          "location": "path",
+                          "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                          "required": true,
+                          "type": "string"
+                        }
+                      },
+                      "path": "v1beta/{+parent}/pullRequests",
+                      "response": {
+                        "$ref": "ListPullRequestsResponse"
+                      },
+                      "scopes": [
+                        "https://www.googleapis.com/auth/ces",
+                        "https://www.googleapis.com/auth/cloud-platform"
+                      ]
+                    },
+                    "patch": {
+                      "description": "Updates a Pull Request (PR) for SCM integration.",
+                      "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}/pullRequests/{pullRequestsId}",
+                      "httpMethod": "PATCH",
+                      "id": "ces.projects.locations.apps.pullRequests.patch",
+                      "parameterOrder": [
+                        "name"
+                      ],
+                      "parameters": {
+                        "name": {
+                          "description": "Identifier. The unique identifier of the pull request. Format: `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`",
+                          "location": "path",
+                          "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+/pullRequests/[^/]+$",
+                          "required": true,
+                          "type": "string"
+                        },
+                        "updateMask": {
+                          "description": "Optional. The list of fields to update.",
+                          "format": "google-fieldmask",
+                          "location": "query",
+                          "type": "string"
+                        }
+                      },
+                      "path": "v1beta/{+name}",
+                      "request": {
+                        "$ref": "PullRequest"
+                      },
+                      "response": {
+                        "$ref": "PullRequest"
+                      },
+                      "scopes": [
+                        "https://www.googleapis.com/auth/ces",
+                        "https://www.googleapis.com/auth/cloud-platform"
+                      ]
+                    }
+                  }
+                },
                 "scheduledEvaluationRuns": {
                   "methods": {
                     "create": {
@@ -4146,7 +4596,7 @@
       }
     }
   },
-  "revision": "20261114",
+  "revision": "20261204",
   "rootUrl": "https://ces.googleapis.com/",
   "schemas": {
     "Action": {
@@ -4309,6 +4759,10 @@
           },
           "type": "array"
         },
+        "commerceAgent": {
+          "$ref": "AgentCommerceAgent",
+          "description": "Optional. The prebuilt [commerce agent](https://docs.cloud.google.com/gemini-enterprise-cx/commerce-agents)."
+        },
         "createTime": {
           "description": "Output only. Timestamp when the agent was created.",
           "format": "google-datetime",
@@ -4447,6 +4901,17 @@
         },
         "version": {
           "description": "Required. The version of the agent.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AgentCommerceAgent": {
+      "description": "The prebuilt [commerce agent](https://docs.cloud.google.com/gemini-enterprise-cx/commerce-agents).",
+      "id": "AgentCommerceAgent",
+      "properties": {
+        "clientId": {
+          "description": "Required. The client ID presents the brand of the merchant.",
           "type": "string"
         }
       },
@@ -5063,6 +5528,10 @@
           "description": "Optional. The root agent is the entry point of the app. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}`",
           "type": "string"
         },
+        "scmSettings": {
+          "$ref": "ScmSettings",
+          "description": "Optional. Multi-lateral GitOps settings for the app."
+        },
         "timeZoneSettings": {
           "$ref": "TimeZoneSettings",
           "description": "Optional. TimeZone settings of the app."
@@ -5480,6 +5949,10 @@
           "description": "Required. Identifier. The unique identifier of the session. Format: `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{session}`",
           "type": "string"
         },
+        "pinned": {
+          "description": "Optional. Indicates whether the assistant session is pinned as a favorite by the user.",
+          "type": "boolean"
+        },
         "requestor": {
           "description": "Output only. The user who initiated the session.",
           "readOnly": true,
@@ -5803,6 +6276,22 @@
       },
       "type": "object"
     },
+    "Branch": {
+      "description": "A virtual SCM Branch resource associated with a CES App.",
+      "id": "Branch",
+      "properties": {
+        "commitSha": {
+          "description": "Output only. The commit SHA that the branch points to.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "name": {
+          "description": "Identifier. The unique identifier of the branch. Format: `projects/{project}/locations/{location}/apps/{app}/branches/{branch}`",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "Callback": {
       "description": "A callback defines the custom logic to be executed at various stages of agent interaction.",
       "id": "Callback",
@@ -5896,6 +6385,11 @@
           "readOnly": true,
           "type": "string"
         },
+        "gitMetadata": {
+          "$ref": "ChangelogGitMetadata",
+          "description": "Output only. Git metadata associated with this changelog.",
+          "readOnly": true
+        },
         "name": {
           "description": "Identifier. The unique identifier of the changelog. Format: `projects/{project}/locations/{location}/apps/{app}/changelogs/{changelog}`",
           "type": "string"
@@ -5931,6 +6425,41 @@
         "sequenceNumber": {
           "description": "Output only. The monotonically increasing sequence number of the changelog.",
           "format": "int64",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ChangelogGitMetadata": {
+      "description": "Metadata correlating a Changelog entry with a Git operation.",
+      "id": "ChangelogGitMetadata",
+      "properties": {
+        "baseCommitSha": {
+          "description": "Output only. The base commit SHA at the time of branching or merging.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "changedFilePaths": {
+          "description": "Output only. App-relative file paths pushed, pulled, or resolved in this Git operation.",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "commitSha": {
+          "description": "Output only. The Git commit SHA associated with this change.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "sourceBranch": {
+          "description": "Output only. The source or base Git branch when branching or pulling across branches.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "targetBranch": {
+          "description": "Output only. The target Git branch for the operation.",
           "readOnly": true,
           "type": "string"
         }
@@ -5979,6 +6508,10 @@
           "description": "Optional. Whether to disable DTMF (dual-tone multi-frequency).",
           "type": "boolean"
         },
+        "googleTelephonyConfig": {
+          "$ref": "ChannelProfileGoogleTelephonyConfig",
+          "description": "Optional. Configuration specific to Google Telephony Platform deployments."
+        },
         "instagramConfig": {
           "$ref": "ChannelProfileInstagramConfig",
           "description": "Optional. Configuration specific to Instagram deployments."
@@ -6002,6 +6535,63 @@
         "whatsappConfig": {
           "$ref": "ChannelProfileWhatsAppConfig",
           "description": "Optional. Configuration specific to WhatsApp deployments."
+        }
+      },
+      "type": "object"
+    },
+    "ChannelProfileGoogleTelephonyConfig": {
+      "description": "Configuration specific to Google Telephony Platform deployments.",
+      "id": "ChannelProfileGoogleTelephonyConfig",
+      "properties": {
+        "countryCode": {
+          "description": "Optional. The ITU country calling code for PSTN phone numbers (e.g. `1` for US). Defaults to `1` if unset.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "phoneNumber": {
+          "$ref": "ChannelProfileGoogleTelephonyConfigPhoneNumber",
+          "description": "Output only. The provisioned Dialogflow phone number details.",
+          "readOnly": true
+        },
+        "phoneNumberType": {
+          "description": "Required. The type of phone number to provision.",
+          "enum": [
+            "PHONE_NUMBER_TYPE_UNSPECIFIED",
+            "PSTN",
+            "VIRTUAL"
+          ],
+          "enumDescriptions": [
+            "Unspecified phone number type.",
+            "Public Switched Telephone Network (PSTN) phone number.",
+            "Virtual phone number."
+          ],
+          "type": "string"
+        },
+        "region": {
+          "description": "Optional. The GCP region to provision the telephony resources in (e.g. `europe-west1`). Defaults to the deployment's location if unset.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ChannelProfileGoogleTelephonyConfigPhoneNumber": {
+      "description": "Provisioned Dialogflow phone number details.",
+      "id": "ChannelProfileGoogleTelephonyConfigPhoneNumber",
+      "properties": {
+        "conversationProfile": {
+          "description": "Output only. The Dialogflow ConversationProfile resource name linked to the provisioned phone number. Format: `projects/{project}/locations/{location}/conversationProfiles/{conversation_profile}`.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "name": {
+          "description": "Output only. The Dialogflow PhoneNumber resource name. Format: `projects/{project}/locations/{location}/phoneNumbers/{phone_number}`.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "phoneNumber": {
+          "description": "Output only. The provisioned phone number in E.164 format.",
+          "readOnly": true,
+          "type": "string"
         }
       },
       "type": "object"
@@ -6410,6 +7000,78 @@
       },
       "type": "object"
     },
+    "CommitAndPushAppConfigRequest": {
+      "description": "Request message for AgentService.CommitAndPushAppConfig.",
+      "id": "CommitAndPushAppConfigRequest",
+      "properties": {
+        "branch": {
+          "description": "Optional. The target branch to push to. If not specified, the active branch configured in ScmSettings will be used.",
+          "type": "string"
+        },
+        "commitMessage": {
+          "description": "Optional. The commit message. Required unless validate_only is set to `true`.",
+          "type": "string"
+        },
+        "validateOnly": {
+          "description": "Optional. If set to `true`, the request is validated and the file diffs are computed in CommitAndPushAppConfigResponse.file_diffs without committing or pushing to the remote repository or modifying the local sync state.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "CommitAndPushAppConfigResponse": {
+      "description": "Response message for AgentService.CommitAndPushAppConfig.",
+      "id": "CommitAndPushAppConfigResponse",
+      "properties": {
+        "commitSha": {
+          "description": "The commit SHA of the pushed commit.",
+          "type": "string"
+        },
+        "fileDiffs": {
+          "description": "The list of file diffs between the remote branch and local console state.",
+          "items": {
+            "$ref": "CommitAndPushAppConfigResponseFileDiff"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "CommitAndPushAppConfigResponseFileDiff": {
+      "description": "Represents the diff of a single file between the remote branch and local console state.",
+      "id": "CommitAndPushAppConfigResponseFileDiff",
+      "properties": {
+        "changeType": {
+          "description": "The type of change.",
+          "enum": [
+            "CHANGE_TYPE_UNSPECIFIED",
+            "CREATED",
+            "UPDATED",
+            "DELETED"
+          ],
+          "enumDescriptions": [
+            "Unspecified change type.",
+            "The file is newly created in the local console state.",
+            "The file exists in both remote and local states with modified content.",
+            "The file exists in the remote branch and is deleted in the local console state."
+          ],
+          "type": "string"
+        },
+        "filePath": {
+          "description": "Relative file path (e.g. \"agents/support_agent.json\").",
+          "type": "string"
+        },
+        "localContent": {
+          "description": "The local console content of the file to be pushed. Empty for DELETED.",
+          "type": "string"
+        },
+        "remoteContent": {
+          "description": "The content of the file on the remote branch. Empty for CREATED.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "ConnectorTool": {
       "description": "A ConnectorTool allows connections to different integrations. See: https://cloud.google.com/integration-connectors/docs/overview.",
       "id": "ConnectorTool",
@@ -6625,6 +7287,59 @@
       },
       "type": "object"
     },
+    "CopyAppRequest": {
+      "description": "Request message for AgentService.CopyApp.",
+      "id": "CopyAppRequest",
+      "properties": {
+        "appId": {
+          "description": "Optional. The ID to use for the target app, which will become the final component of the app's resource name. * If not specified, a unique ID will be automatically assigned for the app. * Otherwise, the target app will use this ID. If an app with the same ID already exists at the specified location in the project, the content of the existing app will be replaced. The ID must start with an alphanumeric character and can contain only alphanumeric characters, hyphens, and underscores. It must be between 5 and 36 characters long.",
+          "type": "string"
+        },
+        "appLockIgnored": {
+          "description": "Optional. If set to true, the copy process will ignore the app lock of the target app. If the target app is locked and this is not set to true, the operation will fail.",
+          "type": "boolean"
+        },
+        "displayName": {
+          "description": "Optional. The display name of the target app. * If the app is created, and the display name is specified, the app will use this display name. If a conflict is detected with an existing app, a timestamp will be appended to the display name to make it unique. * If the app is overwritten, this field should not be set.",
+          "type": "string"
+        },
+        "parent": {
+          "description": "Required. The parent resource name where the target app will be created. Format: projects/{project}/locations/{location}",
+          "type": "string"
+        },
+        "scmOptions": {
+          "$ref": "CopyAppRequestScmOptions",
+          "description": "Optional. SCM options for the copied app."
+        }
+      },
+      "type": "object"
+    },
+    "CopyAppRequestScmOptions": {
+      "description": "Configuration options for SCM settings when copying an app.",
+      "id": "CopyAppRequestScmOptions",
+      "properties": {
+        "branch": {
+          "description": "Optional. The branch name for the new remote feature branch when preserve_scm_settings is true. If not specified, defaults to the target app ID.",
+          "type": "string"
+        },
+        "preserveScmSettings": {
+          "description": "Optional. If set to true, preserves SCM settings from the source app. A new remote feature branch will be created for the copied app. If false or not specified, all SCM settings and GitOps information are stripped, except `scm_settings.parent_app` which always points to the source app.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "CopyAppResponse": {
+      "description": "Response message for AgentService.CopyApp.",
+      "id": "CopyAppResponse",
+      "properties": {
+        "name": {
+          "description": "The resource name of the app that was copied.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "CreateAssistantSessionRequest": {
       "description": "Request message for AssistantService.CreateAssistantSession.",
       "id": "CreateAssistantSessionRequest",
@@ -6639,6 +7354,21 @@
             "$ref": "AssistantMessage"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "CreateBranchRequest": {
+      "description": "Request message for AgentService.CreateBranch.",
+      "id": "CreateBranchRequest",
+      "properties": {
+        "branchId": {
+          "description": "Required. The branch ID (e.g. branch name) to create.",
+          "type": "string"
+        },
+        "ref": {
+          "description": "Required. The starting ref (commit SHA, branch, or tag) to branch from.",
+          "type": "string"
         }
       },
       "type": "object"
@@ -7254,6 +7984,11 @@
           "readOnly": true,
           "type": "string"
         },
+        "updater": {
+          "description": "Output only. Email of the user who last created or updated the deployment.",
+          "readOnly": true,
+          "type": "string"
+        },
         "whatsappCredentials": {
           "$ref": "WhatsAppCredentials",
           "description": "Optional. Input only. Ephemeral WhatsApp credentials required when configuring a WhatsApp channel profile."
@@ -7767,13 +8502,15 @@
             "COMPARISON_TYPE_UNSPECIFIED",
             "EQUALS",
             "CONTAINS",
-            "SEMANTIC_SIMILARITY"
+            "SEMANTIC_SIMILARITY",
+            "CONTAINS_ANY"
           ],
           "enumDescriptions": [
-            "Unspecified comparison type. Behavior defaults to SEMANTIC_SIMILARITY for agent responses and tool calls.",
+            "Unspecified comparison type. Default behavior depends on the expectation type: defaults to SEMANTIC_SIMILARITY for golden expectations (agent responses and tool calls), and defaults to CONTAINS for scenario expectations.",
             "Exact string match.",
             "Substring match (checks if the expected string is contained in the actual response).",
-            "Semantic similarity match (evaluates meaning similarity using an LLM)."
+            "Semantic similarity match (evaluates meaning similarity using an LLM).",
+            "Substring match with OR semantics for `agent_response` expectations (case-insensitive check that any non-blank trimmed `text` or `transcript` chunk in `agent_response.chunks` is contained in the actual response)."
           ],
           "type": "string"
         },
@@ -9395,6 +10132,24 @@
           "$ref": "Message",
           "description": "Optional. The agent response to be evaluated."
         },
+        "comparisonType": {
+          "description": "Optional. The comparison type to use for the agent response expectation check. Only CONTAINS and CONTAINS_ANY are supported for scenario expectations; defaults to CONTAINS when unspecified.",
+          "enum": [
+            "COMPARISON_TYPE_UNSPECIFIED",
+            "EQUALS",
+            "CONTAINS",
+            "SEMANTIC_SIMILARITY",
+            "CONTAINS_ANY"
+          ],
+          "enumDescriptions": [
+            "Unspecified comparison type. Default behavior depends on the expectation type: defaults to SEMANTIC_SIMILARITY for golden expectations (agent responses and tool calls), and defaults to CONTAINS for scenario expectations.",
+            "Exact string match.",
+            "Substring match (checks if the expected string is contained in the actual response).",
+            "Semantic similarity match (evaluates meaning similarity using an LLM).",
+            "Substring match with OR semantics for `agent_response` expectations (case-insensitive check that any non-blank trimmed `text` or `transcript` chunk in `agent_response.chunks` is contained in the actual response)."
+          ],
+          "type": "string"
+        },
         "toolExpectation": {
           "$ref": "EvaluationScenarioExpectationToolExpectation",
           "description": "Optional. The tool call and response pair to be evaluated."
@@ -9982,6 +10737,52 @@
       },
       "type": "object"
     },
+    "FetchGitStatusResponse": {
+      "description": "Response message for AgentService.FetchGitStatus.",
+      "id": "FetchGitStatusResponse",
+      "properties": {
+        "defaultDeleteBranchOnMerge": {
+          "description": "Output only. Whether the connected remote repository is configured to delete the source branch after a pull/merge request is merged by default (for example, GitLab's project-level `remove_source_branch_after_merge` setting).",
+          "readOnly": true,
+          "type": "boolean"
+        },
+        "localCommitSha": {
+          "description": "Output only. The latest commit SHA that local is synced to.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "mainBranchState": {
+          "$ref": "ScmSettingsGitStateMainBranchState",
+          "description": "Output only. The comparison state relative to the remote main branch.",
+          "readOnly": true
+        },
+        "remoteHeadCommitSha": {
+          "description": "Output only. The head commit SHA on the remote branch.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "state": {
+          "description": "Output only. The synchronization state.",
+          "enum": [
+            "STATE_UNSPECIFIED",
+            "IN_SYNC",
+            "HAS_LOCAL_CHANGES",
+            "BEHIND_REMOTE",
+            "DIVERGED"
+          ],
+          "enumDescriptions": [
+            "Default value. Unspecified state.",
+            "Local config is in sync with remote.",
+            "Local config has changes that are not committed to Git.",
+            "Remote Git has changes that are not synced to local.",
+            "Both local changes exist and remote has changes."
+          ],
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "FileContext": {
       "description": "Files to be used as context. Files can be provided as raw bytes.",
       "id": "FileContext",
@@ -10510,6 +11311,43 @@
       },
       "type": "object"
     },
+    "GitOpsSyncConflictDetails": {
+      "description": "Detailed error payload returned when AgentService.SyncAppConfig detects conflicts.",
+      "id": "GitOpsSyncConflictDetails",
+      "properties": {
+        "conflicts": {
+          "description": "The list of conflicting components.",
+          "items": {
+            "$ref": "GitOpsSyncConflictDetailsConflict"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "GitOpsSyncConflictDetailsConflict": {
+      "description": "Represents a single conflicting file.",
+      "id": "GitOpsSyncConflictDetailsConflict",
+      "properties": {
+        "baseContent": {
+          "description": "Original content of the component at the base commit SHA.",
+          "type": "string"
+        },
+        "filePath": {
+          "description": "Relative file path (e.g. \"agents/support_agent.json\").",
+          "type": "string"
+        },
+        "localContent": {
+          "description": "The unpushed console content of the component.",
+          "type": "string"
+        },
+        "remoteContent": {
+          "description": "The remote SCM content of the component.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "GoogleSearchSuggestions": {
       "description": "Search suggestions from Google Search Tool.",
       "id": "GoogleSearchSuggestions",
@@ -10955,12 +11793,28 @@
           "description": "Optional. The ID to use for the imported app. * If not specified, a unique ID will be automatically assigned for the app. * Otherwise, the imported app will use this ID as the final component of its resource name. If an app with the same ID already exists at the specified location in the project, the content of the existing app will be replaced.",
           "type": "string"
         },
+        "basePath": {
+          "description": "Optional. The directory path within the repository where the app configuration is stored.",
+          "type": "string"
+        },
+        "branch": {
+          "description": "Optional. The Git branch name to import from when using a Git repository.",
+          "type": "string"
+        },
         "displayName": {
           "description": "Optional. The display name of the app to import. * If the app is created on import, and the display name is specified, the imported app will use this display name. If a conflict is detected with an existing app, a timestamp will be appended to the display name to make it unique. * If the app is a reimport, this field should not be set. Providing a display name during reimport will result in an INVALID_ARGUMENT error.",
           "type": "string"
         },
+        "environmentOverlayPath": {
+          "description": "Optional. The relative path within the repository to a declarative environment overlay file (e.g. `environments/dev.json`) to apply on top of the base app configuration during Git import.",
+          "type": "string"
+        },
         "gcsUri": {
           "description": "The [Google Cloud Storage](https://cloud.google.com/storage/docs/) URI from which to import app. The format of this URI must be `gs:///`.",
+          "type": "string"
+        },
+        "gitRepositoryLink": {
+          "description": "The Developer Connect Git repository link from which to import the app. The format of this link must be `projects//locations//connections//gitRepositoryLinks/`.",
           "type": "string"
         },
         "ignoreAppLock": {
@@ -10977,6 +11831,10 @@
         },
         "jsonPatchGcsUri": {
           "description": "Optional. A Cloud Storage URI pointing to a JSON file containing the patches.",
+          "type": "string"
+        },
+        "parentApp": {
+          "description": "Optional. The resource name of the parent app (main branch app). Format: projects/{project}/locations/{location}/apps/{app}",
           "type": "string"
         }
       },
@@ -12435,6 +13293,24 @@
       },
       "type": "object"
     },
+    "ListBranchesResponse": {
+      "description": "Response message for AgentService.ListBranches.",
+      "id": "ListBranchesResponse",
+      "properties": {
+        "branches": {
+          "description": "The list of Branches.",
+          "items": {
+            "$ref": "Branch"
+          },
+          "type": "array"
+        },
+        "nextPageToken": {
+          "description": "A token to retrieve next page of results. Pass this value in the ListBranchesRequest.page_token in the subsequent call to `ListBranches` method to retrieve the next page of results.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "ListChangelogsResponse": {
       "description": "Response message for AgentService.ListChangelogs.",
       "id": "ListChangelogsResponse",
@@ -12652,6 +13528,24 @@
           "description": "Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations.",
           "items": {
             "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "ListPullRequestsResponse": {
+      "description": "Response message for AgentService.ListPullRequests.",
+      "id": "ListPullRequestsResponse",
+      "properties": {
+        "nextPageToken": {
+          "description": "A token to retrieve next page of results. Pass this value in the ListPullRequestsRequest.page_token in the subsequent call to `ListPullRequests` method to retrieve the next page of results.",
+          "type": "string"
+        },
+        "pullRequests": {
+          "description": "The list of PullRequests.",
+          "items": {
+            "$ref": "PullRequest"
           },
           "type": "array"
         }
@@ -13438,6 +14332,215 @@
       },
       "type": "object"
     },
+    "PrebuiltTool": {
+      "description": "A prebuilt tool provided by the platform.",
+      "id": "PrebuiltTool",
+      "properties": {
+        "apiAuthentication": {
+          "$ref": "ApiAuthentication",
+          "description": "Optional. Authentication information required by the API."
+        },
+        "builtinTool": {
+          "$ref": "PrebuiltToolBuiltinTool",
+          "description": "Optional. Built-in implementation provided by the service."
+        },
+        "productDetailConfig": {
+          "$ref": "PrebuiltToolProductDetailConfig",
+          "description": "Optional. Configuration specific to the PRODUCT_DETAIL tool."
+        },
+        "productSearchConfig": {
+          "$ref": "PrebuiltToolProductSearchConfig",
+          "description": "Optional. Configuration specific to the PRODUCT_SEARCH tool."
+        },
+        "pythonCode": {
+          "description": "Optional. The Python code containing the `execute` function.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Required. The identifier of the prebuilt tool type (e.g. \"ORDER_HISTORY\").",
+          "type": "string"
+        },
+        "vaiscTool": {
+          "$ref": "VaiscTool",
+          "description": "Optional. VAISC (Vertex AI Search for Commerce) tool configuration for product search."
+        }
+      },
+      "type": "object"
+    },
+    "PrebuiltToolBuiltinTool": {
+      "description": "Built-in implementation of a prebuilt tool, provided by the service.",
+      "id": "PrebuiltToolBuiltinTool",
+      "properties": {},
+      "type": "object"
+    },
+    "PrebuiltToolProductDetailConfig": {
+      "description": "Configuration specific to the PRODUCT_DETAIL tool.",
+      "id": "PrebuiltToolProductDetailConfig",
+      "properties": {
+        "excludeUnavailableProducts": {
+          "description": "Optional. Whether to exclude unavailable products from the tool output.",
+          "type": "boolean"
+        },
+        "normalizeProductIds": {
+          "description": "Optional. Whether to normalize product IDs (e.g. strip leading zeros) for this tool.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "PrebuiltToolProductSearchConfig": {
+      "description": "Configuration specific to the PRODUCT_SEARCH tool.",
+      "id": "PrebuiltToolProductSearchConfig",
+      "properties": {
+        "enableDynamicResultLimits": {
+          "description": "Optional. Whether to expose `max_results_per_input` in the tool schema so the LLM can dynamically request more or fewer results.",
+          "type": "boolean"
+        },
+        "enforceSingleCategoryPerInput": {
+          "description": "Optional. Whether to instruct the model in the tool and field descriptions to send at most one product category per search input.",
+          "type": "boolean"
+        },
+        "filterConfig": {
+          "$ref": "PrebuiltToolProductSearchConfigFilterConfig",
+          "description": "Optional. Configuration for structured filters. When unset or empty, the `filters` field is hidden from the tool input schema."
+        },
+        "hiddenInputFields": {
+          "description": "Optional. Field names of `ProductSearchInput` to hide from the tool parameter schema exposed to the model (e.g. \"zip_code\", \"store_id\").",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "noResultsFormatInstruction": {
+          "description": "Optional. Instructions for formatting the output when no results are found.",
+          "type": "string"
+        },
+        "productSearchProgressiveFormatInstruction": {
+          "description": "Optional. Instructions for formatting the output when this tool returns products.",
+          "type": "string"
+        },
+        "returnFacets": {
+          "description": "Optional. Whether to expose `return_facets` in the tool input schema and preserve it during request sanitization and output post-processing.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "PrebuiltToolProductSearchConfigFilterAttributeConfig": {
+      "description": "Configuration for a single filterable attribute. Each filter passed by the model at runtime consists of `(key, filter_operator, values)`. This configuration specifies which operators and (optionally) which values are valid for a given `key`.",
+      "id": "PrebuiltToolProductSearchConfigFilterAttributeConfig",
+      "properties": {
+        "allowedOperators": {
+          "description": "Optional. Comparison operators that the model is allowed to use with this attribute key when constructing a filter `(key, filter_operator, values)`. Any filter submitted with an operator not in this list is ignored.",
+          "items": {
+            "enum": [
+              "FILTER_OPERATOR_UNSPECIFIED",
+              "EQUALS",
+              "CONTAINS",
+              "GREATER",
+              "LESS"
+            ],
+            "enumDescriptions": [
+              "Unspecified operator.",
+              "Equality check.",
+              "Contains substring check.",
+              "Greater than check.",
+              "Less than check."
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "allowedValues": {
+          "description": "Optional. Optional closed set of value strings that the model is allowed to pass in `values` for this attribute key (e.g. `[\"Men's\", \"Women's\", \"Unisex\"]` with `allowed_operators = [EQUALS]`). When set, any filter value not in this list is stripped. Leave empty for open-ended text or numeric attributes (e.g. `brand` with `[EQUALS, CONTAINS]` or `price` with `[EQUALS, GREATER, LESS]`) where any value string is accepted as long as the operator is in `allowed_operators`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "description": {
+          "description": "Optional. Human-readable description of the attribute for the LLM.",
+          "type": "string"
+        },
+        "key": {
+          "description": "Optional. The attribute key used in filter expressions (e.g. \"brand\", \"gender\", \"price\").",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "PrebuiltToolProductSearchConfigFilterConfig": {
+      "description": "Configuration for structured filters in product search.",
+      "id": "PrebuiltToolProductSearchConfigFilterConfig",
+      "properties": {
+        "supportedAttributes": {
+          "description": "Optional. The list of attributes that can be used for filtering.",
+          "items": {
+            "$ref": "PrebuiltToolProductSearchConfigFilterAttributeConfig"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "PullRequest": {
+      "description": "A virtual SCM Pull Request resource associated with a CES App.",
+      "id": "PullRequest",
+      "properties": {
+        "body": {
+          "description": "Optional. The body/description of the pull request.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Identifier. The unique identifier of the pull request. Format: `projects/{project}/locations/{location}/apps/{app}/pullRequests/{pull_request}`",
+          "type": "string"
+        },
+        "pullRequestNumber": {
+          "description": "Output only. The SCM-assigned pull request number (e.g., 123 on GitHub).",
+          "format": "int64",
+          "readOnly": true,
+          "type": "string"
+        },
+        "removeSourceBranch": {
+          "description": "Optional. Whether to delete the source branch after the pull/merge request is merged. Supported by GitLab and Bitbucket.",
+          "type": "boolean"
+        },
+        "sourceBranch": {
+          "description": "Required. The source branch (head) being merged.",
+          "type": "string"
+        },
+        "state": {
+          "description": "Optional. The state of the pull request.",
+          "enum": [
+            "STATE_UNSPECIFIED",
+            "OPEN",
+            "CLOSED",
+            "MERGED"
+          ],
+          "enumDescriptions": [
+            "State unspecified.",
+            "Pull request is open.",
+            "Pull request is closed.",
+            "Pull request is merged."
+          ],
+          "type": "string"
+        },
+        "targetBranch": {
+          "description": "Required. The target branch (base) being merged into.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Required. The title of the pull request.",
+          "type": "string"
+        },
+        "url": {
+          "description": "Output only. The HTML URL of the pull request on the SCM provider.",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "PythonCodeCondition": {
       "description": "Python code block to evaluate the condition.",
       "id": "PythonCodeCondition",
@@ -13636,6 +14739,35 @@
         "statefulAgent": {
           "description": "Optional. When enabled, the interaction between the CXAS app and the remote agent will share the same context. If the remote agent returns a context_id, it will be persisted for the entirety of the session for this remote agent tool.",
           "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "ResolveGitOpsConflictsRequest": {
+      "description": "Request message for AgentService.ResolveGitOpsConflicts.",
+      "id": "ResolveGitOpsConflictsRequest",
+      "properties": {
+        "resolvedFiles": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Required. Maps relative file paths to the finalized contents chosen by the user.",
+          "type": "object"
+        },
+        "targetCommitSha": {
+          "description": "Required. The remote commit SHA that we are merging against (to prevent race conditions).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ResolveGitOpsConflictsResponse": {
+      "description": "Response message for AgentService.ResolveGitOpsConflicts.",
+      "id": "ResolveGitOpsConflictsResponse",
+      "properties": {
+        "gitState": {
+          "$ref": "ScmSettingsGitState",
+          "description": "The latest SCM settings GitState after resolving conflicts."
         }
       },
       "type": "object"
@@ -13913,6 +15045,20 @@
       },
       "type": "object"
     },
+    "ScheduledActionPolicy": {
+      "description": "Restricts the email domains that scheduled action reports can be sent to.",
+      "id": "ScheduledActionPolicy",
+      "properties": {
+        "allowedRecipientDomains": {
+          "description": "Optional. Email domains that scheduled action reports can be sent to (in addition to the action creator/updater's own address). For example, \"example.com\" allows reports to be sent to \"*@example.com\" addresses. This setting only restricts destination email domains; it does not control who can create or edit scheduled actions (that is governed by IAM). Unauthorized recipient addresses outside these domains are rejected when a scheduled action is created or updated, and are skipped when a report is sent. Each value must be a lowercase domain without surrounding whitespace; duplicates are rejected. At most 50 domains. Consumer email domains (for example, \"gmail.com\") are rejected. When empty, the Google-managed default applies.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "ScheduledEvaluationRun": {
       "description": "Represents a scheduled evaluation run configuration.",
       "id": "ScheduledEvaluationRun",
@@ -14149,6 +15295,187 @@
       },
       "type": "object"
     },
+    "ScmSettings": {
+      "description": "Multi-lateral GitOps settings for the app.",
+      "id": "ScmSettings",
+      "properties": {
+        "basePath": {
+          "description": "Optional. Optional: The directory path within the repository where configuration is stored.",
+          "type": "string"
+        },
+        "developerConnectConfig": {
+          "$ref": "ScmSettingsDeveloperConnectConfig",
+          "description": "Optional. Configuration for Developer Connect."
+        },
+        "enabled": {
+          "description": "Optional. Whether SCM integration is enabled.",
+          "type": "boolean"
+        },
+        "environmentOverlayPath": {
+          "description": "Optional. The relative path within the repository to a declarative environment overlay file (e.g. `environments/dev.json`) whose fields override the base application and resource manifests during Git import and sync.",
+          "type": "string"
+        },
+        "gitState": {
+          "$ref": "ScmSettingsGitState",
+          "description": "Optional. Git synchronization state."
+        },
+        "parentApp": {
+          "description": "Optional. The resource name of the parent app. Format: projects/{project}/locations/{location}/apps/{app}",
+          "type": "string"
+        },
+        "protectedBranch": {
+          "description": "Optional. Indicates whether the branch is protected. If the branch is protected, modifications to the app resources will be rejected (read-only branch).",
+          "type": "boolean"
+        },
+        "providerType": {
+          "description": "Optional. The SCM provider type.",
+          "enum": [
+            "PROVIDER_TYPE_UNSPECIFIED",
+            "BYOR_DEV_CONNECT"
+          ],
+          "enumDescriptions": [
+            "Unspecified provider type.",
+            "Bring your own repo via Developer Connect."
+          ],
+          "type": "string"
+        },
+        "repositoryUri": {
+          "description": "Optional. Static repository configuration settings",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ScmSettingsDeveloperConnectConfig": {
+      "description": "Configuration for Developer Connect.",
+      "id": "ScmSettingsDeveloperConnectConfig",
+      "properties": {
+        "gitRepositoryLink": {
+          "description": "Required. The GCP resource name of the GitRepositoryLink. Format: projects/{project}/locations/{location}/connections/{connection}/gitRepositoryLinks/{link} Difference from ScmSettings.repository_uri: - ScmSettings.repository_uri is the raw SCM clone URL (e.g., https://github.com/user/repo.git). - git_repository_link is the GCP resource identifier used to call DevConnect APIs.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ScmSettingsGitState": {
+      "description": "Dynamic Git synchronization state",
+      "id": "ScmSettingsGitState",
+      "properties": {
+        "autoStrippedPaths": {
+          "description": "Output only. JSON field paths in `app.json` that were automatically stripped during the most recent Git import/pull due to environment validation errors and should be preserved from the remote Git baseline on subsequent Git pushes unless explicitly reconfigured locally.",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "cesignoreContent": {
+          "description": "Output only. The raw content of the `.cesignore` file detected and applied during the most recent Git import or sync, if present in the repository.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "environmentJsonContent": {
+          "description": "Output only. The raw content of the declarative environment overlay file (e.g. `environment.json` or configured `environment_overlay_path`) detected and applied during the most recent Git import or sync, if present in the repository.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "featureBranchState": {
+          "$ref": "ScmSettingsGitStateFeatureBranchState",
+          "description": "Optional. Comparison state relative to the remote feature branch."
+        },
+        "mainBranchState": {
+          "$ref": "ScmSettingsGitStateMainBranchState",
+          "description": "Output only. Comparison state relative to the remote main branch.",
+          "readOnly": true
+        }
+      },
+      "type": "object"
+    },
+    "ScmSettingsGitStateFeatureBranchState": {
+      "description": "Synchronization and comparison state relative to the remote feature branch.",
+      "id": "ScmSettingsGitStateFeatureBranchState",
+      "properties": {
+        "branch": {
+          "description": "Optional. The name of the active feature branch.",
+          "type": "string"
+        },
+        "lastSyncTime": {
+          "description": "Output only. The last time the console was synced with the remote repository.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        },
+        "latestCommitSha": {
+          "description": "Output only. The latest commit SHA synced on the feature branch.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "pendingChangesCount": {
+          "description": "Output only. Number of local Console changes pending push to the remote feature branch.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "syncState": {
+          "description": "Output only. The synchronization state of the console relative to the remote feature branch.",
+          "enum": [
+            "SYNC_STATE_UNSPECIFIED",
+            "IN_SYNC",
+            "OUT_OF_SYNC",
+            "FAILED"
+          ],
+          "enumDescriptions": [
+            "Default value. Unspecified state.",
+            "Local config is in sync with remote.",
+            "Local config has changes that are not committed to Git or remote has changes.",
+            "Synchronization failed."
+          ],
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ScmSettingsGitStateMainBranchState": {
+      "description": "Synchronization and comparison state relative to the remote main branch.",
+      "id": "ScmSettingsGitStateMainBranchState",
+      "properties": {
+        "baseCommitSha": {
+          "description": "Output only. The commit SHA on main from which this branch branched off or last merged with.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "checkTime": {
+          "description": "Output only. The last time the main branch status was evaluated.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        },
+        "latestCommitSha": {
+          "description": "Output only. The latest commit SHA on remote main.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "syncState": {
+          "description": "Output only. The synchronization state relative to main.",
+          "enum": [
+            "MAIN_SYNC_STATE_UNSPECIFIED",
+            "UP_TO_DATE",
+            "BEHIND_MAIN",
+            "DIVERGED"
+          ],
+          "enumDescriptions": [
+            "Default unspecified state.",
+            "Feature branch base commit is aligned with remote main HEAD.",
+            "Remote main has new commits not in this feature branch.",
+            "Both feature branch has commits and remote main has progressed."
+          ],
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "SecuritySettings": {
       "description": "Project/Location level security settings for CES.",
       "id": "SecuritySettings",
@@ -14171,6 +15498,10 @@
         "name": {
           "description": "Identifier. The unique identifier of the security settings. Format: `projects/{project}/locations/{location}/securitySettings`",
           "type": "string"
+        },
+        "scheduledActionPolicy": {
+          "$ref": "ScheduledActionPolicy",
+          "description": "Optional. Controls which email domains scheduled action reports can be sent to."
         },
         "updateTime": {
           "description": "Output only. Last update time of the security settings.",
@@ -14669,6 +16000,49 @@
       },
       "type": "object"
     },
+    "SyncAppConfigRequest": {
+      "description": "Request message for AgentService.SyncAppConfig.",
+      "id": "SyncAppConfigRequest",
+      "properties": {
+        "branch": {
+          "description": "Optional. The target branch to pull from. If not specified, the active branch configured in ScmSettings will be used.",
+          "type": "string"
+        },
+        "conflictResolutionStrategy": {
+          "description": "Optional. Conflict resolution strategy. Reuses the strategy from ImportAppRequest.",
+          "enum": [
+            "CONFLICT_RESOLUTION_STRATEGY_UNSPECIFIED",
+            "REPLACE",
+            "OVERWRITE"
+          ],
+          "enumDescriptions": [
+            "The conflict resolution strategy is unspecified.",
+            "Replace existing data with imported data. If an app with the same `app_id` already exists, its content will be updated based on the imported app. - Resources (App, Agents, Tools, Examples, Guardrails, Toolsets) in the imported app that have the same display name as existing resources will overwrite the existing ones. - Imported resources with new display names will be created. - Existing resources that do not have a matching display name in the imported app will remain untouched.",
+            "Overwrite existing data with imported data. If an app with the same `app_id` already exists, its content will be overwritten with the imported app. - Existing resources (Agents, Tools, Examples, Guardrails, Toolsets) in the app will be deleted. - Imported resources will be created as new resources."
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "SyncAppConfigResponse": {
+      "description": "Response message for AgentService.SyncAppConfig.",
+      "id": "SyncAppConfigResponse",
+      "properties": {
+        "commitSha": {
+          "description": "The commit SHA that was synced to.",
+          "type": "string"
+        },
+        "warnings": {
+          "description": "Warnings encountered during sync.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "SynthesizeSpeechConfig": {
       "description": "Configuration for how the agent response should be synthesized.",
       "id": "SynthesizeSpeechConfig",
@@ -14850,6 +16224,10 @@
         "openApiTool": {
           "$ref": "OpenApiTool",
           "description": "Optional. The open API tool."
+        },
+        "prebuiltTool": {
+          "$ref": "PrebuiltTool",
+          "description": "Optional. The prebuilt tool."
         },
         "pythonFunction": {
           "$ref": "PythonFunction",
@@ -15458,6 +16836,12 @@
           "type": "array"
         }
       },
+      "type": "object"
+    },
+    "VaiscTool": {
+      "description": "Represents a tool to search products using Vertex AI Search for Commerce (VAISC).",
+      "id": "VaiscTool",
+      "properties": {},
       "type": "object"
     },
     "VpcScSettings": {

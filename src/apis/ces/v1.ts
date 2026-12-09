@@ -1079,6 +1079,10 @@ export namespace ces_v1 {
      */
     disableDtmf?: boolean | null;
     /**
+     * Optional. Configuration specific to Google Telephony Platform deployments.
+     */
+    googleTelephonyConfig?: Schema$ChannelProfileGoogleTelephonyConfig;
+    /**
      * Optional. Configuration specific to Instagram deployments.
      */
     instagramConfig?: Schema$ChannelProfileInstagramConfig;
@@ -1102,6 +1106,44 @@ export namespace ces_v1 {
      * Optional. Configuration specific to WhatsApp deployments.
      */
     whatsappConfig?: Schema$ChannelProfileWhatsAppConfig;
+  }
+  /**
+   * Configuration specific to Google Telephony Platform deployments.
+   */
+  export interface Schema$ChannelProfileGoogleTelephonyConfig {
+    /**
+     * Optional. The ITU country calling code for PSTN phone numbers (e.g. `1` for US). Defaults to `1` if unset.
+     */
+    countryCode?: number | null;
+    /**
+     * Output only. The provisioned Dialogflow phone number details.
+     */
+    phoneNumber?: Schema$ChannelProfileGoogleTelephonyConfigPhoneNumber;
+    /**
+     * Required. The type of phone number to provision.
+     */
+    phoneNumberType?: string | null;
+    /**
+     * Optional. The GCP region to provision the telephony resources in (e.g. `europe-west1`). Defaults to the deployment's location if unset.
+     */
+    region?: string | null;
+  }
+  /**
+   * Provisioned Dialogflow phone number details.
+   */
+  export interface Schema$ChannelProfileGoogleTelephonyConfigPhoneNumber {
+    /**
+     * Output only. The Dialogflow ConversationProfile resource name linked to the provisioned phone number. Format: `projects/{project\}/locations/{location\}/conversationProfiles/{conversation_profile\}`.
+     */
+    conversationProfile?: string | null;
+    /**
+     * Output only. The Dialogflow PhoneNumber resource name. Format: `projects/{project\}/locations/{location\}/phoneNumbers/{phone_number\}`.
+     */
+    name?: string | null;
+    /**
+     * Output only. The provisioned phone number in E.164 format.
+     */
+    phoneNumber?: string | null;
   }
   /**
    * Configuration specific to Instagram deployments.
@@ -9212,6 +9254,8 @@ export namespace ces_v1 {
      *     pageToken: 'placeholder-value',
      *     // Required. The resource name of the app to list changelogs from.
      *     parent: 'projects/my-project/locations/my-location/apps/my-app',
+     *     // Optional. Specifies whether response should include all fields or just the metadata.
+     *     view: 'placeholder-value',
      *   });
      *   console.log(res.data);
      *
@@ -9346,6 +9390,10 @@ export namespace ces_v1 {
      * Required. The resource name of the app to list changelogs from.
      */
     parent?: string;
+    /**
+     * Optional. Specifies whether response should include all fields or just the metadata.
+     */
+    view?: string;
   }
 
   export class Resource$Projects$Locations$Apps$Conversations {

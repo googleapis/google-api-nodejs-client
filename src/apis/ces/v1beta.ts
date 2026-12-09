@@ -216,6 +216,10 @@ export namespace ces_v1beta {
      */
     childAgents?: string[] | null;
     /**
+     * Optional. The prebuilt [commerce agent](https://docs.cloud.google.com/gemini-enterprise-cx/commerce-agents).
+     */
+    commerceAgent?: Schema$AgentCommerceAgent;
+    /**
      * Output only. Timestamp when the agent was created.
      */
     createTime?: string | null;
@@ -321,6 +325,15 @@ export namespace ces_v1beta {
      * Required. The version of the agent.
      */
     version?: string | null;
+  }
+  /**
+   * The prebuilt [commerce agent](https://docs.cloud.google.com/gemini-enterprise-cx/commerce-agents).
+   */
+  export interface Schema$AgentCommerceAgent {
+    /**
+     * Required. The client ID presents the brand of the merchant.
+     */
+    clientId?: string | null;
   }
   /**
    * Declares a combination of a target URL, transport and protocol version for interacting with the agent. This allows agents to expose the same functionality over multiple protocol binding mechanisms.
@@ -765,6 +778,10 @@ export namespace ces_v1beta {
      */
     rootAgent?: string | null;
     /**
+     * Optional. Multi-lateral GitOps settings for the app.
+     */
+    scmSettings?: Schema$ScmSettings;
+    /**
      * Optional. TimeZone settings of the app.
      */
     timeZoneSettings?: Schema$TimeZoneSettings;
@@ -1072,6 +1089,10 @@ export namespace ces_v1beta {
      */
     name?: string | null;
     /**
+     * Optional. Indicates whether the assistant session is pinned as a favorite by the user.
+     */
+    pinned?: boolean | null;
+    /**
      * Output only. The user who initiated the session.
      */
     requestor?: string | null;
@@ -1294,6 +1315,19 @@ export namespace ces_v1beta {
     mimeType?: string | null;
   }
   /**
+   * A virtual SCM Branch resource associated with a CES App.
+   */
+  export interface Schema$Branch {
+    /**
+     * Output only. The commit SHA that the branch points to.
+     */
+    commitSha?: string | null;
+    /**
+     * Identifier. The unique identifier of the branch. Format: `projects/{project\}/locations/{location\}/apps/{app\}/branches/{branch\}`
+     */
+    name?: string | null;
+  }
+  /**
    * A callback defines the custom logic to be executed at various stages of agent interaction.
    */
   export interface Schema$Callback {
@@ -1365,6 +1399,10 @@ export namespace ces_v1beta {
      */
     displayName?: string | null;
     /**
+     * Output only. Git metadata associated with this changelog.
+     */
+    gitMetadata?: Schema$ChangelogGitMetadata;
+    /**
      * Identifier. The unique identifier of the changelog. Format: `projects/{project\}/locations/{location\}/apps/{app\}/changelogs/{changelog\}`
      */
     name?: string | null;
@@ -1390,6 +1428,31 @@ export namespace ces_v1beta {
     sequenceNumber?: string | null;
   }
   /**
+   * Metadata correlating a Changelog entry with a Git operation.
+   */
+  export interface Schema$ChangelogGitMetadata {
+    /**
+     * Output only. The base commit SHA at the time of branching or merging.
+     */
+    baseCommitSha?: string | null;
+    /**
+     * Output only. App-relative file paths pushed, pulled, or resolved in this Git operation.
+     */
+    changedFilePaths?: string[] | null;
+    /**
+     * Output only. The Git commit SHA associated with this change.
+     */
+    commitSha?: string | null;
+    /**
+     * Output only. The source or base Git branch when branching or pulling across branches.
+     */
+    sourceBranch?: string | null;
+    /**
+     * Output only. The target Git branch for the operation.
+     */
+    targetBranch?: string | null;
+  }
+  /**
    * A ChannelProfile configures the agent's behavior for a specific communication channel, such as web UI or telephony.
    */
   export interface Schema$ChannelProfile {
@@ -1405,6 +1468,10 @@ export namespace ces_v1beta {
      * Optional. Whether to disable DTMF (dual-tone multi-frequency).
      */
     disableDtmf?: boolean | null;
+    /**
+     * Optional. Configuration specific to Google Telephony Platform deployments.
+     */
+    googleTelephonyConfig?: Schema$ChannelProfileGoogleTelephonyConfig;
     /**
      * Optional. Configuration specific to Instagram deployments.
      */
@@ -1429,6 +1496,44 @@ export namespace ces_v1beta {
      * Optional. Configuration specific to WhatsApp deployments.
      */
     whatsappConfig?: Schema$ChannelProfileWhatsAppConfig;
+  }
+  /**
+   * Configuration specific to Google Telephony Platform deployments.
+   */
+  export interface Schema$ChannelProfileGoogleTelephonyConfig {
+    /**
+     * Optional. The ITU country calling code for PSTN phone numbers (e.g. `1` for US). Defaults to `1` if unset.
+     */
+    countryCode?: number | null;
+    /**
+     * Output only. The provisioned Dialogflow phone number details.
+     */
+    phoneNumber?: Schema$ChannelProfileGoogleTelephonyConfigPhoneNumber;
+    /**
+     * Required. The type of phone number to provision.
+     */
+    phoneNumberType?: string | null;
+    /**
+     * Optional. The GCP region to provision the telephony resources in (e.g. `europe-west1`). Defaults to the deployment's location if unset.
+     */
+    region?: string | null;
+  }
+  /**
+   * Provisioned Dialogflow phone number details.
+   */
+  export interface Schema$ChannelProfileGoogleTelephonyConfigPhoneNumber {
+    /**
+     * Output only. The Dialogflow ConversationProfile resource name linked to the provisioned phone number. Format: `projects/{project\}/locations/{location\}/conversationProfiles/{conversation_profile\}`.
+     */
+    conversationProfile?: string | null;
+    /**
+     * Output only. The Dialogflow PhoneNumber resource name. Format: `projects/{project\}/locations/{location\}/phoneNumbers/{phone_number\}`.
+     */
+    name?: string | null;
+    /**
+     * Output only. The provisioned phone number in E.164 format.
+     */
+    phoneNumber?: string | null;
   }
   /**
    * Configuration specific to Instagram deployments.
@@ -1734,6 +1839,57 @@ export namespace ces_v1beta {
     pythonCode?: string | null;
   }
   /**
+   * Request message for AgentService.CommitAndPushAppConfig.
+   */
+  export interface Schema$CommitAndPushAppConfigRequest {
+    /**
+     * Optional. The target branch to push to. If not specified, the active branch configured in ScmSettings will be used.
+     */
+    branch?: string | null;
+    /**
+     * Optional. The commit message. Required unless validate_only is set to `true`.
+     */
+    commitMessage?: string | null;
+    /**
+     * Optional. If set to `true`, the request is validated and the file diffs are computed in CommitAndPushAppConfigResponse.file_diffs without committing or pushing to the remote repository or modifying the local sync state.
+     */
+    validateOnly?: boolean | null;
+  }
+  /**
+   * Response message for AgentService.CommitAndPushAppConfig.
+   */
+  export interface Schema$CommitAndPushAppConfigResponse {
+    /**
+     * The commit SHA of the pushed commit.
+     */
+    commitSha?: string | null;
+    /**
+     * The list of file diffs between the remote branch and local console state.
+     */
+    fileDiffs?: Schema$CommitAndPushAppConfigResponseFileDiff[];
+  }
+  /**
+   * Represents the diff of a single file between the remote branch and local console state.
+   */
+  export interface Schema$CommitAndPushAppConfigResponseFileDiff {
+    /**
+     * The type of change.
+     */
+    changeType?: string | null;
+    /**
+     * Relative file path (e.g. "agents/support_agent.json").
+     */
+    filePath?: string | null;
+    /**
+     * The local console content of the file to be pushed. Empty for DELETED.
+     */
+    localContent?: string | null;
+    /**
+     * The content of the file on the remote branch. Empty for CREATED.
+     */
+    remoteContent?: string | null;
+  }
+  /**
    * A ConnectorTool allows connections to different integrations. See: https://cloud.google.com/integration-connectors/docs/overview.
    */
   export interface Schema$ConnectorTool {
@@ -1863,6 +2019,53 @@ export namespace ces_v1beta {
     userIntendedText?: string | null;
   }
   /**
+   * Request message for AgentService.CopyApp.
+   */
+  export interface Schema$CopyAppRequest {
+    /**
+     * Optional. The ID to use for the target app, which will become the final component of the app's resource name. * If not specified, a unique ID will be automatically assigned for the app. * Otherwise, the target app will use this ID. If an app with the same ID already exists at the specified location in the project, the content of the existing app will be replaced. The ID must start with an alphanumeric character and can contain only alphanumeric characters, hyphens, and underscores. It must be between 5 and 36 characters long.
+     */
+    appId?: string | null;
+    /**
+     * Optional. If set to true, the copy process will ignore the app lock of the target app. If the target app is locked and this is not set to true, the operation will fail.
+     */
+    appLockIgnored?: boolean | null;
+    /**
+     * Optional. The display name of the target app. * If the app is created, and the display name is specified, the app will use this display name. If a conflict is detected with an existing app, a timestamp will be appended to the display name to make it unique. * If the app is overwritten, this field should not be set.
+     */
+    displayName?: string | null;
+    /**
+     * Required. The parent resource name where the target app will be created. Format: projects/{project\}/locations/{location\}
+     */
+    parent?: string | null;
+    /**
+     * Optional. SCM options for the copied app.
+     */
+    scmOptions?: Schema$CopyAppRequestScmOptions;
+  }
+  /**
+   * Configuration options for SCM settings when copying an app.
+   */
+  export interface Schema$CopyAppRequestScmOptions {
+    /**
+     * Optional. The branch name for the new remote feature branch when preserve_scm_settings is true. If not specified, defaults to the target app ID.
+     */
+    branch?: string | null;
+    /**
+     * Optional. If set to true, preserves SCM settings from the source app. A new remote feature branch will be created for the copied app. If false or not specified, all SCM settings and GitOps information are stripped, except `scm_settings.parent_app` which always points to the source app.
+     */
+    preserveScmSettings?: boolean | null;
+  }
+  /**
+   * Response message for AgentService.CopyApp.
+   */
+  export interface Schema$CopyAppResponse {
+    /**
+     * The resource name of the app that was copied.
+     */
+    name?: string | null;
+  }
+  /**
    * Request message for AssistantService.CreateAssistantSession.
    */
   export interface Schema$CreateAssistantSessionRequest {
@@ -1874,6 +2077,19 @@ export namespace ces_v1beta {
      * Optional. The messages to seed the assistant session with.
      */
     assistantSessionMessages?: Schema$AssistantMessage[];
+  }
+  /**
+   * Request message for AgentService.CreateBranch.
+   */
+  export interface Schema$CreateBranchRequest {
+    /**
+     * Required. The branch ID (e.g. branch name) to create.
+     */
+    branchId?: string | null;
+    /**
+     * Required. The starting ref (commit SHA, branch, or tag) to branch from.
+     */
+    ref?: string | null;
   }
   /**
    * Configuration for a custom voice sample used for voice cloning.
@@ -2284,6 +2500,10 @@ export namespace ces_v1beta {
      * Identifier. The resource name of the deployment. Format: `projects/{project\}/locations/{location\}/apps/{app\}/deployments/{deployment\}`
      */
     name?: string | null;
+    /**
+     * Output only. Email of the user who last created or updated the deployment.
+     */
+    updater?: string | null;
     /**
      * Output only. Timestamp when this deployment was last updated.
      */
@@ -3627,6 +3847,10 @@ export namespace ces_v1beta {
      */
     agentResponse?: Schema$Message;
     /**
+     * Optional. The comparison type to use for the agent response expectation check. Only CONTAINS and CONTAINS_ANY are supported for scenario expectations; defaults to CONTAINS when unspecified.
+     */
+    comparisonType?: string | null;
+    /**
      * Optional. The tool call and response pair to be evaluated.
      */
     toolExpectation?: Schema$EvaluationScenarioExpectationToolExpectation;
@@ -4030,6 +4254,31 @@ export namespace ces_v1beta {
     expression?: string | null;
   }
   /**
+   * Response message for AgentService.FetchGitStatus.
+   */
+  export interface Schema$FetchGitStatusResponse {
+    /**
+     * Output only. Whether the connected remote repository is configured to delete the source branch after a pull/merge request is merged by default (for example, GitLab's project-level `remove_source_branch_after_merge` setting).
+     */
+    defaultDeleteBranchOnMerge?: boolean | null;
+    /**
+     * Output only. The latest commit SHA that local is synced to.
+     */
+    localCommitSha?: string | null;
+    /**
+     * Output only. The comparison state relative to the remote main branch.
+     */
+    mainBranchState?: Schema$ScmSettingsGitStateMainBranchState;
+    /**
+     * Output only. The head commit SHA on the remote branch.
+     */
+    remoteHeadCommitSha?: string | null;
+    /**
+     * Output only. The synchronization state.
+     */
+    state?: string | null;
+  }
+  /**
    * Files to be used as context. Files can be provided as raw bytes.
    */
   export interface Schema$FileContext {
@@ -4421,6 +4670,36 @@ export namespace ces_v1beta {
     userProfile?: string | null;
   }
   /**
+   * Detailed error payload returned when AgentService.SyncAppConfig detects conflicts.
+   */
+  export interface Schema$GitOpsSyncConflictDetails {
+    /**
+     * The list of conflicting components.
+     */
+    conflicts?: Schema$GitOpsSyncConflictDetailsConflict[];
+  }
+  /**
+   * Represents a single conflicting file.
+   */
+  export interface Schema$GitOpsSyncConflictDetailsConflict {
+    /**
+     * Original content of the component at the base commit SHA.
+     */
+    baseContent?: string | null;
+    /**
+     * Relative file path (e.g. "agents/support_agent.json").
+     */
+    filePath?: string | null;
+    /**
+     * The unpushed console content of the component.
+     */
+    localContent?: string | null;
+    /**
+     * The remote SCM content of the component.
+     */
+    remoteContent?: string | null;
+  }
+  /**
    * Search suggestions from Google Search Tool.
    */
   export interface Schema$GoogleSearchSuggestions {
@@ -4706,13 +4985,29 @@ export namespace ces_v1beta {
      */
     appId?: string | null;
     /**
+     * Optional. The directory path within the repository where the app configuration is stored.
+     */
+    basePath?: string | null;
+    /**
+     * Optional. The Git branch name to import from when using a Git repository.
+     */
+    branch?: string | null;
+    /**
      * Optional. The display name of the app to import. * If the app is created on import, and the display name is specified, the imported app will use this display name. If a conflict is detected with an existing app, a timestamp will be appended to the display name to make it unique. * If the app is a reimport, this field should not be set. Providing a display name during reimport will result in an INVALID_ARGUMENT error.
      */
     displayName?: string | null;
     /**
+     * Optional. The relative path within the repository to a declarative environment overlay file (e.g. `environments/dev.json`) to apply on top of the base app configuration during Git import.
+     */
+    environmentOverlayPath?: string | null;
+    /**
      * The [Google Cloud Storage](https://cloud.google.com/storage/docs/) URI from which to import app. The format of this URI must be `gs:///`.
      */
     gcsUri?: string | null;
+    /**
+     * The Developer Connect Git repository link from which to import the app. The format of this link must be `projects//locations//connections//gitRepositoryLinks/`.
+     */
+    gitRepositoryLink?: string | null;
     /**
      * Optional. Flag for overriding the app lock during import. If set to true, the import process will ignore the app lock.
      */
@@ -4729,6 +5024,10 @@ export namespace ces_v1beta {
      * Optional. A Cloud Storage URI pointing to a JSON file containing the patches.
      */
     jsonPatchGcsUri?: string | null;
+    /**
+     * Optional. The resource name of the parent app (main branch app). Format: projects/{project\}/locations/{location\}/apps/{app\}
+     */
+    parentApp?: string | null;
   }
   /**
    * Configuration options for the app import process. These options control how the import behaves, particularly when conflicts arise with existing app data.
@@ -5801,6 +6100,19 @@ export namespace ces_v1beta {
     nextPageToken?: string | null;
   }
   /**
+   * Response message for AgentService.ListBranches.
+   */
+  export interface Schema$ListBranchesResponse {
+    /**
+     * The list of Branches.
+     */
+    branches?: Schema$Branch[];
+    /**
+     * A token to retrieve next page of results. Pass this value in the ListBranchesRequest.page_token in the subsequent call to `ListBranches` method to retrieve the next page of results.
+     */
+    nextPageToken?: string | null;
+  }
+  /**
    * Response message for AgentService.ListChangelogs.
    */
   export interface Schema$ListChangelogsResponse {
@@ -5959,6 +6271,19 @@ export namespace ces_v1beta {
      * Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations.
      */
     unreachable?: string[] | null;
+  }
+  /**
+   * Response message for AgentService.ListPullRequests.
+   */
+  export interface Schema$ListPullRequestsResponse {
+    /**
+     * A token to retrieve next page of results. Pass this value in the ListPullRequestsRequest.page_token in the subsequent call to `ListPullRequests` method to retrieve the next page of results.
+     */
+    nextPageToken?: string | null;
+    /**
+     * The list of PullRequests.
+     */
+    pullRequests?: Schema$PullRequest[];
   }
   /**
    * Response message for EvaluationService.ListScheduledEvaluationRuns.
@@ -6535,6 +6860,160 @@ export namespace ces_v1beta {
     taskCount?: number | null;
   }
   /**
+   * A prebuilt tool provided by the platform.
+   */
+  export interface Schema$PrebuiltTool {
+    /**
+     * Optional. Authentication information required by the API.
+     */
+    apiAuthentication?: Schema$ApiAuthentication;
+    /**
+     * Optional. Built-in implementation provided by the service.
+     */
+    builtinTool?: Schema$PrebuiltToolBuiltinTool;
+    /**
+     * Optional. Configuration specific to the PRODUCT_DETAIL tool.
+     */
+    productDetailConfig?: Schema$PrebuiltToolProductDetailConfig;
+    /**
+     * Optional. Configuration specific to the PRODUCT_SEARCH tool.
+     */
+    productSearchConfig?: Schema$PrebuiltToolProductSearchConfig;
+    /**
+     * Optional. The Python code containing the `execute` function.
+     */
+    pythonCode?: string | null;
+    /**
+     * Required. The identifier of the prebuilt tool type (e.g. "ORDER_HISTORY").
+     */
+    type?: string | null;
+    /**
+     * Optional. VAISC (Vertex AI Search for Commerce) tool configuration for product search.
+     */
+    vaiscTool?: Schema$VaiscTool;
+  }
+  /**
+   * Built-in implementation of a prebuilt tool, provided by the service.
+   */
+  export interface Schema$PrebuiltToolBuiltinTool {}
+  /**
+   * Configuration specific to the PRODUCT_DETAIL tool.
+   */
+  export interface Schema$PrebuiltToolProductDetailConfig {
+    /**
+     * Optional. Whether to exclude unavailable products from the tool output.
+     */
+    excludeUnavailableProducts?: boolean | null;
+    /**
+     * Optional. Whether to normalize product IDs (e.g. strip leading zeros) for this tool.
+     */
+    normalizeProductIds?: boolean | null;
+  }
+  /**
+   * Configuration specific to the PRODUCT_SEARCH tool.
+   */
+  export interface Schema$PrebuiltToolProductSearchConfig {
+    /**
+     * Optional. Whether to expose `max_results_per_input` in the tool schema so the LLM can dynamically request more or fewer results.
+     */
+    enableDynamicResultLimits?: boolean | null;
+    /**
+     * Optional. Whether to instruct the model in the tool and field descriptions to send at most one product category per search input.
+     */
+    enforceSingleCategoryPerInput?: boolean | null;
+    /**
+     * Optional. Configuration for structured filters. When unset or empty, the `filters` field is hidden from the tool input schema.
+     */
+    filterConfig?: Schema$PrebuiltToolProductSearchConfigFilterConfig;
+    /**
+     * Optional. Field names of `ProductSearchInput` to hide from the tool parameter schema exposed to the model (e.g. "zip_code", "store_id").
+     */
+    hiddenInputFields?: string[] | null;
+    /**
+     * Optional. Instructions for formatting the output when no results are found.
+     */
+    noResultsFormatInstruction?: string | null;
+    /**
+     * Optional. Instructions for formatting the output when this tool returns products.
+     */
+    productSearchProgressiveFormatInstruction?: string | null;
+    /**
+     * Optional. Whether to expose `return_facets` in the tool input schema and preserve it during request sanitization and output post-processing.
+     */
+    returnFacets?: boolean | null;
+  }
+  /**
+   * Configuration for a single filterable attribute. Each filter passed by the model at runtime consists of `(key, filter_operator, values)`. This configuration specifies which operators and (optionally) which values are valid for a given `key`.
+   */
+  export interface Schema$PrebuiltToolProductSearchConfigFilterAttributeConfig {
+    /**
+     * Optional. Comparison operators that the model is allowed to use with this attribute key when constructing a filter `(key, filter_operator, values)`. Any filter submitted with an operator not in this list is ignored.
+     */
+    allowedOperators?: string[] | null;
+    /**
+     * Optional. Optional closed set of value strings that the model is allowed to pass in `values` for this attribute key (e.g. `["Men's", "Women's", "Unisex"]` with `allowed_operators = [EQUALS]`). When set, any filter value not in this list is stripped. Leave empty for open-ended text or numeric attributes (e.g. `brand` with `[EQUALS, CONTAINS]` or `price` with `[EQUALS, GREATER, LESS]`) where any value string is accepted as long as the operator is in `allowed_operators`.
+     */
+    allowedValues?: string[] | null;
+    /**
+     * Optional. Human-readable description of the attribute for the LLM.
+     */
+    description?: string | null;
+    /**
+     * Optional. The attribute key used in filter expressions (e.g. "brand", "gender", "price").
+     */
+    key?: string | null;
+  }
+  /**
+   * Configuration for structured filters in product search.
+   */
+  export interface Schema$PrebuiltToolProductSearchConfigFilterConfig {
+    /**
+     * Optional. The list of attributes that can be used for filtering.
+     */
+    supportedAttributes?: Schema$PrebuiltToolProductSearchConfigFilterAttributeConfig[];
+  }
+  /**
+   * A virtual SCM Pull Request resource associated with a CES App.
+   */
+  export interface Schema$PullRequest {
+    /**
+     * Optional. The body/description of the pull request.
+     */
+    body?: string | null;
+    /**
+     * Identifier. The unique identifier of the pull request. Format: `projects/{project\}/locations/{location\}/apps/{app\}/pullRequests/{pull_request\}`
+     */
+    name?: string | null;
+    /**
+     * Output only. The SCM-assigned pull request number (e.g., 123 on GitHub).
+     */
+    pullRequestNumber?: string | null;
+    /**
+     * Optional. Whether to delete the source branch after the pull/merge request is merged. Supported by GitLab and Bitbucket.
+     */
+    removeSourceBranch?: boolean | null;
+    /**
+     * Required. The source branch (head) being merged.
+     */
+    sourceBranch?: string | null;
+    /**
+     * Optional. The state of the pull request.
+     */
+    state?: string | null;
+    /**
+     * Required. The target branch (base) being merged into.
+     */
+    targetBranch?: string | null;
+    /**
+     * Required. The title of the pull request.
+     */
+    title?: string | null;
+    /**
+     * Output only. The HTML URL of the pull request on the SCM provider.
+     */
+    url?: string | null;
+  }
+  /**
    * Python code block to evaluate the condition.
    */
   export interface Schema$PythonCodeCondition {
@@ -6693,6 +7172,28 @@ export namespace ces_v1beta {
      * Optional. When enabled, the interaction between the CXAS app and the remote agent will share the same context. If the remote agent returns a context_id, it will be persisted for the entirety of the session for this remote agent tool.
      */
     statefulAgent?: boolean | null;
+  }
+  /**
+   * Request message for AgentService.ResolveGitOpsConflicts.
+   */
+  export interface Schema$ResolveGitOpsConflictsRequest {
+    /**
+     * Required. Maps relative file paths to the finalized contents chosen by the user.
+     */
+    resolvedFiles?: {[key: string]: string} | null;
+    /**
+     * Required. The remote commit SHA that we are merging against (to prevent race conditions).
+     */
+    targetCommitSha?: string | null;
+  }
+  /**
+   * Response message for AgentService.ResolveGitOpsConflicts.
+   */
+  export interface Schema$ResolveGitOpsConflictsResponse {
+    /**
+     * The latest SCM settings GitState after resolving conflicts.
+     */
+    gitState?: Schema$ScmSettingsGitState;
   }
   /**
    * Request message for AgentService.RestoreAppVersion
@@ -6877,6 +7378,15 @@ export namespace ces_v1beta {
     outputs?: Schema$SessionOutput[];
   }
   /**
+   * Restricts the email domains that scheduled action reports can be sent to.
+   */
+  export interface Schema$ScheduledActionPolicy {
+    /**
+     * Optional. Email domains that scheduled action reports can be sent to (in addition to the action creator/updater's own address). For example, "example.com" allows reports to be sent to "*@example.com" addresses. This setting only restricts destination email domains; it does not control who can create or edit scheduled actions (that is governed by IAM). Unauthorized recipient addresses outside these domains are rejected when a scheduled action is created or updated, and are skipped when a report is sent. Each value must be a lowercase domain without surrounding whitespace; duplicates are rejected. At most 50 domains. Consumer email domains (for example, "gmail.com") are rejected. When empty, the Google-managed default applies.
+     */
+    allowedRecipientDomains?: string[] | null;
+  }
+  /**
    * Represents a scheduled evaluation run configuration.
    */
   export interface Schema$ScheduledEvaluationRun {
@@ -7036,6 +7546,127 @@ export namespace ces_v1beta {
     uniqueItems?: boolean | null;
   }
   /**
+   * Multi-lateral GitOps settings for the app.
+   */
+  export interface Schema$ScmSettings {
+    /**
+     * Optional. Optional: The directory path within the repository where configuration is stored.
+     */
+    basePath?: string | null;
+    /**
+     * Optional. Configuration for Developer Connect.
+     */
+    developerConnectConfig?: Schema$ScmSettingsDeveloperConnectConfig;
+    /**
+     * Optional. Whether SCM integration is enabled.
+     */
+    enabled?: boolean | null;
+    /**
+     * Optional. The relative path within the repository to a declarative environment overlay file (e.g. `environments/dev.json`) whose fields override the base application and resource manifests during Git import and sync.
+     */
+    environmentOverlayPath?: string | null;
+    /**
+     * Optional. Git synchronization state.
+     */
+    gitState?: Schema$ScmSettingsGitState;
+    /**
+     * Optional. The resource name of the parent app. Format: projects/{project\}/locations/{location\}/apps/{app\}
+     */
+    parentApp?: string | null;
+    /**
+     * Optional. Indicates whether the branch is protected. If the branch is protected, modifications to the app resources will be rejected (read-only branch).
+     */
+    protectedBranch?: boolean | null;
+    /**
+     * Optional. The SCM provider type.
+     */
+    providerType?: string | null;
+    /**
+     * Optional. Static repository configuration settings
+     */
+    repositoryUri?: string | null;
+  }
+  /**
+   * Configuration for Developer Connect.
+   */
+  export interface Schema$ScmSettingsDeveloperConnectConfig {
+    /**
+     * Required. The GCP resource name of the GitRepositoryLink. Format: projects/{project\}/locations/{location\}/connections/{connection\}/gitRepositoryLinks/{link\} Difference from ScmSettings.repository_uri: - ScmSettings.repository_uri is the raw SCM clone URL (e.g., https://github.com/user/repo.git). - git_repository_link is the GCP resource identifier used to call DevConnect APIs.
+     */
+    gitRepositoryLink?: string | null;
+  }
+  /**
+   * Dynamic Git synchronization state
+   */
+  export interface Schema$ScmSettingsGitState {
+    /**
+     * Output only. JSON field paths in `app.json` that were automatically stripped during the most recent Git import/pull due to environment validation errors and should be preserved from the remote Git baseline on subsequent Git pushes unless explicitly reconfigured locally.
+     */
+    autoStrippedPaths?: string[] | null;
+    /**
+     * Output only. The raw content of the `.cesignore` file detected and applied during the most recent Git import or sync, if present in the repository.
+     */
+    cesignoreContent?: string | null;
+    /**
+     * Output only. The raw content of the declarative environment overlay file (e.g. `environment.json` or configured `environment_overlay_path`) detected and applied during the most recent Git import or sync, if present in the repository.
+     */
+    environmentJsonContent?: string | null;
+    /**
+     * Optional. Comparison state relative to the remote feature branch.
+     */
+    featureBranchState?: Schema$ScmSettingsGitStateFeatureBranchState;
+    /**
+     * Output only. Comparison state relative to the remote main branch.
+     */
+    mainBranchState?: Schema$ScmSettingsGitStateMainBranchState;
+  }
+  /**
+   * Synchronization and comparison state relative to the remote feature branch.
+   */
+  export interface Schema$ScmSettingsGitStateFeatureBranchState {
+    /**
+     * Optional. The name of the active feature branch.
+     */
+    branch?: string | null;
+    /**
+     * Output only. The last time the console was synced with the remote repository.
+     */
+    lastSyncTime?: string | null;
+    /**
+     * Output only. The latest commit SHA synced on the feature branch.
+     */
+    latestCommitSha?: string | null;
+    /**
+     * Output only. Number of local Console changes pending push to the remote feature branch.
+     */
+    pendingChangesCount?: number | null;
+    /**
+     * Output only. The synchronization state of the console relative to the remote feature branch.
+     */
+    syncState?: string | null;
+  }
+  /**
+   * Synchronization and comparison state relative to the remote main branch.
+   */
+  export interface Schema$ScmSettingsGitStateMainBranchState {
+    /**
+     * Output only. The commit SHA on main from which this branch branched off or last merged with.
+     */
+    baseCommitSha?: string | null;
+    /**
+     * Output only. The last time the main branch status was evaluated.
+     */
+    checkTime?: string | null;
+    /**
+     * Output only. The latest commit SHA on remote main.
+     */
+    latestCommitSha?: string | null;
+    /**
+     * Output only. The synchronization state relative to main.
+     */
+    syncState?: string | null;
+  }
+  /**
    * Project/Location level security settings for CES.
    */
   export interface Schema$SecuritySettings {
@@ -7055,6 +7686,10 @@ export namespace ces_v1beta {
      * Identifier. The unique identifier of the security settings. Format: `projects/{project\}/locations/{location\}/securitySettings`
      */
     name?: string | null;
+    /**
+     * Optional. Controls which email domains scheduled action reports can be sent to.
+     */
+    scheduledActionPolicy?: Schema$ScheduledActionPolicy;
     /**
      * Output only. Last update time of the security settings.
      */
@@ -7437,6 +8072,32 @@ export namespace ces_v1beta {
     uiEvent?: Schema$UiEvent;
   }
   /**
+   * Request message for AgentService.SyncAppConfig.
+   */
+  export interface Schema$SyncAppConfigRequest {
+    /**
+     * Optional. The target branch to pull from. If not specified, the active branch configured in ScmSettings will be used.
+     */
+    branch?: string | null;
+    /**
+     * Optional. Conflict resolution strategy. Reuses the strategy from ImportAppRequest.
+     */
+    conflictResolutionStrategy?: string | null;
+  }
+  /**
+   * Response message for AgentService.SyncAppConfig.
+   */
+  export interface Schema$SyncAppConfigResponse {
+    /**
+     * The commit SHA that was synced to.
+     */
+    commitSha?: string | null;
+    /**
+     * Warnings encountered during sync.
+     */
+    warnings?: string[] | null;
+  }
+  /**
    * Configuration for how the agent response should be synthesized.
    */
   export interface Schema$SynthesizeSpeechConfig {
@@ -7583,6 +8244,10 @@ export namespace ces_v1beta {
      * Optional. The open API tool.
      */
     openApiTool?: Schema$OpenApiTool;
+    /**
+     * Optional. The prebuilt tool.
+     */
+    prebuiltTool?: Schema$PrebuiltTool;
     /**
      * Optional. The python function tool.
      */
@@ -8037,6 +8702,10 @@ export namespace ces_v1beta {
     suggestions?: string[] | null;
   }
   /**
+   * Represents a tool to search products using Vertex AI Search for Commerce (VAISC).
+   */
+  export interface Schema$VaiscTool {}
+  /**
    * VPC-SC settings for the app.
    */
   export interface Schema$VpcScSettings {
@@ -8369,6 +9038,7 @@ export namespace ces_v1beta {
      *   //   "endpointControlPolicy": {},
      *   //   "etag": "my_etag",
      *   //   "name": "my_name",
+     *   //   "scheduledActionPolicy": {},
      *   //   "updateTime": "my_updateTime"
      *   // }
      * }
@@ -8664,6 +9334,7 @@ export namespace ces_v1beta {
      *       //   "endpointControlPolicy": {},
      *       //   "etag": "my_etag",
      *       //   "name": "my_name",
+     *       //   "scheduledActionPolicy": {},
      *       //   "updateTime": "my_updateTime"
      *       // }
      *     },
@@ -8676,6 +9347,7 @@ export namespace ces_v1beta {
      *   //   "endpointControlPolicy": {},
      *   //   "etag": "my_etag",
      *   //   "name": "my_name",
+     *   //   "scheduledActionPolicy": {},
      *   //   "updateTime": "my_updateTime"
      *   // }
      * }
@@ -8830,6 +9502,7 @@ export namespace ces_v1beta {
     context: APIRequestContext;
     agents: Resource$Projects$Locations$Apps$Agents;
     assistantSessions: Resource$Projects$Locations$Apps$Assistantsessions;
+    branches: Resource$Projects$Locations$Apps$Branches;
     changelogs: Resource$Projects$Locations$Apps$Changelogs;
     conversations: Resource$Projects$Locations$Apps$Conversations;
     deployments: Resource$Projects$Locations$Apps$Deployments;
@@ -8840,6 +9513,7 @@ export namespace ces_v1beta {
     examples: Resource$Projects$Locations$Apps$Examples;
     guardrails: Resource$Projects$Locations$Apps$Guardrails;
     message: Resource$Projects$Locations$Apps$Message;
+    pullRequests: Resource$Projects$Locations$Apps$Pullrequests;
     scheduledEvaluationRuns: Resource$Projects$Locations$Apps$Scheduledevaluationruns;
     sessions: Resource$Projects$Locations$Apps$Sessions;
     tools: Resource$Projects$Locations$Apps$Tools;
@@ -8850,6 +9524,9 @@ export namespace ces_v1beta {
       this.agents = new Resource$Projects$Locations$Apps$Agents(this.context);
       this.assistantSessions =
         new Resource$Projects$Locations$Apps$Assistantsessions(this.context);
+      this.branches = new Resource$Projects$Locations$Apps$Branches(
+        this.context
+      );
       this.changelogs = new Resource$Projects$Locations$Apps$Changelogs(
         this.context
       );
@@ -8878,6 +9555,9 @@ export namespace ces_v1beta {
         this.context
       );
       this.message = new Resource$Projects$Locations$Apps$Message(this.context);
+      this.pullRequests = new Resource$Projects$Locations$Apps$Pullrequests(
+        this.context
+      );
       this.scheduledEvaluationRuns =
         new Resource$Projects$Locations$Apps$Scheduledevaluationruns(
           this.context
@@ -9054,6 +9734,317 @@ export namespace ces_v1beta {
     }
 
     /**
+     * Commits local console changes and pushes them to the remote Git repository.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.apps.commitAndPushAppConfig({
+     *     // Required. The resource name of the app to commit and push. Format: projects/{project\}/locations/{location\}/apps/{app\}
+     *     name: 'projects/my-project/locations/my-location/apps/my-app',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "branch": "my_branch",
+     *       //   "commitMessage": "my_commitMessage",
+     *       //   "validateOnly": false
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "done": false,
+     *   //   "error": {},
+     *   //   "metadata": {},
+     *   //   "name": "my_name",
+     *   //   "response": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    commitAndPushAppConfig(
+      params: Params$Resource$Projects$Locations$Apps$Commitandpushappconfig,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    commitAndPushAppConfig(
+      params?: Params$Resource$Projects$Locations$Apps$Commitandpushappconfig,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    commitAndPushAppConfig(
+      params: Params$Resource$Projects$Locations$Apps$Commitandpushappconfig,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    commitAndPushAppConfig(
+      params: Params$Resource$Projects$Locations$Apps$Commitandpushappconfig,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    commitAndPushAppConfig(
+      params: Params$Resource$Projects$Locations$Apps$Commitandpushappconfig,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    commitAndPushAppConfig(
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    commitAndPushAppConfig(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Apps$Commitandpushappconfig
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Apps$Commitandpushappconfig;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Apps$Commitandpushappconfig;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+name}:commitAndPushAppConfig').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+
+    /**
+     * Copies an existing app.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.apps.copyApp({
+     *     // Required. The resource name of the source app to copy. Format: projects/{project\}/locations/{location\}/apps/{app\}
+     *     name: 'projects/my-project/locations/my-location/apps/my-app',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "appId": "my_appId",
+     *       //   "appLockIgnored": false,
+     *       //   "displayName": "my_displayName",
+     *       //   "parent": "my_parent",
+     *       //   "scmOptions": {}
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "done": false,
+     *   //   "error": {},
+     *   //   "metadata": {},
+     *   //   "name": "my_name",
+     *   //   "response": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    copyApp(
+      params: Params$Resource$Projects$Locations$Apps$Copyapp,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    copyApp(
+      params?: Params$Resource$Projects$Locations$Apps$Copyapp,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    copyApp(
+      params: Params$Resource$Projects$Locations$Apps$Copyapp,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    copyApp(
+      params: Params$Resource$Projects$Locations$Apps$Copyapp,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    copyApp(
+      params: Params$Resource$Projects$Locations$Apps$Copyapp,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    copyApp(callback: BodyResponseCallback<Schema$Operation>): void;
+    copyApp(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Apps$Copyapp
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Apps$Copyapp;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Apps$Copyapp;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+name}:copyApp').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+
+    /**
      * Creates a new app in the given project and location.
      * @example
      * ```js
@@ -9121,6 +10112,7 @@ export namespace ces_v1beta {
      *       //   "pinned": false,
      *       //   "predefinedVariableDeclarations": [],
      *       //   "rootAgent": "my_rootAgent",
+     *       //   "scmSettings": {},
      *       //   "timeZoneSettings": {},
      *       //   "toolExecutionMode": "my_toolExecutionMode",
      *       //   "updateTime": "my_updateTime",
@@ -9692,6 +10684,153 @@ export namespace ces_v1beta {
     }
 
     /**
+     * Fetches the Git status of the app configuration.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.apps.fetchGitStatus({
+     *     // Required. The resource name of the app.
+     *     name: 'projects/my-project/locations/my-location/apps/my-app',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "defaultDeleteBranchOnMerge": false,
+     *   //   "localCommitSha": "my_localCommitSha",
+     *   //   "mainBranchState": {},
+     *   //   "remoteHeadCommitSha": "my_remoteHeadCommitSha",
+     *   //   "state": "my_state"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    fetchGitStatus(
+      params: Params$Resource$Projects$Locations$Apps$Fetchgitstatus,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    fetchGitStatus(
+      params?: Params$Resource$Projects$Locations$Apps$Fetchgitstatus,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$FetchGitStatusResponse>>;
+    fetchGitStatus(
+      params: Params$Resource$Projects$Locations$Apps$Fetchgitstatus,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    fetchGitStatus(
+      params: Params$Resource$Projects$Locations$Apps$Fetchgitstatus,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$FetchGitStatusResponse>,
+      callback: BodyResponseCallback<Schema$FetchGitStatusResponse>
+    ): void;
+    fetchGitStatus(
+      params: Params$Resource$Projects$Locations$Apps$Fetchgitstatus,
+      callback: BodyResponseCallback<Schema$FetchGitStatusResponse>
+    ): void;
+    fetchGitStatus(
+      callback: BodyResponseCallback<Schema$FetchGitStatusResponse>
+    ): void;
+    fetchGitStatus(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Apps$Fetchgitstatus
+        | BodyResponseCallback<Schema$FetchGitStatusResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$FetchGitStatusResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$FetchGitStatusResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$FetchGitStatusResponse>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Apps$Fetchgitstatus;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Apps$Fetchgitstatus;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+name}:fetchGitStatus').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$FetchGitStatusResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$FetchGitStatusResponse>(parameters);
+      }
+    }
+
+    /**
      * Generates specific resources (e.g. agent) in the app using LLM assistant.
      * @example
      * ```js
@@ -10079,6 +11218,7 @@ export namespace ces_v1beta {
      *   //   "pinned": false,
      *   //   "predefinedVariableDeclarations": [],
      *   //   "rootAgent": "my_rootAgent",
+     *   //   "scmSettings": {},
      *   //   "timeZoneSettings": {},
      *   //   "toolExecutionMode": "my_toolExecutionMode",
      *   //   "updateTime": "my_updateTime",
@@ -10378,12 +11518,17 @@ export namespace ces_v1beta {
      *       // {
      *       //   "appContent": "my_appContent",
      *       //   "appId": "my_appId",
+     *       //   "basePath": "my_basePath",
+     *       //   "branch": "my_branch",
      *       //   "displayName": "my_displayName",
+     *       //   "environmentOverlayPath": "my_environmentOverlayPath",
      *       //   "gcsUri": "my_gcsUri",
+     *       //   "gitRepositoryLink": "my_gitRepositoryLink",
      *       //   "ignoreAppLock": false,
      *       //   "importOptions": {},
      *       //   "jsonPatchContent": "my_jsonPatchContent",
-     *       //   "jsonPatchGcsUri": "my_jsonPatchGcsUri"
+     *       //   "jsonPatchGcsUri": "my_jsonPatchGcsUri",
+     *       //   "parentApp": "my_parentApp"
      *       // }
      *     },
      *   });
@@ -10866,6 +12011,7 @@ export namespace ces_v1beta {
      *       //   "pinned": false,
      *       //   "predefinedVariableDeclarations": [],
      *       //   "rootAgent": "my_rootAgent",
+     *       //   "scmSettings": {},
      *       //   "timeZoneSettings": {},
      *       //   "toolExecutionMode": "my_toolExecutionMode",
      *       //   "updateTime": "my_updateTime",
@@ -10904,6 +12050,7 @@ export namespace ces_v1beta {
      *   //   "pinned": false,
      *   //   "predefinedVariableDeclarations": [],
      *   //   "rootAgent": "my_rootAgent",
+     *   //   "scmSettings": {},
      *   //   "timeZoneSettings": {},
      *   //   "toolExecutionMode": "my_toolExecutionMode",
      *   //   "updateTime": "my_updateTime",
@@ -11001,6 +12148,162 @@ export namespace ces_v1beta {
         );
       } else {
         return createAPIRequest<Schema$App>(parameters);
+      }
+    }
+
+    /**
+     * Resolves SCM conflicts by transactionally applying merged configurations to Spanner and re-anchoring baseline commit pointers.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.apps.resolveGitOpsConflicts({
+     *     // Required. The resource name of the app to resolve conflicts for. Format: projects/{project\}/locations/{location\}/apps/{app\}
+     *     name: 'projects/my-project/locations/my-location/apps/my-app',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "resolvedFiles": {},
+     *       //   "targetCommitSha": "my_targetCommitSha"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "gitState": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    resolveGitOpsConflicts(
+      params: Params$Resource$Projects$Locations$Apps$Resolvegitopsconflicts,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    resolveGitOpsConflicts(
+      params?: Params$Resource$Projects$Locations$Apps$Resolvegitopsconflicts,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$ResolveGitOpsConflictsResponse>>;
+    resolveGitOpsConflicts(
+      params: Params$Resource$Projects$Locations$Apps$Resolvegitopsconflicts,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    resolveGitOpsConflicts(
+      params: Params$Resource$Projects$Locations$Apps$Resolvegitopsconflicts,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$ResolveGitOpsConflictsResponse>,
+      callback: BodyResponseCallback<Schema$ResolveGitOpsConflictsResponse>
+    ): void;
+    resolveGitOpsConflicts(
+      params: Params$Resource$Projects$Locations$Apps$Resolvegitopsconflicts,
+      callback: BodyResponseCallback<Schema$ResolveGitOpsConflictsResponse>
+    ): void;
+    resolveGitOpsConflicts(
+      callback: BodyResponseCallback<Schema$ResolveGitOpsConflictsResponse>
+    ): void;
+    resolveGitOpsConflicts(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Apps$Resolvegitopsconflicts
+        | BodyResponseCallback<Schema$ResolveGitOpsConflictsResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ResolveGitOpsConflictsResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ResolveGitOpsConflictsResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$ResolveGitOpsConflictsResponse>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Apps$Resolvegitopsconflicts;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Apps$Resolvegitopsconflicts;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+name}:resolveGitOpsConflicts').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ResolveGitOpsConflictsResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ResolveGitOpsConflictsResponse>(
+          parameters
+        );
       }
     }
 
@@ -11478,6 +12781,158 @@ export namespace ces_v1beta {
     }
 
     /**
+     * Pulls the latest changes from the remote Git repository and applies them to the console.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.apps.syncAppConfig({
+     *     // Required. The resource name of the app to sync.
+     *     name: 'projects/my-project/locations/my-location/apps/my-app',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "branch": "my_branch",
+     *       //   "conflictResolutionStrategy": "my_conflictResolutionStrategy"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "done": false,
+     *   //   "error": {},
+     *   //   "metadata": {},
+     *   //   "name": "my_name",
+     *   //   "response": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    syncAppConfig(
+      params: Params$Resource$Projects$Locations$Apps$Syncappconfig,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    syncAppConfig(
+      params?: Params$Resource$Projects$Locations$Apps$Syncappconfig,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    syncAppConfig(
+      params: Params$Resource$Projects$Locations$Apps$Syncappconfig,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    syncAppConfig(
+      params: Params$Resource$Projects$Locations$Apps$Syncappconfig,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    syncAppConfig(
+      params: Params$Resource$Projects$Locations$Apps$Syncappconfig,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    syncAppConfig(callback: BodyResponseCallback<Schema$Operation>): void;
+    syncAppConfig(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Apps$Syncappconfig
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Apps$Syncappconfig;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Apps$Syncappconfig;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+name}:syncAppConfig').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+
+    /**
      * Tests the voice of a persona. Also accepts a default persona.
      * @example
      * ```js
@@ -11641,6 +13096,28 @@ export namespace ces_v1beta {
      */
     requestBody?: Schema$ChatAiAssistantRequest;
   }
+  export interface Params$Resource$Projects$Locations$Apps$Commitandpushappconfig extends StandardParameters {
+    /**
+     * Required. The resource name of the app to commit and push. Format: projects/{project\}/locations/{location\}/apps/{app\}
+     */
+    name?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$CommitAndPushAppConfigRequest;
+  }
+  export interface Params$Resource$Projects$Locations$Apps$Copyapp extends StandardParameters {
+    /**
+     * Required. The resource name of the source app to copy. Format: projects/{project\}/locations/{location\}/apps/{app\}
+     */
+    name?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$CopyAppRequest;
+  }
   export interface Params$Resource$Projects$Locations$Apps$Create extends StandardParameters {
     /**
      * Optional. The ID to use for the app, which will become the final component of the app's resource name. If not provided, a unique ID will be automatically assigned for the app.
@@ -11687,6 +13164,12 @@ export namespace ces_v1beta {
      * Request body metadata
      */
     requestBody?: Schema$ExportAppRequest;
+  }
+  export interface Params$Resource$Projects$Locations$Apps$Fetchgitstatus extends StandardParameters {
+    /**
+     * Required. The resource name of the app.
+     */
+    name?: string;
   }
   export interface Params$Resource$Projects$Locations$Apps$Generateappresource extends StandardParameters {
     /**
@@ -11781,6 +13264,17 @@ export namespace ces_v1beta {
      */
     requestBody?: Schema$App;
   }
+  export interface Params$Resource$Projects$Locations$Apps$Resolvegitopsconflicts extends StandardParameters {
+    /**
+     * Required. The resource name of the app to resolve conflicts for. Format: projects/{project\}/locations/{location\}/apps/{app\}
+     */
+    name?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$ResolveGitOpsConflictsRequest;
+  }
   export interface Params$Resource$Projects$Locations$Apps$Retrievetoolschema extends StandardParameters {
     /**
      * Required. The resource name of the app which the tool/toolset belongs to. Format: `projects/{project\}/locations/{location\}/apps/{app\}`
@@ -11813,6 +13307,17 @@ export namespace ces_v1beta {
      * Request body metadata
      */
     requestBody?: Schema$RunEvaluationRequest;
+  }
+  export interface Params$Resource$Projects$Locations$Apps$Syncappconfig extends StandardParameters {
+    /**
+     * Required. The resource name of the app to sync.
+     */
+    name?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$SyncAppConfigRequest;
   }
   export interface Params$Resource$Projects$Locations$Apps$Testpersonavoice extends StandardParameters {
     /**
@@ -11882,6 +13387,7 @@ export namespace ces_v1beta {
      *       //   "beforeModelCallbacks": [],
      *       //   "beforeToolCallbacks": [],
      *       //   "childAgents": [],
+     *       //   "commerceAgent": {},
      *       //   "createTime": "my_createTime",
      *       //   "description": "my_description",
      *       //   "displayName": "my_displayName",
@@ -11913,6 +13419,7 @@ export namespace ces_v1beta {
      *   //   "beforeModelCallbacks": [],
      *   //   "beforeToolCallbacks": [],
      *   //   "childAgents": [],
+     *   //   "commerceAgent": {},
      *   //   "createTime": "my_createTime",
      *   //   "description": "my_description",
      *   //   "displayName": "my_displayName",
@@ -12213,6 +13720,7 @@ export namespace ces_v1beta {
      *   //   "beforeModelCallbacks": [],
      *   //   "beforeToolCallbacks": [],
      *   //   "childAgents": [],
+     *   //   "commerceAgent": {},
      *   //   "createTime": "my_createTime",
      *   //   "description": "my_description",
      *   //   "displayName": "my_displayName",
@@ -12523,6 +14031,7 @@ export namespace ces_v1beta {
      *       //   "beforeModelCallbacks": [],
      *       //   "beforeToolCallbacks": [],
      *       //   "childAgents": [],
+     *       //   "commerceAgent": {},
      *       //   "createTime": "my_createTime",
      *       //   "description": "my_description",
      *       //   "displayName": "my_displayName",
@@ -12554,6 +14063,7 @@ export namespace ces_v1beta {
      *   //   "beforeModelCallbacks": [],
      *   //   "beforeToolCallbacks": [],
      *   //   "childAgents": [],
+     *   //   "commerceAgent": {},
      *   //   "createTime": "my_createTime",
      *   //   "description": "my_description",
      *   //   "displayName": "my_displayName",
@@ -12955,6 +14465,7 @@ export namespace ces_v1beta {
      *   //   "displayName": "my_displayName",
      *   //   "messages": [],
      *   //   "name": "my_name",
+     *   //   "pinned": false,
      *   //   "requestor": "my_requestor",
      *   //   "sessionCheckpoint": {},
      *   //   "state": "my_state",
@@ -13242,6 +14753,7 @@ export namespace ces_v1beta {
      *   //   "displayName": "my_displayName",
      *   //   "messages": [],
      *   //   "name": "my_name",
+     *   //   "pinned": false,
      *   //   "requestor": "my_requestor",
      *   //   "sessionCheckpoint": {},
      *   //   "state": "my_state",
@@ -13499,6 +15011,178 @@ export namespace ces_v1beta {
     }
 
     /**
+     * Updates the specified assistant session.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.apps.assistantSessions.patch({
+     *     // Required. Identifier. The unique identifier of the session. Format: `projects/{project\}/locations/{location\}/apps/{app\}/assistantSessions/{session\}`
+     *     name: 'projects/my-project/locations/my-location/apps/my-app/assistantSessions/my-assistantSession',
+     *     // Optional. Field mask is used to control which fields get updated. If the mask is not present, all mutable fields (`display_name`, `pinned`) will be updated.
+     *     updateMask: 'placeholder-value',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "activeTurn": {},
+     *       //   "artifacts": [],
+     *       //   "createTime": "my_createTime",
+     *       //   "displayName": "my_displayName",
+     *       //   "messages": [],
+     *       //   "name": "my_name",
+     *       //   "pinned": false,
+     *       //   "requestor": "my_requestor",
+     *       //   "sessionCheckpoint": {},
+     *       //   "state": "my_state",
+     *       //   "touchedApps": [],
+     *       //   "updateTime": "my_updateTime",
+     *       //   "userResponseSuggestions": {}
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "activeTurn": {},
+     *   //   "artifacts": [],
+     *   //   "createTime": "my_createTime",
+     *   //   "displayName": "my_displayName",
+     *   //   "messages": [],
+     *   //   "name": "my_name",
+     *   //   "pinned": false,
+     *   //   "requestor": "my_requestor",
+     *   //   "sessionCheckpoint": {},
+     *   //   "state": "my_state",
+     *   //   "touchedApps": [],
+     *   //   "updateTime": "my_updateTime",
+     *   //   "userResponseSuggestions": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    patch(
+      params: Params$Resource$Projects$Locations$Apps$Assistantsessions$Patch,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    patch(
+      params?: Params$Resource$Projects$Locations$Apps$Assistantsessions$Patch,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$AssistantSession>>;
+    patch(
+      params: Params$Resource$Projects$Locations$Apps$Assistantsessions$Patch,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    patch(
+      params: Params$Resource$Projects$Locations$Apps$Assistantsessions$Patch,
+      options: MethodOptions | BodyResponseCallback<Schema$AssistantSession>,
+      callback: BodyResponseCallback<Schema$AssistantSession>
+    ): void;
+    patch(
+      params: Params$Resource$Projects$Locations$Apps$Assistantsessions$Patch,
+      callback: BodyResponseCallback<Schema$AssistantSession>
+    ): void;
+    patch(callback: BodyResponseCallback<Schema$AssistantSession>): void;
+    patch(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Apps$Assistantsessions$Patch
+        | BodyResponseCallback<Schema$AssistantSession>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$AssistantSession>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$AssistantSession>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$AssistantSession>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Apps$Assistantsessions$Patch;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Apps$Assistantsessions$Patch;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'PATCH',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$AssistantSession>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$AssistantSession>(parameters);
+      }
+    }
+
+    /**
      * Runs Arc, the AI assistant, for the specified assistant session in a streaming fashion.
      * @example
      * ```js
@@ -13731,6 +15415,21 @@ export namespace ces_v1beta {
      */
     parent?: string;
   }
+  export interface Params$Resource$Projects$Locations$Apps$Assistantsessions$Patch extends StandardParameters {
+    /**
+     * Required. Identifier. The unique identifier of the session. Format: `projects/{project\}/locations/{location\}/apps/{app\}/assistantSessions/{session\}`
+     */
+    name?: string;
+    /**
+     * Optional. Field mask is used to control which fields get updated. If the mask is not present, all mutable fields (`display_name`, `pinned`) will be updated.
+     */
+    updateMask?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$AssistantSession;
+  }
   export interface Params$Resource$Projects$Locations$Apps$Assistantsessions$Streamchataiassistant extends StandardParameters {
     /**
      * Required. The assistant session to be used to run the assistant. Format: `projects/{project\}/locations/{location\}/apps/{app\}/assistantSessions/{assistant_session\}`
@@ -13741,6 +15440,617 @@ export namespace ces_v1beta {
      * Request body metadata
      */
     requestBody?: Schema$StreamChatAiAssistantRequest;
+  }
+
+  export class Resource$Projects$Locations$Apps$Branches {
+    context: APIRequestContext;
+    constructor(context: APIRequestContext) {
+      this.context = context;
+    }
+
+    /**
+     * Creates a Branch for SCM integration.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.apps.branches.create({
+     *     // Required. The parent resource where this branch will be created. Format: `projects/{project\}/locations/{location\}/apps/{app\}`
+     *     parent: 'projects/my-project/locations/my-location/apps/my-app',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "branchId": "my_branchId",
+     *       //   "ref": "my_ref"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "commitSha": "my_commitSha",
+     *   //   "name": "my_name"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    create(
+      params: Params$Resource$Projects$Locations$Apps$Branches$Create,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    create(
+      params?: Params$Resource$Projects$Locations$Apps$Branches$Create,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Branch>>;
+    create(
+      params: Params$Resource$Projects$Locations$Apps$Branches$Create,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    create(
+      params: Params$Resource$Projects$Locations$Apps$Branches$Create,
+      options: MethodOptions | BodyResponseCallback<Schema$Branch>,
+      callback: BodyResponseCallback<Schema$Branch>
+    ): void;
+    create(
+      params: Params$Resource$Projects$Locations$Apps$Branches$Create,
+      callback: BodyResponseCallback<Schema$Branch>
+    ): void;
+    create(callback: BodyResponseCallback<Schema$Branch>): void;
+    create(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Apps$Branches$Create
+        | BodyResponseCallback<Schema$Branch>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Branch>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Branch> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Branch>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Apps$Branches$Create;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Apps$Branches$Create;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+parent}/branches').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Branch>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Branch>(parameters);
+      }
+    }
+
+    /**
+     * Deletes a Branch for SCM integration.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.apps.branches.delete({
+     *     // Required. The name of the branch to delete. Format: `projects/{project\}/locations/{location\}/apps/{app\}/branches/{branch\}`
+     *     name: 'projects/my-project/locations/my-location/apps/my-app/branches/my-branche',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {}
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    delete(
+      params: Params$Resource$Projects$Locations$Apps$Branches$Delete,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    delete(
+      params?: Params$Resource$Projects$Locations$Apps$Branches$Delete,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Empty>>;
+    delete(
+      params: Params$Resource$Projects$Locations$Apps$Branches$Delete,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    delete(
+      params: Params$Resource$Projects$Locations$Apps$Branches$Delete,
+      options: MethodOptions | BodyResponseCallback<Schema$Empty>,
+      callback: BodyResponseCallback<Schema$Empty>
+    ): void;
+    delete(
+      params: Params$Resource$Projects$Locations$Apps$Branches$Delete,
+      callback: BodyResponseCallback<Schema$Empty>
+    ): void;
+    delete(callback: BodyResponseCallback<Schema$Empty>): void;
+    delete(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Apps$Branches$Delete
+        | BodyResponseCallback<Schema$Empty>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Empty>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Empty> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Empty>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Apps$Branches$Delete;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Apps$Branches$Delete;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'DELETE',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Empty>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Empty>(parameters);
+      }
+    }
+
+    /**
+     * Gets a Branch for SCM integration.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.apps.branches.get({
+     *     // Required. The name of the branch resource to retrieve. Format: `projects/{project\}/locations/{location\}/apps/{app\}/branches/{branch\}`
+     *     name: 'projects/my-project/locations/my-location/apps/my-app/branches/my-branche',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "commitSha": "my_commitSha",
+     *   //   "name": "my_name"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    get(
+      params: Params$Resource$Projects$Locations$Apps$Branches$Get,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    get(
+      params?: Params$Resource$Projects$Locations$Apps$Branches$Get,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Branch>>;
+    get(
+      params: Params$Resource$Projects$Locations$Apps$Branches$Get,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    get(
+      params: Params$Resource$Projects$Locations$Apps$Branches$Get,
+      options: MethodOptions | BodyResponseCallback<Schema$Branch>,
+      callback: BodyResponseCallback<Schema$Branch>
+    ): void;
+    get(
+      params: Params$Resource$Projects$Locations$Apps$Branches$Get,
+      callback: BodyResponseCallback<Schema$Branch>
+    ): void;
+    get(callback: BodyResponseCallback<Schema$Branch>): void;
+    get(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Apps$Branches$Get
+        | BodyResponseCallback<Schema$Branch>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Branch>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Branch> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Branch>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Apps$Branches$Get;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Apps$Branches$Get;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Branch>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Branch>(parameters);
+      }
+    }
+
+    /**
+     * Lists Branches for SCM integration.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.apps.branches.list({
+     *     // Optional. Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default.
+     *     pageSize: 'placeholder-value',
+     *     // Optional. A token identifying a page of results the server should return. Typically, this is the value of ListBranchesResponse.next_page_token returned from the previous call to `ListBranches` method.
+     *     pageToken: 'placeholder-value',
+     *     // Required. The parent resource, which owns this collection of branches. Format: `projects/{project\}/locations/{location\}/apps/{app\}`
+     *     parent: 'projects/my-project/locations/my-location/apps/my-app',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "branches": [],
+     *   //   "nextPageToken": "my_nextPageToken"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    list(
+      params: Params$Resource$Projects$Locations$Apps$Branches$List,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    list(
+      params?: Params$Resource$Projects$Locations$Apps$Branches$List,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$ListBranchesResponse>>;
+    list(
+      params: Params$Resource$Projects$Locations$Apps$Branches$List,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    list(
+      params: Params$Resource$Projects$Locations$Apps$Branches$List,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$ListBranchesResponse>,
+      callback: BodyResponseCallback<Schema$ListBranchesResponse>
+    ): void;
+    list(
+      params: Params$Resource$Projects$Locations$Apps$Branches$List,
+      callback: BodyResponseCallback<Schema$ListBranchesResponse>
+    ): void;
+    list(callback: BodyResponseCallback<Schema$ListBranchesResponse>): void;
+    list(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Apps$Branches$List
+        | BodyResponseCallback<Schema$ListBranchesResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ListBranchesResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ListBranchesResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$ListBranchesResponse>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Apps$Branches$List;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Apps$Branches$List;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+parent}/branches').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ListBranchesResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ListBranchesResponse>(parameters);
+      }
+    }
+  }
+
+  export interface Params$Resource$Projects$Locations$Apps$Branches$Create extends StandardParameters {
+    /**
+     * Required. The parent resource where this branch will be created. Format: `projects/{project\}/locations/{location\}/apps/{app\}`
+     */
+    parent?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$CreateBranchRequest;
+  }
+  export interface Params$Resource$Projects$Locations$Apps$Branches$Delete extends StandardParameters {
+    /**
+     * Required. The name of the branch to delete. Format: `projects/{project\}/locations/{location\}/apps/{app\}/branches/{branch\}`
+     */
+    name?: string;
+  }
+  export interface Params$Resource$Projects$Locations$Apps$Branches$Get extends StandardParameters {
+    /**
+     * Required. The name of the branch resource to retrieve. Format: `projects/{project\}/locations/{location\}/apps/{app\}/branches/{branch\}`
+     */
+    name?: string;
+  }
+  export interface Params$Resource$Projects$Locations$Apps$Branches$List extends StandardParameters {
+    /**
+     * Optional. Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default.
+     */
+    pageSize?: number;
+    /**
+     * Optional. A token identifying a page of results the server should return. Typically, this is the value of ListBranchesResponse.next_page_token returned from the previous call to `ListBranches` method.
+     */
+    pageToken?: string;
+    /**
+     * Required. The parent resource, which owns this collection of branches. Format: `projects/{project\}/locations/{location\}/apps/{app\}`
+     */
+    parent?: string;
   }
 
   export class Resource$Projects$Locations$Apps$Changelogs {
@@ -13796,6 +16106,7 @@ export namespace ces_v1beta {
      *   //   "dependentResources": [],
      *   //   "description": "my_description",
      *   //   "displayName": "my_displayName",
+     *   //   "gitMetadata": {},
      *   //   "name": "my_name",
      *   //   "newResource": {},
      *   //   "originalResource": {},
@@ -13940,6 +16251,8 @@ export namespace ces_v1beta {
      *     pageToken: 'placeholder-value',
      *     // Required. The resource name of the app to list changelogs from.
      *     parent: 'projects/my-project/locations/my-location/apps/my-app',
+     *     // Optional. Specifies whether response should include all fields or just the metadata.
+     *     view: 'placeholder-value',
      *   });
      *   console.log(res.data);
      *
@@ -14074,6 +16387,10 @@ export namespace ces_v1beta {
      * Required. The resource name of the app to list changelogs from.
      */
     parent?: string;
+    /**
+     * Optional. Specifies whether response should include all fields or just the metadata.
+     */
+    view?: string;
   }
 
   export class Resource$Projects$Locations$Apps$Conversations {
@@ -14966,6 +17283,7 @@ export namespace ces_v1beta {
      *       //   "modelSettings": {},
      *       //   "name": "my_name",
      *       //   "updateTime": "my_updateTime",
+     *       //   "updater": "my_updater",
      *       //   "whatsappCredentials": {}
      *       // }
      *     },
@@ -14986,6 +17304,7 @@ export namespace ces_v1beta {
      *   //   "modelSettings": {},
      *   //   "name": "my_name",
      *   //   "updateTime": "my_updateTime",
+     *   //   "updater": "my_updater",
      *   //   "whatsappCredentials": {}
      *   // }
      * }
@@ -15275,6 +17594,7 @@ export namespace ces_v1beta {
      *   //   "modelSettings": {},
      *   //   "name": "my_name",
      *   //   "updateTime": "my_updateTime",
+     *   //   "updater": "my_updater",
      *   //   "whatsappCredentials": {}
      *   // }
      * }
@@ -15731,6 +18051,7 @@ export namespace ces_v1beta {
      *       //   "modelSettings": {},
      *       //   "name": "my_name",
      *       //   "updateTime": "my_updateTime",
+     *       //   "updater": "my_updater",
      *       //   "whatsappCredentials": {}
      *       // }
      *     },
@@ -15751,6 +18072,7 @@ export namespace ces_v1beta {
      *   //   "modelSettings": {},
      *   //   "name": "my_name",
      *   //   "updateTime": "my_updateTime",
+     *   //   "updater": "my_updater",
      *   //   "whatsappCredentials": {}
      *   // }
      * }
@@ -22723,6 +25045,687 @@ export namespace ces_v1beta {
     requestBody?: Schema$LfA2aV1SendMessageRequest;
   }
 
+  export class Resource$Projects$Locations$Apps$Pullrequests {
+    context: APIRequestContext;
+    constructor(context: APIRequestContext) {
+      this.context = context;
+    }
+
+    /**
+     * Creates a Pull Request (PR) for SCM integration.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.apps.pullRequests.create({
+     *     // Required. The parent resource where this pull request will be created. Format: `projects/{project\}/locations/{location\}/apps/{app\}`
+     *     parent: 'projects/my-project/locations/my-location/apps/my-app',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "body": "my_body",
+     *       //   "name": "my_name",
+     *       //   "pullRequestNumber": "my_pullRequestNumber",
+     *       //   "removeSourceBranch": false,
+     *       //   "sourceBranch": "my_sourceBranch",
+     *       //   "state": "my_state",
+     *       //   "targetBranch": "my_targetBranch",
+     *       //   "title": "my_title",
+     *       //   "url": "my_url"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "body": "my_body",
+     *   //   "name": "my_name",
+     *   //   "pullRequestNumber": "my_pullRequestNumber",
+     *   //   "removeSourceBranch": false,
+     *   //   "sourceBranch": "my_sourceBranch",
+     *   //   "state": "my_state",
+     *   //   "targetBranch": "my_targetBranch",
+     *   //   "title": "my_title",
+     *   //   "url": "my_url"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    create(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$Create,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    create(
+      params?: Params$Resource$Projects$Locations$Apps$Pullrequests$Create,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$PullRequest>>;
+    create(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$Create,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    create(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$Create,
+      options: MethodOptions | BodyResponseCallback<Schema$PullRequest>,
+      callback: BodyResponseCallback<Schema$PullRequest>
+    ): void;
+    create(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$Create,
+      callback: BodyResponseCallback<Schema$PullRequest>
+    ): void;
+    create(callback: BodyResponseCallback<Schema$PullRequest>): void;
+    create(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Apps$Pullrequests$Create
+        | BodyResponseCallback<Schema$PullRequest>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$PullRequest>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$PullRequest>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$PullRequest>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Apps$Pullrequests$Create;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Apps$Pullrequests$Create;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+parent}/pullRequests').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$PullRequest>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$PullRequest>(parameters);
+      }
+    }
+
+    /**
+     * Gets a Pull Request (PR) for SCM integration.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.apps.pullRequests.get({
+     *     // Required. The name of the pull request resource to retrieve. Format: `projects/{project\}/locations/{location\}/apps/{app\}/pullRequests/{pull_request\}`
+     *     name: 'projects/my-project/locations/my-location/apps/my-app/pullRequests/my-pullRequest',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "body": "my_body",
+     *   //   "name": "my_name",
+     *   //   "pullRequestNumber": "my_pullRequestNumber",
+     *   //   "removeSourceBranch": false,
+     *   //   "sourceBranch": "my_sourceBranch",
+     *   //   "state": "my_state",
+     *   //   "targetBranch": "my_targetBranch",
+     *   //   "title": "my_title",
+     *   //   "url": "my_url"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    get(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$Get,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    get(
+      params?: Params$Resource$Projects$Locations$Apps$Pullrequests$Get,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$PullRequest>>;
+    get(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$Get,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    get(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$Get,
+      options: MethodOptions | BodyResponseCallback<Schema$PullRequest>,
+      callback: BodyResponseCallback<Schema$PullRequest>
+    ): void;
+    get(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$Get,
+      callback: BodyResponseCallback<Schema$PullRequest>
+    ): void;
+    get(callback: BodyResponseCallback<Schema$PullRequest>): void;
+    get(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Apps$Pullrequests$Get
+        | BodyResponseCallback<Schema$PullRequest>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$PullRequest>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$PullRequest>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$PullRequest>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Apps$Pullrequests$Get;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Apps$Pullrequests$Get;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$PullRequest>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$PullRequest>(parameters);
+      }
+    }
+
+    /**
+     * Lists Pull Requests (PRs) for SCM integration.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.apps.pullRequests.list({
+     *     // Optional. A filter to apply to the list. E.g. state=OPEN or state=CLOSED.
+     *     filter: 'placeholder-value',
+     *     // Optional. Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default.
+     *     pageSize: 'placeholder-value',
+     *     // Optional. A token identifying a page of results the server should return. Typically, this is the value of ListPullRequestsResponse.next_page_token returned from the previous call to `ListPullRequests` method.
+     *     pageToken: 'placeholder-value',
+     *     // Required. The parent resource, which owns this collection of pull requests. Format: `projects/{project\}/locations/{location\}/apps/{app\}`
+     *     parent: 'projects/my-project/locations/my-location/apps/my-app',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "nextPageToken": "my_nextPageToken",
+     *   //   "pullRequests": []
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    list(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$List,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    list(
+      params?: Params$Resource$Projects$Locations$Apps$Pullrequests$List,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$ListPullRequestsResponse>>;
+    list(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$List,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    list(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$List,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$ListPullRequestsResponse>,
+      callback: BodyResponseCallback<Schema$ListPullRequestsResponse>
+    ): void;
+    list(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$List,
+      callback: BodyResponseCallback<Schema$ListPullRequestsResponse>
+    ): void;
+    list(callback: BodyResponseCallback<Schema$ListPullRequestsResponse>): void;
+    list(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Apps$Pullrequests$List
+        | BodyResponseCallback<Schema$ListPullRequestsResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ListPullRequestsResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ListPullRequestsResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$ListPullRequestsResponse>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Apps$Pullrequests$List;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Apps$Pullrequests$List;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+parent}/pullRequests').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ListPullRequestsResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ListPullRequestsResponse>(parameters);
+      }
+    }
+
+    /**
+     * Updates a Pull Request (PR) for SCM integration.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.apps.pullRequests.patch({
+     *     // Identifier. The unique identifier of the pull request. Format: `projects/{project\}/locations/{location\}/apps/{app\}/pullRequests/{pull_request\}`
+     *     name: 'projects/my-project/locations/my-location/apps/my-app/pullRequests/my-pullRequest',
+     *     // Optional. The list of fields to update.
+     *     updateMask: 'placeholder-value',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "body": "my_body",
+     *       //   "name": "my_name",
+     *       //   "pullRequestNumber": "my_pullRequestNumber",
+     *       //   "removeSourceBranch": false,
+     *       //   "sourceBranch": "my_sourceBranch",
+     *       //   "state": "my_state",
+     *       //   "targetBranch": "my_targetBranch",
+     *       //   "title": "my_title",
+     *       //   "url": "my_url"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "body": "my_body",
+     *   //   "name": "my_name",
+     *   //   "pullRequestNumber": "my_pullRequestNumber",
+     *   //   "removeSourceBranch": false,
+     *   //   "sourceBranch": "my_sourceBranch",
+     *   //   "state": "my_state",
+     *   //   "targetBranch": "my_targetBranch",
+     *   //   "title": "my_title",
+     *   //   "url": "my_url"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    patch(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$Patch,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    patch(
+      params?: Params$Resource$Projects$Locations$Apps$Pullrequests$Patch,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$PullRequest>>;
+    patch(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$Patch,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    patch(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$Patch,
+      options: MethodOptions | BodyResponseCallback<Schema$PullRequest>,
+      callback: BodyResponseCallback<Schema$PullRequest>
+    ): void;
+    patch(
+      params: Params$Resource$Projects$Locations$Apps$Pullrequests$Patch,
+      callback: BodyResponseCallback<Schema$PullRequest>
+    ): void;
+    patch(callback: BodyResponseCallback<Schema$PullRequest>): void;
+    patch(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Apps$Pullrequests$Patch
+        | BodyResponseCallback<Schema$PullRequest>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$PullRequest>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$PullRequest>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$PullRequest>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Apps$Pullrequests$Patch;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Apps$Pullrequests$Patch;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'PATCH',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$PullRequest>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$PullRequest>(parameters);
+      }
+    }
+  }
+
+  export interface Params$Resource$Projects$Locations$Apps$Pullrequests$Create extends StandardParameters {
+    /**
+     * Required. The parent resource where this pull request will be created. Format: `projects/{project\}/locations/{location\}/apps/{app\}`
+     */
+    parent?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$PullRequest;
+  }
+  export interface Params$Resource$Projects$Locations$Apps$Pullrequests$Get extends StandardParameters {
+    /**
+     * Required. The name of the pull request resource to retrieve. Format: `projects/{project\}/locations/{location\}/apps/{app\}/pullRequests/{pull_request\}`
+     */
+    name?: string;
+  }
+  export interface Params$Resource$Projects$Locations$Apps$Pullrequests$List extends StandardParameters {
+    /**
+     * Optional. A filter to apply to the list. E.g. state=OPEN or state=CLOSED.
+     */
+    filter?: string;
+    /**
+     * Optional. Requested page size. The server may return fewer results than requested. If unspecified, the server will pick an appropriate default.
+     */
+    pageSize?: number;
+    /**
+     * Optional. A token identifying a page of results the server should return. Typically, this is the value of ListPullRequestsResponse.next_page_token returned from the previous call to `ListPullRequests` method.
+     */
+    pageToken?: string;
+    /**
+     * Required. The parent resource, which owns this collection of pull requests. Format: `projects/{project\}/locations/{location\}/apps/{app\}`
+     */
+    parent?: string;
+  }
+  export interface Params$Resource$Projects$Locations$Apps$Pullrequests$Patch extends StandardParameters {
+    /**
+     * Identifier. The unique identifier of the pull request. Format: `projects/{project\}/locations/{location\}/apps/{app\}/pullRequests/{pull_request\}`
+     */
+    name?: string;
+    /**
+     * Optional. The list of fields to update.
+     */
+    updateMask?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$PullRequest;
+  }
+
   export class Resource$Projects$Locations$Apps$Scheduledevaluationruns {
     context: APIRequestContext;
     constructor(context: APIRequestContext) {
@@ -24162,6 +27165,7 @@ export namespace ces_v1beta {
      *       //   "mcpTool": {},
      *       //   "name": "my_name",
      *       //   "openApiTool": {},
+     *       //   "prebuiltTool": {},
      *       //   "pythonFunction": {},
      *       //   "readOnly": false,
      *       //   "remoteAgentTool": {},
@@ -24191,6 +27195,7 @@ export namespace ces_v1beta {
      *   //   "mcpTool": {},
      *   //   "name": "my_name",
      *   //   "openApiTool": {},
+     *   //   "prebuiltTool": {},
      *   //   "pythonFunction": {},
      *   //   "readOnly": false,
      *   //   "remoteAgentTool": {},
@@ -24489,6 +27494,7 @@ export namespace ces_v1beta {
      *   //   "mcpTool": {},
      *   //   "name": "my_name",
      *   //   "openApiTool": {},
+     *   //   "prebuiltTool": {},
      *   //   "pythonFunction": {},
      *   //   "readOnly": false,
      *   //   "remoteAgentTool": {},
@@ -24797,6 +27803,7 @@ export namespace ces_v1beta {
      *       //   "mcpTool": {},
      *       //   "name": "my_name",
      *       //   "openApiTool": {},
+     *       //   "prebuiltTool": {},
      *       //   "pythonFunction": {},
      *       //   "readOnly": false,
      *       //   "remoteAgentTool": {},
@@ -24826,6 +27833,7 @@ export namespace ces_v1beta {
      *   //   "mcpTool": {},
      *   //   "name": "my_name",
      *   //   "openApiTool": {},
+     *   //   "prebuiltTool": {},
      *   //   "pythonFunction": {},
      *   //   "readOnly": false,
      *   //   "remoteAgentTool": {},
