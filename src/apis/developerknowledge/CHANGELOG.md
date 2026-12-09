@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.0.2](https://github.com/googleapis/google-api-nodejs-client/compare/developerknowledge-v5.0.1...developerknowledge-v5.0.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **developerknowledge:** update the API ([0270fc1](https://github.com/googleapis/google-api-nodejs-client/commit/0270fc114d2889bf7b5c7389e01c3971d3d50036))
+
 ## [5.0.1](https://github.com/googleapis/google-api-nodejs-client/compare/developerknowledge-v5.0.0...developerknowledge-v5.0.1) (2026-09-23)
 
 

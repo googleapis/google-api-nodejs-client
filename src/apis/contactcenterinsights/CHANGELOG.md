@@ -1,5 +1,12 @@
 # Changelog
 
+## [26.0.1](https://github.com/googleapis/google-api-nodejs-client/compare/contactcenterinsights-v26.0.0...contactcenterinsights-v26.0.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **contactcenterinsights:** update the API ([7a12377](https://github.com/googleapis/google-api-nodejs-client/commit/7a12377f603a7729ab1f39c450da54f861c9b578))
+
 ## [26.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/contactcenterinsights-v25.0.0...contactcenterinsights-v26.0.0) (2026-11-12)
 
 

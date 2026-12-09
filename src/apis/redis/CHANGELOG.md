@@ -1,5 +1,12 @@
 # Changelog
 
+## [27.1.1](https://github.com/googleapis/google-api-nodejs-client/compare/redis-v27.1.0...redis-v27.1.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **redis:** update the API ([5f83903](https://github.com/googleapis/google-api-nodejs-client/commit/5f839030eccc1afb63ff508b5c5409335e574b53))
+
 ## [27.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/redis-v27.0.1...redis-v27.1.0) (2026-10-29)
 
 

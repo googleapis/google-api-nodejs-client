@@ -1,5 +1,12 @@
 # Changelog
 
+## [17.5.0](https://github.com/googleapis/google-api-nodejs-client/compare/datamigration-v17.4.0...datamigration-v17.5.0) (2026-12-09)
+
+
+### Features
+
+* **datamigration:** update the API ([46995b5](https://github.com/googleapis/google-api-nodejs-client/commit/46995b5b06ad5a3db504ad9505416de312db99cb))
+
 ## [17.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/datamigration-v17.3.0...datamigration-v17.4.0) (2026-11-12)
 
 

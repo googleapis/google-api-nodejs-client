@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/ces-v6.2.1...ces-v6.3.0) (2026-12-09)
+
+
+### Features
+
+* **ces:** update the API ([a1dbd88](https://github.com/googleapis/google-api-nodejs-client/commit/a1dbd88b46be1cf53e714d22ecccb6e98104760b))
+
 ## [6.2.1](https://github.com/googleapis/google-api-nodejs-client/compare/ces-v6.2.0...ces-v6.2.1) (2026-12-03)
 
 

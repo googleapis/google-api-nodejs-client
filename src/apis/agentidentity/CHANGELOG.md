@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/agentidentity-v3.3.0...agentidentity-v3.4.0) (2026-12-09)
+
+
+### Features
+
+* **agentidentity:** update the API ([2a2f5c9](https://github.com/googleapis/google-api-nodejs-client/commit/2a2f5c9a3f26ddc6b7492fa063f0003fa19432e9))
+
 ## [3.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/agentidentity-v3.2.0...agentidentity-v3.3.0) (2026-10-29)
 
 
