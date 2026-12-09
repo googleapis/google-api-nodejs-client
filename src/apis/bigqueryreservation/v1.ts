@@ -317,6 +317,15 @@ export namespace bigqueryreservation_v1 {
     title?: string | null;
   }
   /**
+   * Describes the most recent failover operation on a reservation, including one that is still in progress.
+   */
+  export interface Schema$FailoverEvent {
+    /**
+     * Output only. Status of the most recent soft failover. Retained after completion until the next failover operation overwrites it.
+     */
+    softFailoverStatus?: Schema$SoftFailoverStatus;
+  }
+  /**
    * The request for ReservationService.FailoverReservation.
    */
   export interface Schema$FailoverReservationRequest {
@@ -466,6 +475,10 @@ export namespace bigqueryreservation_v1 {
      */
     edition?: string | null;
     /**
+     * Output only. Information about the most recent failover operation on this reservation.
+     */
+    failoverEvent?: Schema$FailoverEvent;
+    /**
      * Optional. If false, any query or pipeline job using this reservation will use idle slots from other reservations within the same admin project. If true, a query or pipeline job using this reservation will execute with the slot capacity specified in the slot_capacity field at most.
      */
     ignoreIdleSlots?: boolean | null;
@@ -598,6 +611,19 @@ export namespace bigqueryreservation_v1 {
      * OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"`
      */
     updateMask?: string | null;
+  }
+  /**
+   * Status of a soft failover operation on a reservation.
+   */
+  export interface Schema$SoftFailoverStatus {
+    /**
+     * Output only. The current stage of the soft failover.
+     */
+    currentState?: string | null;
+    /**
+     * Output only. The time at which the reservation entered the current stage.
+     */
+    lastStateChangeTime?: string | null;
   }
   /**
    * The request for ReservationService.SplitCapacityCommitment.
@@ -3627,6 +3653,7 @@ export namespace bigqueryreservation_v1 {
      *       //   "concurrency": "my_concurrency",
      *       //   "creationTime": "my_creationTime",
      *       //   "edition": "my_edition",
+     *       //   "failoverEvent": {},
      *       //   "ignoreIdleSlots": false,
      *       //   "labels": {},
      *       //   "maxSlots": "my_maxSlots",
@@ -3653,6 +3680,7 @@ export namespace bigqueryreservation_v1 {
      *   //   "concurrency": "my_concurrency",
      *   //   "creationTime": "my_creationTime",
      *   //   "edition": "my_edition",
+     *   //   "failoverEvent": {},
      *   //   "ignoreIdleSlots": false,
      *   //   "labels": {},
      *   //   "maxSlots": "my_maxSlots",
@@ -3958,6 +3986,7 @@ export namespace bigqueryreservation_v1 {
      *   //   "concurrency": "my_concurrency",
      *   //   "creationTime": "my_creationTime",
      *   //   "edition": "my_edition",
+     *   //   "failoverEvent": {},
      *   //   "ignoreIdleSlots": false,
      *   //   "labels": {},
      *   //   "maxSlots": "my_maxSlots",
@@ -4120,6 +4149,7 @@ export namespace bigqueryreservation_v1 {
      *   //   "concurrency": "my_concurrency",
      *   //   "creationTime": "my_creationTime",
      *   //   "edition": "my_edition",
+     *   //   "failoverEvent": {},
      *   //   "ignoreIdleSlots": false,
      *   //   "labels": {},
      *   //   "maxSlots": "my_maxSlots",
@@ -4575,6 +4605,7 @@ export namespace bigqueryreservation_v1 {
      *       //   "concurrency": "my_concurrency",
      *       //   "creationTime": "my_creationTime",
      *       //   "edition": "my_edition",
+     *       //   "failoverEvent": {},
      *       //   "ignoreIdleSlots": false,
      *       //   "labels": {},
      *       //   "maxSlots": "my_maxSlots",
@@ -4601,6 +4632,7 @@ export namespace bigqueryreservation_v1 {
      *   //   "concurrency": "my_concurrency",
      *   //   "creationTime": "my_creationTime",
      *   //   "edition": "my_edition",
+     *   //   "failoverEvent": {},
      *   //   "ignoreIdleSlots": false,
      *   //   "labels": {},
      *   //   "maxSlots": "my_maxSlots",
@@ -5902,7 +5934,7 @@ export namespace bigqueryreservation_v1 {
     }
 
     /**
-     * Updates an existing assignment. Only the `priority` field can be updated.
+     * Updates an existing assignment. You can update only the `scheduling_policy` field on scheduling policy assignments.
      * @example
      * ```js
      * // Before running the sample:
