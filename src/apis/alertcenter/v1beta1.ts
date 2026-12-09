@@ -282,6 +282,15 @@ export namespace alertcenter_v1beta1 {
     windowSize?: string | null;
   }
   /**
+   * * Event occurred when password was reset for admin in customer's account.
+   */
+  export interface Schema$AdminPasswordResetEvent {
+    /**
+     * email of person whose password was reset
+     */
+    userEmail?: string | null;
+  }
+  /**
    * An alert affecting a customer.
    */
   export interface Schema$Alert {
@@ -1213,6 +1222,10 @@ export namespace alertcenter_v1beta1 {
      * Email of person who performed the action
      */
     actorEmail?: string | null;
+    /**
+     * Event occurred when password was reset for admin in customer's account
+     */
+    adminPasswordResetEvent?: Schema$AdminPasswordResetEvent;
     /**
      * The time at which event occurred
      */
