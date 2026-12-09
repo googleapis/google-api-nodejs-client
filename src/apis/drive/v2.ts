@@ -151,7 +151,7 @@ export namespace drive_v2 {
   }
 
   /**
-   * An item with user information and settings.
+   * Information about the user, the user's Drive, and system capabilities.
    */
   export interface Schema$About {
     /**
@@ -194,7 +194,7 @@ export namespace drive_v2 {
      */
     features?: Array<{featureName?: string; featureRate?: number}> | null;
     /**
-     * The palette of allowable folder colors as RGB hex strings.
+     * The currently supported folder colors as RGB hex strings.
      */
     folderColorPalette?: string[] | null;
     /**
@@ -206,7 +206,7 @@ export namespace drive_v2 {
      */
     isCurrentAppInstalled?: boolean | null;
     /**
-     * This is always `drive#about`.
+     * Identifies what kind of resource this is. Value: the fixed string `"drive#about"`.
      */
     kind?: string | null;
     /**
@@ -836,7 +836,7 @@ export namespace drive_v2 {
    */
   export interface Schema$Drive {
     /**
-     * An image file and cropping parameters from which a background image for this shared drive is set. This is a write only field; it can only be set on `drive.drives.update` requests that don't set `themeId`. When specified, all fields of the `backgroundImageFile` must be set.
+     * An image file and cropping parameters from which a background image for a shared drive is set.
      */
     backgroundImageFile?: {
       id?: string;
@@ -849,7 +849,7 @@ export namespace drive_v2 {
      */
     backgroundImageLink?: string | null;
     /**
-     * Output only. Capabilities the current user has on this shared drive.
+     * Capabilities a user has on a shared drive.
      */
     capabilities?: {
       canAddChildren?: boolean;
@@ -890,7 +890,7 @@ export namespace drive_v2 {
      */
     id?: string | null;
     /**
-     * Output only. This is always `drive#drive`
+     * Output only. Identifies what kind of resource this is. Value: the fixed string `"drive#drive"`.
      */
     kind?: string | null;
     /**
@@ -902,7 +902,7 @@ export namespace drive_v2 {
      */
     orgUnitId?: string | null;
     /**
-     * A set of restrictions that apply to this shared drive or items inside this shared drive.
+     * A set of restrictions that apply to a shared drive or items inside a shared drive.
      */
     restrictions?: {
       adminManagedRestrictions?: boolean;
@@ -912,7 +912,7 @@ export namespace drive_v2 {
       sharingFoldersRequiresOrganizerPermission?: boolean;
     } | null;
     /**
-     * The ID of the theme from which the background image and color will be set. The set of possible `driveThemes` can be retrieved from a `drive.about.get` response. When not specified on a `drive.drives.insert` request, a random theme is chosen from which the background image and color are set. This is a write-only field; it can only be set on requests that don't set `colorRgb` or `backgroundImageFile`.
+     * The ID of the theme from which the background image and color will be set. The set of possible `driveThemes` can be retrieved from a `drive.about.get` response. When not specified on a `drive.drives.create` request, a random theme is chosen from which the background image and color are set. This is a write-only field; it can only be set on requests that don't set `colorRgb` or `backgroundImageFile`.
      */
     themeId?: string | null;
   }
@@ -925,11 +925,11 @@ export namespace drive_v2 {
      */
     items?: Schema$Drive[];
     /**
-     * This is always `drive#driveList`
+     * Identifies what kind of resource this is. Value: the fixed string `"drive#driveList"`.
      */
     kind?: string | null;
     /**
-     * The page token for the next page of shared drives. This will be absent if the end of the list has been reached. If the token is rejected for any reason, it should be discarded, and pagination should be restarted from the first page of results.
+     * The page token for the next page of shared drives. This will be absent if the end of the list has been reached. If the token is rejected for any reason, it should be discarded, and pagination should be restarted from the first page of results. The page token is typically valid for several hours. However, if new items are added or removed, your expected results might differ.
      */
     nextPageToken?: string | null;
   }
