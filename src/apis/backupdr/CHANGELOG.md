@@ -1,5 +1,12 @@
 # Changelog
 
+## [20.5.0](https://github.com/googleapis/google-api-nodejs-client/compare/backupdr-v20.4.0...backupdr-v20.5.0) (2026-12-09)
+
+
+### Features
+
+* **backupdr:** update the API ([7c18c39](https://github.com/googleapis/google-api-nodejs-client/commit/7c18c394da38742b58d04397f921fa6c120efa3c))
+
 ## [20.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/backupdr-v20.3.0...backupdr-v20.4.0) (2026-12-03)
 
 

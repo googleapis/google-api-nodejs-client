@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.1.1](https://github.com/googleapis/google-api-nodejs-client/compare/agentregistry-v5.1.0...agentregistry-v5.1.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **agentregistry:** update the API ([6f1106c](https://github.com/googleapis/google-api-nodejs-client/commit/6f1106c81f126d69bf015535dcee397d84d3a64f))
+
 ## [5.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/agentregistry-v5.0.0...agentregistry-v5.1.0) (2026-12-03)
 
 

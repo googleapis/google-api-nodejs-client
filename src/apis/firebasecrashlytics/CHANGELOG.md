@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/firebasecrashlytics-v3.7.0...firebasecrashlytics-v4.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **firebasecrashlytics:** This release has breaking changes.
+
+### Features
+
+* **firebasecrashlytics:** update the API ([6699f5c](https://github.com/googleapis/google-api-nodejs-client/commit/6699f5c04ff9f983b954b3dd4d6436fb00e17784))
+
 ## [3.7.0](https://github.com/googleapis/google-api-nodejs-client/compare/firebasecrashlytics-v3.6.0...firebasecrashlytics-v3.7.0) (2026-12-03)
 
 

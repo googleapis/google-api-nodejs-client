@@ -1,5 +1,12 @@
 # Changelog
 
+## [28.1.1](https://github.com/googleapis/google-api-nodejs-client/compare/storage-v28.1.0...storage-v28.1.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **storage:** update the API ([28a5966](https://github.com/googleapis/google-api-nodejs-client/commit/28a5966f65fd713e958b9405965edbc98fd55876))
+
 ## [28.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/storage-v28.0.0...storage-v28.1.0) (2026-12-03)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [24.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/analyticshub-v24.1.2...analyticshub-v24.2.0) (2026-12-09)
+
+
+### Features
+
+* **analyticshub:** update the API ([e12601a](https://github.com/googleapis/google-api-nodejs-client/commit/e12601a7fca786281fea7364f77e25bc1d95db65))
+
 ## [24.1.2](https://github.com/googleapis/google-api-nodejs-client/compare/analyticshub-v24.1.1...analyticshub-v24.1.2) (2026-10-19)
 
 

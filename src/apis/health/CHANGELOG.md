@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/health-v7.1.0...health-v7.2.0) (2026-12-09)
+
+
+### Features
+
+* **health:** update the API ([8a1a5f4](https://github.com/googleapis/google-api-nodejs-client/commit/8a1a5f40c334755dbf6468ed32388afb384a4ac6))
+
 ## [7.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/health-v7.0.2...health-v7.1.0) (2026-12-03)
 
 
