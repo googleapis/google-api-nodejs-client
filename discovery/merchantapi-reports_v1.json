@@ -12,7 +12,7 @@
   "baseUrl": "https://merchantapi.googleapis.com/",
   "batchPath": "batch",
   "canonicalName": "Merchant",
-  "description": "Programmatically manage your Merchant Center Accounts.",
+  "description": "Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.",
   "discoveryVersion": "v1",
   "documentationLink": "https://developers.google.com/merchant/api",
   "fullyEncodeReservedExpansion": true,
@@ -142,7 +142,7 @@
       }
     }
   },
-  "revision": "20261116",
+  "revision": "20261205",
   "rootUrl": "https://merchantapi.googleapis.com/",
   "schemas": {
     "BestSellersBrandView": {
@@ -1642,6 +1642,38 @@
         "productView": {
           "$ref": "ProductView",
           "description": "Fields available for query in `product_view` table."
+        },
+        "youtubeCampaignProductsStatsView": {
+          "$ref": "YoutubeCampaignProductsStatsView",
+          "description": "Fields available for query in `youtube_campaign_products_stats_view` table."
+        },
+        "youtubeCampaignVideosStatsView": {
+          "$ref": "YoutubeCampaignVideosStatsView",
+          "description": "Fields available for query in `youtube_campaign_videos_stats_view` table."
+        },
+        "youtubeCampaignsStatsView": {
+          "$ref": "YoutubeCampaignsStatsView",
+          "description": "Fields available for query in `youtube_campaigns_stats_view` table."
+        },
+        "youtubeContentPerformanceView": {
+          "$ref": "YoutubeContentPerformanceView",
+          "description": "Fields available for query in `youtube_content_performance_view` table."
+        },
+        "youtubeCreatorPerformanceView": {
+          "$ref": "YoutubeCreatorPerformanceView",
+          "description": "Fields available for query in `youtube_creator_performance_view` table."
+        },
+        "youtubeIndividualCampaignStatsView": {
+          "$ref": "YoutubeIndividualCampaignStatsView",
+          "description": "Fields available for query in `youtube_individual_campaign_stats_view` table."
+        },
+        "youtubeProductSoldStatsView": {
+          "$ref": "YoutubeProductSoldStatsView",
+          "description": "Fields available for query in `youtube_product_sold_stats_view` table."
+        },
+        "youtubeProductTaggedStatsView": {
+          "$ref": "YoutubeProductTaggedStatsView",
+          "description": "Fields available for query in `youtube_product_tagged_stats_view` table."
         }
       },
       "type": "object"
@@ -1780,6 +1812,622 @@
             "YouTube Checkout .",
             "Real Estate Rental Ads. ."
           ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "YoutubeCampaignProductsStatsView": {
+      "description": "Fields available for query in `youtube_campaign_products_stats_view` table. For more information, see [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).",
+      "id": "YoutubeCampaignProductsStatsView",
+      "properties": {
+        "campaignId": {
+          "description": "Required. The id of the campaign. Required filter in `WHERE` clause.",
+          "type": "string"
+        },
+        "channelTitle": {
+          "description": "Optional. The title of the creator channel.",
+          "type": "string"
+        },
+        "clicks": {
+          "description": "Optional. Number of product clicks.",
+          "format": "int64",
+          "type": "string"
+        },
+        "commissions": {
+          "$ref": "Price",
+          "description": "Optional. Net commission amount includes both purchases and refunds."
+        },
+        "contentType": {
+          "description": "Optional. The format of the video.",
+          "enum": [
+            "CONTENT_TYPE_UNSPECIFIED",
+            "LIVE_STREAM",
+            "SHORTS",
+            "STORY",
+            "VIDEO",
+            "POST"
+          ],
+          "enumDescriptions": [
+            "Not specified.",
+            "Video content streamed in real-time.",
+            "Short-form, vertical video format, typically up to 60 seconds.",
+            "Ephemeral, short-form video or image collections. Note: YouTube Stories are deprecated.",
+            "Standard on-demand video format (VOD). This includes pre-recorded uploads that are not classified as SHORTS or LIVE_STREAM.",
+            "Community updates which can include text, images, polls, or videos, shared with channel subscribers."
+          ],
+          "type": "string"
+        },
+        "conversionRate": {
+          "description": "Optional. Conversion rate.",
+          "format": "double",
+          "type": "number"
+        },
+        "date": {
+          "$ref": "Date",
+          "description": "Required. Date in the Merchant Center account timezone to which metrics apply. Segment. Required in the `WHERE` clause. Cannot be selected."
+        },
+        "grossSales": {
+          "$ref": "Price",
+          "description": "Optional. Gross sales amount, excluding refunds."
+        },
+        "impressions": {
+          "description": "Optional. Number of impressions.",
+          "format": "int64",
+          "type": "string"
+        },
+        "netSales": {
+          "$ref": "Price",
+          "description": "Optional. Net sales amount includes both purchases and refunds."
+        },
+        "orders": {
+          "description": "Optional. Number of orders.",
+          "format": "int64",
+          "type": "string"
+        },
+        "productTitle": {
+          "description": "Optional. The title of the product.",
+          "type": "string"
+        },
+        "videoId": {
+          "description": "Optional. The id of the video.",
+          "type": "string"
+        },
+        "videoTitle": {
+          "description": "Optional. The title of the video.",
+          "type": "string"
+        },
+        "videoUrl": {
+          "description": "Optional. The URL of the video.",
+          "type": "string"
+        },
+        "views": {
+          "description": "Optional. Number of YouTube views.",
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "YoutubeCampaignVideosStatsView": {
+      "description": "Fields available for query in `youtube_campaign_videos_stats_view` table. For more information, see [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).",
+      "id": "YoutubeCampaignVideosStatsView",
+      "properties": {
+        "campaignId": {
+          "description": "The ID of the campaign. Required filter in `WHERE` clause.",
+          "type": "string"
+        },
+        "channelId": {
+          "description": "The ID of the creator channel. Required filter in `WHERE` clause.",
+          "type": "string"
+        },
+        "clicks": {
+          "description": "Number of product clicks.",
+          "format": "int64",
+          "type": "string"
+        },
+        "commissions": {
+          "$ref": "Price",
+          "description": "Net commission amount includes both purchase and refunds."
+        },
+        "contentType": {
+          "description": "Video format (e.g. video, shorts, live stream).",
+          "enum": [
+            "CONTENT_TYPE_UNSPECIFIED",
+            "LIVE_STREAM",
+            "SHORTS",
+            "STORY",
+            "VIDEO",
+            "POST"
+          ],
+          "enumDescriptions": [
+            "Not specified.",
+            "Video content streamed in real-time.",
+            "Short-form, vertical video format, typically up to 60 seconds.",
+            "Ephemeral, short-form video or image collections. Note: YouTube Stories are deprecated.",
+            "Standard on-demand video format (VOD). This includes pre-recorded uploads that are not classified as SHORTS or LIVE_STREAM.",
+            "Community updates which can include text, images, polls, or videos, shared with channel subscribers."
+          ],
+          "type": "string"
+        },
+        "conversionRate": {
+          "description": "Conversion rate.",
+          "format": "double",
+          "type": "number"
+        },
+        "date": {
+          "$ref": "Date",
+          "description": "Date in the Merchant Center account timezone to which metrics apply. Segment. Required in the `WHERE` clause. Cannot be selected."
+        },
+        "grossSales": {
+          "$ref": "Price",
+          "description": "Gross sales amount, excluding refunds."
+        },
+        "impressions": {
+          "description": "Number of impressions.",
+          "format": "int64",
+          "type": "string"
+        },
+        "netSales": {
+          "$ref": "Price",
+          "description": "Net sales amount includes both purchase and refunds."
+        },
+        "orders": {
+          "description": "Number of orders.",
+          "format": "int64",
+          "type": "string"
+        },
+        "productTitles": {
+          "description": "Set of unique [product titles](https://support.google.com/merchants/answer/188494#id) tagged in the video.",
+          "type": "string"
+        },
+        "videoId": {
+          "description": "The ID of the video.",
+          "type": "string"
+        },
+        "videoTitle": {
+          "description": "The title of the video.",
+          "type": "string"
+        },
+        "views": {
+          "description": "Number of YouTube views.",
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "YoutubeCampaignsStatsView": {
+      "description": "Fields available for query in `youtube_campaigns_stats_view` table. For more information, see [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).",
+      "id": "YoutubeCampaignsStatsView",
+      "properties": {
+        "activeCreators": {
+          "description": "The number of active creators in the campaign.",
+          "format": "int64",
+          "type": "string"
+        },
+        "campaignId": {
+          "description": "The ID of the campaign.",
+          "type": "string"
+        },
+        "campaignName": {
+          "description": "The name of the campaign.",
+          "type": "string"
+        },
+        "clicks": {
+          "description": "Number of product clicks.",
+          "format": "int64",
+          "type": "string"
+        },
+        "commissions": {
+          "$ref": "Price",
+          "description": "Net commission amount. Includes both purchase and refunds."
+        },
+        "conversionRate": {
+          "description": "Conversion rate.",
+          "format": "double",
+          "type": "number"
+        },
+        "date": {
+          "$ref": "Date",
+          "description": "Date in the Merchant Center account timezone to which metrics apply. Segment. Required in the `WHERE` clause. Cannot be selected."
+        },
+        "endDate": {
+          "$ref": "Date",
+          "description": "The end date of the campaign."
+        },
+        "grossSales": {
+          "$ref": "Price",
+          "description": "Gross sales amount, excluding refunds."
+        },
+        "impressions": {
+          "description": "Number of impressions.",
+          "format": "int64",
+          "type": "string"
+        },
+        "netSales": {
+          "$ref": "Price",
+          "description": "Net sales amount. Includes both purchase and refunds."
+        },
+        "orders": {
+          "description": "Number of orders.",
+          "format": "int64",
+          "type": "string"
+        },
+        "startDate": {
+          "$ref": "Date",
+          "description": "The start date of the campaign."
+        },
+        "views": {
+          "description": "Number of YouTube views.",
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "YoutubeContentPerformanceView": {
+      "description": "Fields available for query in `youtube_content_performance_view` table. [YouTube content performance data](https://support.google.com/merchants/answer/14947975) for your account. This data is only available if an account is enrolled in the [YouTube Shopping Affiliate program](https://support.google.com/merchants/answer/14815513). Values are only set for fields requested explicitly in the request's search query. See [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance#expandable-2) for the query example.",
+      "id": "YoutubeContentPerformanceView",
+      "properties": {
+        "accountId": {
+          "description": "Optional. Merchant Center Account ID. Can be stand alone account or a sub-account. **This field cannot be used for filtering the results.**",
+          "format": "int64",
+          "type": "string"
+        },
+        "channelId": {
+          "description": "The channel id.",
+          "type": "string"
+        },
+        "channelTitle": {
+          "description": "The channel title.",
+          "type": "string"
+        },
+        "clicks": {
+          "description": "The number of product clicks.",
+          "format": "int64",
+          "type": "string"
+        },
+        "commissions": {
+          "$ref": "Price",
+          "description": "The commissions amount (pending and paid)."
+        },
+        "contentType": {
+          "description": "The content type of the creator content.",
+          "enum": [
+            "CONTENT_TYPE_UNSPECIFIED",
+            "LIVE_STREAM",
+            "SHORTS",
+            "STORY",
+            "VIDEO",
+            "POST"
+          ],
+          "enumDescriptions": [
+            "Not specified.",
+            "Video content streamed in real-time.",
+            "Short-form, vertical video format, typically up to 60 seconds.",
+            "Ephemeral, short-form video or image collections. Note: YouTube Stories are deprecated.",
+            "Standard on-demand video format (VOD). This includes pre-recorded uploads that are not classified as SHORTS or LIVE_STREAM.",
+            "Community updates which can include text, images, polls, or videos, shared with channel subscribers."
+          ],
+          "type": "string"
+        },
+        "conversionRate": {
+          "description": "The conversion rate. This measures the ratio of orders to clicks.",
+          "format": "double",
+          "type": "number"
+        },
+        "date": {
+          "$ref": "Date",
+          "description": "Date in the Merchant Center account timezone to which metrics apply. Segment. Cannot be selected in the `SELECT` clause. Condition on `date` is required in the `WHERE` clause. When using date-range, reduce the range if `RESOURCE_EXHAUSTED` is returned."
+        },
+        "grossSales": {
+          "$ref": "Price",
+          "description": "The gross sales amount, before refunds."
+        },
+        "impressions": {
+          "description": "The number of product impressions.",
+          "format": "int64",
+          "type": "string"
+        },
+        "netSales": {
+          "$ref": "Price",
+          "description": "The net sales amount (includes both purchase and refunds)."
+        },
+        "orders": {
+          "description": "The number of orders.",
+          "format": "int64",
+          "type": "string"
+        },
+        "platformCommissions": {
+          "$ref": "Price",
+          "description": "Optional. The commissions amount funded by the platform (pending and paid)."
+        },
+        "publishedDate": {
+          "$ref": "Date",
+          "description": "The published date of the creator content."
+        },
+        "sellerCommissions": {
+          "$ref": "Price",
+          "description": "Optional. The commissions amount funded by sellers (pending and paid)."
+        },
+        "subscriberCount": {
+          "description": "The number of subscribers of the creator channel.",
+          "format": "int64",
+          "type": "string"
+        },
+        "taggedProductIds": {
+          "description": "Set of unique [product IDs](https://support.google.com/merchants/answer/188494#id) tagged on the YouTube video. These IDs correspond to the `offer_id` in the Products API.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "title": {
+          "description": "The video title.",
+          "type": "string"
+        },
+        "videoId": {
+          "description": "The video id.",
+          "type": "string"
+        },
+        "views": {
+          "description": "The number of YouTube views.",
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "YoutubeCreatorPerformanceView": {
+      "description": "Fields available for query in `youtube_creator_performance_view` table. [YouTube creator performance data](https://support.google.com/merchants/answer/14947975) for your account. This data is only available if an account is enrolled in the [YouTube Shopping Affiliate program](https://support.google.com/merchants/answer/14815513). Values are only set for fields requested explicitly in the request's search query. For more information, see [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).",
+      "id": "YoutubeCreatorPerformanceView",
+      "properties": {
+        "channelId": {
+          "description": "The id for the creator channel.",
+          "type": "string"
+        },
+        "clicks": {
+          "description": "The number of product clicks.",
+          "format": "int64",
+          "type": "string"
+        },
+        "commissions": {
+          "$ref": "Price",
+          "description": "The commissions amount (pending and paid)."
+        },
+        "conversionRate": {
+          "description": "The conversion rate for the creator channel.",
+          "format": "double",
+          "type": "number"
+        },
+        "date": {
+          "$ref": "Date",
+          "description": "Date in the Merchant Center account timezone to which metrics apply. Segment. Cannot be selected in the `SELECT` clause. Condition on `date` is required in the `WHERE` clause. When using date-range, reduce the range if `RESOURCE_EXHAUSTED` is returned."
+        },
+        "grossSales": {
+          "$ref": "Price",
+          "description": "The gross sales amount, before refunds."
+        },
+        "netSales": {
+          "$ref": "Price",
+          "description": "The net sales amount (includes both purchase and refunds)."
+        },
+        "orders": {
+          "description": "The number of orders.",
+          "format": "int64",
+          "type": "string"
+        },
+        "subscriberCount": {
+          "description": "Optional. The number of subscribers of the creator channel. See [YouTube creator performance data](https://support.google.com/merchants/answer/14947975) for more details.",
+          "format": "int64",
+          "type": "string"
+        },
+        "title": {
+          "description": "The title of the creator channel.",
+          "type": "string"
+        },
+        "views": {
+          "description": "The number of YouTube views.",
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "YoutubeIndividualCampaignStatsView": {
+      "description": "Fields available for query in `youtube_individual_campaign_stats_view` table. For more information, see [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).",
+      "id": "YoutubeIndividualCampaignStatsView",
+      "properties": {
+        "campaignId": {
+          "description": "The ID of the campaign. **Condition on `campaign_id` is required in the `WHERE` clause.**",
+          "type": "string"
+        },
+        "channelAvatarUri": {
+          "description": "The avatar URI of the creator channel.",
+          "type": "string"
+        },
+        "channelId": {
+          "description": "The ID of the creator channel.",
+          "type": "string"
+        },
+        "channelTitle": {
+          "description": "The title of the creator channel.",
+          "type": "string"
+        },
+        "clicks": {
+          "description": "Number of product clicks.",
+          "format": "int64",
+          "type": "string"
+        },
+        "commissions": {
+          "$ref": "Price",
+          "description": "Net commission amount includes both purchase and refunds."
+        },
+        "conversionRate": {
+          "description": "Conversion rate.",
+          "format": "double",
+          "type": "number"
+        },
+        "date": {
+          "$ref": "Date",
+          "description": "Date in the Merchant Center account timezone to which metrics apply. Segment. Required in the `WHERE` clause. Cannot be selected."
+        },
+        "grossSales": {
+          "$ref": "Price",
+          "description": "Gross sales amount, excluding refunds."
+        },
+        "impressions": {
+          "description": "Number of impressions.",
+          "format": "int64",
+          "type": "string"
+        },
+        "liveCount": {
+          "description": "Number of Live streams.",
+          "format": "int64",
+          "type": "string"
+        },
+        "netSales": {
+          "$ref": "Price",
+          "description": "Net sales amount includes both purchase and refunds."
+        },
+        "orders": {
+          "description": "Number of orders.",
+          "format": "int64",
+          "type": "string"
+        },
+        "productTitles": {
+          "description": "A string containing all product titles, separated by newlines ('\\n').",
+          "type": "string"
+        },
+        "shortsCount": {
+          "description": "Number of Shorts.",
+          "format": "int64",
+          "type": "string"
+        },
+        "storyCount": {
+          "description": "Number of Stories.",
+          "format": "int64",
+          "type": "string"
+        },
+        "videoCount": {
+          "description": "Total video count. Includes videos, shorts, live streams, and stories.",
+          "format": "int64",
+          "type": "string"
+        },
+        "views": {
+          "description": "Number of YouTube views.",
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "YoutubeProductSoldStatsView": {
+      "description": "Fields available for query in `youtube_product_sold_stats_view` table. [YouTube product sold data](https://support.google.com/merchants/answer/14947975) for your account. This data is only available if an account is enrolled in the [YouTube Shopping Affiliate program](https://support.google.com/merchants/answer/14815513). This view focuses exclusively on products that were sold through the affiliate program. In contrast, `YoutubeProductTaggedStatsView` focuses on products a merchant has tagged in YouTube videos, and their subsequent performance in terms of both engagement (views, clicks) and sales. Values are only set for fields requested explicitly in the request's search query. For more information, see [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).",
+      "id": "YoutubeProductSoldStatsView",
+      "properties": {
+        "commissions": {
+          "$ref": "Price",
+          "description": "Net commission amount (includes both purchase and refunds)."
+        },
+        "date": {
+          "$ref": "Date",
+          "description": "Date in the Merchant Center account timezone to which metrics apply. Segment. Cannot be present in the `SELECT` clause. Required in the `WHERE` clause."
+        },
+        "grossSales": {
+          "$ref": "Price",
+          "description": "Gross sales amount, excluding refunds."
+        },
+        "netSales": {
+          "$ref": "Price",
+          "description": "Net sales amount (includes both purchase and refunds)."
+        },
+        "offerId": {
+          "description": "Merchant-provided product id.",
+          "type": "string"
+        },
+        "orders": {
+          "description": "Number of orders.",
+          "format": "int64",
+          "type": "string"
+        },
+        "productType": {
+          "description": "Category in merchant's own product taxonomy.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the product.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "YoutubeProductTaggedStatsView": {
+      "description": "Fields available for query in `youtube_product_tagged_stats_view` table. [YouTube product tagged data](https://support.google.com/merchants/answer/14947975) for your account. This data is only available if an account is enrolled in the [YouTube Shopping Affiliate program](https://support.google.com/merchants/answer/14815513). This view focuses on products a merchant has tagged in YouTube videos, and their subsequent performance in terms of engagement (views, clicks) and sales. In contrast, `YoutubeProductSoldStatsView` focuses exclusively on products that were sold through the affiliate program. Values are only set for fields requested explicitly in the request's search query. For more information, see [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).",
+      "id": "YoutubeProductTaggedStatsView",
+      "properties": {
+        "clicks": {
+          "description": "Number of clicks.",
+          "format": "int64",
+          "type": "string"
+        },
+        "commissions": {
+          "$ref": "Price",
+          "description": "Net commission amount (includes both purchase and refunds)."
+        },
+        "conversionRate": {
+          "description": "The conversion rate of the product.",
+          "format": "double",
+          "type": "number"
+        },
+        "date": {
+          "$ref": "Date",
+          "description": "Date in the Merchant Center account timezone to which metrics apply. Segment. Cannot be present in the `SELECT` clause. Required in the `WHERE` clause."
+        },
+        "grossSales": {
+          "$ref": "Price",
+          "description": "Gross sales amount, excluding refunds."
+        },
+        "impressions": {
+          "description": "Number of impressions.",
+          "format": "int64",
+          "type": "string"
+        },
+        "netSales": {
+          "$ref": "Price",
+          "description": "Net sales amount (includes both purchase and refunds)."
+        },
+        "offerId": {
+          "description": "Merchant-provided product ID.",
+          "type": "string"
+        },
+        "orders": {
+          "description": "Number of orders.",
+          "format": "int64",
+          "type": "string"
+        },
+        "productType": {
+          "description": "Category in merchant's own product taxonomy.",
+          "type": "string"
+        },
+        "taggedCreatorCount": {
+          "description": "The number of distinct creators that tagged the product.",
+          "format": "int64",
+          "type": "string"
+        },
+        "taggedVideoCount": {
+          "description": "The number of distinct videos that tagged the product.",
+          "format": "int64",
+          "type": "string"
+        },
+        "title": {
+          "description": "Title of the product.",
+          "type": "string"
+        },
+        "views": {
+          "description": "Number of views.",
+          "format": "int64",
           "type": "string"
         }
       },

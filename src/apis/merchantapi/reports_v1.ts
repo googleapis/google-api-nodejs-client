@@ -102,7 +102,7 @@ export namespace merchantapi_reports_v1 {
   /**
    * Merchant API
    *
-   * Programmatically manage your Merchant Center Accounts.
+   * Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.
    *
    * @example
    * ```js
@@ -1010,6 +1010,38 @@ export namespace merchantapi_reports_v1 {
      * Fields available for query in `product_view` table.
      */
     productView?: Schema$ProductView;
+    /**
+     * Fields available for query in `youtube_campaign_products_stats_view` table.
+     */
+    youtubeCampaignProductsStatsView?: Schema$YoutubeCampaignProductsStatsView;
+    /**
+     * Fields available for query in `youtube_campaigns_stats_view` table.
+     */
+    youtubeCampaignsStatsView?: Schema$YoutubeCampaignsStatsView;
+    /**
+     * Fields available for query in `youtube_campaign_videos_stats_view` table.
+     */
+    youtubeCampaignVideosStatsView?: Schema$YoutubeCampaignVideosStatsView;
+    /**
+     * Fields available for query in `youtube_content_performance_view` table.
+     */
+    youtubeContentPerformanceView?: Schema$YoutubeContentPerformanceView;
+    /**
+     * Fields available for query in `youtube_creator_performance_view` table.
+     */
+    youtubeCreatorPerformanceView?: Schema$YoutubeCreatorPerformanceView;
+    /**
+     * Fields available for query in `youtube_individual_campaign_stats_view` table.
+     */
+    youtubeIndividualCampaignStatsView?: Schema$YoutubeIndividualCampaignStatsView;
+    /**
+     * Fields available for query in `youtube_product_sold_stats_view` table.
+     */
+    youtubeProductSoldStatsView?: Schema$YoutubeProductSoldStatsView;
+    /**
+     * Fields available for query in `youtube_product_tagged_stats_view` table.
+     */
+    youtubeProductTaggedStatsView?: Schema$YoutubeProductTaggedStatsView;
   }
   /**
    * Request message for the `ReportService.Search` method.
@@ -1061,6 +1093,510 @@ export namespace merchantapi_reports_v1 {
      * Reporting context the status applies to.
      */
     reportingContext?: string | null;
+  }
+  /**
+   * Fields available for query in `youtube_campaign_products_stats_view` table. For more information, see [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+   */
+  export interface Schema$YoutubeCampaignProductsStatsView {
+    /**
+     * Required. The id of the campaign. Required filter in `WHERE` clause.
+     */
+    campaignId?: string | null;
+    /**
+     * Optional. The title of the creator channel.
+     */
+    channelTitle?: string | null;
+    /**
+     * Optional. Number of product clicks.
+     */
+    clicks?: string | null;
+    /**
+     * Optional. Net commission amount includes both purchases and refunds.
+     */
+    commissions?: Schema$Price;
+    /**
+     * Optional. The format of the video.
+     */
+    contentType?: string | null;
+    /**
+     * Optional. Conversion rate.
+     */
+    conversionRate?: number | null;
+    /**
+     * Required. Date in the Merchant Center account timezone to which metrics apply. Segment. Required in the `WHERE` clause. Cannot be selected.
+     */
+    date?: Schema$Date;
+    /**
+     * Optional. Gross sales amount, excluding refunds.
+     */
+    grossSales?: Schema$Price;
+    /**
+     * Optional. Number of impressions.
+     */
+    impressions?: string | null;
+    /**
+     * Optional. Net sales amount includes both purchases and refunds.
+     */
+    netSales?: Schema$Price;
+    /**
+     * Optional. Number of orders.
+     */
+    orders?: string | null;
+    /**
+     * Optional. The title of the product.
+     */
+    productTitle?: string | null;
+    /**
+     * Optional. The id of the video.
+     */
+    videoId?: string | null;
+    /**
+     * Optional. The title of the video.
+     */
+    videoTitle?: string | null;
+    /**
+     * Optional. The URL of the video.
+     */
+    videoUrl?: string | null;
+    /**
+     * Optional. Number of YouTube views.
+     */
+    views?: string | null;
+  }
+  /**
+   * Fields available for query in `youtube_campaigns_stats_view` table. For more information, see [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+   */
+  export interface Schema$YoutubeCampaignsStatsView {
+    /**
+     * The number of active creators in the campaign.
+     */
+    activeCreators?: string | null;
+    /**
+     * The ID of the campaign.
+     */
+    campaignId?: string | null;
+    /**
+     * The name of the campaign.
+     */
+    campaignName?: string | null;
+    /**
+     * Number of product clicks.
+     */
+    clicks?: string | null;
+    /**
+     * Net commission amount. Includes both purchase and refunds.
+     */
+    commissions?: Schema$Price;
+    /**
+     * Conversion rate.
+     */
+    conversionRate?: number | null;
+    /**
+     * Date in the Merchant Center account timezone to which metrics apply. Segment. Required in the `WHERE` clause. Cannot be selected.
+     */
+    date?: Schema$Date;
+    /**
+     * The end date of the campaign.
+     */
+    endDate?: Schema$Date;
+    /**
+     * Gross sales amount, excluding refunds.
+     */
+    grossSales?: Schema$Price;
+    /**
+     * Number of impressions.
+     */
+    impressions?: string | null;
+    /**
+     * Net sales amount. Includes both purchase and refunds.
+     */
+    netSales?: Schema$Price;
+    /**
+     * Number of orders.
+     */
+    orders?: string | null;
+    /**
+     * The start date of the campaign.
+     */
+    startDate?: Schema$Date;
+    /**
+     * Number of YouTube views.
+     */
+    views?: string | null;
+  }
+  /**
+   * Fields available for query in `youtube_campaign_videos_stats_view` table. For more information, see [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+   */
+  export interface Schema$YoutubeCampaignVideosStatsView {
+    /**
+     * The ID of the campaign. Required filter in `WHERE` clause.
+     */
+    campaignId?: string | null;
+    /**
+     * The ID of the creator channel. Required filter in `WHERE` clause.
+     */
+    channelId?: string | null;
+    /**
+     * Number of product clicks.
+     */
+    clicks?: string | null;
+    /**
+     * Net commission amount includes both purchase and refunds.
+     */
+    commissions?: Schema$Price;
+    /**
+     * Video format (e.g. video, shorts, live stream).
+     */
+    contentType?: string | null;
+    /**
+     * Conversion rate.
+     */
+    conversionRate?: number | null;
+    /**
+     * Date in the Merchant Center account timezone to which metrics apply. Segment. Required in the `WHERE` clause. Cannot be selected.
+     */
+    date?: Schema$Date;
+    /**
+     * Gross sales amount, excluding refunds.
+     */
+    grossSales?: Schema$Price;
+    /**
+     * Number of impressions.
+     */
+    impressions?: string | null;
+    /**
+     * Net sales amount includes both purchase and refunds.
+     */
+    netSales?: Schema$Price;
+    /**
+     * Number of orders.
+     */
+    orders?: string | null;
+    /**
+     * Set of unique [product titles](https://support.google.com/merchants/answer/188494#id) tagged in the video.
+     */
+    productTitles?: string | null;
+    /**
+     * The ID of the video.
+     */
+    videoId?: string | null;
+    /**
+     * The title of the video.
+     */
+    videoTitle?: string | null;
+    /**
+     * Number of YouTube views.
+     */
+    views?: string | null;
+  }
+  /**
+   * Fields available for query in `youtube_content_performance_view` table. [YouTube content performance data](https://support.google.com/merchants/answer/14947975) for your account. This data is only available if an account is enrolled in the [YouTube Shopping Affiliate program](https://support.google.com/merchants/answer/14815513). Values are only set for fields requested explicitly in the request's search query. See [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance#expandable-2) for the query example.
+   */
+  export interface Schema$YoutubeContentPerformanceView {
+    /**
+     * Optional. Merchant Center Account ID. Can be stand alone account or a sub-account. **This field cannot be used for filtering the results.**
+     */
+    accountId?: string | null;
+    /**
+     * The channel id.
+     */
+    channelId?: string | null;
+    /**
+     * The channel title.
+     */
+    channelTitle?: string | null;
+    /**
+     * The number of product clicks.
+     */
+    clicks?: string | null;
+    /**
+     * The commissions amount (pending and paid).
+     */
+    commissions?: Schema$Price;
+    /**
+     * The content type of the creator content.
+     */
+    contentType?: string | null;
+    /**
+     * The conversion rate. This measures the ratio of orders to clicks.
+     */
+    conversionRate?: number | null;
+    /**
+     * Date in the Merchant Center account timezone to which metrics apply. Segment. Cannot be selected in the `SELECT` clause. Condition on `date` is required in the `WHERE` clause. When using date-range, reduce the range if `RESOURCE_EXHAUSTED` is returned.
+     */
+    date?: Schema$Date;
+    /**
+     * The gross sales amount, before refunds.
+     */
+    grossSales?: Schema$Price;
+    /**
+     * The number of product impressions.
+     */
+    impressions?: string | null;
+    /**
+     * The net sales amount (includes both purchase and refunds).
+     */
+    netSales?: Schema$Price;
+    /**
+     * The number of orders.
+     */
+    orders?: string | null;
+    /**
+     * Optional. The commissions amount funded by the platform (pending and paid).
+     */
+    platformCommissions?: Schema$Price;
+    /**
+     * The published date of the creator content.
+     */
+    publishedDate?: Schema$Date;
+    /**
+     * Optional. The commissions amount funded by sellers (pending and paid).
+     */
+    sellerCommissions?: Schema$Price;
+    /**
+     * The number of subscribers of the creator channel.
+     */
+    subscriberCount?: string | null;
+    /**
+     * Set of unique [product IDs](https://support.google.com/merchants/answer/188494#id) tagged on the YouTube video. These IDs correspond to the `offer_id` in the Products API.
+     */
+    taggedProductIds?: string[] | null;
+    /**
+     * The video title.
+     */
+    title?: string | null;
+    /**
+     * The video id.
+     */
+    videoId?: string | null;
+    /**
+     * The number of YouTube views.
+     */
+    views?: string | null;
+  }
+  /**
+   * Fields available for query in `youtube_creator_performance_view` table. [YouTube creator performance data](https://support.google.com/merchants/answer/14947975) for your account. This data is only available if an account is enrolled in the [YouTube Shopping Affiliate program](https://support.google.com/merchants/answer/14815513). Values are only set for fields requested explicitly in the request's search query. For more information, see [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+   */
+  export interface Schema$YoutubeCreatorPerformanceView {
+    /**
+     * The id for the creator channel.
+     */
+    channelId?: string | null;
+    /**
+     * The number of product clicks.
+     */
+    clicks?: string | null;
+    /**
+     * The commissions amount (pending and paid).
+     */
+    commissions?: Schema$Price;
+    /**
+     * The conversion rate for the creator channel.
+     */
+    conversionRate?: number | null;
+    /**
+     * Date in the Merchant Center account timezone to which metrics apply. Segment. Cannot be selected in the `SELECT` clause. Condition on `date` is required in the `WHERE` clause. When using date-range, reduce the range if `RESOURCE_EXHAUSTED` is returned.
+     */
+    date?: Schema$Date;
+    /**
+     * The gross sales amount, before refunds.
+     */
+    grossSales?: Schema$Price;
+    /**
+     * The net sales amount (includes both purchase and refunds).
+     */
+    netSales?: Schema$Price;
+    /**
+     * The number of orders.
+     */
+    orders?: string | null;
+    /**
+     * Optional. The number of subscribers of the creator channel. See [YouTube creator performance data](https://support.google.com/merchants/answer/14947975) for more details.
+     */
+    subscriberCount?: string | null;
+    /**
+     * The title of the creator channel.
+     */
+    title?: string | null;
+    /**
+     * The number of YouTube views.
+     */
+    views?: string | null;
+  }
+  /**
+   * Fields available for query in `youtube_individual_campaign_stats_view` table. For more information, see [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+   */
+  export interface Schema$YoutubeIndividualCampaignStatsView {
+    /**
+     * The ID of the campaign. **Condition on `campaign_id` is required in the `WHERE` clause.**
+     */
+    campaignId?: string | null;
+    /**
+     * The avatar URI of the creator channel.
+     */
+    channelAvatarUri?: string | null;
+    /**
+     * The ID of the creator channel.
+     */
+    channelId?: string | null;
+    /**
+     * The title of the creator channel.
+     */
+    channelTitle?: string | null;
+    /**
+     * Number of product clicks.
+     */
+    clicks?: string | null;
+    /**
+     * Net commission amount includes both purchase and refunds.
+     */
+    commissions?: Schema$Price;
+    /**
+     * Conversion rate.
+     */
+    conversionRate?: number | null;
+    /**
+     * Date in the Merchant Center account timezone to which metrics apply. Segment. Required in the `WHERE` clause. Cannot be selected.
+     */
+    date?: Schema$Date;
+    /**
+     * Gross sales amount, excluding refunds.
+     */
+    grossSales?: Schema$Price;
+    /**
+     * Number of impressions.
+     */
+    impressions?: string | null;
+    /**
+     * Number of Live streams.
+     */
+    liveCount?: string | null;
+    /**
+     * Net sales amount includes both purchase and refunds.
+     */
+    netSales?: Schema$Price;
+    /**
+     * Number of orders.
+     */
+    orders?: string | null;
+    /**
+     * A string containing all product titles, separated by newlines ('\n').
+     */
+    productTitles?: string | null;
+    /**
+     * Number of Shorts.
+     */
+    shortsCount?: string | null;
+    /**
+     * Number of Stories.
+     */
+    storyCount?: string | null;
+    /**
+     * Total video count. Includes videos, shorts, live streams, and stories.
+     */
+    videoCount?: string | null;
+    /**
+     * Number of YouTube views.
+     */
+    views?: string | null;
+  }
+  /**
+   * Fields available for query in `youtube_product_sold_stats_view` table. [YouTube product sold data](https://support.google.com/merchants/answer/14947975) for your account. This data is only available if an account is enrolled in the [YouTube Shopping Affiliate program](https://support.google.com/merchants/answer/14815513). This view focuses exclusively on products that were sold through the affiliate program. In contrast, `YoutubeProductTaggedStatsView` focuses on products a merchant has tagged in YouTube videos, and their subsequent performance in terms of both engagement (views, clicks) and sales. Values are only set for fields requested explicitly in the request's search query. For more information, see [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+   */
+  export interface Schema$YoutubeProductSoldStatsView {
+    /**
+     * Net commission amount (includes both purchase and refunds).
+     */
+    commissions?: Schema$Price;
+    /**
+     * Date in the Merchant Center account timezone to which metrics apply. Segment. Cannot be present in the `SELECT` clause. Required in the `WHERE` clause.
+     */
+    date?: Schema$Date;
+    /**
+     * Gross sales amount, excluding refunds.
+     */
+    grossSales?: Schema$Price;
+    /**
+     * Net sales amount (includes both purchase and refunds).
+     */
+    netSales?: Schema$Price;
+    /**
+     * Merchant-provided product id.
+     */
+    offerId?: string | null;
+    /**
+     * Number of orders.
+     */
+    orders?: string | null;
+    /**
+     * Category in merchant's own product taxonomy.
+     */
+    productType?: string | null;
+    /**
+     * Title of the product.
+     */
+    title?: string | null;
+  }
+  /**
+   * Fields available for query in `youtube_product_tagged_stats_view` table. [YouTube product tagged data](https://support.google.com/merchants/answer/14947975) for your account. This data is only available if an account is enrolled in the [YouTube Shopping Affiliate program](https://support.google.com/merchants/answer/14815513). This view focuses on products a merchant has tagged in YouTube videos, and their subsequent performance in terms of engagement (views, clicks) and sales. In contrast, `YoutubeProductSoldStatsView` focuses exclusively on products that were sold through the affiliate program. Values are only set for fields requested explicitly in the request's search query. For more information, see [Analyze YouTube Affiliate Performance](https://developers.google.com/merchant/api/guides/reports/analyze-youtube-affiliate-performance).
+   */
+  export interface Schema$YoutubeProductTaggedStatsView {
+    /**
+     * Number of clicks.
+     */
+    clicks?: string | null;
+    /**
+     * Net commission amount (includes both purchase and refunds).
+     */
+    commissions?: Schema$Price;
+    /**
+     * The conversion rate of the product.
+     */
+    conversionRate?: number | null;
+    /**
+     * Date in the Merchant Center account timezone to which metrics apply. Segment. Cannot be present in the `SELECT` clause. Required in the `WHERE` clause.
+     */
+    date?: Schema$Date;
+    /**
+     * Gross sales amount, excluding refunds.
+     */
+    grossSales?: Schema$Price;
+    /**
+     * Number of impressions.
+     */
+    impressions?: string | null;
+    /**
+     * Net sales amount (includes both purchase and refunds).
+     */
+    netSales?: Schema$Price;
+    /**
+     * Merchant-provided product ID.
+     */
+    offerId?: string | null;
+    /**
+     * Number of orders.
+     */
+    orders?: string | null;
+    /**
+     * Category in merchant's own product taxonomy.
+     */
+    productType?: string | null;
+    /**
+     * The number of distinct creators that tagged the product.
+     */
+    taggedCreatorCount?: string | null;
+    /**
+     * The number of distinct videos that tagged the product.
+     */
+    taggedVideoCount?: string | null;
+    /**
+     * Title of the product.
+     */
+    title?: string | null;
+    /**
+     * Number of views.
+     */
+    views?: string | null;
   }
 
   export class Resource$Accounts {

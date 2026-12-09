@@ -12,7 +12,7 @@
   "baseUrl": "https://merchantapi.googleapis.com/",
   "batchPath": "batch",
   "canonicalName": "Merchant",
-  "description": "Programmatically manage your Merchant Center Accounts.",
+  "description": "Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.",
   "discoveryVersion": "v1",
   "documentationLink": "https://developers.google.com/merchant/api",
   "fullyEncodeReservedExpansion": true,
@@ -262,7 +262,7 @@
       }
     }
   },
-  "revision": "20261110",
+  "revision": "20261201",
   "rootUrl": "https://merchantapi.googleapis.com/",
   "schemas": {
     "Empty": {
