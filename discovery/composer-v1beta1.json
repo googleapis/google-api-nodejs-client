@@ -1561,7 +1561,7 @@
       }
     }
   },
-  "revision": "20261106",
+  "revision": "20261129",
   "rootUrl": "https://composer.googleapis.com/",
   "schemas": {
     "AirflowMetadataRetentionPolicyConfig": {
@@ -1586,6 +1586,38 @@
             "Retention policy is disabled."
           ],
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AirflowRbacBinding": {
+      "description": "A binding for identities to a specific Airflow role.",
+      "id": "AirflowRbacBinding",
+      "properties": {
+        "members": {
+          "description": "Required. Specifies the identities to which the role is granted. Each identity has one of the following forms: * `user:{email}`: the email address of a user account. For example, `user:alice@example.com`. * `group:{email}`: the email address of a group. For example, `group:admins@example.com`. * `serviceAccount:{email}`: the email address of a service account. For example, `serviceAccount:my-sa@my-project.iam.gserviceaccount.com`. * `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: a single identity in a workforce identity pool. Each `user:`, `group:`, or `serviceAccount:` identity must exist when it is added, and its prefix must match its type. All bindings together can list at most 1000 members, counting repetitions, and at most 50 distinct groups.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "role": {
+          "description": "Required. Specifies the name of the Airflow role.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AirflowRbacConfig": {
+      "description": "Declarative configuration for Airflow RBAC. The following example: ``` { \"bindings\": [ { \"role\":\"Admin\", \"members\": [\"group:example-group@example.com\"] }, { \"role\":\"Viewer\", \"members\": [\"user:example-user@example.com\", \"group:example-group@example.com\"] } ] } ``` would define an Airflow RBAC configuration with 2 bindings.",
+      "id": "AirflowRbacConfig",
+      "properties": {
+        "bindings": {
+          "description": "Required. Binds the identities (users, groups, service accounts, and workforce identity pool principals) to the Airflow roles. Must contain at least one binding.",
+          "items": {
+            "$ref": "AirflowRbacBinding"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -1753,7 +1785,8 @@
             "WARNING",
             "ERROR",
             "SUCCEEDED",
-            "FAILED"
+            "FAILED",
+            "RETIRING"
           ],
           "enumDescriptions": [
             "Not able to determine the status of the workload.",
@@ -1762,7 +1795,8 @@
             "Workload is running but there are some non-critical problems.",
             "Workload is not running due to an error.",
             "Workload has finished execution with success.",
-            "Workload has finished execution with failure."
+            "Workload has finished execution with failure.",
+            "Workload is retiring."
           ],
           "readOnly": true,
           "type": "string"
@@ -2425,6 +2459,10 @@
           "description": "Whether or not to skip setting Airflow overrides when loading the environment's state.",
           "type": "boolean"
         },
+        "skipAirflowRbacConfigSetting": {
+          "description": "Optional. Whether or not to skip setting Airflow RBAC configuration when loading the environment's state.",
+          "type": "boolean"
+        },
         "skipEnvironmentVariablesSetting": {
           "description": "Whether or not to skip setting environment variables when loading the environment's state.",
           "type": "boolean"
@@ -2956,6 +2994,10 @@
           },
           "description": "Optional. Apache Airflow configuration properties to override. Property keys contain the section and property names, separated by a hyphen, for example \"core-dags_are_paused_at_creation\". Section names must not contain hyphens (\"-\"), opening square brackets (\"[\"), or closing square brackets (\"]\"). The property name must not be empty and must not contain an equals sign (\"=\") or semicolon (\";\"). Section and property names must not contain a period (\".\"). Apache Airflow configuration property names must be written in [snake_case](https://en.wikipedia.org/wiki/Snake_case). Property values can contain any character, and can be written in any lower/upper case format. Certain Apache Airflow configuration property values are [blocked](/composer/docs/concepts/airflow-configurations), and cannot be overridden.",
           "type": "object"
+        },
+        "airflowRbacConfig": {
+          "$ref": "AirflowRbacConfig",
+          "description": "Optional. The Airflow Role-Based Access Control (RBAC) configuration."
         },
         "auditLogsReplicationMode": {
           "description": "Optional. The selected mode of audit logs replication. This field is supported for Cloud Composer environments in versions composer-3-airflow-*.*.*-build.* and newer.",
