@@ -2536,7 +2536,7 @@
     "externaltransactions": {
       "methods": {
         "createexternaltransaction": {
-          "description": "Creates a new external transaction.",
+          "description": "Creates a new external transaction. See [Configure Play Console permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-permissions) for required Play Console permissions to use this API.",
           "flatPath": "androidpublisher/v3/applications/{applicationsId}/externalTransactions",
           "httpMethod": "POST",
           "id": "androidpublisher.externaltransactions.createexternaltransaction",
@@ -2569,7 +2569,7 @@
           ]
         },
         "getexternaltransaction": {
-          "description": "Gets an existing external transaction.",
+          "description": "Gets an existing external transaction. See [Configure Play Console permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-permissions) for required Play Console permissions to use this API.",
           "flatPath": "androidpublisher/v3/applications/{applicationsId}/externalTransactions/{externalTransactionsId}",
           "httpMethod": "GET",
           "id": "androidpublisher.externaltransactions.getexternaltransaction",
@@ -2594,7 +2594,7 @@
           ]
         },
         "refundexternaltransaction": {
-          "description": "Refunds or partially refunds an existing external transaction.",
+          "description": "Refunds or partially refunds an existing external transaction. See [Configure Play Console permissions](https://developer.android.com/google/play/billing/outside-gpb-backend#configure-permissions) for required Play Console permissions to use this API.",
           "flatPath": "androidpublisher/v3/applications/{applicationsId}/externalTransactions/{externalTransactionsId}:refund",
           "httpMethod": "POST",
           "id": "androidpublisher.externaltransactions.refundexternaltransaction",
@@ -6106,7 +6106,7 @@
       }
     }
   },
-  "revision": "20261117",
+  "revision": "20261208",
   "rootUrl": "https://androidpublisher.googleapis.com/",
   "schemas": {
     "Abi": {
