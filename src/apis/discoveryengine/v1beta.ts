@@ -2143,6 +2143,10 @@ export namespace discoveryengine_v1beta {
      */
     name?: string | null;
     /**
+     * Treats specific term as a synonym with a group of terms. Group of terms will not be treated as synonyms with the specific term.
+     */
+    onewaySynonymsAction?: Schema$GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction;
+    /**
      * Promote certain links based on predefined trigger queries.
      */
     promoteAction?: Schema$GoogleCloudDiscoveryengineV1alphaControlPromoteAction;
@@ -2234,6 +2238,19 @@ export namespace discoveryengine_v1beta {
      * Required. A filter to apply on the matching condition results. Required Syntax documentation: https://cloud.google.com/retail/docs/filter-and-order Maximum length is 5000 characters. Otherwise an INVALID ARGUMENT error is thrown.
      */
     filter?: string | null;
+  }
+  /**
+   * Creates a one-way mapping of terms in search query to synonyms. The specified synonyms will act as synonyms for each of the specified search terms. The search terms will not act as synonyms for each other. Example: With term "sandals" and synonyms "flip-flops" and "slides", a query with "sandals" will also be considered as a query with "flip-flops" and "slides", but a query with "flip-flops" will not be considered as a query with "sandals" or "slides".
+   */
+  export interface Schema$GoogleCloudDiscoveryengineV1alphaControlOnewaySynonymsAction {
+    /**
+     * Required. Defines a set of synonyms. Cannot contain duplicates. Can specify up to 100 synonyms.
+     */
+    synonyms?: string[] | null;
+    /**
+     * Required. Terms from the search query. Will treat synonyms as their synonyms. Not themselves synonyms of the synonyms. Can specify up to 100 terms.
+     */
+    terms?: string[] | null;
   }
   /**
    * Promote certain links based on some trigger queries. Example: Promote shoe store link when searching for `shoe` keyword. The link can be outside of associated data store.
@@ -2373,6 +2390,10 @@ export namespace discoveryengine_v1beta {
      * Optional. The connector level alert config.
      */
     alertPolicyConfigs?: Schema$GoogleCloudDiscoveryengineV1alphaAlertPolicyConfig[];
+    /**
+     * Optional. Existing Agent Identity `AuthProvider` resource name bound to this connector's MCP server instead of a Gemini Enterprise-managed provider. Supported only when `data_source` is `"custom_mcp"`. The `AuthProvider` must be in the same project and location as the `DataConnector` and in the `ENABLED` state. Its lifecycle is owned by the caller; Discovery Engine never mutates or deletes it. Format: `projects/{project\}/locations/{location\}/authProviders/{auth_provider\}`
+     */
+    authProvider?: string | null;
     /**
      * Optional. Indicates whether the connector is disabled for auto run. It can be used to pause periodical and real time sync. Update: with the introduction of incremental_sync_disabled, auto_run_disabled is used to pause/disable only full syncs
      */
@@ -3298,7 +3319,7 @@ export namespace discoveryengine_v1beta {
      */
     displayName?: string | null;
     /**
-     * Optional. Whether the tool is enabled.
+     * Optional. Whether the tool is enabled. Because this is a proto3 `bool`, omitting it defaults to `false` (disabled), so callers declaring tools must pass `enabled: true` explicitly for the tool to be active.
      */
     enabled?: boolean | null;
     /**
@@ -3375,6 +3396,10 @@ export namespace discoveryengine_v1beta {
      * Optional. The data stores associated with this engine. For SOLUTION_TYPE_SEARCH and SOLUTION_TYPE_RECOMMENDATION type of engines, they can only associate with at most one data store. If solution_type is SOLUTION_TYPE_CHAT, multiple DataStores in the same Collection can be associated here. Note that when used in CreateEngineRequest, one DataStore id must be provided as the system will use it for necessary initializations.
      */
     dataStoreIds?: string[] | null;
+    /**
+     * Optional. Fully qualified resource names of associated data stores. Data stores may be in different collections, but must be in the same project and location as the engine. Supported for SOLUTION_TYPE_SEARCH, SOLUTION_TYPE_AI_MODE, and SOLUTION_TYPE_GENERATIVE_CHAT engines. SOLUTION_TYPE_CHAT and SOLUTION_TYPE_RECOMMENDATION do not support `data_stores`; use data_store_ids instead. Format: `projects/{project_number\}/locations/{location\}/collections/{collection\}/dataStores/{data_store\}` A numeric `{project_number\}` and the full collection-qualified resource name are required; project IDs and collection-less `DataStore` names are rejected. Note this field is a superset of data_store_ids. If both `data_stores` and `data_store_ids` are set, they are merged and deduplicated, and data stores in `default_collection` are also returned in `data_store_ids`.
+     */
+    dataStores?: string[] | null;
     /**
      * Output only. Whether the project is allowed to set `global_feature_toggle_state` to `DELAYED`.
      */
@@ -3529,7 +3554,7 @@ export namespace discoveryengine_v1beta {
      */
     allowedMembers?: Schema$GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicyMember[];
     /**
-     * Optional. Access for users who match neither list.
+     * Optional. Access for users who match neither list. If unset, a policy with `allowed_members` denies everyone else, and a policy with only `denied_members` allows everyone else.
      */
     defaultAccess?: string | null;
     /**
@@ -4428,6 +4453,14 @@ export namespace discoveryengine_v1beta {
      */
     name?: string | null;
     /**
+     * Output only. Obfuscated Cloud Identity customer ID of the organization that owns this project, for example `C01abc23d`. This is the `directoryCustomerId` form used by organization policies (distinct from a decimal Google Workspace customer ID). Populated on `GetProject` responses; empty if not populated, if the organization has none, or if it cannot be resolved.
+     */
+    ownerDirectoryCustomerId?: string | null;
+    /**
+     * Output only. Numeric ID of the Google Cloud organization that owns this project, for example `123456789012`. Administrators of another organization need it to permit this project's principals under the Domain Restricted Sharing constraint, as `is:principalSet://iam.googleapis.com/organizations/{id\}`. Populated on `GetProject` responses; empty if not populated or if the organization cannot be resolved.
+     */
+    ownerOrganizationId?: string | null;
+    /**
      * Output only. The timestamp when this project is successfully provisioned. Empty value means this project is still provisioning and is not ready for use.
      */
     provisionCompletionTime?: string | null;
@@ -5281,6 +5314,10 @@ export namespace discoveryengine_v1beta {
      * The query expansion specification that specifies the conditions under which query expansion occurs.
      */
     queryExpansionSpec?: Schema$GoogleCloudDiscoveryengineV1alphaSearchRequestQueryExpansionSpec;
+    /**
+     * Optional. Selects the category of KG knowledge used to enhance the query before retrieval. Defaults to UNSPECIFIED, which disables enhancement.
+     */
+    queryKnowledgeEnhancement?: string | null;
     /**
      * Optional. The ranking expression controls the customized ranking on retrieval documents. This overrides ServingConfig.ranking_expression. The syntax and supported features depend on the `ranking_expression_backend` value. If `ranking_expression_backend` is not provided, it defaults to `RANK_BY_EMBEDDING`. If ranking_expression_backend is not provided or set to `RANK_BY_EMBEDDING`, it should be a single function or multiple functions that are joined by "+". * ranking_expression = function, { " + ", function \}; Supported functions: * double * relevance_score * double * dotProduct(embedding_field_path) Function variables: * `relevance_score`: pre-defined keywords, used for measure relevance between query and document. * `embedding_field_path`: the document embedding field used with query embedding vector. * `dotProduct`: embedding function between `embedding_field_path` and query embedding vector. Example ranking expression: If document has an embedding field doc_embedding, the ranking expression could be `0.5 * relevance_score + 0.3 * dotProduct(doc_embedding)`. If ranking_expression_backend is set to `RANK_BY_FORMULA`, the following expression types (and combinations of those chained using + or * operators) are supported: * `double` * `signal` * `log(signal)` * `exp(signal)` * `rr(signal, double \> 0)` -- reciprocal rank transformation with second argument being a denominator constant. * `is_nan(signal)` -- returns 0 if signal is NaN, 1 otherwise. * `fill_nan(signal1, signal2 | double)` -- if signal1 is NaN, returns signal2 | double, else returns signal1. Here are a few examples of ranking formulas that use the supported ranking expression types: - `0.2 * semantic_similarity_score + 0.8 * log(keyword_similarity_score)` -- mostly rank by the logarithm of `keyword_similarity_score` with slight `semantic_smilarity_score` adjustment. - `0.2 * exp(fill_nan(semantic_similarity_score, 0)) + 0.3 * is_nan(keyword_similarity_score)` -- rank by the exponent of `semantic_similarity_score` filling the value with 0 if it's NaN, also add constant 0.3 adjustment to the final score if `semantic_similarity_score` is NaN. - `0.2 * rr(semantic_similarity_score, 16) + 0.8 * rr(keyword_similarity_score, 16)` -- mostly rank by the reciprocal rank of `keyword_similarity_score` with slight adjustment of reciprocal rank of `semantic_smilarity_score`. The following signals are supported: * `semantic_similarity_score`: semantic similarity adjustment that is calculated using the embeddings generated by a proprietary Google model. This score determines how semantically similar a search query is to a document. * `keyword_similarity_score`: keyword match adjustment uses the Best Match 25 (BM25) ranking function. This score is calculated using a probabilistic model to estimate the probability that a document is relevant to a given query. * `relevance_score`: semantic relevance adjustment that uses a proprietary Google model to determine the meaning and intent behind a user's query in context with the content in the documents. * `pctr_rank`: predicted conversion rate adjustment as a rank use predicted Click-through rate (pCTR) to gauge the relevance and attractiveness of a search result from a user's perspective. A higher pCTR suggests that the result is more likely to satisfy the user's query and intent, making it a valuable signal for ranking. * `freshness_rank`: freshness adjustment as a rank * `document_age`: The time in hours elapsed since the document was last updated, a floating-point number (e.g., 0.25 means 15 minutes). * `topicality_rank`: topicality adjustment as a rank. Uses proprietary Google model to determine the keyword-based overlap between the query and the document. * `base_rank`: the default rank of the result * `media_actor_match`: whether the media actor matches the query * `media_director_match`: whether the media director matches the query * `media_genre_match`: whether the media genre matches the query * `media_language_match`: whether the media language matches the query * `media_title_match`: whether the media title matches the query * `media_prefix_similarity_rank`: prefix similarity rank for media results * `media_semantic_similarity_rank`: semantic similarity rank for media results
      */
@@ -7139,11 +7176,15 @@ export namespace discoveryengine_v1beta {
      */
     session?: string | null;
     /**
+     * Optional. Information about the end user. UserInfo.user_id is recorded in Cloud Audit Logs so that callers can correlate answer requests with their own user identifiers. It is not used to personalize the answer.
+     */
+    userInfo?: Schema$GoogleCloudDiscoveryengineV1betaUserInfo;
+    /**
      * The user labels applied to a resource must meet the following requirements: * Each resource can have multiple labels, up to a maximum of 64. * Each label must be a key-value pair. * Keys have a minimum length of 1 character and a maximum length of 63 characters and cannot be empty. Values can be empty and have a maximum length of 63 characters. * Keys and values can contain only lowercase letters, numeric characters, underscores, and dashes. All characters must use UTF-8 encoding, and international characters are allowed. * The key portion of a label must be unique. However, you can use the same key with multiple resources. * Keys must start with a lowercase letter or international character. See [Google Cloud Document](https://cloud.google.com/resource-manager/docs/creating-managing-labels#requirements) for more details.
      */
     userLabels?: {[key: string]: string} | null;
     /**
-     * A unique identifier for tracking visitors. For example, this could be implemented with an HTTP cookie, which should be able to uniquely identify a visitor on a single device. This unique identifier should not change if the visitor logs in or out of the website. This field should NOT have a fixed value such as `unknown_visitor`. The field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an `INVALID_ARGUMENT` error is returned.
+     * Optional. A unique identifier for tracking visitors. For example, this could be implemented with an HTTP cookie, which should be able to uniquely identify a visitor on a single device. This unique identifier should not change if the visitor logs in or out of the website. This field should NOT have a fixed value such as `unknown_visitor`. The field must be a UTF-8 encoded string with a length limit of 128 characters. Otherwise, an `INVALID_ARGUMENT` error is returned.
      */
     userPseudoId?: string | null;
   }
@@ -8977,6 +9018,10 @@ export namespace discoveryengine_v1beta {
      */
     name?: string | null;
     /**
+     * Treats specific term as a synonym with a group of terms. Group of terms will not be treated as synonyms with the specific term.
+     */
+    onewaySynonymsAction?: Schema$GoogleCloudDiscoveryengineV1betaControlOnewaySynonymsAction;
+    /**
      * Promote certain links based on predefined trigger queries.
      */
     promoteAction?: Schema$GoogleCloudDiscoveryengineV1betaControlPromoteAction;
@@ -9068,6 +9113,19 @@ export namespace discoveryengine_v1beta {
      * Required. A filter to apply on the matching condition results. Required Syntax documentation: https://cloud.google.com/retail/docs/filter-and-order Maximum length is 5000 characters. Otherwise an INVALID ARGUMENT error is thrown.
      */
     filter?: string | null;
+  }
+  /**
+   * Creates a one-way mapping of terms in search query to synonyms. The specified synonyms will act as synonyms for each of the specified search terms. The search terms will not act as synonyms for each other. Example: With term "sandals" and synonyms "flip-flops" and "slides", a query with "sandals" will also be considered as a query with "flip-flops" and "slides", but a query with "flip-flops" will not be considered as a query with "sandals" or "slides".
+   */
+  export interface Schema$GoogleCloudDiscoveryengineV1betaControlOnewaySynonymsAction {
+    /**
+     * Required. Defines a set of synonyms. Cannot contain duplicates. Can specify up to 100 synonyms.
+     */
+    synonyms?: string[] | null;
+    /**
+     * Required. Terms from the search query. Will treat synonyms as their synonyms. Not themselves synonyms of the synonyms. Can specify up to 100 terms.
+     */
+    terms?: string[] | null;
   }
   /**
    * Promote certain links based on some trigger queries. Example: Promote shoe store link when searching for `shoe` keyword. The link can be outside of associated data store.
@@ -10254,7 +10312,7 @@ export namespace discoveryengine_v1beta {
      */
     allowedMembers?: Schema$GoogleCloudDiscoveryengineV1betaEngineFeaturePolicyMember[];
     /**
-     * Optional. Access for users who match neither list.
+     * Optional. Access for users who match neither list. If unset, a policy with `allowed_members` denies everyone else, and a policy with only `denied_members` allows everyone else.
      */
     defaultAccess?: string | null;
     /**
@@ -11959,7 +12017,7 @@ export namespace discoveryengine_v1beta {
      */
     idpConfig?: Schema$GoogleCloudDiscoveryengineV1betaIdpConfig;
     /**
-     * Optional. Runs only the common project-level pre-provisioning steps (service agents, agent identity pools, project-scoped extension bindings, App Hub registry, Sobi agent default identity, and Sobi default Model Armor template) without reading or writing the Customer, Collection, or UserStore tables, CapabilityConfig, tenant project, default engine, or trial licenses when `true`. Assumes no customer exists yet. Customer-level or non-SOBI fields (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`, `idp_config`, and `PROVISION_INTENT_LEGACY`) are rejected with `INVALID_ARGUMENT`, and the returned completed `Operation` has an empty response.
+     * Optional. Runs only the common project-level pre-provisioning steps (agent identity pools, project-scoped extension bindings, App Hub registry, and Sobi agent default identity) without reading or writing the Customer, Collection, or UserStore tables, CapabilityConfig, tenant project, default engine, or trial licenses when `true`. Assumes no customer exists yet unless `provision_intent` is `PROVISION_INTENT_AGENT_INFRA`, which also runs when a Customer row already exists and ensures the project's `AGENT_MANAGEMENT` `CapabilityConfig`, service agents, and Sobi default Model Armor template. Customer-level or non-SOBI fields (`accept_data_use_terms`, `data_use_terms_version`, `saas_params`, `idp_config`, and `PROVISION_INTENT_LEGACY`) are rejected with `INVALID_ARGUMENT`, and the returned completed `Operation` has an empty response.
      */
     preProvisionMode?: boolean | null;
     /**
@@ -12737,6 +12795,10 @@ export namespace discoveryengine_v1beta {
      */
     queryExpansionSpec?: Schema$GoogleCloudDiscoveryengineV1betaSearchRequestQueryExpansionSpec;
     /**
+     * Optional. Selects the category of KG knowledge used to enhance the query before retrieval. Defaults to UNSPECIFIED, which disables enhancement.
+     */
+    queryKnowledgeEnhancement?: string | null;
+    /**
      * Optional. The ranking expression controls the customized ranking on retrieval documents. This overrides ServingConfig.ranking_expression. The syntax and supported features depend on the `ranking_expression_backend` value. If `ranking_expression_backend` is not provided, it defaults to `RANK_BY_EMBEDDING`. If ranking_expression_backend is not provided or set to `RANK_BY_EMBEDDING`, it should be a single function or multiple functions that are joined by "+". * ranking_expression = function, { " + ", function \}; Supported functions: * double * relevance_score * double * dotProduct(embedding_field_path) Function variables: * `relevance_score`: pre-defined keywords, used for measure relevance between query and document. * `embedding_field_path`: the document embedding field used with query embedding vector. * `dotProduct`: embedding function between `embedding_field_path` and query embedding vector. Example ranking expression: If document has an embedding field doc_embedding, the ranking expression could be `0.5 * relevance_score + 0.3 * dotProduct(doc_embedding)`. If ranking_expression_backend is set to `RANK_BY_FORMULA`, the following expression types (and combinations of those chained using + or * operators) are supported: * `double` * `signal` * `log(signal)` * `exp(signal)` * `rr(signal, double \> 0)` -- reciprocal rank transformation with second argument being a denominator constant. * `is_nan(signal)` -- returns 0 if signal is NaN, 1 otherwise. * `fill_nan(signal1, signal2 | double)` -- if signal1 is NaN, returns signal2 | double, else returns signal1. Here are a few examples of ranking formulas that use the supported ranking expression types: - `0.2 * semantic_similarity_score + 0.8 * log(keyword_similarity_score)` -- mostly rank by the logarithm of `keyword_similarity_score` with slight `semantic_smilarity_score` adjustment. - `0.2 * exp(fill_nan(semantic_similarity_score, 0)) + 0.3 * is_nan(keyword_similarity_score)` -- rank by the exponent of `semantic_similarity_score` filling the value with 0 if it's NaN, also add constant 0.3 adjustment to the final score if `semantic_similarity_score` is NaN. - `0.2 * rr(semantic_similarity_score, 16) + 0.8 * rr(keyword_similarity_score, 16)` -- mostly rank by the reciprocal rank of `keyword_similarity_score` with slight adjustment of reciprocal rank of `semantic_smilarity_score`. The following signals are supported: * `semantic_similarity_score`: semantic similarity adjustment that is calculated using the embeddings generated by a proprietary Google model. This score determines how semantically similar a search query is to a document. * `keyword_similarity_score`: keyword match adjustment uses the Best Match 25 (BM25) ranking function. This score is calculated using a probabilistic model to estimate the probability that a document is relevant to a given query. * `relevance_score`: semantic relevance adjustment that uses a proprietary Google model to determine the meaning and intent behind a user's query in context with the content in the documents. * `pctr_rank`: predicted conversion rate adjustment as a rank use predicted Click-through rate (pCTR) to gauge the relevance and attractiveness of a search result from a user's perspective. A higher pCTR suggests that the result is more likely to satisfy the user's query and intent, making it a valuable signal for ranking. * `freshness_rank`: freshness adjustment as a rank * `document_age`: The time in hours elapsed since the document was last updated, a floating-point number (e.g., 0.25 means 15 minutes). * `topicality_rank`: topicality adjustment as a rank. Uses proprietary Google model to determine the keyword-based overlap between the query and the document. * `base_rank`: the default rank of the result * `media_actor_match`: whether the media actor matches the query * `media_director_match`: whether the media director matches the query * `media_genre_match`: whether the media genre matches the query * `media_language_match`: whether the media language matches the query * `media_title_match`: whether the media title matches the query * `media_prefix_similarity_rank`: prefix similarity rank for media results * `media_semantic_similarity_rank`: semantic similarity rank for media results
      */
     rankingExpression?: string | null;
@@ -13350,6 +13412,10 @@ export namespace discoveryengine_v1beta {
      * Query expansion information for the returned results.
      */
     queryExpansionInfo?: Schema$GoogleCloudDiscoveryengineV1betaSearchResponseQueryExpansionInfo;
+    /**
+     * Output only. Whether the query was enhanced with Google's knowledge graph before retrieval (see SearchRequest.query_knowledge_enhancement). True only if enhancement was actually applied to this request.
+     */
+    queryKnowledgeEnhanced?: boolean | null;
     /**
      * The URI of a customer-defined redirect page. If redirect action is triggered, no search is performed, and only redirect_uri and attribution_token are set in the response.
      */
@@ -14988,6 +15054,10 @@ export namespace discoveryengine_v1beta {
      */
     name?: string | null;
     /**
+     * Treats specific term as a synonym with a group of terms. Group of terms will not be treated as synonyms with the specific term.
+     */
+    onewaySynonymsAction?: Schema$GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction;
+    /**
      * Promote certain links based on predefined trigger queries.
      */
     promoteAction?: Schema$GoogleCloudDiscoveryengineV1ControlPromoteAction;
@@ -15079,6 +15149,19 @@ export namespace discoveryengine_v1beta {
      * Required. A filter to apply on the matching condition results. Required Syntax documentation: https://cloud.google.com/retail/docs/filter-and-order Maximum length is 5000 characters. Otherwise an INVALID ARGUMENT error is thrown.
      */
     filter?: string | null;
+  }
+  /**
+   * Creates a one-way mapping of terms in search query to synonyms. The specified synonyms will act as synonyms for each of the specified search terms. The search terms will not act as synonyms for each other. Example: With term "sandals" and synonyms "flip-flops" and "slides", a query with "sandals" will also be considered as a query with "flip-flops" and "slides", but a query with "flip-flops" will not be considered as a query with "sandals" or "slides".
+   */
+  export interface Schema$GoogleCloudDiscoveryengineV1ControlOnewaySynonymsAction {
+    /**
+     * Required. Defines a set of synonyms. Cannot contain duplicates. Can specify up to 100 synonyms.
+     */
+    synonyms?: string[] | null;
+    /**
+     * Required. Terms from the search query. Will treat synonyms as their synonyms. Not themselves synonyms of the synonyms. Can specify up to 100 terms.
+     */
+    terms?: string[] | null;
   }
   /**
    * Promote certain links based on some trigger queries. Example: Promote shoe store link when searching for `shoe` keyword. The link can be outside of associated data store.
@@ -15196,6 +15279,10 @@ export namespace discoveryengine_v1beta {
      * Optional. The connector level alert config.
      */
     alertPolicyConfigs?: Schema$GoogleCloudDiscoveryengineV1AlertPolicyConfig[];
+    /**
+     * Optional. Existing Agent Identity `AuthProvider` resource name bound to this connector's MCP server instead of a Gemini Enterprise-managed provider. Supported only when `data_source` is `"custom_mcp"`. The `AuthProvider` must be in the same project and location as the `DataConnector` and in the `ENABLED` state. Its lifecycle is owned by the caller; Discovery Engine never mutates or deletes it. Format: `projects/{project\}/locations/{location\}/authProviders/{auth_provider\}`
+     */
+    authProvider?: string | null;
     /**
      * Optional. Indicates whether the connector is disabled for auto run. It can be used to pause periodical and real time sync. Update: with the introduction of incremental_sync_disabled, auto_run_disabled is used to pause/disable only full syncs
      */
@@ -16040,7 +16127,7 @@ export namespace discoveryengine_v1beta {
      */
     displayName?: string | null;
     /**
-     * Optional. Whether the tool is enabled.
+     * Optional. Whether the tool is enabled. Because this is a proto3 `bool`, omitting it defaults to `false` (disabled), so callers declaring tools must pass `enabled: true` explicitly for the tool to be active.
      */
     enabled?: boolean | null;
     /**
@@ -16261,7 +16348,7 @@ export namespace discoveryengine_v1beta {
      */
     allowedMembers?: Schema$GoogleCloudDiscoveryengineV1EngineFeaturePolicyMember[];
     /**
-     * Optional. Access for users who match neither list.
+     * Optional. Access for users who match neither list. If unset, a policy with `allowed_members` denies everyone else, and a policy with only `denied_members` allows everyone else.
      */
     defaultAccess?: string | null;
     /**
@@ -25438,6 +25525,7 @@ export namespace discoveryengine_v1beta {
      *           //   "displayName": "my_displayName",
      *           //   "filterAction": {},
      *           //   "name": "my_name",
+     *           //   "onewaySynonymsAction": {},
      *           //   "promoteAction": {},
      *           //   "redirectAction": {},
      *           //   "solutionType": "my_solutionType",
@@ -25457,6 +25545,7 @@ export namespace discoveryengine_v1beta {
      *   //   "displayName": "my_displayName",
      *   //   "filterAction": {},
      *   //   "name": "my_name",
+     *   //   "onewaySynonymsAction": {},
      *   //   "promoteAction": {},
      *   //   "redirectAction": {},
      *   //   "solutionType": "my_solutionType",
@@ -25764,6 +25853,7 @@ export namespace discoveryengine_v1beta {
      *   //   "displayName": "my_displayName",
      *   //   "filterAction": {},
      *   //   "name": "my_name",
+     *   //   "onewaySynonymsAction": {},
      *   //   "promoteAction": {},
      *   //   "redirectAction": {},
      *   //   "solutionType": "my_solutionType",
@@ -26092,6 +26182,7 @@ export namespace discoveryengine_v1beta {
      *           //   "displayName": "my_displayName",
      *           //   "filterAction": {},
      *           //   "name": "my_name",
+     *           //   "onewaySynonymsAction": {},
      *           //   "promoteAction": {},
      *           //   "redirectAction": {},
      *           //   "solutionType": "my_solutionType",
@@ -26111,6 +26202,7 @@ export namespace discoveryengine_v1beta {
      *   //   "displayName": "my_displayName",
      *   //   "filterAction": {},
      *   //   "name": "my_name",
+     *   //   "onewaySynonymsAction": {},
      *   //   "promoteAction": {},
      *   //   "redirectAction": {},
      *   //   "solutionType": "my_solutionType",
@@ -29515,6 +29607,7 @@ export namespace discoveryengine_v1beta {
      *           //   "safetySpec": {},
      *           //   "searchSpec": {},
      *           //   "session": "my_session",
+     *           //   "userInfo": {},
      *           //   "userLabels": {},
      *           //   "userPseudoId": "my_userPseudoId"
      *           // }
@@ -30774,6 +30867,7 @@ export namespace discoveryengine_v1beta {
      *           //   "personalizationSpec": {},
      *           //   "query": "my_query",
      *           //   "queryExpansionSpec": {},
+     *           //   "queryKnowledgeEnhancement": "my_queryKnowledgeEnhancement",
      *           //   "rankingExpression": "my_rankingExpression",
      *           //   "rankingExpressionBackend": "my_rankingExpressionBackend",
      *           //   "regionCode": "my_regionCode",
@@ -30808,6 +30902,7 @@ export namespace discoveryengine_v1beta {
      *   //   "nextPageToken": "my_nextPageToken",
      *   //   "oneBoxResults": [],
      *   //   "queryExpansionInfo": {},
+     *   //   "queryKnowledgeEnhanced": false,
      *   //   "redirectUri": "my_redirectUri",
      *   //   "results": [],
      *   //   "searchLinkPromotions": [],
@@ -30998,6 +31093,7 @@ export namespace discoveryengine_v1beta {
      *           //   "personalizationSpec": {},
      *           //   "query": "my_query",
      *           //   "queryExpansionSpec": {},
+     *           //   "queryKnowledgeEnhancement": "my_queryKnowledgeEnhancement",
      *           //   "rankingExpression": "my_rankingExpression",
      *           //   "rankingExpressionBackend": "my_rankingExpressionBackend",
      *           //   "regionCode": "my_regionCode",
@@ -31032,6 +31128,7 @@ export namespace discoveryengine_v1beta {
      *   //   "nextPageToken": "my_nextPageToken",
      *   //   "oneBoxResults": [],
      *   //   "queryExpansionInfo": {},
+     *   //   "queryKnowledgeEnhanced": false,
      *   //   "redirectUri": "my_redirectUri",
      *   //   "results": [],
      *   //   "searchLinkPromotions": [],
@@ -31205,6 +31302,7 @@ export namespace discoveryengine_v1beta {
      *           //   "safetySpec": {},
      *           //   "searchSpec": {},
      *           //   "session": "my_session",
+     *           //   "userInfo": {},
      *           //   "userLabels": {},
      *           //   "userPseudoId": "my_userPseudoId"
      *           // }
@@ -40406,6 +40504,7 @@ export namespace discoveryengine_v1beta {
      *           //   "displayName": "my_displayName",
      *           //   "filterAction": {},
      *           //   "name": "my_name",
+     *           //   "onewaySynonymsAction": {},
      *           //   "promoteAction": {},
      *           //   "redirectAction": {},
      *           //   "solutionType": "my_solutionType",
@@ -40425,6 +40524,7 @@ export namespace discoveryengine_v1beta {
      *   //   "displayName": "my_displayName",
      *   //   "filterAction": {},
      *   //   "name": "my_name",
+     *   //   "onewaySynonymsAction": {},
      *   //   "promoteAction": {},
      *   //   "redirectAction": {},
      *   //   "solutionType": "my_solutionType",
@@ -40730,6 +40830,7 @@ export namespace discoveryengine_v1beta {
      *   //   "displayName": "my_displayName",
      *   //   "filterAction": {},
      *   //   "name": "my_name",
+     *   //   "onewaySynonymsAction": {},
      *   //   "promoteAction": {},
      *   //   "redirectAction": {},
      *   //   "solutionType": "my_solutionType",
@@ -41056,6 +41157,7 @@ export namespace discoveryengine_v1beta {
      *           //   "displayName": "my_displayName",
      *           //   "filterAction": {},
      *           //   "name": "my_name",
+     *           //   "onewaySynonymsAction": {},
      *           //   "promoteAction": {},
      *           //   "redirectAction": {},
      *           //   "solutionType": "my_solutionType",
@@ -41075,6 +41177,7 @@ export namespace discoveryengine_v1beta {
      *   //   "displayName": "my_displayName",
      *   //   "filterAction": {},
      *   //   "name": "my_name",
+     *   //   "onewaySynonymsAction": {},
      *   //   "promoteAction": {},
      *   //   "redirectAction": {},
      *   //   "solutionType": "my_solutionType",
@@ -42728,6 +42831,7 @@ export namespace discoveryengine_v1beta {
      *           //   "safetySpec": {},
      *           //   "searchSpec": {},
      *           //   "session": "my_session",
+     *           //   "userInfo": {},
      *           //   "userLabels": {},
      *           //   "userPseudoId": "my_userPseudoId"
      *           // }
@@ -43987,6 +44091,7 @@ export namespace discoveryengine_v1beta {
      *           //   "personalizationSpec": {},
      *           //   "query": "my_query",
      *           //   "queryExpansionSpec": {},
+     *           //   "queryKnowledgeEnhancement": "my_queryKnowledgeEnhancement",
      *           //   "rankingExpression": "my_rankingExpression",
      *           //   "rankingExpressionBackend": "my_rankingExpressionBackend",
      *           //   "regionCode": "my_regionCode",
@@ -44021,6 +44126,7 @@ export namespace discoveryengine_v1beta {
      *   //   "nextPageToken": "my_nextPageToken",
      *   //   "oneBoxResults": [],
      *   //   "queryExpansionInfo": {},
+     *   //   "queryKnowledgeEnhanced": false,
      *   //   "redirectUri": "my_redirectUri",
      *   //   "results": [],
      *   //   "searchLinkPromotions": [],
@@ -44211,6 +44317,7 @@ export namespace discoveryengine_v1beta {
      *           //   "personalizationSpec": {},
      *           //   "query": "my_query",
      *           //   "queryExpansionSpec": {},
+     *           //   "queryKnowledgeEnhancement": "my_queryKnowledgeEnhancement",
      *           //   "rankingExpression": "my_rankingExpression",
      *           //   "rankingExpressionBackend": "my_rankingExpressionBackend",
      *           //   "regionCode": "my_regionCode",
@@ -44245,6 +44352,7 @@ export namespace discoveryengine_v1beta {
      *   //   "nextPageToken": "my_nextPageToken",
      *   //   "oneBoxResults": [],
      *   //   "queryExpansionInfo": {},
+     *   //   "queryKnowledgeEnhanced": false,
      *   //   "redirectUri": "my_redirectUri",
      *   //   "results": [],
      *   //   "searchLinkPromotions": [],
@@ -44418,6 +44526,7 @@ export namespace discoveryengine_v1beta {
      *           //   "safetySpec": {},
      *           //   "searchSpec": {},
      *           //   "session": "my_session",
+     *           //   "userInfo": {},
      *           //   "userLabels": {},
      *           //   "userPseudoId": "my_userPseudoId"
      *           // }
@@ -50371,6 +50480,7 @@ export namespace discoveryengine_v1beta {
      *         //   "displayName": "my_displayName",
      *         //   "filterAction": {},
      *         //   "name": "my_name",
+     *         //   "onewaySynonymsAction": {},
      *         //   "promoteAction": {},
      *         //   "redirectAction": {},
      *         //   "solutionType": "my_solutionType",
@@ -50389,6 +50499,7 @@ export namespace discoveryengine_v1beta {
      *   //   "displayName": "my_displayName",
      *   //   "filterAction": {},
      *   //   "name": "my_name",
+     *   //   "onewaySynonymsAction": {},
      *   //   "promoteAction": {},
      *   //   "redirectAction": {},
      *   //   "solutionType": "my_solutionType",
@@ -50691,6 +50802,7 @@ export namespace discoveryengine_v1beta {
      *   //   "displayName": "my_displayName",
      *   //   "filterAction": {},
      *   //   "name": "my_name",
+     *   //   "onewaySynonymsAction": {},
      *   //   "promoteAction": {},
      *   //   "redirectAction": {},
      *   //   "solutionType": "my_solutionType",
@@ -51017,6 +51129,7 @@ export namespace discoveryengine_v1beta {
      *         //   "displayName": "my_displayName",
      *         //   "filterAction": {},
      *         //   "name": "my_name",
+     *         //   "onewaySynonymsAction": {},
      *         //   "promoteAction": {},
      *         //   "redirectAction": {},
      *         //   "solutionType": "my_solutionType",
@@ -51035,6 +51148,7 @@ export namespace discoveryengine_v1beta {
      *   //   "displayName": "my_displayName",
      *   //   "filterAction": {},
      *   //   "name": "my_name",
+     *   //   "onewaySynonymsAction": {},
      *   //   "promoteAction": {},
      *   //   "redirectAction": {},
      *   //   "solutionType": "my_solutionType",
@@ -53878,6 +53992,7 @@ export namespace discoveryengine_v1beta {
      *         //   "safetySpec": {},
      *         //   "searchSpec": {},
      *         //   "session": "my_session",
+     *         //   "userInfo": {},
      *         //   "userLabels": {},
      *         //   "userPseudoId": "my_userPseudoId"
      *         // }
@@ -55125,6 +55240,7 @@ export namespace discoveryengine_v1beta {
      *         //   "personalizationSpec": {},
      *         //   "query": "my_query",
      *         //   "queryExpansionSpec": {},
+     *         //   "queryKnowledgeEnhancement": "my_queryKnowledgeEnhancement",
      *         //   "rankingExpression": "my_rankingExpression",
      *         //   "rankingExpressionBackend": "my_rankingExpressionBackend",
      *         //   "regionCode": "my_regionCode",
@@ -55158,6 +55274,7 @@ export namespace discoveryengine_v1beta {
      *   //   "nextPageToken": "my_nextPageToken",
      *   //   "oneBoxResults": [],
      *   //   "queryExpansionInfo": {},
+     *   //   "queryKnowledgeEnhanced": false,
      *   //   "redirectUri": "my_redirectUri",
      *   //   "results": [],
      *   //   "searchLinkPromotions": [],
@@ -55348,6 +55465,7 @@ export namespace discoveryengine_v1beta {
      *           //   "personalizationSpec": {},
      *           //   "query": "my_query",
      *           //   "queryExpansionSpec": {},
+     *           //   "queryKnowledgeEnhancement": "my_queryKnowledgeEnhancement",
      *           //   "rankingExpression": "my_rankingExpression",
      *           //   "rankingExpressionBackend": "my_rankingExpressionBackend",
      *           //   "regionCode": "my_regionCode",
@@ -55382,6 +55500,7 @@ export namespace discoveryengine_v1beta {
      *   //   "nextPageToken": "my_nextPageToken",
      *   //   "oneBoxResults": [],
      *   //   "queryExpansionInfo": {},
+     *   //   "queryKnowledgeEnhanced": false,
      *   //   "redirectUri": "my_redirectUri",
      *   //   "results": [],
      *   //   "searchLinkPromotions": [],
@@ -55555,6 +55674,7 @@ export namespace discoveryengine_v1beta {
      *           //   "safetySpec": {},
      *           //   "searchSpec": {},
      *           //   "session": "my_session",
+     *           //   "userInfo": {},
      *           //   "userLabels": {},
      *           //   "userPseudoId": "my_userPseudoId"
      *           // }
