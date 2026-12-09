@@ -2754,7 +2754,7 @@
       }
     }
   },
-  "revision": "20261103",
+  "revision": "20261204",
   "rootUrl": "https://datamigration.googleapis.com/",
   "schemas": {
     "AlloyDbConnectionProfile": {
@@ -4199,7 +4199,7 @@
           "type": "string"
         },
         "editedDdlKind": {
-          "description": "If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC or AI. Otherwise, this is DDL_KIND_UNSPECIFIED.",
+          "description": "If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC, AI, or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED.",
           "enum": [
             "DDL_KIND_UNSPECIFIED",
             "SOURCE",
@@ -4610,7 +4610,7 @@
           "type": "array"
         },
         "draftDdlKind": {
-          "description": "The DDL Kind selected for apply. If UNSPECIFIED, the entity wasn't converted yet. For SUMMARY view, this rolls up from descendants with the logic of UNSPECIFIED < DETERMINISTIC < AI. USER_EDIT is not propagated.",
+          "description": "The DDL Kind selected for apply. If UNSPECIFIED, the entity wasn't converted yet. For SUMMARY view, this rolls up from descendants with the logic of UNSPECIFIED < DETERMINISTIC < AI. USER_EDIT and AI_EDIT are not propagated.",
           "enum": [
             "DDL_KIND_UNSPECIFIED",
             "SOURCE",
@@ -4632,7 +4632,7 @@
           "description": "The entity short name and type from the DRAFT tree."
         },
         "editedDdlKind": {
-          "description": "If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC or AI. Otherwise, this is DDL_KIND_UNSPECIFIED. Relevant only for FULL view.",
+          "description": "If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC, AI, or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED. Relevant only for FULL view.",
           "enum": [
             "DDL_KIND_UNSPECIFIED",
             "SOURCE",
@@ -7048,6 +7048,10 @@
           "description": "Optional. Maximum number of additional subscriptions to use for the migration job.",
           "format": "int32",
           "type": "integer"
+        },
+        "skipBinaryReplication": {
+          "description": "Optional. Indicates whether binary format for initial data copy and logical replication (CDC) should be skipped (falling back to text format).",
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -7617,7 +7621,7 @@
       "id": "SetDraftEntityDdlRequest",
       "properties": {
         "basedOnDdlKind": {
-          "description": "Optional. Which DDL (Deterministic/AI) the updated DDL is based on. Defaults to DETERMINISTIC if not specified.",
+          "description": "Optional. Which DDL (DETERMINISTIC, AI, AI_EDIT, or USER_EDIT) the updated DDL is based on when ddl_kind is USER_EDIT. Defaults to DETERMINISTIC if not specified.",
           "enum": [
             "DDL_KIND_UNSPECIFIED",
             "SOURCE",
@@ -7639,7 +7643,7 @@
           "type": "string"
         },
         "ddlKind": {
-          "description": "Optional. The updated DDL Kind. Can be either USER_EDIT (default) or AI.",
+          "description": "Optional. The updated DDL Kind. Can be USER_EDIT (default), AI, or AI_EDIT.",
           "enum": [
             "DDL_KIND_UNSPECIFIED",
             "SOURCE",
@@ -7701,7 +7705,7 @@
           "type": "string"
         },
         "explanation": {
-          "description": "Optional. An optional explanation of the generated DDL if ddl_kind is AI.",
+          "description": "Optional. An optional explanation of the generated DDL if ddl_kind is AI or AI_EDIT.",
           "type": "string"
         }
       },
@@ -8156,6 +8160,10 @@
         "sourceAg": {
           "description": "Required. The name of the source availability group. Only used by DAG migrations.",
           "type": "string"
+        },
+        "useManualSeeding": {
+          "description": "Optional. Whether to use manual seeding via backups in Cloud Storage before joining the Distributed Availability Group. Only used by DAG migrations.",
+          "type": "boolean"
         }
       },
       "type": "object"

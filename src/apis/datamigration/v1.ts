@@ -1018,7 +1018,7 @@ export namespace datamigration_v1 {
      */
     ddlType?: string | null;
     /**
-     * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC or AI. Otherwise, this is DDL_KIND_UNSPECIFIED.
+     * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC, AI, or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED.
      */
     editedDdlKind?: string | null;
     /**
@@ -1152,7 +1152,7 @@ export namespace datamigration_v1 {
      */
     dependencies?: Schema$EntityId[];
     /**
-     * The DDL Kind selected for apply. If UNSPECIFIED, the entity wasn't converted yet. For SUMMARY view, this rolls up from descendants with the logic of UNSPECIFIED < DETERMINISTIC < AI. USER_EDIT is not propagated.
+     * The DDL Kind selected for apply. If UNSPECIFIED, the entity wasn't converted yet. For SUMMARY view, this rolls up from descendants with the logic of UNSPECIFIED < DETERMINISTIC < AI. USER_EDIT and AI_EDIT are not propagated.
      */
     draftDdlKind?: string | null;
     /**
@@ -1160,7 +1160,7 @@ export namespace datamigration_v1 {
      */
     draftEntity?: Schema$EntityId;
     /**
-     * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC or AI. Otherwise, this is DDL_KIND_UNSPECIFIED. Relevant only for FULL view.
+     * If ddl_kind is USER_EDIT, this holds the DDL kind of the original content - DETERMINISTIC, AI, or AI_EDIT. Otherwise, this is DDL_KIND_UNSPECIFIED. Relevant only for FULL view.
      */
     editedDdlKind?: string | null;
     /**
@@ -2526,6 +2526,10 @@ export namespace datamigration_v1 {
      * Optional. Maximum number of additional subscriptions to use for the migration job.
      */
     maxAdditionalSubscriptions?: number | null;
+    /**
+     * Optional. Indicates whether binary format for initial data copy and logical replication (CDC) should be skipped (falling back to text format).
+     */
+    skipBinaryReplication?: boolean | null;
   }
   /**
    * Specifies connection parameters required specifically for PostgreSQL databases.
@@ -3027,7 +3031,7 @@ export namespace datamigration_v1 {
    */
   export interface Schema$SetDraftEntityDdlRequest {
     /**
-     * Optional. Which DDL (Deterministic/AI) the updated DDL is based on. Defaults to DETERMINISTIC if not specified.
+     * Optional. Which DDL (DETERMINISTIC, AI, AI_EDIT, or USER_EDIT) the updated DDL is based on when ddl_kind is USER_EDIT. Defaults to DETERMINISTIC if not specified.
      */
     basedOnDdlKind?: string | null;
     /**
@@ -3035,7 +3039,7 @@ export namespace datamigration_v1 {
      */
     ddl?: string | null;
     /**
-     * Optional. The updated DDL Kind. Can be either USER_EDIT (default) or AI.
+     * Optional. The updated DDL Kind. Can be USER_EDIT (default), AI, or AI_EDIT.
      */
     ddlKind?: string | null;
     /**
@@ -3047,7 +3051,7 @@ export namespace datamigration_v1 {
      */
     entityType?: string | null;
     /**
-     * Optional. An optional explanation of the generated DDL if ddl_kind is AI.
+     * Optional. An optional explanation of the generated DDL if ddl_kind is AI or AI_EDIT.
      */
     explanation?: string | null;
   }
@@ -3398,6 +3402,10 @@ export namespace datamigration_v1 {
      * Required. The name of the source availability group. Only used by DAG migrations.
      */
     sourceAg?: string | null;
+    /**
+     * Optional. Whether to use manual seeding via backups in Cloud Storage before joining the Distributed Availability Group. Only used by DAG migrations.
+     */
+    useManualSeeding?: boolean | null;
   }
   /**
    * Specifies the backup details for a single database in Cloud Storage for homogeneous migration to Cloud SQL for SQL Server.
