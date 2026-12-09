@@ -845,7 +845,7 @@
       }
     }
   },
-  "revision": "20261106",
+  "revision": "20261202",
   "rootUrl": "https://recaptchaenterprise.googleapis.com/",
   "schemas": {
     "GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessment": {
@@ -1275,6 +1275,35 @@
         "name": {
           "description": "Optional. Enumerated string value that indicates the identity of the bot, formatted in kebab-case. Current example values include the following: * google-agent - AI_AGENT * browser-base - AI_AGENT * chat-gpt - AI_AGENT * aws-bedrock - AI_AGENT * cybaa-bot - AI_AGENT * cloudflare - AI_AGENT * payhawk - AI_AGENT * duck-duck-go - AI_AGENT * mediaboard - CONTENT_SCRAPER * marker-io - AI_AGENT * anchor-browser - AI_AGENT * shopify - AI_AGENT * stackscope - CONTENT_SCRAPER * manus - AI_AGENT * kernel-sh - AI_AGENT * zvelo - SEARCH_INDEXER * meta-muse - AI_AGENT * duck-duck-bot - SEARCH_INDEXER * my-porta - SEARCH_INDEXER * ison-search - SEARCH_INDEXER * rokt - SEARCH_INDEXER Ensure that your applications can handle identifier values not explicitly listed here. Deprecated values might take some time to stop showing up in responses. New values can be pushed so this list should be taken as non exhaustive.",
           "type": "string"
+        },
+        "verificationInfo": {
+          "$ref": "GoogleCloudRecaptchaenterpriseV1BotVerificationInfo",
+          "description": "Optional. Verification details and confidence tier for the bot's claimed or detected identity."
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudRecaptchaenterpriseV1BotVerificationInfo": {
+      "description": "Verification metadata and trust assessment for a detected bot.",
+      "id": "GoogleCloudRecaptchaenterpriseV1BotVerificationInfo",
+      "properties": {
+        "verificationLevel": {
+          "description": "Optional. The verification level indicating reCAPTCHA's confidence in the bot's identity.",
+          "enum": [
+            "VERIFICATION_LEVEL_UNSPECIFIED",
+            "SUSPECTED",
+            "UNDECLARED",
+            "SELF_IDENTIFIED",
+            "VERIFIED"
+          ],
+          "enumDescriptions": [
+            "Default value. The verification level is unspecified or unknown.",
+            "Bot identity is suspected based on heuristic signals, but not verified by reCAPTCHA. Suspected detections might evolve as bot signatures change.",
+            "Bot has not declared its identity, but reCAPTCHA identified it with high confidence based on technical signatures. Undeclared detections might evolve as bot signatures change.",
+            "Bot has self-identified, but its identity has not been verified by reCAPTCHA.",
+            "Bot identity has been verified by reCAPTCHA."
+          ],
+          "type": "string"
         }
       },
       "type": "object"
@@ -1312,7 +1341,7 @@
       "properties": {
         "challenge": {
           "$ref": "GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome",
-          "description": "Present a challenge to the user."
+          "description": "Indicates that a challenge should be presented to the user."
         },
         "condition": {
           "description": "Optional. A CEL condition that must be met for this rule to apply. If unspecified, the rule applies unconditionally. The following fields can be referenced in the condition: * `score` * `user_ip_address` * `user_asn` * `user_agent` * `region_code` * `verified_bots.name` * `verified_bots.bot_type` Examples: * `score < 0.5` * `user_ip_address == \"123.45.67.89\"` * `user_agent.contains(\"Chrome\")` * `score < 0.5 && user_ip_address == \"123.45.67.89\"`",
@@ -1320,13 +1349,13 @@
         },
         "noChallenge": {
           "$ref": "GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome",
-          "description": "Do not present a challenge to the user."
+          "description": "Indicates that no challenge should be presented to the user."
         }
       },
       "type": "object"
     },
     "GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome": {
-      "description": "An outcome that indicates that a challenge of a specified difficulty should be presented to the user.",
+      "description": "Indicates that a challenge should be presented to the user.",
       "id": "GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome",
       "properties": {
         "difficulty": {
@@ -1376,7 +1405,7 @@
       "type": "object"
     },
     "GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome": {
-      "description": "An outcome that indicates that no challenge should be presented to the user.",
+      "description": "Indicates that no challenge should be presented to the user.",
       "id": "GoogleCloudRecaptchaenterpriseV1ChallengeRuleNoChallengeOutcome",
       "properties": {},
       "type": "object"
@@ -2271,6 +2300,14 @@
           ],
           "readOnly": true,
           "type": "string"
+        },
+        "detectedBots": {
+          "description": "Output only. Bots detected in the event, ordered from highest to lowest trust and confidence in the bot's identity (`VERIFIED`, `SELF_IDENTIFIED`, `UNDECLARED`, `SUSPECTED`). Empty when no bots are detected, and typically contains at most one entry unless multiple bot signatures match the event.",
+          "items": {
+            "$ref": "GoogleCloudRecaptchaenterpriseV1Bot"
+          },
+          "readOnly": true,
+          "type": "array"
         },
         "extendedVerdictReasons": {
           "description": "Output only. Additional reasons contributing to the risk analysis verdict. These reasons are available to Enterprise tier projects only. Contact sales for more information. The set of reasons is subject to change.",
