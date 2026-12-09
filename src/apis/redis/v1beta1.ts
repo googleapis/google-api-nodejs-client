@@ -1870,7 +1870,7 @@ export namespace redis_v1beta1 {
      */
     baselineSlots?: string | null;
     /**
-     * The number of CPUs. Deprecated. Use vcpu_count instead. TODO(b/342344482) add proto validations again after bug fix.
+     * The number of CPUs. Deprecated. Use vcpu_count instead.
      */
     cpuCount?: number | null;
     /**
@@ -1878,7 +1878,7 @@ export namespace redis_v1beta1 {
      */
     maxReservationSlots?: string | null;
     /**
-     * Memory size in bytes. TODO(b/342344482) add proto validations again after bug fix.
+     * Memory size in bytes.
      */
     memorySizeInBytes?: string | null;
     /**
@@ -1886,7 +1886,7 @@ export namespace redis_v1beta1 {
      */
     shardCount?: number | null;
     /**
-     * Optional. The number of vCPUs. TODO(b/342344482) add proto validations again after bug fix.
+     * Optional. The number of vCPUs.
      */
     vcpuCount?: number | null;
   }
@@ -8833,7 +8833,6 @@ export namespace redis_v1beta1 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/cloud-platform',
-     *       'https://www.googleapis.com/auth/redis.read-only',
      *       'https://www.googleapis.com/auth/redis.read-write',
      *     ],
      *   });
