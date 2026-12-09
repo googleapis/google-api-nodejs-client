@@ -285,13 +285,26 @@ export namespace travelimpactmodel_v1 {
    */
   export interface Schema$EmissionsBreakdown {
     /**
-     * Per-passenger tank-to-wake emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions.
+     * Per-passenger tank-to-wake emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions. This value includes SLCP emissions and the SAF adjustment when a SAF mandate applies to the flight.
      */
     ttwEmissionsGramsPerPax?: Schema$EmissionsGramsPerPax;
     /**
-     * Per-passenger well-to-tank emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions.
+     * Per-passenger well-to-tank emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions. This value includes the SAF adjustment when a SAF mandate applies to the flight.
      */
     wttEmissionsGramsPerPax?: Schema$EmissionsGramsPerPax;
+  }
+  /**
+   * Represents the detailed breakdown of the well-to-tank and tank-to-wake emissions into their individual components.
+   */
+  export interface Schema$EmissionsBreakdownDetails {
+    /**
+     * Output only. Breakdown of the per-passenger tank-to-wake emission estimate numbers.
+     */
+    ttwEmissionsBreakdown?: Schema$TtwEmissionsBreakdown;
+    /**
+     * Output only. Breakdown of the per-passenger well-to-tank emission estimate numbers.
+     */
+    wttEmissionsBreakdown?: Schema$WttEmissionsBreakdown;
   }
   /**
    * Grouped emissions per seating class results.
@@ -326,6 +339,10 @@ export namespace travelimpactmodel_v1 {
      * Output only. Details about the provenance of data used to calculate the emissions data, including the contributing factors with their data sources.
      */
     emissionsProvenance?: Schema$EmissionsProvenance;
+    /**
+     * Output only. Metadata about the SAF mandate applied to the flight. Only set when a SAF mandate applies to the flight and the emissions data source is not EASA.
+     */
+    sustainableAviationFuelMetadata?: Schema$SustainableAviationFuelMetadata;
     /**
      * Output only. Link to the `travelimpactmodel.org` Emissions Calculator website. Example: https://travelimpactmodel.org/lookup/flight?itinerary=ZRH-BOS-LX-52-20261225.
      */
@@ -365,6 +382,14 @@ export namespace travelimpactmodel_v1 {
      */
     estimatedFlightDistanceKm?: number | null;
     /**
+     * Output only. The fuel burn correction factor data. If not set, the fuel burn correction factor value is not available.
+     */
+    fuelBurnCorrectionFactorData?: number | null;
+    /**
+     * Output only. Strategy for fuel burn correction.
+     */
+    fuelBurnCorrectionStrategy?: string | null;
+    /**
      * Output only. Strategy for EEA fuel burn.
      */
     fuelBurnEeaStrategy?: string | null;
@@ -389,6 +414,10 @@ export namespace travelimpactmodel_v1 {
      */
     seatAreaRatioIataStrategy?: string | null;
     /**
+     * Output only. Strategy for short-lived climate pollutants.
+     */
+    shortLivedClimatePollutantStrategy?: string | null;
+    /**
      * Output only. The source of the data.
      */
     source?: string | null;
@@ -396,6 +425,10 @@ export namespace travelimpactmodel_v1 {
      * Output only. The version of the source data. For example, "2025/04".
      */
     sourceVersion?: string | null;
+    /**
+     * Output only. Strategy for SAF mandates.
+     */
+    sustainableAviationFuelStrategy?: string | null;
   }
   /**
    * All details related to a single request item for a direct flight emission estimates.
@@ -435,7 +468,11 @@ export namespace travelimpactmodel_v1 {
      */
     emissionsBreakdown?: Schema$EmissionsBreakdown;
     /**
-     * Output only. Per-passenger emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeDetailedFlightEmissions
+     * Output only. Detailed breakdown of the well-to-tank and tank-to-wake emissions into their individual components. Not set when the emissions data source is EASA.
+     */
+    emissionsBreakdownDetails?: Schema$EmissionsBreakdownDetails;
+    /**
+     * Output only. Per-passenger emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeDetailedFlightEmissions This value represents the sum of well-to-tank and tank-to-wake emissions. Both include the SAF adjustment when a SAF mandate applies to the flight, and tank-to-wake also includes SLCP emissions.
      */
     emissionsGramsPerPax?: Schema$EmissionsGramsPerPax;
     /**
@@ -477,7 +514,7 @@ export namespace travelimpactmodel_v1 {
      */
     easaLabelMetadata?: Schema$EasaLabelMetadata;
     /**
-     * Optional. Per-passenger emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions.
+     * Optional. Per-passenger emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions. This value represents the sum of well-to-tank and tank-to-wake emissions. It includes SLCP emissions and the SAF adjustment when a SAF mandate applies to the flight. For a detailed breakdown, use the computeDetailedFlightEmissions API.
      */
     emissionsGramsPerPax?: Schema$EmissionsGramsPerPax;
     /**
@@ -616,6 +653,27 @@ export namespace travelimpactmodel_v1 {
     flightEmissions?: Schema$Scope3FlightEmissions;
   }
   /**
+   * Details about the various emissions from short-lived climate pollutants (SLCPs).
+   */
+  export interface Schema$SlcpEmissionsBreakdown {
+    /**
+     * Per-passenger H2O emissions converted to CO2e grams per passenger, using GWP100.
+     */
+    h2oEmissionsCo2eGramsPerPax?: Schema$EmissionsGramsPerPax;
+    /**
+     * Per-passenger NOx emissions converted to CO2e grams per passenger, using GWP100.
+     */
+    noxEmissionsCo2eGramsPerPax?: Schema$EmissionsGramsPerPax;
+    /**
+     * Per-passenger non-volatile particulate matter (nvPM) emissions converted to CO2e grams per passenger, using GWP100.
+     */
+    nvpmEmissionsCo2eGramsPerPax?: Schema$EmissionsGramsPerPax;
+    /**
+     * Per-passenger SOx emissions converted to CO2e grams per passenger, using GWP100.
+     */
+    soxEmissionsCo2eGramsPerPax?: Schema$EmissionsGramsPerPax;
+  }
+  /**
    * Represents an error encountered while processing an individual flight or market in a request. When emission estimates cannot be computed for a requested item, the `errors` field contains one or more `Status` objects describing why: * `INVALID_ARGUMENT` (`code` `3`): Reports input errors on the requested item, such as missing or invalid airport codes, operating carrier codes, flight numbers, or departure dates. Multiple `Status` entries may be returned if multiple input fields are invalid. * `NOT_FOUND` (`code` `5`): Indicates that no emission estimates matched the requested flight or market inputs.
    */
   export interface Schema$Status {
@@ -633,11 +691,37 @@ export namespace travelimpactmodel_v1 {
     message?: string | null;
   }
   /**
+   * Contains metadata about the SAF mandate applied to a flight.
+   */
+  export interface Schema$SustainableAviationFuelMetadata {
+    /**
+     * Output only. The fraction of the fuel that is SAF, calculated from the previous year's data. The values are in the interval [0, 1]. For example, 0.006 means 0.6%.
+     */
+    blendRatio?: number | null;
+  }
+  /**
+   * Describes the components of the per-passenger tank-to-wake emission estimate numbers. The sum of the values in this message equals the total tank-to-wake emissions.
+   */
+  export interface Schema$TtwEmissionsBreakdown {
+    /**
+     * Output only. Per-passenger tank-to-wake emission estimate numbers, assuming exclusively conventional fuel. Only covers Kyoto gases.
+     */
+    baselineEmissionsGramsPerPax?: Schema$EmissionsGramsPerPax;
+    /**
+     * Output only. Change in per-passenger tank-to-wake emission estimate numbers due to the SAF mandate that applies to the flight, relative to `baseline_emissions_grams_per_pax`. This value is typically negative. Only set when a SAF mandate applies to the flight.
+     */
+    safAdjustmentEmissionsGramsPerPax?: Schema$EmissionsGramsPerPax;
+    /**
+     * Output only. Breakdown of per-passenger emission estimate numbers from short-lived climate pollutants (SLCPs).
+     */
+    slcpEmissionsBreakdown?: Schema$SlcpEmissionsBreakdown;
+  }
+  /**
    * Typical flight emission estimates for a certain market
    */
   export interface Schema$TypicalFlightEmissions {
     /**
-     * Optional. Typical flight emissions per passenger for requested market. Will not be present if a typical emissions could not be computed. For the list of reasons why typical flight emissions could not be computed, see [GitHub](https://github.com/google/travel-impact-model/blob/main/projects/typical_flight_emissions.md#step-7-validate-dataset).
+     * Optional. Typical flight emissions per passenger for requested market. Will not be present if a typical emissions could not be computed. For the list of reasons why typical flight emissions could not be computed, see [GitHub](https://github.com/google/travel-impact-model/blob/main/projects/typical_flight_emissions.md#step-7-validate-dataset). This value represents the sum of well-to-tank and tank-to-wake emissions. Both include the SAF adjustment when a SAF mandate applies to the flight, and tank-to-wake also includes SLCP emissions. The breakdown is not available for typical flight emissions.
      */
     emissionsGramsPerPax?: Schema$EmissionsGramsPerPax;
     /**
@@ -648,6 +732,19 @@ export namespace travelimpactmodel_v1 {
      * Identifier. Matches the flight identifiers in the request. Note: all IATA codes are capitalized.
      */
     market?: Schema$Market;
+  }
+  /**
+   * Describes the components of the per-passenger well-to-tank emission estimate numbers. The sum of the values in this message equals the total well-to-tank emissions.
+   */
+  export interface Schema$WttEmissionsBreakdown {
+    /**
+     * Output only. Per-passenger well-to-tank emission estimate numbers, assuming exclusively conventional fuel. Only covers Kyoto gases.
+     */
+    baselineEmissionsGramsPerPax?: Schema$EmissionsGramsPerPax;
+    /**
+     * Output only. Change in per-passenger well-to-tank emission estimate numbers due to the SAF mandate that applies to the flight, relative to `baseline_emissions_grams_per_pax`. This value may be positive. Only set when a SAF mandate applies to the flight.
+     */
+    safAdjustmentEmissionsGramsPerPax?: Schema$EmissionsGramsPerPax;
   }
 
   export class Resource$Flights {

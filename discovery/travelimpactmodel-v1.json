@@ -176,7 +176,7 @@
       }
     }
   },
-  "revision": "20261201",
+  "revision": "20261202",
   "rootUrl": "https://travelimpactmodel.googleapis.com/",
   "schemas": {
     "ComputeDetailedFlightEmissionsRequest": {
@@ -399,11 +399,28 @@
       "properties": {
         "ttwEmissionsGramsPerPax": {
           "$ref": "EmissionsGramsPerPax",
-          "description": "Per-passenger tank-to-wake emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions."
+          "description": "Per-passenger tank-to-wake emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions. This value includes SLCP emissions and the SAF adjustment when a SAF mandate applies to the flight."
         },
         "wttEmissionsGramsPerPax": {
           "$ref": "EmissionsGramsPerPax",
-          "description": "Per-passenger well-to-tank emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions."
+          "description": "Per-passenger well-to-tank emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions. This value includes the SAF adjustment when a SAF mandate applies to the flight."
+        }
+      },
+      "type": "object"
+    },
+    "EmissionsBreakdownDetails": {
+      "description": "Represents the detailed breakdown of the well-to-tank and tank-to-wake emissions into their individual components.",
+      "id": "EmissionsBreakdownDetails",
+      "properties": {
+        "ttwEmissionsBreakdown": {
+          "$ref": "TtwEmissionsBreakdown",
+          "description": "Output only. Breakdown of the per-passenger tank-to-wake emission estimate numbers.",
+          "readOnly": true
+        },
+        "wttEmissionsBreakdown": {
+          "$ref": "WttEmissionsBreakdown",
+          "description": "Output only. Breakdown of the per-passenger well-to-tank emission estimate numbers.",
+          "readOnly": true
         }
       },
       "type": "object"
@@ -447,6 +464,11 @@
         "emissionsProvenance": {
           "$ref": "EmissionsProvenance",
           "description": "Output only. Details about the provenance of data used to calculate the emissions data, including the contributing factors with their data sources.",
+          "readOnly": true
+        },
+        "sustainableAviationFuelMetadata": {
+          "$ref": "SustainableAviationFuelMetadata",
+          "description": "Output only. Metadata about the SAF mandate applied to the flight. Only set when a SAF mandate applies to the flight and the emissions data source is not EASA.",
           "readOnly": true
         },
         "timWebsiteEmissionsCalculatorUrl": {
@@ -541,6 +563,31 @@
           "readOnly": true,
           "type": "integer"
         },
+        "fuelBurnCorrectionFactorData": {
+          "description": "Output only. The fuel burn correction factor data. If not set, the fuel burn correction factor value is not available.",
+          "format": "double",
+          "readOnly": true,
+          "type": "number"
+        },
+        "fuelBurnCorrectionStrategy": {
+          "description": "Output only. Strategy for fuel burn correction.",
+          "enum": [
+            "STRATEGY_UNSPECIFIED",
+            "ORIGIN_DESTINATION_YEAR",
+            "COUNTRY_PAIR_YEAR",
+            "GLOBAL_YEAR",
+            "ULTRA_SHORT_HAUL_DEFAULT"
+          ],
+          "enumDescriptions": [
+            "Strategy unspecified.",
+            "The fuel burn correction factor is based on the origin and destination airport pair and year.",
+            "The fuel burn correction factor is based on the country pair and year.",
+            "The fuel burn correction factor is based on the year.",
+            "Applies a default correction factor of `1.0` with a `17` nautical mile deduction to the flight distance when the flight distance is under 50 nautical miles and no airport pair and year correction factor is found."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
         "fuelBurnEeaStrategy": {
           "description": "Output only. Strategy for EEA fuel burn.",
           "enum": [
@@ -563,12 +610,14 @@
           "enum": [
             "STRATEGY_UNSPECIFIED",
             "CARRIER_MONTH",
-            "ACTUAL_CARRIER_YEAR_MONTH"
+            "ACTUAL_CARRIER_YEAR_MONTH",
+            "CARRIER_QUARTER"
           ],
           "enumDescriptions": [
             "Strategy unspecified.",
             "Data by carrier and month of travel.",
-            "Historical data matching carrier, year, and month."
+            "Historical data matching carrier, year, and month.",
+            "Data by carrier and quarter (Q1, Q2, Q3, Q4) of travel."
           ],
           "readOnly": true,
           "type": "string"
@@ -605,7 +654,13 @@
             "CARGO_MASS_FRACTION",
             "SEATING_CONFIG",
             "SEAT_AREA_RATIOS",
-            "DISTANCE_ADJUSTMENT"
+            "DISTANCE_ADJUSTMENT",
+            "FUEL_BURN_CORRECTION",
+            "SHORT_LIVED_CLIMATE_POLLUTANT_NOX",
+            "SHORT_LIVED_CLIMATE_POLLUTANT_SOX",
+            "SHORT_LIVED_CLIMATE_POLLUTANT_H2O",
+            "SHORT_LIVED_CLIMATE_POLLUTANT_NVPM",
+            "SUSTAINABLE_AVIATION_FUEL"
           ],
           "enumDescriptions": [
             "Unspecified provenance entry type.",
@@ -614,7 +669,13 @@
             "Cargo mass fraction entry type.",
             "Seating configuration entry type.",
             "Seat area ratios entry type.",
-            "Distance adjustment entry type."
+            "Distance adjustment entry type.",
+            "Fuel burn correction entry type.",
+            "Short-lived climate pollutant (SLCP) NOx entry type.",
+            "Short-lived climate pollutant (SLCP) SOx entry type.",
+            "Short-lived climate pollutant (SLCP) H2O entry type.",
+            "Short-lived climate pollutant (SLCP) nvPM entry type.",
+            "SAF mandate entry type."
           ],
           "readOnly": true,
           "type": "string"
@@ -634,6 +695,23 @@
           "readOnly": true,
           "type": "string"
         },
+        "shortLivedClimatePollutantStrategy": {
+          "description": "Output only. Strategy for short-lived climate pollutants.",
+          "enum": [
+            "STRATEGY_UNSPECIFIED",
+            "AIRCRAFT_MAPPING_FALLBACK_WITH_CORRECTION_FACTOR",
+            "AIRCRAFT_MAPPING_EXACT",
+            "AIRCRAFT_MAPPING_FALLBACK"
+          ],
+          "enumDescriptions": [
+            "Strategy unspecified.",
+            "A static correction factor was applied.",
+            "Exact aircraft mapping was used.",
+            "Fallback aircraft mapping was used."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
         "source": {
           "description": "Output only. The source of the data.",
           "enum": [
@@ -646,7 +724,10 @@
             "AIRCRAFT_MODEL_TYPICAL",
             "GLOBAL_DEFAULT",
             "IATA",
-            "ICL"
+            "ICL",
+            "ICCT",
+            "EASA",
+            "UK_DEPARTMENT_FOR_TRANSPORT"
           ],
           "enumDescriptions": [
             "Data source unspecified.",
@@ -658,13 +739,31 @@
             "Typical data based on the aircraft model.",
             "A global default value, used when no other data source is available.",
             "Data provided by the International Air Transport Association (IATA).",
-            "Data provided by Imperial College London."
+            "Data provided by Imperial College London.",
+            "Data provided by the International Council on Clean Transportation.",
+            "Data provided by the European Union Aviation Safety Agency (EASA).",
+            "Data provided by the UK Department for Transport."
           ],
           "readOnly": true,
           "type": "string"
         },
         "sourceVersion": {
           "description": "Output only. The version of the source data. For example, \"2025/04\".",
+          "readOnly": true,
+          "type": "string"
+        },
+        "sustainableAviationFuelStrategy": {
+          "description": "Output only. Strategy for SAF mandates.",
+          "enum": [
+            "STRATEGY_UNSPECIFIED",
+            "EU_SAF_MANDATE",
+            "UK_SAF_MANDATE"
+          ],
+          "enumDescriptions": [
+            "Strategy unspecified.",
+            "ReFuelEU Aviation SAF mandate.",
+            "United Kingdom SAF mandate."
+          ],
           "readOnly": true,
           "type": "string"
         }
@@ -725,9 +824,14 @@
           "description": "Output only. Details about the various emissions portions of the total emissions_grams_per_pax value. The value of the summed breakdowns should always equal emissions_grams_per_pax.",
           "readOnly": true
         },
+        "emissionsBreakdownDetails": {
+          "$ref": "EmissionsBreakdownDetails",
+          "description": "Output only. Detailed breakdown of the well-to-tank and tank-to-wake emissions into their individual components. Not set when the emissions data source is EASA.",
+          "readOnly": true
+        },
         "emissionsGramsPerPax": {
           "$ref": "EmissionsGramsPerPax",
-          "description": "Output only. Per-passenger emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeDetailedFlightEmissions",
+          "description": "Output only. Per-passenger emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeDetailedFlightEmissions This value represents the sum of well-to-tank and tank-to-wake emissions. Both include the SAF adjustment when a SAF mandate applies to the flight, and tank-to-wake also includes SLCP emissions.",
           "readOnly": true
         },
         "source": {
@@ -804,7 +908,7 @@
         },
         "emissionsGramsPerPax": {
           "$ref": "EmissionsGramsPerPax",
-          "description": "Optional. Per-passenger emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions."
+          "description": "Optional. Per-passenger emission estimate numbers. Will not be present if emissions could not be computed. For the list of reasons why emissions could not be computed, see ComputeFlightEmissions. This value represents the sum of well-to-tank and tank-to-wake emissions. It includes SLCP emissions and the SAF adjustment when a SAF mandate applies to the flight. For a detailed breakdown, use the computeDetailedFlightEmissions API."
         },
         "errors": {
           "description": "Output only. Errors detailing why emission estimates could not be returned for the flight. Empty when emission estimates are present.",
@@ -1004,6 +1108,29 @@
       },
       "type": "object"
     },
+    "SlcpEmissionsBreakdown": {
+      "description": "Details about the various emissions from short-lived climate pollutants (SLCPs).",
+      "id": "SlcpEmissionsBreakdown",
+      "properties": {
+        "h2oEmissionsCo2eGramsPerPax": {
+          "$ref": "EmissionsGramsPerPax",
+          "description": "Per-passenger H2O emissions converted to CO2e grams per passenger, using GWP100."
+        },
+        "noxEmissionsCo2eGramsPerPax": {
+          "$ref": "EmissionsGramsPerPax",
+          "description": "Per-passenger NOx emissions converted to CO2e grams per passenger, using GWP100."
+        },
+        "nvpmEmissionsCo2eGramsPerPax": {
+          "$ref": "EmissionsGramsPerPax",
+          "description": "Per-passenger non-volatile particulate matter (nvPM) emissions converted to CO2e grams per passenger, using GWP100."
+        },
+        "soxEmissionsCo2eGramsPerPax": {
+          "$ref": "EmissionsGramsPerPax",
+          "description": "Per-passenger SOx emissions converted to CO2e grams per passenger, using GWP100."
+        }
+      },
+      "type": "object"
+    },
     "Status": {
       "description": "Represents an error encountered while processing an individual flight or market in a request. When emission estimates cannot be computed for a requested item, the `errors` field contains one or more `Status` objects describing why: * `INVALID_ARGUMENT` (`code` `3`): Reports input errors on the requested item, such as missing or invalid airport codes, operating carrier codes, flight numbers, or departure dates. Multiple `Status` entries may be returned if multiple input fields are invalid. * `NOT_FOUND` (`code` `5`): Indicates that no emission estimates matched the requested flight or market inputs.",
       "id": "Status",
@@ -1031,13 +1158,48 @@
       },
       "type": "object"
     },
+    "SustainableAviationFuelMetadata": {
+      "description": "Contains metadata about the SAF mandate applied to a flight.",
+      "id": "SustainableAviationFuelMetadata",
+      "properties": {
+        "blendRatio": {
+          "description": "Output only. The fraction of the fuel that is SAF, calculated from the previous year's data. The values are in the interval [0, 1]. For example, 0.006 means 0.6%.",
+          "format": "double",
+          "readOnly": true,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "TtwEmissionsBreakdown": {
+      "description": "Describes the components of the per-passenger tank-to-wake emission estimate numbers. The sum of the values in this message equals the total tank-to-wake emissions.",
+      "id": "TtwEmissionsBreakdown",
+      "properties": {
+        "baselineEmissionsGramsPerPax": {
+          "$ref": "EmissionsGramsPerPax",
+          "description": "Output only. Per-passenger tank-to-wake emission estimate numbers, assuming exclusively conventional fuel. Only covers Kyoto gases.",
+          "readOnly": true
+        },
+        "safAdjustmentEmissionsGramsPerPax": {
+          "$ref": "EmissionsGramsPerPax",
+          "description": "Output only. Change in per-passenger tank-to-wake emission estimate numbers due to the SAF mandate that applies to the flight, relative to `baseline_emissions_grams_per_pax`. This value is typically negative. Only set when a SAF mandate applies to the flight.",
+          "readOnly": true
+        },
+        "slcpEmissionsBreakdown": {
+          "$ref": "SlcpEmissionsBreakdown",
+          "description": "Output only. Breakdown of per-passenger emission estimate numbers from short-lived climate pollutants (SLCPs).",
+          "readOnly": true
+        }
+      },
+      "type": "object"
+    },
     "TypicalFlightEmissions": {
       "description": "Typical flight emission estimates for a certain market",
       "id": "TypicalFlightEmissions",
       "properties": {
         "emissionsGramsPerPax": {
           "$ref": "EmissionsGramsPerPax",
-          "description": "Optional. Typical flight emissions per passenger for requested market. Will not be present if a typical emissions could not be computed. For the list of reasons why typical flight emissions could not be computed, see [GitHub](https://github.com/google/travel-impact-model/blob/main/projects/typical_flight_emissions.md#step-7-validate-dataset)."
+          "description": "Optional. Typical flight emissions per passenger for requested market. Will not be present if a typical emissions could not be computed. For the list of reasons why typical flight emissions could not be computed, see [GitHub](https://github.com/google/travel-impact-model/blob/main/projects/typical_flight_emissions.md#step-7-validate-dataset). This value represents the sum of well-to-tank and tank-to-wake emissions. Both include the SAF adjustment when a SAF mandate applies to the flight, and tank-to-wake also includes SLCP emissions. The breakdown is not available for typical flight emissions."
         },
         "errors": {
           "description": "Output only. Errors detailing why typical flight emission estimates could not be returned for the market. Empty when emission estimates are present.",
@@ -1050,6 +1212,23 @@
         "market": {
           "$ref": "Market",
           "description": "Identifier. Matches the flight identifiers in the request. Note: all IATA codes are capitalized."
+        }
+      },
+      "type": "object"
+    },
+    "WttEmissionsBreakdown": {
+      "description": "Describes the components of the per-passenger well-to-tank emission estimate numbers. The sum of the values in this message equals the total well-to-tank emissions.",
+      "id": "WttEmissionsBreakdown",
+      "properties": {
+        "baselineEmissionsGramsPerPax": {
+          "$ref": "EmissionsGramsPerPax",
+          "description": "Output only. Per-passenger well-to-tank emission estimate numbers, assuming exclusively conventional fuel. Only covers Kyoto gases.",
+          "readOnly": true
+        },
+        "safAdjustmentEmissionsGramsPerPax": {
+          "$ref": "EmissionsGramsPerPax",
+          "description": "Output only. Change in per-passenger well-to-tank emission estimate numbers due to the SAF mandate that applies to the flight, relative to `baseline_emissions_grams_per_pax`. This value may be positive. Only set when a SAF mandate applies to the flight.",
+          "readOnly": true
         }
       },
       "type": "object"
