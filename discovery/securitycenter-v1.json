@@ -5766,7 +5766,7 @@
       }
     }
   },
-  "revision": "20261110",
+  "revision": "20261202",
   "rootUrl": "https://securitycenter.googleapis.com/",
   "schemas": {
     "Access": {
@@ -5856,6 +5856,9 @@
         },
         "name": {
           "type": "string"
+        },
+        "targetResource": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -5865,6 +5868,9 @@
       "properties": {
         "name": {
           "type": "string"
+        },
+        "targetResource": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -5873,6 +5879,9 @@
       "id": "AdcSharedTemplateRevision",
       "properties": {
         "name": {
+          "type": "string"
+        },
+        "targetResource": {
           "type": "string"
         }
       },
@@ -7261,6 +7270,18 @@
       },
       "type": "object"
     },
+    "Dataproc": {
+      "id": "Dataproc",
+      "properties": {
+        "clusters": {
+          "items": {
+            "$ref": "GoogleCloudSecuritycenterV1DataprocCluster"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "Dataset": {
       "id": "Dataset",
       "properties": {
@@ -7637,6 +7658,9 @@
         "backendService": {
           "type": "string"
         },
+        "detector": {
+          "type": "string"
+        },
         "exposedApplication": {
           "type": "string"
         },
@@ -7644,6 +7668,54 @@
           "type": "string"
         },
         "exposedService": {
+          "type": "string"
+        },
+        "firewallDirection": {
+          "enum": [
+            "FIREWALL_DIRECTION_UNSPECIFIED",
+            "FIREWALL_DIRECTION_INGRESS",
+            "FIREWALL_DIRECTION_EGRESS"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ],
+          "type": "string"
+        },
+        "firewallPolicyPriority": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "firewallPriority": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "firewallRuleType": {
+          "type": "string"
+        },
+        "firewallSecureTargetTags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "firewallServiceAccount": {
+          "type": "string"
+        },
+        "firewallSourceRanges": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "firewallTargetTags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "firewallTargetType": {
           "type": "string"
         },
         "forwardingRule": {
@@ -7658,6 +7730,9 @@
           },
           "type": "array"
         },
+        "iapEnabled": {
+          "type": "boolean"
+        },
         "instanceGroup": {
           "type": "string"
         },
@@ -7667,7 +7742,13 @@
         "loadBalancerFirewallPolicy": {
           "type": "string"
         },
+        "loadBalancerType": {
+          "type": "string"
+        },
         "networkEndpointGroup": {
+          "type": "string"
+        },
+        "networkEndpointGroupType": {
           "type": "string"
         },
         "networkIngressFirewallPolicy": {
@@ -7889,6 +7970,9 @@
         },
         "database": {
           "$ref": "Database"
+        },
+        "dataproc": {
+          "$ref": "Dataproc"
         },
         "description": {
           "type": "string"
@@ -8365,6 +8449,15 @@
       },
       "type": "object"
     },
+    "GoogleCloudSecuritycenterV1DataprocCluster": {
+      "id": "GoogleCloudSecuritycenterV1DataprocCluster",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule": {
       "id": "GoogleCloudSecuritycenterV1EffectiveSecurityHealthAnalyticsCustomModule",
       "properties": {
@@ -8477,6 +8570,15 @@
           "type": "string"
         },
         "role": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudSecuritycenterV1KubernetesCluster": {
+      "id": "GoogleCloudSecuritycenterV1KubernetesCluster",
+      "properties": {
+        "name": {
           "type": "string"
         }
       },
@@ -9233,6 +9335,9 @@
         },
         "name": {
           "type": "string"
+        },
+        "targetResource": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -9242,6 +9347,9 @@
       "properties": {
         "name": {
           "type": "string"
+        },
+        "targetResource": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -9250,6 +9358,9 @@
       "id": "GoogleCloudSecuritycenterV2AdcSharedTemplateRevision",
       "properties": {
         "name": {
+          "type": "string"
+        },
+        "targetResource": {
           "type": "string"
         }
       },
@@ -10380,6 +10491,27 @@
       },
       "type": "object"
     },
+    "GoogleCloudSecuritycenterV2Dataproc": {
+      "id": "GoogleCloudSecuritycenterV2Dataproc",
+      "properties": {
+        "clusters": {
+          "items": {
+            "$ref": "GoogleCloudSecuritycenterV2DataprocCluster"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudSecuritycenterV2DataprocCluster": {
+      "id": "GoogleCloudSecuritycenterV2DataprocCluster",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudSecuritycenterV2Dataset": {
       "id": "GoogleCloudSecuritycenterV2Dataset",
       "properties": {
@@ -10588,6 +10720,9 @@
         "backendService": {
           "type": "string"
         },
+        "detector": {
+          "type": "string"
+        },
         "exposedApplication": {
           "type": "string"
         },
@@ -10595,6 +10730,54 @@
           "type": "string"
         },
         "exposedService": {
+          "type": "string"
+        },
+        "firewallDirection": {
+          "enum": [
+            "FIREWALL_DIRECTION_UNSPECIFIED",
+            "FIREWALL_DIRECTION_INGRESS",
+            "FIREWALL_DIRECTION_EGRESS"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ],
+          "type": "string"
+        },
+        "firewallPolicyPriority": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "firewallPriority": {
+          "format": "int32",
+          "type": "integer"
+        },
+        "firewallRuleType": {
+          "type": "string"
+        },
+        "firewallSecureTargetTags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "firewallServiceAccount": {
+          "type": "string"
+        },
+        "firewallSourceRanges": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "firewallTargetTags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "firewallTargetType": {
           "type": "string"
         },
         "forwardingRule": {
@@ -10609,6 +10792,9 @@
           },
           "type": "array"
         },
+        "iapEnabled": {
+          "type": "boolean"
+        },
         "instanceGroup": {
           "type": "string"
         },
@@ -10618,7 +10804,13 @@
         "loadBalancerFirewallPolicy": {
           "type": "string"
         },
+        "loadBalancerType": {
+          "type": "string"
+        },
         "networkEndpointGroup": {
+          "type": "string"
+        },
+        "networkEndpointGroupType": {
           "type": "string"
         },
         "networkIngressFirewallPolicy": {
@@ -10892,6 +11084,9 @@
         },
         "database": {
           "$ref": "GoogleCloudSecuritycenterV2Database"
+        },
+        "dataproc": {
+          "$ref": "GoogleCloudSecuritycenterV2Dataproc"
         },
         "description": {
           "type": "string"
@@ -11960,6 +12155,12 @@
           },
           "type": "array"
         },
+        "clusters": {
+          "items": {
+            "$ref": "GoogleCloudSecuritycenterV2KubernetesCluster"
+          },
+          "type": "array"
+        },
         "nodePools": {
           "items": {
             "$ref": "GoogleCloudSecuritycenterV2NodePool"
@@ -11989,6 +12190,15 @@
             "$ref": "GoogleCloudSecuritycenterV2Role"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudSecuritycenterV2KubernetesCluster": {
+      "id": "GoogleCloudSecuritycenterV2KubernetesCluster",
+      "properties": {
+        "name": {
+          "type": "string"
         }
       },
       "type": "object"
@@ -12220,11 +12430,13 @@
               "DEPLOY_CONTAINER",
               "ESCAPE_TO_HOST",
               "CONTAINER_AND_RESOURCE_DISCOVERY",
+              "CLOUD_STORAGE_OBJECT_DISCOVERY",
               "REFLECTIVE_CODE_LOADING",
               "STEAL_OR_FORGE_AUTHENTICATION_CERTIFICATES",
               "FINANCIAL_THEFT"
             ],
             "enumDescriptions": [
+              "",
               "",
               "",
               "",
@@ -12545,11 +12757,13 @@
               "DEPLOY_CONTAINER",
               "ESCAPE_TO_HOST",
               "CONTAINER_AND_RESOURCE_DISCOVERY",
+              "CLOUD_STORAGE_OBJECT_DISCOVERY",
               "REFLECTIVE_CODE_LOADING",
               "STEAL_OR_FORGE_AUTHENTICATION_CERTIFICATES",
               "FINANCIAL_THEFT"
             ],
             "enumDescriptions": [
+              "",
               "",
               "",
               "",
@@ -14194,6 +14408,12 @@
           },
           "type": "array"
         },
+        "clusters": {
+          "items": {
+            "$ref": "GoogleCloudSecuritycenterV1KubernetesCluster"
+          },
+          "type": "array"
+        },
         "nodePools": {
           "items": {
             "$ref": "NodePool"
@@ -14774,11 +14994,13 @@
               "DEPLOY_CONTAINER",
               "ESCAPE_TO_HOST",
               "CONTAINER_AND_RESOURCE_DISCOVERY",
+              "CLOUD_STORAGE_OBJECT_DISCOVERY",
               "REFLECTIVE_CODE_LOADING",
               "STEAL_OR_FORGE_AUTHENTICATION_CERTIFICATES",
               "FINANCIAL_THEFT"
             ],
             "enumDescriptions": [
+              "",
               "",
               "",
               "",
@@ -15099,11 +15321,13 @@
               "DEPLOY_CONTAINER",
               "ESCAPE_TO_HOST",
               "CONTAINER_AND_RESOURCE_DISCOVERY",
+              "CLOUD_STORAGE_OBJECT_DISCOVERY",
               "REFLECTIVE_CODE_LOADING",
               "STEAL_OR_FORGE_AUTHENTICATION_CERTIFICATES",
               "FINANCIAL_THEFT"
             ],
             "enumDescriptions": [
+              "",
               "",
               "",
               "",
