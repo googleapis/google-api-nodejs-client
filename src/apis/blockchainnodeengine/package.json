@@ -1,6 +1,6 @@
 {
   "name": "@googleapis/blockchainnodeengine",
-  "version": "15.0.1",
+  "version": "15.1.0",
   "description": "blockchainnodeengine",
   "main": "build/index.js",
   "types": "build/index.d.ts",

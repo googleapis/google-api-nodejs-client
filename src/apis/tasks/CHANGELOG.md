@@ -1,5 +1,12 @@
 # Changelog
 
+## [18.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/tasks-v18.0.1...tasks-v18.1.0) (2026-12-09)
+
+
+### Features
+
+* **tasks:** update the API ([57e6ae7](https://github.com/googleapis/google-api-nodejs-client/commit/57e6ae744bb5eed3cb3a01e01c9666e6dc005df7))
+
 ## [18.0.1](https://github.com/googleapis/google-api-nodejs-client/compare/tasks-v18.0.0...tasks-v18.0.1) (2026-12-03)
 
 

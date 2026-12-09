@@ -1,5 +1,12 @@
 # Changelog
 
+## [20.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/composer-v20.3.0...composer-v20.4.0) (2026-12-09)
+
+
+### Features
+
+* **composer:** update the API ([d90dc4f](https://github.com/googleapis/google-api-nodejs-client/commit/d90dc4ff66dd27b438024aefaff5a49665b67ce9))
+
 ## [20.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/composer-v20.2.0...composer-v20.3.0) (2026-11-12)
 
 

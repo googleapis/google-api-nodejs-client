@@ -1,5 +1,12 @@
 # Changelog
 
+## [29.6.0](https://github.com/googleapis/google-api-nodejs-client/compare/ondemandscanning-v29.5.0...ondemandscanning-v29.6.0) (2026-12-09)
+
+
+### Features
+
+* **ondemandscanning:** update the API ([2fe2fa4](https://github.com/googleapis/google-api-nodejs-client/commit/2fe2fa4c26106ec254c4d78d7ebca49abe03dd84))
+
 ## [29.5.0](https://github.com/googleapis/google-api-nodejs-client/compare/ondemandscanning-v29.4.0...ondemandscanning-v29.5.0) (2026-11-12)
 
 

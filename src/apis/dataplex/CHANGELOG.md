@@ -1,5 +1,12 @@
 # Changelog
 
+## [34.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/dataplex-v34.3.0...dataplex-v34.4.0) (2026-12-09)
+
+
+### Features
+
+* **dataplex:** update the API ([e292622](https://github.com/googleapis/google-api-nodejs-client/commit/e29262214895b74a3ccd14d77724334e5d069951))
+
 ## [34.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/dataplex-v34.2.0...dataplex-v34.3.0) (2026-11-12)
 
 

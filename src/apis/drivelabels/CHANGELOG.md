@@ -1,5 +1,12 @@
 # Changelog
 
+## [16.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/drivelabels-v16.0.1...drivelabels-v16.1.0) (2026-12-09)
+
+
+### Features
+
+* **drivelabels:** update the API ([85a828b](https://github.com/googleapis/google-api-nodejs-client/commit/85a828b67601c8c6ea7cfb6a4ea94e3ba77207ca))
+
 ## [16.0.1](https://github.com/googleapis/google-api-nodejs-client/compare/drivelabels-v16.0.0...drivelabels-v16.0.1) (2026-09-23)
 
 

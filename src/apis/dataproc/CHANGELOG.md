@@ -1,5 +1,12 @@
 # Changelog
 
+## [25.4.0](https://github.com/googleapis/google-api-nodejs-client/compare/dataproc-v25.3.0...dataproc-v25.4.0) (2026-12-09)
+
+
+### Features
+
+* **dataproc:** update the API ([8d90dbb](https://github.com/googleapis/google-api-nodejs-client/commit/8d90dbb09576e0fa4e0d919eb95124f1d0e1fd5e))
+
 ## [25.3.0](https://github.com/googleapis/google-api-nodejs-client/compare/dataproc-v25.2.0...dataproc-v25.3.0) (2026-11-12)
 
 

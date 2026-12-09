@@ -4,6 +4,91 @@
 
 [1]: https://www.npmjs.com/package/googleapis?activeTab=versions
 
+## [192.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/googleapis-v191.0.0...googleapis-v192.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **youtube:** This release has breaking changes.
+* **notebooks:** This release has breaking changes.
+* **firebasecrashlytics:** This release has breaking changes.
+* **domains:** This release has breaking changes.
+* **compute:** This release has breaking changes.
+* **cloudbilling:** This release has breaking changes.
+* **binaryauthorization:** This release has breaking changes.
+* **bigtableadmin:** This release has breaking changes.
+* **beyondcorp:** This release has breaking changes.
+
+### Features
+
+* **agentidentity:** update the API ([2a2f5c9](https://github.com/googleapis/google-api-nodejs-client/commit/2a2f5c9a3f26ddc6b7492fa063f0003fa19432e9))
+* **alertcenter:** update the API ([67daa9f](https://github.com/googleapis/google-api-nodejs-client/commit/67daa9f14da187b5ef7ef7c7447d9f886e0313a5))
+* **alloydb:** update the API ([dddde84](https://github.com/googleapis/google-api-nodejs-client/commit/dddde84f0257c20652d50c68b64034cb5605151d))
+* **analyticshub:** update the API ([e12601a](https://github.com/googleapis/google-api-nodejs-client/commit/e12601a7fca786281fea7364f77e25bc1d95db65))
+* **backupdr:** update the API ([7c18c39](https://github.com/googleapis/google-api-nodejs-client/commit/7c18c394da38742b58d04397f921fa6c120efa3c))
+* **batch:** update the API ([e3acb6e](https://github.com/googleapis/google-api-nodejs-client/commit/e3acb6e4f9bbb405e1ab0f79a714637492891cfa))
+* **beyondcorp:** update the API ([e99d56a](https://github.com/googleapis/google-api-nodejs-client/commit/e99d56a97f5db9061c10a8cb4260eb8d9bbae580))
+* **bigqueryreservation:** update the API ([5a948a3](https://github.com/googleapis/google-api-nodejs-client/commit/5a948a35c1004b5fdde0e34a076a52b812474c0b))
+* **bigtableadmin:** update the API ([aff0ee9](https://github.com/googleapis/google-api-nodejs-client/commit/aff0ee902bc55a3df90bc89d874ae26fe06b6e36))
+* **binaryauthorization:** update the API ([11afaab](https://github.com/googleapis/google-api-nodejs-client/commit/11afaababe14524d2c878ce75d0c346705debe26))
+* **blockchainnodeengine:** update the API ([2d1bed0](https://github.com/googleapis/google-api-nodejs-client/commit/2d1bed09a0720a5fb4f51aa7fde084f6d3019d66))
+* **ces:** update the API ([a1dbd88](https://github.com/googleapis/google-api-nodejs-client/commit/a1dbd88b46be1cf53e714d22ecccb6e98104760b))
+* **chat:** update the API ([653a8b3](https://github.com/googleapis/google-api-nodejs-client/commit/653a8b32fee9c7601f7097b0cbc9bd7348095196))
+* **cloudbilling:** update the API ([0288c11](https://github.com/googleapis/google-api-nodejs-client/commit/0288c11f99b8423532d35895be9d11689915d5db))
+* **composer:** update the API ([d90dc4f](https://github.com/googleapis/google-api-nodejs-client/commit/d90dc4ff66dd27b438024aefaff5a49665b67ce9))
+* **compute:** update the API ([e5d0227](https://github.com/googleapis/google-api-nodejs-client/commit/e5d0227f345437b51eca8d38886f7bd0350b55f3))
+* **datamigration:** update the API ([46995b5](https://github.com/googleapis/google-api-nodejs-client/commit/46995b5b06ad5a3db504ad9505416de312db99cb))
+* **dataplex:** update the API ([e292622](https://github.com/googleapis/google-api-nodejs-client/commit/e29262214895b74a3ccd14d77724334e5d069951))
+* **dataproc:** update the API ([8d90dbb](https://github.com/googleapis/google-api-nodejs-client/commit/8d90dbb09576e0fa4e0d919eb95124f1d0e1fd5e))
+* **developerconnect:** update the API ([932f4d5](https://github.com/googleapis/google-api-nodejs-client/commit/932f4d5bb4e13116dc4a49cf3f6bd7f20459f17a))
+* **discoveryengine:** update the API ([e9c65c0](https://github.com/googleapis/google-api-nodejs-client/commit/e9c65c05337af2ecd9cbdc8346b7ff009a37c991))
+* **displayvideo:** update the API ([ab190fc](https://github.com/googleapis/google-api-nodejs-client/commit/ab190fc2e0e49903764bdd184029d839ea7a664b))
+* **domains:** update the API ([da52272](https://github.com/googleapis/google-api-nodejs-client/commit/da5227210c0b3afe70a055f25d22e4676801b2e7))
+* **drivelabels:** update the API ([85a828b](https://github.com/googleapis/google-api-nodejs-client/commit/85a828b67601c8c6ea7cfb6a4ea94e3ba77207ca))
+* **firebaseappcheck:** update the API ([433044e](https://github.com/googleapis/google-api-nodejs-client/commit/433044eea41fca871ed20e963fe230928bbdb15f))
+* **firebasecrashlytics:** update the API ([6699f5c](https://github.com/googleapis/google-api-nodejs-client/commit/6699f5c04ff9f983b954b3dd4d6436fb00e17784))
+* **gkeonprem:** update the API ([68961ad](https://github.com/googleapis/google-api-nodejs-client/commit/68961ad5ced256a62f8b80764fcfffcc2b762b22))
+* **health:** update the API ([8a1a5f4](https://github.com/googleapis/google-api-nodejs-client/commit/8a1a5f40c334755dbf6468ed32388afb384a4ac6))
+* **merchantapi:** update the API ([8b11139](https://github.com/googleapis/google-api-nodejs-client/commit/8b11139e9de2cb2bdda8ce9762bfba28d091d2df))
+* **networkmanagement:** update the API ([f8ed547](https://github.com/googleapis/google-api-nodejs-client/commit/f8ed54755496b3f21ef4e8094ac151296ff4c5f8))
+* **networkservices:** update the API ([d38ffc6](https://github.com/googleapis/google-api-nodejs-client/commit/d38ffc6b06202fca7b2d9b7fcb67c4511670cef0))
+* **notebooks:** update the API ([7f13260](https://github.com/googleapis/google-api-nodejs-client/commit/7f13260722d12638de68f9bb913f92a0e6521204))
+* **ondemandscanning:** update the API ([2fe2fa4](https://github.com/googleapis/google-api-nodejs-client/commit/2fe2fa4c26106ec254c4d78d7ebca49abe03dd84))
+* **recaptchaenterprise:** update the API ([501719e](https://github.com/googleapis/google-api-nodejs-client/commit/501719e3ba5e5ad60284942dc2376e45b50e63a2))
+* regenerate index files ([926e602](https://github.com/googleapis/google-api-nodejs-client/commit/926e602e44940da8957c189d1d50a879f591fb44))
+* **run:** update the API ([8099f93](https://github.com/googleapis/google-api-nodejs-client/commit/8099f939ea34494b3f9a06fdd3dbdb323ffb4c14))
+* **secretmanager:** update the API ([c7bdf59](https://github.com/googleapis/google-api-nodejs-client/commit/c7bdf59bb9dcbdd4dea2685214726fde81f618a8))
+* **securitycenter:** update the API ([7727bb0](https://github.com/googleapis/google-api-nodejs-client/commit/7727bb07860e536f348aa594f913479abf6bc05e))
+* **sheets:** update the API ([f0f019a](https://github.com/googleapis/google-api-nodejs-client/commit/f0f019aba00d75693b617ea29913c09a82a1920d))
+* **spanner:** update the API ([b589edf](https://github.com/googleapis/google-api-nodejs-client/commit/b589edf3be7bcdc3422c9b822bc42e79e0b87f4e))
+* **tasks:** update the API ([57e6ae7](https://github.com/googleapis/google-api-nodejs-client/commit/57e6ae744bb5eed3cb3a01e01c9666e6dc005df7))
+* **travelimpactmodel:** update the API ([e5f2a7e](https://github.com/googleapis/google-api-nodejs-client/commit/e5f2a7eea34c6b5a8bb014a17a0a074ad814d4ed))
+* **youtube:** update the API ([3a60375](https://github.com/googleapis/google-api-nodejs-client/commit/3a603759f30cbd94f1256a60c533996ab154b83d))
+
+
+### Bug Fixes
+
+* **accesscontextmanager:** update the API ([0e8a025](https://github.com/googleapis/google-api-nodejs-client/commit/0e8a02553fa969b74029f57cb5df4df62a1694b8))
+* **agentregistry:** update the API ([6f1106c](https://github.com/googleapis/google-api-nodejs-client/commit/6f1106c81f126d69bf015535dcee397d84d3a64f))
+* **androidpublisher:** update the API ([c0b6256](https://github.com/googleapis/google-api-nodejs-client/commit/c0b62564216db11206aebeaf5b56049a330ad40f))
+* **cloudfunctions:** update the API ([7cadeda](https://github.com/googleapis/google-api-nodejs-client/commit/7cadeda67f42302cb733310efbc9850d319a59b2))
+* **cloudscheduler:** update the API ([40892da](https://github.com/googleapis/google-api-nodejs-client/commit/40892da58d78d9e5ba6c5b3b466fb32ff3f1f2e7))
+* **cloudsearch:** update the API ([407b931](https://github.com/googleapis/google-api-nodejs-client/commit/407b93124166884c914c8eb34ea261a55ce05430))
+* **cloudtasks:** update the API ([d5ee2e3](https://github.com/googleapis/google-api-nodejs-client/commit/d5ee2e3618413ea40a23b43c0a264978169a585a))
+* **config:** update the API ([0db998a](https://github.com/googleapis/google-api-nodejs-client/commit/0db998ab43a8a3b00540ae5cdb83282fafed0b64))
+* **contactcenterinsights:** update the API ([7a12377](https://github.com/googleapis/google-api-nodejs-client/commit/7a12377f603a7729ab1f39c450da54f861c9b578))
+* **developerknowledge:** update the API ([0270fc1](https://github.com/googleapis/google-api-nodejs-client/commit/0270fc114d2889bf7b5c7389e01c3971d3d50036))
+* **devicerun:** update the API ([4205d45](https://github.com/googleapis/google-api-nodejs-client/commit/4205d4541a9ca5801cfe61133d2a1d654cb67ed2))
+* **drive:** update the API ([d6cb48a](https://github.com/googleapis/google-api-nodejs-client/commit/d6cb48a5b10568ed6274bc0d065d24bdaa9e3417))
+* **gmail:** update the API ([ad90f3f](https://github.com/googleapis/google-api-nodejs-client/commit/ad90f3f5b97b584cda964e97ac8a7c493ea7d64d))
+* **oracledatabase:** update the API ([0c0571e](https://github.com/googleapis/google-api-nodejs-client/commit/0c0571eac65ae658fdd0bfe2dc9d477b740b9950))
+* **policytroubleshooter:** update the API ([545e491](https://github.com/googleapis/google-api-nodejs-client/commit/545e491a223f5d60d22999fa305e396fa690a9e6))
+* **redis:** update the API ([5f83903](https://github.com/googleapis/google-api-nodejs-client/commit/5f839030eccc1afb63ff508b5c5409335e574b53))
+* **servicemanagement:** update the API ([0333708](https://github.com/googleapis/google-api-nodejs-client/commit/0333708f10af9a0cec8f3b639d1a8fe3bd6c76ae))
+* **storage:** update the API ([28a5966](https://github.com/googleapis/google-api-nodejs-client/commit/28a5966f65fd713e958b9405965edbc98fd55876))
+* **videointelligence:** update the API ([ef1e9c6](https://github.com/googleapis/google-api-nodejs-client/commit/ef1e9c69f726387fb90398bf4634872cceae51b7))
+* **vmmigration:** update the API ([25d10b5](https://github.com/googleapis/google-api-nodejs-client/commit/25d10b5e511dad1a23149b7f4d7f0822455e666d))
+
 ## [191.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/googleapis-v190.0.0...googleapis-v191.0.0) (2026-12-03)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [18.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/sheets-v18.1.3...sheets-v18.2.0) (2026-12-09)
+
+
+### Features
+
+* **sheets:** update the API ([f0f019a](https://github.com/googleapis/google-api-nodejs-client/commit/f0f019aba00d75693b617ea29913c09a82a1920d))
+
 ## [18.1.3](https://github.com/googleapis/google-api-nodejs-client/compare/sheets-v18.1.2...sheets-v18.1.3) (2026-11-12)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [39.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/networkservices-v39.0.0...networkservices-v39.1.0) (2026-12-09)
+
+
+### Features
+
+* **networkservices:** update the API ([d38ffc6](https://github.com/googleapis/google-api-nodejs-client/commit/d38ffc6b06202fca7b2d9b7fcb67c4511670cef0))
+
 ## [39.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/networkservices-v38.5.0...networkservices-v39.0.0) (2026-12-03)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [27.1.1](https://github.com/googleapis/google-api-nodejs-client/compare/drive-v27.1.0...drive-v27.1.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **drive:** update the API ([d6cb48a](https://github.com/googleapis/google-api-nodejs-client/commit/d6cb48a5b10568ed6274bc0d065d24bdaa9e3417))
+
 ## [27.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/drive-v27.0.0...drive-v27.1.0) (2026-11-12)
 
 

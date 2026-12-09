@@ -1,5 +1,12 @@
 # Changelog
 
+## [15.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/firebaseappcheck-v15.1.1...firebaseappcheck-v15.2.0) (2026-12-09)
+
+
+### Features
+
+* **firebaseappcheck:** update the API ([433044e](https://github.com/googleapis/google-api-nodejs-client/commit/433044eea41fca871ed20e963fe230928bbdb15f))
+
 ## [15.1.1](https://github.com/googleapis/google-api-nodejs-client/compare/firebaseappcheck-v15.1.0...firebaseappcheck-v15.1.1) (2026-11-12)
 
 

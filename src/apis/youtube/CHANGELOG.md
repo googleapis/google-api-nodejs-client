@@ -1,5 +1,16 @@
 # Changelog
 
+## [41.0.0](https://github.com/googleapis/google-api-nodejs-client/compare/youtube-v40.1.1...youtube-v41.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **youtube:** This release has breaking changes.
+
+### Features
+
+* **youtube:** update the API ([3a60375](https://github.com/googleapis/google-api-nodejs-client/commit/3a603759f30cbd94f1256a60c533996ab154b83d))
+
 ## [40.1.1](https://github.com/googleapis/google-api-nodejs-client/compare/youtube-v40.1.0...youtube-v40.1.1) (2026-12-03)
 
 

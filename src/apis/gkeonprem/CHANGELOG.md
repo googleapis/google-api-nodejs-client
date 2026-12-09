@@ -1,5 +1,12 @@
 # Changelog
 
+## [18.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/gkeonprem-v18.1.0...gkeonprem-v18.2.0) (2026-12-09)
+
+
+### Features
+
+* **gkeonprem:** update the API ([68961ad](https://github.com/googleapis/google-api-nodejs-client/commit/68961ad5ced256a62f8b80764fcfffcc2b762b22))
+
 ## [18.1.0](https://github.com/googleapis/google-api-nodejs-client/compare/gkeonprem-v18.0.1...gkeonprem-v18.1.0) (2026-11-12)
 
 

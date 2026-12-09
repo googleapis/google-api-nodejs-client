@@ -1,5 +1,12 @@
 # Changelog
 
+## [51.6.0](https://github.com/googleapis/google-api-nodejs-client/compare/chat-v51.5.0...chat-v51.6.0) (2026-12-09)
+
+
+### Features
+
+* **chat:** update the API ([653a8b3](https://github.com/googleapis/google-api-nodejs-client/commit/653a8b32fee9c7601f7097b0cbc9bd7348095196))
+
 ## [51.5.0](https://github.com/googleapis/google-api-nodejs-client/compare/chat-v51.4.1...chat-v51.5.0) (2026-12-03)
 
 

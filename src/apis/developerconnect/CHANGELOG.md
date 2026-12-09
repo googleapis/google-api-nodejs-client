@@ -1,5 +1,12 @@
 # Changelog
 
+## [15.2.0](https://github.com/googleapis/google-api-nodejs-client/compare/developerconnect-v15.1.1...developerconnect-v15.2.0) (2026-12-09)
+
+
+### Features
+
+* **developerconnect:** update the API ([932f4d5](https://github.com/googleapis/google-api-nodejs-client/commit/932f4d5bb4e13116dc4a49cf3f6bd7f20459f17a))
+
 ## [15.1.1](https://github.com/googleapis/google-api-nodejs-client/compare/developerconnect-v15.1.0...developerconnect-v15.1.1) (2026-12-03)
 
 
