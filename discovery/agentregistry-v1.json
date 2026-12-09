@@ -147,7 +147,7 @@
               ]
             },
             "getSkillEncryptionSpec": {
-              "description": "========================================================================= # Skill Encryption Spec Service Methods Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific project and location.",
+              "description": "Gets the customer-managed encryption key (CMEK) configuration for Skills in a specific project and location.",
               "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/skillEncryptionSpec",
               "httpMethod": "GET",
               "id": "agentregistry.projects.locations.getSkillEncryptionSpec",
@@ -1682,7 +1682,7 @@
             "skills": {
               "methods": {
                 "create": {
-                  "description": "========================================================================= # Skills Collection APIs Creates a Skill resource container, optionally publishing the initial SkillRevision inline in a single, atomic CRUD roundtrip.",
+                  "description": "Creates a Skill resource container, optionally publishing the initial SkillRevision inline in a single, atomic CRUD roundtrip.",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/skills",
                   "httpMethod": "POST",
                   "id": "agentregistry.projects.locations.skills.create",
@@ -2195,7 +2195,7 @@
       }
     }
   },
-  "revision": "20261114",
+  "revision": "20261204",
   "rootUrl": "https://agentregistry.googleapis.com/",
   "schemas": {
     "A2ASkill": {
