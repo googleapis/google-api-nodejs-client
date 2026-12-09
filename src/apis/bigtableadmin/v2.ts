@@ -231,7 +231,7 @@ export namespace bigtableadmin_v2 {
      */
     locations?: string[] | null;
     /**
-     * Required. How long the automated backups should be retained. Values must be at least 3 days and at most 90 days.
+     * Optional. How long the automated backups should be retained. Values must be at least 3 days and at most 90 days. Required unless automated backups are disabled.
      */
     retentionPeriod?: string | null;
   }
@@ -974,12 +974,7 @@ export namespace bigtableadmin_v2 {
   /**
    * Configuration of a memory layer.
    */
-  export interface Schema$GoogleBigtableAdminV2MemoryLayerMemoryConfig {
-    /**
-     * Output only. Reporting the current size of the memory layer in GiB.
-     */
-    storageSizeGib?: number | null;
-  }
+  export interface Schema$GoogleBigtableAdminV2MemoryLayerMemoryConfig {}
   /**
    * A value that combines incremental updates into a summarized value. Data is never directly written or read using type `Aggregate`. Writes provide either the `input_type` or `state_type`, and reads always return the `state_type` .
    */
@@ -11713,7 +11708,7 @@ export namespace bigtableadmin_v2 {
     }
 
     /**
-     * Generates a consistency token for a Table, which can be used in CheckConsistency to check whether mutations to the table that finished before this call started have been replicated. The tokens will be available for 90 days.
+     * Generates a consistency token for a Table, which can be used in CheckConsistency to check whether mutations to the table that finished before this call started have been replicated. The tokens will be available for 30 days.
      * @example
      * ```js
      * // Before running the sample:
@@ -12536,11 +12531,11 @@ export namespace bigtableadmin_v2 {
      *
      *   // Do the magic
      *   const res = await bigtableadmin.projects.instances.tables.patch({
-     *     // Optional. If true, ignore safety checks when updating the table.
+     *     // Optional. If true, ignore the following safety checks when updating the table: * Clearing `row_key_schema` on the table, which might be a backward-incompatible change. Otherwise, clearing an existing `row_key_schema` fails with an `INVALID_ARGUMENT` error. * Enabling `tiered_storage_config` on an existing table, which can increase read latency if appropriate time range filters are missing. Otherwise, enabling tiered storage on an existing table fails with a `FAILED_PRECONDITION` error.
      *     ignoreWarnings: 'placeholder-value',
      *     // The unique name of the table. Values are of the form `projects/{project\}/instances/{instance\}/tables/_a-zA-Z0-9*`. Views: `NAME_ONLY`, `SCHEMA_VIEW`, `REPLICATION_VIEW`, `STATS_VIEW`, `FULL`
      *     name: 'projects/my-project/instances/my-instance/tables/my-table',
-     *     // Required. The list of fields to update. A mask specifying which fields (e.g. `change_stream_config`) in the `table` field should be updated. This mask is relative to the `table` field, not to the request message. The wildcard (*) path is currently not supported. Currently UpdateTable is only supported for the following fields: * `change_stream_config` * `change_stream_config.retention_period` * `deletion_protection` * `automated_backup_policy` * `automated_backup_policy.retention_period` * `automated_backup_policy.frequency` * `automated_backup_policy.locations` * `row_key_schema` If `column_families` is set in `update_mask`, it will return an UNIMPLEMENTED error.
+     *     // Required. The list of fields to update. A mask specifying which fields (e.g. `change_stream_config`) in the `table` field should be updated. This mask is relative to the `table` field, not to the request message. The wildcard (*) path is currently not supported. Currently UpdateTable is only supported for the following fields: * `change_stream_config` * `change_stream_config.retention_period` * `deletion_protection` * `automated_backup_policy` * `automated_backup_policy.retention_period` * `automated_backup_policy.frequency` * `automated_backup_policy.locations` * `row_key_schema` * `tiered_storage_config` * `tiered_storage_config.infrequent_access` * `tiered_storage_config.infrequent_access.include_if_older_than` If `column_families` is set in `update_mask`, it will return an UNIMPLEMENTED error.
      *     updateMask: 'placeholder-value',
      *
      *     // Request body metadata
@@ -13389,7 +13384,7 @@ export namespace bigtableadmin_v2 {
   }
   export interface Params$Resource$Projects$Instances$Tables$Patch extends StandardParameters {
     /**
-     * Optional. If true, ignore safety checks when updating the table.
+     * Optional. If true, ignore the following safety checks when updating the table: * Clearing `row_key_schema` on the table, which might be a backward-incompatible change. Otherwise, clearing an existing `row_key_schema` fails with an `INVALID_ARGUMENT` error. * Enabling `tiered_storage_config` on an existing table, which can increase read latency if appropriate time range filters are missing. Otherwise, enabling tiered storage on an existing table fails with a `FAILED_PRECONDITION` error.
      */
     ignoreWarnings?: boolean;
     /**
@@ -13397,7 +13392,7 @@ export namespace bigtableadmin_v2 {
      */
     name?: string;
     /**
-     * Required. The list of fields to update. A mask specifying which fields (e.g. `change_stream_config`) in the `table` field should be updated. This mask is relative to the `table` field, not to the request message. The wildcard (*) path is currently not supported. Currently UpdateTable is only supported for the following fields: * `change_stream_config` * `change_stream_config.retention_period` * `deletion_protection` * `automated_backup_policy` * `automated_backup_policy.retention_period` * `automated_backup_policy.frequency` * `automated_backup_policy.locations` * `row_key_schema` If `column_families` is set in `update_mask`, it will return an UNIMPLEMENTED error.
+     * Required. The list of fields to update. A mask specifying which fields (e.g. `change_stream_config`) in the `table` field should be updated. This mask is relative to the `table` field, not to the request message. The wildcard (*) path is currently not supported. Currently UpdateTable is only supported for the following fields: * `change_stream_config` * `change_stream_config.retention_period` * `deletion_protection` * `automated_backup_policy` * `automated_backup_policy.retention_period` * `automated_backup_policy.frequency` * `automated_backup_policy.locations` * `row_key_schema` * `tiered_storage_config` * `tiered_storage_config.infrequent_access` * `tiered_storage_config.infrequent_access.include_if_older_than` If `column_families` is set in `update_mask`, it will return an UNIMPLEMENTED error.
      */
     updateMask?: string;
 
