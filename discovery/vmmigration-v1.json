@@ -2548,7 +2548,7 @@
       }
     }
   },
-  "revision": "20260521",
+  "revision": "20261201",
   "rootUrl": "https://vmmigration.googleapis.com/",
   "schemas": {
     "AccessKeyCredentials": {
@@ -3746,7 +3746,7 @@
           "type": "boolean"
         },
         "serviceAccount": {
-          "description": "Optional. The service account to associate the VM with.",
+          "description": "Optional. The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account.",
           "type": "string"
         },
         "storagePool": {
@@ -3924,7 +3924,7 @@
           "type": "boolean"
         },
         "serviceAccount": {
-          "description": "The service account to associate the VM with.",
+          "description": "The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account.",
           "type": "string"
         },
         "storagePool": {
@@ -4581,7 +4581,7 @@
           "type": "boolean"
         },
         "serviceAccount": {
-          "description": "Optional. The service account to associate the VM with.",
+          "description": "Optional. The service account to associate the VM with. The caller must have the `iam.serviceAccounts.actAs` permission on this service account.",
           "type": "string"
         },
         "vmName": {
@@ -5499,7 +5499,7 @@
         },
         "serviceAccount": {
           "$ref": "ServiceAccount",
-          "description": "Optional. The service account to assign to the instance created by the machine image."
+          "description": "Optional. The service account to assign to the instance created by the machine image. The caller must have the `iam.serviceAccounts.actAs` permission on this service account."
         },
         "shieldedInstanceConfig": {
           "$ref": "ShieldedInstanceConfig",
