@@ -133,6 +133,10 @@ export namespace firebaseappcheck_v1beta {
    */
   export interface Schema$GoogleFirebaseAppcheckV1betaAppAttestConfig {
     /**
+     * This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. This etag is strongly validated as defined by RFC 7232.
+     */
+    etag?: string | null;
+    /**
      * Required. The relative resource name of the App Attest configuration object, in the format: ``` projects/{project_number\}/apps/{app_id\}/appAttestConfig ```
      */
     name?: string | null;
@@ -311,7 +315,7 @@ export namespace firebaseappcheck_v1beta {
      */
     displayName?: string | null;
     /**
-     * Optional. This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. This etag is strongly validated as defined by RFC 7232.
+     * This checksum is computed by the server based on the value of other fields, and may be sent on update and delete requests to ensure the client has an up-to-date value before proceeding. This etag is strongly validated as defined by RFC 7232.
      */
     etag?: string | null;
     /**
@@ -4237,6 +4241,7 @@ export namespace firebaseappcheck_v1beta {
      *
      *   // Example response
      *   // {
+     *   //   "etag": "my_etag",
      *   //   "name": "my_name",
      *   //   "tokenTtl": "my_tokenTtl"
      *   // }
@@ -4388,6 +4393,7 @@ export namespace firebaseappcheck_v1beta {
      *     requestBody: {
      *       // request body parameters
      *       // {
+     *       //   "etag": "my_etag",
      *       //   "name": "my_name",
      *       //   "tokenTtl": "my_tokenTtl"
      *       // }
@@ -4397,6 +4403,7 @@ export namespace firebaseappcheck_v1beta {
      *
      *   // Example response
      *   // {
+     *   //   "etag": "my_etag",
      *   //   "name": "my_name",
      *   //   "tokenTtl": "my_tokenTtl"
      *   // }
