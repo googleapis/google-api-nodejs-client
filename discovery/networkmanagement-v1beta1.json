@@ -1237,7 +1237,7 @@
       }
     }
   },
-  "revision": "20261110",
+  "revision": "20261202",
   "rootUrl": "https://networkmanagement.googleapis.com/",
   "schemas": {
     "AbortInfo": {
@@ -1592,6 +1592,11 @@
         "uri": {
           "description": "A [Cloud Run](https://cloud.google.com/run) [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get) URI. The format is: projects/{project}/locations/{location}/revisions/{revision}",
           "type": "string"
+        },
+        "workerPoolUri": {
+          "description": "Output only. The URI of the worker pool that the revision belongs to. The format is: projects/{project}/locations/{location}/workerPools/{workerPool}. Mutually exclusive with service_uri.",
+          "readOnly": true,
+          "type": "string"
         }
       },
       "type": "object"
@@ -1820,7 +1825,7 @@
             "Target is a private network. Used only for return traces.",
             "Target is a Cloud Function. Used only for return traces.",
             "Target is a App Engine service version. Used only for return traces.",
-            "Target is a Cloud Run revision. Used only for return traces.",
+            "Target is a Cloud Run revision.",
             "Target is a Google-managed service. Used only for return traces.",
             "Target is a Redis Instance.",
             "Target is a Redis Cluster.",
@@ -1856,6 +1861,37 @@
         },
         "subnetworkUri": {
           "description": "URI of the subnetwork for direct egress. Format: `projects/{project}/regions/{region}/subnetworks/{subnetwork}`",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "DirectVpcIngressConnectionInfo": {
+      "description": "For display only. Metadata associated with resolving an endpoint supporting direct VPC ingress.",
+      "id": "DirectVpcIngressConnectionInfo",
+      "properties": {
+        "endpointUri": {
+          "description": "URI of the endpoint to which the destination IP address is resolved.",
+          "type": "string"
+        },
+        "networkUri": {
+          "description": "URI of the VPC network for direct ingress. Format: `projects/{project}/global/networks/{network}`",
+          "type": "string"
+        },
+        "region": {
+          "description": "Region in which the Direct VPC ingress is deployed.",
+          "type": "string"
+        },
+        "selectedIpAddress": {
+          "description": "Selected destination IP address, from the selected IP range.",
+          "type": "string"
+        },
+        "selectedIpRange": {
+          "description": "Selected IP range.",
+          "type": "string"
+        },
+        "subnetworkUri": {
+          "description": "URI of the subnetwork for direct ingress. Format: `projects/{project}/regions/{region}/subnetworks/{subnetwork}`",
           "type": "string"
         }
       },
@@ -2214,12 +2250,12 @@
             "If not specified, will default to INCLUDE_ALL_METADATA.",
             "Include all metadata fields.",
             "Exclude all metadata fields.",
-            "Include only custom fields (specified in metadata_fields)."
+            "Include only custom fields (specified in metadata_fields). If metadata_fields is empty, only base fields are exported (matching EXCLUDE_ALL_METADATA)."
           ],
           "type": "string"
         },
         "metadataFields": {
-          "description": "Custom metadata fields to include in the reported VPC flow logs. Can only be specified if \"metadata\" was set to CUSTOM_METADATA.",
+          "description": "Custom metadata fields to include in the reported VPC flow logs. Can only be specified if \"metadata\" was set to CUSTOM_METADATA. If empty when \"metadata\" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).",
           "items": {
             "type": "string"
           },
@@ -2304,7 +2340,7 @@
         },
         "cloudRunRevision": {
           "$ref": "CloudRunRevisionEndpoint",
-          "description": "A [Cloud Run](https://cloud.google.com/run) [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get) Applicable only to source endpoint."
+          "description": "A [Cloud Run](https://cloud.google.com/run) [revision](https://cloud.google.com/run/docs/reference/rest/v1/namespaces.revisions/get). Applicable to source endpoints for Cloud Run service and worker pool revisions, and to destination endpoints for Cloud Run worker pool revisions."
         },
         "cloudSqlInstance": {
           "description": "A [Cloud SQL](https://cloud.google.com/sql) instance URI.",
@@ -2825,6 +2861,47 @@
         },
         "podUri": {
           "description": "URI of a GKE Pod. For Pods in regional Clusters, the URI format is: `projects/{project}/locations/{location}/clusters/{cluster}/k8s/namespaces/{namespace}/pods/{pod}` For Pods in zonal Clusters, the URI format is: `projects/{project}/zones/{zone}/clusters/{cluster}/k8s/namespaces/{namespace}/pods/{pod}`",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleManagedServiceInfo": {
+      "description": "For display only. Metadata associated with ARRIVE_AT_GOOGLE_MANAGED_SERVICE state.",
+      "id": "GoogleManagedServiceInfo",
+      "properties": {
+        "ipAddress": {
+          "description": "IP address of the Google-managed service endpoint (if relevant).",
+          "type": "string"
+        },
+        "networkUri": {
+          "description": "URI of the Google-managed service endpoint network (if relevant). Format: `projects/{project}/global/networks/{network}`",
+          "type": "string"
+        },
+        "serviceType": {
+          "description": "Type of a Google-managed service.",
+          "enum": [
+            "SERVICE_TYPE_UNSPECIFIED",
+            "CLOUD_SQL",
+            "GKE_CLUSTER_CONTROL_PLANE",
+            "REDIS_CLUSTER",
+            "REDIS_INSTANCE",
+            "DMS_PRIVATE_CONNECTION",
+            "DATASTREAM_PRIVATE_CONNECTION"
+          ],
+          "enumDescriptions": [
+            "Service type is unspecified.",
+            "Cloud SQL Instance.",
+            "GKE Cluster control plane.",
+            "Redis Cluster.",
+            "Redis Instance.",
+            "DMS Private Connection.",
+            "Datastream Private Connection."
+          ],
+          "type": "string"
+        },
+        "serviceUri": {
+          "description": "URI of the Google-managed service. For example: * `\"projects/{project}/instances/{instance}\"` (Cloud SQL) * `\"projects/{project}/locations/{location}/instances/{instance}\"` (Redis Instance)",
           "type": "string"
         }
       },
@@ -4065,6 +4142,41 @@
       },
       "type": "object"
     },
+    "ServerlessEndpointInfo": {
+      "description": "For display only. Metadata associated with ARRIVE_AT_SERVERLESS_ENDPOINT state.",
+      "id": "ServerlessEndpointInfo",
+      "properties": {
+        "endpointType": {
+          "description": "Type of the serverless endpoint.",
+          "enum": [
+            "SERVERLESS_ENDPOINT_TYPE_UNSPECIFIED",
+            "CLOUD_RUN_WORKER_POOL_REVISION"
+          ],
+          "enumDescriptions": [
+            "Unused default value.",
+            "Cloud Run worker pool revision."
+          ],
+          "type": "string"
+        },
+        "ipAddress": {
+          "description": "IP address of the serverless endpoint.",
+          "type": "string"
+        },
+        "networkUri": {
+          "description": "URI of the serverless endpoint network. Format: `projects/{project}/global/networks/{network}`",
+          "type": "string"
+        },
+        "uri": {
+          "description": "URI of the serverless endpoint. Currently only Cloud Run worker pool revisions are supported, in format: `projects/{project}/locations/{location}/revisions/{revision}`",
+          "type": "string"
+        },
+        "workerPoolUri": {
+          "description": "URI of the worker pool that is parent to the revision (if relevant).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "ServerlessExternalConnectionInfo": {
       "description": "For display only. Metadata associated with a serverless public connection.",
       "id": "ServerlessExternalConnectionInfo",
@@ -4250,6 +4362,10 @@
           "$ref": "DirectVpcEgressConnectionInfo",
           "description": "Display information of a serverless direct VPC egress connection."
         },
+        "directVpcIngressConnection": {
+          "$ref": "DirectVpcIngressConnectionInfo",
+          "description": "Display information of a serverless direct VPC ingress connection."
+        },
         "dmsPrivateConnection": {
           "$ref": "PrivateConnectionInfo",
           "description": "Display information of a DMS Private Connection."
@@ -4289,6 +4405,10 @@
         "gkePod": {
           "$ref": "GkePodInfo",
           "description": "Display information of a Google Kubernetes Engine Pod."
+        },
+        "googleManagedService": {
+          "$ref": "GoogleManagedServiceInfo",
+          "description": "Display information of a Google-managed service."
         },
         "googleService": {
           "$ref": "GoogleServiceInfo",
@@ -4351,6 +4471,10 @@
           "$ref": "RouteInfo",
           "description": "Display information of a Compute Engine route."
         },
+        "serverlessEndpoint": {
+          "$ref": "ServerlessEndpointInfo",
+          "description": "Display information of a Serverless endpoint."
+        },
         "serverlessExternalConnection": {
           "$ref": "ServerlessExternalConnectionInfo",
           "description": "Display information of a serverless public (external) connection."
@@ -4396,8 +4520,11 @@
             "ARRIVE_AT_INTERCONNECT_ATTACHMENT",
             "ARRIVE_AT_VPC_CONNECTOR",
             "ARRIVE_AT_GKE_POD",
+            "ARRIVE_AT_SERVERLESS_ENDPOINT",
+            "RESOLVE_DIRECT_VPC_INGRESS_DESTINATION_IP_ADDRESS",
             "DIRECT_VPC_EGRESS_CONNECTION",
             "SERVERLESS_EXTERNAL_CONNECTION",
+            "ARRIVE_AT_GOOGLE_MANAGED_SERVICE",
             "NGFW_PACKET_INSPECTION",
             "NAT",
             "SKIP_GKE_POD_IP_MASQUERADING",
@@ -4461,6 +4588,9 @@
             false,
             false,
             false,
+            false,
+            false,
+            false,
             false
           ],
           "enumDescriptions": [
@@ -4498,8 +4628,11 @@
             "Forwarding state: arriving at an interconnect attachment.",
             "Forwarding state: arriving at a VPC connector.",
             "Forwarding state: arriving at a GKE Pod.",
+            "Forwarding state: arriving at a serverless endpoint.",
+            "Forwarding state: resolving the destination IP address for a Cloud Run endpoint using Direct VPC ingress.",
             "Forwarding state: for packets originating from a serverless endpoint forwarded through Direct VPC egress.",
             "Forwarding state: for packets originating from a serverless endpoint forwarded through public (external) connectivity.",
+            "Forwarding state: arriving at a Google-managed service endpoint.",
             "Forwarding state: Layer 7 packet inspection by the firewall endpoint based on the configured security profile group.",
             "Transition state: packet header translated. The `nat` field is populated with the translation information.",
             "Transition state: GKE Pod IP masquerading is skipped. The `ip_masquerading_skipped` field is populated with the reason.",
@@ -4742,12 +4875,12 @@
             "If not specified, will default to INCLUDE_ALL_METADATA.",
             "Include all metadata fields.",
             "Exclude all metadata fields.",
-            "Include only custom fields (specified in metadata_fields)."
+            "Include only custom fields (specified in metadata_fields). If metadata_fields is empty, only base fields are exported (matching EXCLUDE_ALL_METADATA)."
           ],
           "type": "string"
         },
         "metadataFields": {
-          "description": "Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if \"metadata\" was set to CUSTOM_METADATA.",
+          "description": "Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if \"metadata\" was set to CUSTOM_METADATA. If empty when \"metadata\" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).",
           "items": {
             "type": "string"
           },
