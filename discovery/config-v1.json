@@ -1793,7 +1793,7 @@
       }
     }
   },
-  "revision": "20261111",
+  "revision": "20261202",
   "rootUrl": "https://config.googleapis.com/",
   "schemas": {
     "ApplyResults": {
@@ -2406,7 +2406,7 @@
       "id": "DeploymentSource",
       "properties": {
         "deployment": {
-          "description": "Required. The resource name of the source Deployment to import the output from. Format: projects/{project}/locations/{location}/deployments/{deployment} The source deployment must be in the same project and location.",
+          "description": "Required. The resource name of the source Deployment to import the output from. Format: projects/{project}/locations/{location}/deployments/{deployment} The source deployment must be in the same project and location. A request that sets or applies this reference requires the `config.deployments.get` and `config.revisions.get` IAM permissions on the source deployment.",
           "type": "string"
         },
         "outputName": {
