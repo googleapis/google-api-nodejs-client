@@ -561,7 +561,7 @@
                       "type": "string"
                     },
                     "parent": {
-                      "description": "Required. Parent value for ListBackupsRequest",
+                      "description": "Required. The name of the parent resource. For the required format, see the comment on the `Backup.name` field. Additionally, you can perform an aggregated list operation by specifying a value with the following format: * `projects/{project}/locations/-`",
                       "location": "path",
                       "pattern": "^projects/[^/]+/locations/[^/]+$",
                       "required": true,
@@ -2083,7 +2083,7 @@
       }
     }
   },
-  "revision": "20261026",
+  "revision": "20261201",
   "rootUrl": "https://alloydb.googleapis.com/",
   "schemas": {
     "AuthorizedNetwork": {
@@ -2125,7 +2125,7 @@
           "type": "string"
         },
         "enabled": {
-          "description": "Whether automated automated backups are enabled. If not set, defaults to true.",
+          "description": "Whether automated backups are enabled. Automated backups are disabled by default; if not set, defaults to false. Must be explicitly set to true to enable automated backups.",
           "type": "boolean"
         },
         "encryptionConfig": {
@@ -2578,7 +2578,7 @@
         },
         "automatedBackupPolicy": {
           "$ref": "AutomatedBackupPolicy",
-          "description": "The automated backup policy for this cluster. If no policy is provided then the default policy will be used. If backups are supported for the cluster, the default policy takes one backup a day, has a backup window of 1 hour, and retains backups for 14 days. For more information on the defaults, consult the documentation for the message type."
+          "description": "The automated backup policy for this cluster. Automated backups are disabled by default and must be explicitly enabled by setting `enabled` to true. If no policy is provided then the default policy (with `enabled` set to false) will be used. When enabled with default settings on a supported cluster, the policy takes one backup a day, has a backup window of 1 hour, and retains backups for 14 days. For more information on the defaults, consult the documentation for the message type."
         },
         "backupSource": {
           "$ref": "BackupSource",
@@ -3258,11 +3258,13 @@
       "id": "DNSConfig",
       "properties": {
         "dnsName": {
-          "description": "The fully qualified domain name (FQDN) of the DNS record, e.g., \".location.alloydb-psa.goog\".",
+          "description": "Output only. The fully qualified domain name (FQDN) of the DNS record, e.g., \".location.alloydb-psa.goog\".",
+          "readOnly": true,
           "type": "string"
         },
         "dnsRecordType": {
-          "description": "The type of the DNS record, e.g., \"A\", \"AAAA\", \"CNAME\".",
+          "description": "Output only. The type of the DNS record, e.g., \"A\", \"AAAA\", \"CNAME\".",
+          "readOnly": true,
           "type": "string"
         }
       },
@@ -3386,7 +3388,7 @@
           "additionalProperties": {
             "type": "string"
           },
-          "description": "Annotations to allow client tools to store small amount of arbitrary data. This is distinct from labels. https://google.aip.dev/128",
+          "description": "Optional. Annotations to allow client tools to store small amount of arbitrary data. This is distinct from labels. https://google.aip.dev/128",
           "type": "object"
         },
         "createTime": {
@@ -3402,7 +3404,7 @@
           "type": "string"
         },
         "displayName": {
-          "description": "User-settable and human-readable display name for the Endpoint.",
+          "description": "Optional. User-settable and human-readable display name for the Endpoint.",
           "type": "string"
         },
         "dnsConfig": {
@@ -3419,7 +3421,7 @@
           "type": "array"
         },
         "endpointType": {
-          "description": "The type of the endpoint, either write or read.",
+          "description": "Required. Immutable. The type of the endpoint, either write or read.",
           "enum": [
             "ENDPOINT_TYPE_UNSPECIFIED",
             "WRITE_ENDPOINT",
@@ -3466,7 +3468,7 @@
           "type": "string"
         },
         "targetInstances": {
-          "description": "The names of the target instances for the endpoint, should be of format projects/{project}/locations/{region}/clusters/{cluster}/instances/{instance}. For write endpoint, there is only one target instance which has to be a primary instance. For read endpoint, there can be multiple target instances which can be read or secondary instances. After a cross-region failover or switchover operation, the endpoint will be associated with a different target instance. This change will be reflected in the effective_target_instances field.",
+          "description": "Required. The names of the target instances for the endpoint, should be of format projects/{project}/locations/{region}/clusters/{cluster}/instances/{instance}. For write endpoint, there is only one target instance which has to be a primary instance. For read endpoint, there can be multiple target instances which can be read or secondary instances. After a cross-region failover or switchover operation, the endpoint will be associated with a different target instance. This change will be reflected in the effective_target_instances field.",
           "items": {
             "type": "string"
           },
@@ -4485,7 +4487,7 @@
           "type": "boolean"
         },
         "queryPlansPerMinute": {
-          "description": "Number of query execution plans captured by Insights per minute for all queries combined. The default value is 200. Any integer between 0 to 200 is considered valid.",
+          "description": "Number of query execution plans captured by Insights per minute for all queries combined. The default value is 20. Any integer between 0 to 200 is considered valid.",
           "format": "int32",
           "type": "integer"
         },
@@ -8111,7 +8113,7 @@
       "id": "WeeklySchedule",
       "properties": {
         "daysOfWeek": {
-          "description": "The days of the week to perform a backup. If this field is left empty, the default of every day of the week is used.",
+          "description": "The days of the week to perform a backup. At least one day of the week is required when automated backups are enabled and `weekly_schedule` is set. Every day of the week is used by default only when `weekly_schedule` is omitted.",
           "items": {
             "enum": [
               "DAY_OF_WEEK_UNSPECIFIED",
@@ -8138,7 +8140,7 @@
           "type": "array"
         },
         "startTimes": {
-          "description": "The times during the day to start a backup. The start times are assumed to be in UTC and to be an exact hour (e.g., 04:00:00). If no start times are provided, a single fixed start time is chosen arbitrarily.",
+          "description": "The times during the day to start a backup. The start times are assumed to be in UTC and to be an exact hour (e.g., 04:00:00). At least one start time is required when automated backups are enabled and `weekly_schedule` is set. An arbitrary start time is chosen only when `weekly_schedule` is omitted.",
           "items": {
             "$ref": "GoogleTypeTimeOfDay"
           },
