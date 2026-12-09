@@ -981,7 +981,7 @@
       }
     }
   },
-  "revision": "20260603",
+  "revision": "20261202",
   "rootUrl": "https://domains.googleapis.com/",
   "schemas": {
     "AuditConfig": {
@@ -1460,12 +1460,17 @@
           "description": "Without fencing, if health check fails for all configured items in the current geo bucket, we failover to the next nearest geo bucket. With fencing, if health checking is enabled, as long as some targets in the current geo bucket are healthy, we return only the healthy targets. However, if all targets are unhealthy, we don't failover to the next nearest bucket; instead, we return all the items in the current bucket even when all targets are unhealthy.",
           "type": "boolean"
         },
-        "item": {
+        "items": {
           "description": "The primary geo routing configuration. If there are multiple items with the same location, an error is returned instead.",
           "items": {
             "$ref": "GeoPolicyItem"
           },
           "type": "array"
+        },
+        "kind": {
+          "default": "dns#rRSetRoutingPolicyGeoPolicy",
+          "readOnly": true,
+          "type": "string"
         }
       },
       "type": "object"
@@ -1478,17 +1483,22 @@
           "$ref": "HealthCheckTargets",
           "description": "For A and AAAA types only. Endpoints to return in the query result only if they are healthy. These can be specified along with `rrdata` within this item."
         },
+        "kind": {
+          "default": "dns#rRSetRoutingPolicyGeoPolicyGeoPolicyItem",
+          "readOnly": true,
+          "type": "string"
+        },
         "location": {
           "description": "The geo-location granularity is a GCP region. This location string should correspond to a GCP region. e.g. \"us-east1\", \"southamerica-east1\", \"asia-east1\", etc.",
           "type": "string"
         },
-        "rrdata": {
+        "rrdatas": {
           "items": {
             "type": "string"
           },
           "type": "array"
         },
-        "signatureRrdata": {
+        "signatureRrdatas": {
           "description": "DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked targets for DNSSEC-enabled zones, you can only use at most one health-checked IP address per item.",
           "items": {
             "type": "string"
@@ -1572,7 +1582,7 @@
           },
           "type": "array"
         },
-        "internalLoadBalancer": {
+        "internalLoadBalancers": {
           "description": "Configuration for internal load balancers to be health checked.",
           "items": {
             "$ref": "LoadBalancerTarget"
@@ -1697,6 +1707,11 @@
             "Indicates the load balancer is accessible via TCP.",
             "Indicates the load balancer is accessible via UDP."
           ],
+          "type": "string"
+        },
+        "kind": {
+          "default": "dns#rRSetRoutingPolicyLoadBalancerTarget",
+          "readOnly": true,
           "type": "string"
         },
         "loadBalancerType": {
@@ -2035,6 +2050,11 @@
           "$ref": "GeoPolicy",
           "description": "Backup targets provide a regional failover policy for the otherwise global primary targets. If serving state is set to `BACKUP`, this policy essentially becomes a geo routing policy."
         },
+        "kind": {
+          "default": "dns#rRSetRoutingPolicyPrimaryBackupPolicy",
+          "readOnly": true,
+          "type": "string"
+        },
         "primaryTargets": {
           "$ref": "HealthCheckTargets",
           "description": "Endpoints that are health checked before making the routing decision. Unhealthy endpoints are omitted from the results. If all endpoints are unhealthy, we serve a response based on the `backup_geo_targets`."
@@ -2060,6 +2080,11 @@
         },
         "healthCheck": {
           "description": "The fully qualified URL of the HealthCheck to use for this RRSetRoutingPolicy. Format this URL like `https://www.googleapis.com/compute/v1/projects/{project}/global/healthChecks/{healthCheck}`. https://cloud.google.com/compute/docs/reference/rest/v1/healthChecks",
+          "type": "string"
+        },
+        "kind": {
+          "default": "dns#rRSetRoutingPolicy",
+          "readOnly": true,
           "type": "string"
         },
         "primaryBackup": {
@@ -2447,6 +2472,11 @@
       "description": "A unit of data that is returned by the DNS servers.",
       "id": "ResourceRecordSet",
       "properties": {
+        "kind": {
+          "default": "dns#resourceRecordSet",
+          "readOnly": true,
+          "type": "string"
+        },
         "name": {
           "description": "For example, www.example.com.",
           "type": "string"
@@ -2455,15 +2485,14 @@
           "$ref": "RRSetRoutingPolicy",
           "description": "Configures dynamic query responses based on either the geo location of the querying user or a weighted round robin based routing policy. A valid `ResourceRecordSet` contains only `rrdata` (for static resolution) or a `routing_policy` (for dynamic resolution)."
         },
-        "rrdata": {
+        "rrdatas": {
           "description": "As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see examples.",
           "items": {
             "type": "string"
           },
           "type": "array"
         },
-        "signatureRrdata": {
-          "description": "As defined in RFC 4034 (section 3.2).",
+        "signatureRrdatas": {
           "items": {
             "type": "string"
           },
@@ -2760,11 +2789,16 @@
       "description": "Configures a RRSetRoutingPolicy that routes in a weighted round robin fashion.",
       "id": "WrrPolicy",
       "properties": {
-        "item": {
+        "items": {
           "items": {
             "$ref": "WrrPolicyItem"
           },
           "type": "array"
+        },
+        "kind": {
+          "default": "dns#rRSetRoutingPolicyWrrPolicy",
+          "readOnly": true,
+          "type": "string"
         }
       },
       "type": "object"
@@ -2777,13 +2811,18 @@
           "$ref": "HealthCheckTargets",
           "description": "Endpoints that are health checked before making the routing decision. The unhealthy endpoints are omitted from the result. If all endpoints within a bucket are unhealthy, we choose a different bucket (sampled with respect to its weight) for responding. If DNSSEC is enabled for this zone, only one of `rrdata` or `health_checked_targets` can be set."
         },
-        "rrdata": {
+        "kind": {
+          "default": "dns#rRSetRoutingPolicyWrrPolicyWrrPolicyItem",
+          "readOnly": true,
+          "type": "string"
+        },
+        "rrdatas": {
           "items": {
             "type": "string"
           },
           "type": "array"
         },
-        "signatureRrdata": {
+        "signatureRrdatas": {
           "description": "DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked targets for DNSSEC-enabled zones, you can only use at most one health-checked IP address per item.",
           "items": {
             "type": "string"

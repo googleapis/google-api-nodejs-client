@@ -423,7 +423,8 @@ export namespace domains_v1beta1 {
     /**
      * The primary geo routing configuration. If there are multiple items with the same location, an error is returned instead.
      */
-    item?: Schema$GeoPolicyItem[];
+    items?: Schema$GeoPolicyItem[];
+    kind?: string | null;
   }
   /**
    * ResourceRecordSet data for one geo location.
@@ -433,15 +434,16 @@ export namespace domains_v1beta1 {
      * For A and AAAA types only. Endpoints to return in the query result only if they are healthy. These can be specified along with `rrdata` within this item.
      */
     healthCheckedTargets?: Schema$HealthCheckTargets;
+    kind?: string | null;
     /**
      * The geo-location granularity is a GCP region. This location string should correspond to a GCP region. e.g. "us-east1", "southamerica-east1", "asia-east1", etc.
      */
     location?: string | null;
-    rrdata?: string[] | null;
+    rrdatas?: string[] | null;
     /**
      * DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked targets for DNSSEC-enabled zones, you can only use at most one health-checked IP address per item.
      */
-    signatureRrdata?: string[] | null;
+    signatureRrdatas?: string[] | null;
   }
   /**
    * Defines a host on your domain that is a DNS name server for your domain and/or other domains. Glue records are a way of making the IP address of a name server known, even when it serves DNS queries for its parent domain. For example, when `ns.example.com` is a name server for `example.com`, the host `ns.example.com` must have a glue record to break the circular DNS reference.
@@ -488,7 +490,7 @@ export namespace domains_v1beta1 {
     /**
      * Configuration for internal load balancers to be health checked.
      */
-    internalLoadBalancer?: Schema$LoadBalancerTarget[];
+    internalLoadBalancers?: Schema$LoadBalancerTarget[];
   }
   /**
    * Deprecated: For more information, see [Cloud Domains feature deprecation](https://cloud.google.com/domains/docs/deprecations/feature-deprecations). Request for the `ImportDomain` method.
@@ -571,6 +573,7 @@ export namespace domains_v1beta1 {
      * The protocol of the load balancer to health check.
      */
     ipProtocol?: string | null;
+    kind?: string | null;
     /**
      * The type of load balancer specified by this target. This value must match the configuration of the load balancer located at the LoadBalancerTarget's IP address, port, and region. Use the following: - *regionalL4ilb*: for a regional internal passthrough Network Load Balancer. - *regionalL7ilb*: for a regional internal Application Load Balancer. - *globalL7ilb*: for a global internal Application Load Balancer.
      */
@@ -787,6 +790,7 @@ export namespace domains_v1beta1 {
      * Backup targets provide a regional failover policy for the otherwise global primary targets. If serving state is set to `BACKUP`, this policy essentially becomes a geo routing policy.
      */
     backupGeoTargets?: Schema$GeoPolicy;
+    kind?: string | null;
     /**
      * Endpoints that are health checked before making the routing decision. Unhealthy endpoints are omitted from the results. If all endpoints are unhealthy, we serve a response based on the `backup_geo_targets`.
      */
@@ -932,6 +936,7 @@ export namespace domains_v1beta1 {
    * A unit of data that is returned by the DNS servers.
    */
   export interface Schema$ResourceRecordSet {
+    kind?: string | null;
     /**
      * For example, www.example.com.
      */
@@ -943,11 +948,8 @@ export namespace domains_v1beta1 {
     /**
      * As defined in RFC 1035 (section 5) and RFC 1034 (section 3.6.1) -- see examples.
      */
-    rrdata?: string[] | null;
-    /**
-     * As defined in RFC 4034 (section 3.2).
-     */
-    signatureRrdata?: string[] | null;
+    rrdatas?: string[] | null;
+    signatureRrdatas?: string[] | null;
     /**
      * Number of seconds that this `ResourceRecordSet` can be cached by resolvers.
      */
@@ -1024,6 +1026,7 @@ export namespace domains_v1beta1 {
      * The fully qualified URL of the HealthCheck to use for this RRSetRoutingPolicy. Format this URL like `https://www.googleapis.com/compute/v1/projects/{project\}/global/healthChecks/{healthCheck\}`. https://cloud.google.com/compute/docs/reference/rest/v1/healthChecks
      */
     healthCheck?: string | null;
+    kind?: string | null;
     primaryBackup?: Schema$PrimaryBackupPolicy;
     wrr?: Schema$WrrPolicy;
     wrrPolicy?: Schema$WrrPolicy;
@@ -1147,7 +1150,8 @@ export namespace domains_v1beta1 {
    * Configures a RRSetRoutingPolicy that routes in a weighted round robin fashion.
    */
   export interface Schema$WrrPolicy {
-    item?: Schema$WrrPolicyItem[];
+    items?: Schema$WrrPolicyItem[];
+    kind?: string | null;
   }
   /**
    * A routing block which contains the routing information for one WRR item.
@@ -1157,11 +1161,12 @@ export namespace domains_v1beta1 {
      * Endpoints that are health checked before making the routing decision. The unhealthy endpoints are omitted from the result. If all endpoints within a bucket are unhealthy, we choose a different bucket (sampled with respect to its weight) for responding. If DNSSEC is enabled for this zone, only one of `rrdata` or `health_checked_targets` can be set.
      */
     healthCheckedTargets?: Schema$HealthCheckTargets;
-    rrdata?: string[] | null;
+    kind?: string | null;
+    rrdatas?: string[] | null;
     /**
      * DNSSEC generated signatures for all the `rrdata` within this item. When using health-checked targets for DNSSEC-enabled zones, you can only use at most one health-checked IP address per item.
      */
-    signatureRrdata?: string[] | null;
+    signatureRrdatas?: string[] | null;
     /**
      * The weight corresponding to this `WrrPolicyItem` object. When multiple `WrrPolicyItem` objects are configured, the probability of returning an `WrrPolicyItem` object's data is proportional to its weight relative to the sum of weights configured for all items. This weight must be non-negative.
      */
