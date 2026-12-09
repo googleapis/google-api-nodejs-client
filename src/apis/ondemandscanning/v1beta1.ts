@@ -1507,6 +1507,10 @@ export namespace ondemandscanning_v1beta1 {
     sourceVersion?: Schema$PackageVersion;
     unused?: string | null;
     /**
+     * The vendor of the package, used to disambiguate CPE matches.
+     */
+    vendor?: string | null;
+    /**
      * The version of the package being analysed
      */
     version?: string | null;
