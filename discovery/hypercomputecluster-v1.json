@@ -555,7 +555,7 @@
       }
     }
   },
-  "revision": "20261130",
+  "revision": "20261204",
   "rootUrl": "https://hypercomputecluster.googleapis.com/",
   "schemas": {
     "BootDisk": {
@@ -563,7 +563,7 @@
       "id": "BootDisk",
       "properties": {
         "sizeGb": {
-          "description": "Optional. The size of the disk in gigabytes (GB), which must be at least 40 GB.",
+          "description": "Optional. The size of the disk in gigabytes (GB).",
           "format": "int64",
           "type": "string"
         },

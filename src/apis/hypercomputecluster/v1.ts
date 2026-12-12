@@ -129,7 +129,7 @@ export namespace hypercomputecluster_v1 {
    */
   export interface Schema$BootDisk {
     /**
-     * Optional. The size of the disk in gigabytes (GB), which must be at least 40 GB.
+     * Optional. The size of the disk in gigabytes (GB).
      */
     sizeGb?: string | null;
     /**
