@@ -1603,7 +1603,7 @@
       }
     }
   },
-  "revision": "20261109",
+  "revision": "20261202",
   "rootUrl": "https://file.googleapis.com/",
   "schemas": {
     "Backup": {
@@ -3453,13 +3453,19 @@
             "STATE_UNSPECIFIED",
             "READY",
             "DELETING",
-            "INVALID"
+            "INVALID",
+            "CREATING",
+            "LOW_AVAILABILITY",
+            "BAD_CONFIG"
           ],
           "enumDescriptions": [
             "State is not specified.",
             "Volume pool is available for use.",
             "Volume pool is being deleted.",
-            "Volume pool is in an invalid state."
+            "Volume pool is in an invalid state.",
+            "Volume pool is being created and is not ready for use yet.",
+            "Volume pool has low available capacity, so creating a volume may fail with `RESOURCE_EXHAUSTED`.",
+            "Volume pool is misconfigured and can't create the instances that back it."
           ],
           "readOnly": true,
           "type": "string"

@@ -1159,7 +1159,7 @@
       }
     }
   },
-  "revision": "20261202",
+  "revision": "20261210",
   "rootUrl": "https://health.googleapis.com/",
   "schemas": {
     "ActiveEnergyBurned": {
@@ -6614,7 +6614,8 @@
               "VOMITING",
               "LIMBS_SWELLING",
               "FACE_SWELLING",
-              "NASAL_CONGESTION"
+              "NASAL_CONGESTION",
+              "PAINFUL_SEX"
             ],
             "enumDescriptions": [
               "Unspecified symptom value.",
@@ -6685,7 +6686,8 @@
               "Vomiting.",
               "Swelling of the arms or legs.",
               "Swelling of the face.",
-              "Nasal congestion."
+              "Nasal congestion.",
+              "Pain during sex."
             ],
             "type": "string"
           },
