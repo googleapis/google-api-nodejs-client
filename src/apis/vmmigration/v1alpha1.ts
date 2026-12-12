@@ -563,6 +563,108 @@ export namespace vmmigration_v1alpha1 {
     details?: Schema$AzureVmDetails[];
   }
   /**
+   * Request message for 'BatchCreateCloneJobs' request.
+   */
+  export interface Schema$BatchCreateCloneJobsRequest {
+    /**
+     * Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. It is also used to derive request IDs for the individual requests in the batch that do not set one. The request ID must be a valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported.
+     */
+    requestId?: string | null;
+    /**
+     * Required. The request messages specifying the CloneJobs to create. A maximum of 50 requests can be sent in a batch.
+     */
+    requests?: Schema$CreateCloneJobRequest[];
+  }
+  /**
+   * Request message for 'BatchCreateCutoverJobs' request.
+   */
+  export interface Schema$BatchCreateCutoverJobsRequest {
+    /**
+     * Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. It is also used to derive request IDs for the individual requests in the batch that do not set one. The request ID must be a valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported.
+     */
+    requestId?: string | null;
+    /**
+     * Required. The request messages specifying the CutoverJobs to create. A maximum of 50 requests can be sent in a batch.
+     */
+    requests?: Schema$CreateCutoverJobRequest[];
+  }
+  /**
+   * Request message for 'BatchCreateMigratingVms' request.
+   */
+  export interface Schema$BatchCreateMigratingVmsRequest {
+    /**
+     * Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. It is also used to derive request IDs for the individual requests in the batch that do not set one. The request ID must be a valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported.
+     */
+    requestId?: string | null;
+    /**
+     * Required. The request messages specifying the MigratingVms to create. A maximum of 50 requests can be sent in a batch.
+     */
+    requests?: Schema$CreateMigratingVmRequest[];
+  }
+  /**
+   * Request message for 'BatchFinalizeMigrations' request.
+   */
+  export interface Schema$BatchFinalizeMigrationsRequest {
+    /**
+     * Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported.
+     */
+    requestId?: string | null;
+    /**
+     * Required. The request messages specifying the MigratingVms to finalize migration for. A maximum of 50 requests can be sent in a batch.
+     */
+    requests?: Schema$FinalizeMigrationRequest[];
+  }
+  /**
+   * Represents the metadata of a long-running batch operation.
+   */
+  export interface Schema$BatchOperationMetadata {
+    /**
+     * Output only. API version used to start the operation.
+     */
+    apiVersion?: string | null;
+    /**
+     * Output only. The time the operation was created.
+     */
+    createTime?: string | null;
+    /**
+     * Output only. The time the operation finished running.
+     */
+    endTime?: string | null;
+    /**
+     * Output only. Partial errors for the requests in the batch, keyed by the zero-based index of the failed item in `requests`.
+     */
+    failedRequests?: {[key: string]: Schema$Status} | null;
+    /**
+     * Output only. Identifies whether the user has requested cancellation of the operation.
+     */
+    requestedCancellation?: boolean | null;
+    /**
+     * Output only. Human-readable status of the operation, if any.
+     */
+    statusMessage?: string | null;
+    /**
+     * Output only. Server-defined resource path for the target of the operation.
+     */
+    target?: string | null;
+    /**
+     * Output only. Name of the verb executed by the operation.
+     */
+    verb?: string | null;
+  }
+  /**
+   * Request message for 'BatchStartMigrations' request.
+   */
+  export interface Schema$BatchStartMigrationsRequest {
+    /**
+     * Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported.
+     */
+    requestId?: string | null;
+    /**
+     * Required. The request messages specifying the MigratingVms to start migration for. A maximum of 50 requests can be sent in a batch.
+     */
+    requests?: Schema$StartMigrationRequest[];
+  }
+  /**
    * BootDiskDefaults hold information about the boot disk of a VM.
    */
   export interface Schema$BootDiskDefaults {
@@ -1001,6 +1103,69 @@ export namespace vmmigration_v1alpha1 {
    * CopyingSourceDiskSnapshotStep contains specific step details.
    */
   export interface Schema$CopyingSourceDiskSnapshotStep {}
+  /**
+   * Request message for 'CreateCloneJob' request.
+   */
+  export interface Schema$CreateCloneJobRequest {
+    /**
+     * Required. The clone request body.
+     */
+    cloneJob?: Schema$CloneJob;
+    /**
+     * Required. The clone job identifier.
+     */
+    cloneJobId?: string | null;
+    /**
+     * Required. The Clone's parent.
+     */
+    parent?: string | null;
+    /**
+     * A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+     */
+    requestId?: string | null;
+  }
+  /**
+   * Request message for 'CreateCutoverJob' request.
+   */
+  export interface Schema$CreateCutoverJobRequest {
+    /**
+     * Required. The cutover request body.
+     */
+    cutoverJob?: Schema$CutoverJob;
+    /**
+     * Required. The cutover job identifier.
+     */
+    cutoverJobId?: string | null;
+    /**
+     * Required. The Cutover's parent.
+     */
+    parent?: string | null;
+    /**
+     * A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+     */
+    requestId?: string | null;
+  }
+  /**
+   * Request message for 'CreateMigratingVm' request.
+   */
+  export interface Schema$CreateMigratingVmRequest {
+    /**
+     * Required. The create request body.
+     */
+    migratingVm?: Schema$MigratingVm;
+    /**
+     * Required. The migratingVm identifier.
+     */
+    migratingVmId?: string | null;
+    /**
+     * Required. The MigratingVm's parent.
+     */
+    parent?: string | null;
+    /**
+     * A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
+     */
+    requestId?: string | null;
+  }
   /**
    * CreatingImageStep contains specific step details.
    */
@@ -1526,7 +1691,12 @@ export namespace vmmigration_v1alpha1 {
   /**
    * Request message for 'FinalizeMigration' request.
    */
-  export interface Schema$FinalizeMigrationRequest {}
+  export interface Schema$FinalizeMigrationRequest {
+    /**
+     * Required. The name of the MigratingVm.
+     */
+    migratingVm?: string | null;
+  }
   /**
    * Describes message for 'Group' resource. The Group is a collections of several MigratingVms.
    */
@@ -2618,7 +2788,12 @@ export namespace vmmigration_v1alpha1 {
   /**
    * Request message for 'StartMigrationRequest' request.
    */
-  export interface Schema$StartMigrationRequest {}
+  export interface Schema$StartMigrationRequest {
+    /**
+     * Required. The name of the MigratingVm.
+     */
+    migratingVm?: string | null;
+  }
   /**
    * The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors).
    */
@@ -9550,6 +9725,465 @@ export namespace vmmigration_v1alpha1 {
     }
 
     /**
+     * Creates a batch of MigratingVms in a given Source, or across Sources in a given project and location.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/vmmigration.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const vmmigration = google.vmmigration('v1alpha1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res =
+     *     await vmmigration.projects.locations.sources.migratingVms.batchCreate({
+     *       // Required. The parent resource shared by all MigratingVms being created. Format: `projects/{project\}/locations/{location\}/sources/{source\}` The `source` segment may be the wildcard `-` to create MigratingVms across multiple sources in the same project and location. If no wildcard is used, the `parent` field in each child request can either be empty or match this field. If `-` is used, each child request must specify a concrete `parent` matching the project and location in this field.
+     *       parent: 'projects/my-project/locations/my-location/sources/my-source',
+     *
+     *       // Request body metadata
+     *       requestBody: {
+     *         // request body parameters
+     *         // {
+     *         //   "requestId": "my_requestId",
+     *         //   "requests": []
+     *         // }
+     *       },
+     *     });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "done": false,
+     *   //   "error": {},
+     *   //   "metadata": {},
+     *   //   "name": "my_name",
+     *   //   "response": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    batchCreate(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Batchcreate,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    batchCreate(
+      params?: Params$Resource$Projects$Locations$Sources$Migratingvms$Batchcreate,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    batchCreate(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Batchcreate,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    batchCreate(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Batchcreate,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    batchCreate(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Batchcreate,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    batchCreate(callback: BodyResponseCallback<Schema$Operation>): void;
+    batchCreate(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Sources$Migratingvms$Batchcreate
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Sources$Migratingvms$Batchcreate;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Sources$Migratingvms$Batchcreate;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://vmmigration.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl + '/v1alpha1/{+parent}/migratingVms:batchCreate'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+
+    /**
+     * Finalizes migration for a batch of MigratingVms in a given Source, or across Sources in a given project and location. Only applicable after cutover is done.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/vmmigration.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const vmmigration = google.vmmigration('v1alpha1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res =
+     *     await vmmigration.projects.locations.sources.migratingVms.batchFinalizeMigrations(
+     *       {
+     *         // Required. The parent resource shared by all MigratingVms in the batch. Format: `projects/{project\}/locations/{location\}/sources/{source\}` The `source` segment may be the wildcard `-` to act across multiple sources in the same project and location. Each child `migrating_vm` resource must belong to the specified project, location, and non-wildcard source.
+     *         parent: 'projects/my-project/locations/my-location/sources/my-source',
+     *
+     *         // Request body metadata
+     *         requestBody: {
+     *           // request body parameters
+     *           // {
+     *           //   "requestId": "my_requestId",
+     *           //   "requests": []
+     *           // }
+     *         },
+     *       },
+     *     );
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "done": false,
+     *   //   "error": {},
+     *   //   "metadata": {},
+     *   //   "name": "my_name",
+     *   //   "response": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    batchFinalizeMigrations(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Batchfinalizemigrations,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    batchFinalizeMigrations(
+      params?: Params$Resource$Projects$Locations$Sources$Migratingvms$Batchfinalizemigrations,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    batchFinalizeMigrations(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Batchfinalizemigrations,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    batchFinalizeMigrations(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Batchfinalizemigrations,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    batchFinalizeMigrations(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Batchfinalizemigrations,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    batchFinalizeMigrations(
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    batchFinalizeMigrations(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Sources$Migratingvms$Batchfinalizemigrations
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Sources$Migratingvms$Batchfinalizemigrations;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Sources$Migratingvms$Batchfinalizemigrations;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://vmmigration.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl +
+              '/v1alpha1/{+parent}/migratingVms:batchFinalizeMigrations'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+
+    /**
+     * Starts migration for a batch of MigratingVms in a given Source, or across Sources in a given project and location.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/vmmigration.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const vmmigration = google.vmmigration('v1alpha1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res =
+     *     await vmmigration.projects.locations.sources.migratingVms.batchStartMigrations(
+     *       {
+     *         // Required. The parent resource shared by all MigratingVms in the batch. Format: `projects/{project\}/locations/{location\}/sources/{source\}` The `source` segment may be the wildcard `-` to act across multiple sources in the same project and location. Each child `migrating_vm` resource must belong to the specified project, location, and non-wildcard source.
+     *         parent: 'projects/my-project/locations/my-location/sources/my-source',
+     *
+     *         // Request body metadata
+     *         requestBody: {
+     *           // request body parameters
+     *           // {
+     *           //   "requestId": "my_requestId",
+     *           //   "requests": []
+     *           // }
+     *         },
+     *       },
+     *     );
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "done": false,
+     *   //   "error": {},
+     *   //   "metadata": {},
+     *   //   "name": "my_name",
+     *   //   "response": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    batchStartMigrations(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Batchstartmigrations,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    batchStartMigrations(
+      params?: Params$Resource$Projects$Locations$Sources$Migratingvms$Batchstartmigrations,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    batchStartMigrations(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Batchstartmigrations,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    batchStartMigrations(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Batchstartmigrations,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    batchStartMigrations(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Batchstartmigrations,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    batchStartMigrations(
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    batchStartMigrations(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Sources$Migratingvms$Batchstartmigrations
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Sources$Migratingvms$Batchstartmigrations;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Sources$Migratingvms$Batchstartmigrations;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://vmmigration.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl + '/v1alpha1/{+parent}/migratingVms:batchStartMigrations'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+
+    /**
      * Creates a new MigratingVm in a given Source.
      * @example
      * ```js
@@ -10054,7 +10688,9 @@ export namespace vmmigration_v1alpha1 {
      *         // Request body metadata
      *         requestBody: {
      *           // request body parameters
-     *           // {}
+     *           // {
+     *           //   "migratingVm": "my_migratingVm"
+     *           // }
      *         },
      *       },
      *     );
@@ -10989,7 +11625,9 @@ export namespace vmmigration_v1alpha1 {
      *       // Request body metadata
      *       requestBody: {
      *         // request body parameters
-     *         // {}
+     *         // {
+     *         //   "migratingVm": "my_migratingVm"
+     *         // }
      *       },
      *     });
      *   console.log(res.data);
@@ -11100,6 +11738,39 @@ export namespace vmmigration_v1alpha1 {
     }
   }
 
+  export interface Params$Resource$Projects$Locations$Sources$Migratingvms$Batchcreate extends StandardParameters {
+    /**
+     * Required. The parent resource shared by all MigratingVms being created. Format: `projects/{project\}/locations/{location\}/sources/{source\}` The `source` segment may be the wildcard `-` to create MigratingVms across multiple sources in the same project and location. If no wildcard is used, the `parent` field in each child request can either be empty or match this field. If `-` is used, each child request must specify a concrete `parent` matching the project and location in this field.
+     */
+    parent?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$BatchCreateMigratingVmsRequest;
+  }
+  export interface Params$Resource$Projects$Locations$Sources$Migratingvms$Batchfinalizemigrations extends StandardParameters {
+    /**
+     * Required. The parent resource shared by all MigratingVms in the batch. Format: `projects/{project\}/locations/{location\}/sources/{source\}` The `source` segment may be the wildcard `-` to act across multiple sources in the same project and location. Each child `migrating_vm` resource must belong to the specified project, location, and non-wildcard source.
+     */
+    parent?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$BatchFinalizeMigrationsRequest;
+  }
+  export interface Params$Resource$Projects$Locations$Sources$Migratingvms$Batchstartmigrations extends StandardParameters {
+    /**
+     * Required. The parent resource shared by all MigratingVms in the batch. Format: `projects/{project\}/locations/{location\}/sources/{source\}` The `source` segment may be the wildcard `-` to act across multiple sources in the same project and location. Each child `migrating_vm` resource must belong to the specified project, location, and non-wildcard source.
+     */
+    parent?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$BatchStartMigrationsRequest;
+  }
   export interface Params$Resource$Projects$Locations$Sources$Migratingvms$Create extends StandardParameters {
     /**
      * Required. The migratingVm identifier.
@@ -11240,6 +11911,159 @@ export namespace vmmigration_v1alpha1 {
     context: APIRequestContext;
     constructor(context: APIRequestContext) {
       this.context = context;
+    }
+
+    /**
+     * Initiates CloneJobs for a batch of MigratingVms.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/vmmigration.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const vmmigration = google.vmmigration('v1alpha1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res =
+     *     await vmmigration.projects.locations.sources.migratingVms.cloneJobs.batchCreate(
+     *       {
+     *         // Required. The parent resource shared by all CloneJobs being created. Format: `projects/{project\}/locations/{location\}/sources/{source\}/migratingVms/{migrating_vm\}` The `source` and `migrating_vm` segments may be the wildcard `-` to create CloneJobs across multiple sources or MigratingVms in the same project and location. If no wildcard is used, the `parent` field in each child request can either be empty or match this field. If `-` is used, each child request must specify a concrete `parent` matching all non-wildcard segments of this field.
+     *         parent:
+     *           'projects/my-project/locations/my-location/sources/my-source/migratingVms/my-migratingVm',
+     *
+     *         // Request body metadata
+     *         requestBody: {
+     *           // request body parameters
+     *           // {
+     *           //   "requestId": "my_requestId",
+     *           //   "requests": []
+     *           // }
+     *         },
+     *       },
+     *     );
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "done": false,
+     *   //   "error": {},
+     *   //   "metadata": {},
+     *   //   "name": "my_name",
+     *   //   "response": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    batchCreate(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Clonejobs$Batchcreate,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    batchCreate(
+      params?: Params$Resource$Projects$Locations$Sources$Migratingvms$Clonejobs$Batchcreate,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    batchCreate(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Clonejobs$Batchcreate,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    batchCreate(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Clonejobs$Batchcreate,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    batchCreate(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Clonejobs$Batchcreate,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    batchCreate(callback: BodyResponseCallback<Schema$Operation>): void;
+    batchCreate(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Sources$Migratingvms$Clonejobs$Batchcreate
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Sources$Migratingvms$Clonejobs$Batchcreate;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Sources$Migratingvms$Clonejobs$Batchcreate;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://vmmigration.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl + '/v1alpha1/{+parent}/cloneJobs:batchCreate'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
     }
 
     /**
@@ -11852,6 +12676,17 @@ export namespace vmmigration_v1alpha1 {
     }
   }
 
+  export interface Params$Resource$Projects$Locations$Sources$Migratingvms$Clonejobs$Batchcreate extends StandardParameters {
+    /**
+     * Required. The parent resource shared by all CloneJobs being created. Format: `projects/{project\}/locations/{location\}/sources/{source\}/migratingVms/{migrating_vm\}` The `source` and `migrating_vm` segments may be the wildcard `-` to create CloneJobs across multiple sources or MigratingVms in the same project and location. If no wildcard is used, the `parent` field in each child request can either be empty or match this field. If `-` is used, each child request must specify a concrete `parent` matching all non-wildcard segments of this field.
+     */
+    parent?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$BatchCreateCloneJobsRequest;
+  }
   export interface Params$Resource$Projects$Locations$Sources$Migratingvms$Clonejobs$Cancel extends StandardParameters {
     /**
      * Required. The clone job id
@@ -11915,6 +12750,159 @@ export namespace vmmigration_v1alpha1 {
     context: APIRequestContext;
     constructor(context: APIRequestContext) {
       this.context = context;
+    }
+
+    /**
+     * Initiates CutoverJobs for a batch of MigratingVms.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/vmmigration.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const vmmigration = google.vmmigration('v1alpha1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res =
+     *     await vmmigration.projects.locations.sources.migratingVms.cutoverJobs.batchCreate(
+     *       {
+     *         // Required. The parent resource shared by all CutoverJobs being created. Format: `projects/{project\}/locations/{location\}/sources/{source\}/migratingVms/{migrating_vm\}` The `source` and `migrating_vm` segments may be the wildcard `-` to create CutoverJobs across multiple sources or MigratingVms in the same project and location. If no wildcard is used, the `parent` field in each child request can either be empty or match this field. If `-` is used, each child request must specify a concrete `parent` matching all non-wildcard segments of this field.
+     *         parent:
+     *           'projects/my-project/locations/my-location/sources/my-source/migratingVms/my-migratingVm',
+     *
+     *         // Request body metadata
+     *         requestBody: {
+     *           // request body parameters
+     *           // {
+     *           //   "requestId": "my_requestId",
+     *           //   "requests": []
+     *           // }
+     *         },
+     *       },
+     *     );
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "done": false,
+     *   //   "error": {},
+     *   //   "metadata": {},
+     *   //   "name": "my_name",
+     *   //   "response": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    batchCreate(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Cutoverjobs$Batchcreate,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    batchCreate(
+      params?: Params$Resource$Projects$Locations$Sources$Migratingvms$Cutoverjobs$Batchcreate,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    batchCreate(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Cutoverjobs$Batchcreate,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    batchCreate(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Cutoverjobs$Batchcreate,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    batchCreate(
+      params: Params$Resource$Projects$Locations$Sources$Migratingvms$Cutoverjobs$Batchcreate,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    batchCreate(callback: BodyResponseCallback<Schema$Operation>): void;
+    batchCreate(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Sources$Migratingvms$Cutoverjobs$Batchcreate
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Sources$Migratingvms$Cutoverjobs$Batchcreate;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Sources$Migratingvms$Cutoverjobs$Batchcreate;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://vmmigration.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl + '/v1alpha1/{+parent}/cutoverJobs:batchCreate'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
     }
 
     /**
@@ -12537,6 +13525,17 @@ export namespace vmmigration_v1alpha1 {
     }
   }
 
+  export interface Params$Resource$Projects$Locations$Sources$Migratingvms$Cutoverjobs$Batchcreate extends StandardParameters {
+    /**
+     * Required. The parent resource shared by all CutoverJobs being created. Format: `projects/{project\}/locations/{location\}/sources/{source\}/migratingVms/{migrating_vm\}` The `source` and `migrating_vm` segments may be the wildcard `-` to create CutoverJobs across multiple sources or MigratingVms in the same project and location. If no wildcard is used, the `parent` field in each child request can either be empty or match this field. If `-` is used, each child request must specify a concrete `parent` matching all non-wildcard segments of this field.
+     */
+    parent?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$BatchCreateCutoverJobsRequest;
+  }
   export interface Params$Resource$Projects$Locations$Sources$Migratingvms$Cutoverjobs$Cancel extends StandardParameters {
     /**
      * Required. The cutover job id
