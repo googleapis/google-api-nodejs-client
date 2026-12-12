@@ -3044,7 +3044,7 @@
       }
     }
   },
-  "revision": "20261123",
+  "revision": "20261206",
   "rootUrl": "https://www.googleapis.com/",
   "schemas": {
     "About": {
@@ -3430,7 +3430,7 @@
           "type": "string"
         },
         "approvedRevisionId": {
-          "description": "The revision ID of the file when the approval completed successfully. This is only set when the approval status is APPROVED.",
+          "description": "The revision ID of the file when the approval completed successfully. This is only set when the approval status is `APPROVED`.",
           "type": "string"
         },
         "completeTime": {
