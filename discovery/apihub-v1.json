@@ -39,6 +39,11 @@
     },
     {
       "description": "Regional Endpoint",
+      "endpointUrl": "https://apihub.asia-south2.rep.googleapis.com/",
+      "location": "asia-south2"
+    },
+    {
+      "description": "Regional Endpoint",
       "endpointUrl": "https://apihub.asia-southeast1.rep.googleapis.com/",
       "location": "asia-southeast1"
     },
@@ -119,6 +124,11 @@
     },
     {
       "description": "Regional Endpoint",
+      "endpointUrl": "https://apihub.us-east5.rep.googleapis.com/",
+      "location": "us-east5"
+    },
+    {
+      "description": "Regional Endpoint",
       "endpointUrl": "https://apihub.us-west1.rep.googleapis.com/",
       "location": "us-west1"
     },
@@ -126,6 +136,11 @@
       "description": "Regional Endpoint",
       "endpointUrl": "https://apihub.us-west2.rep.googleapis.com/",
       "location": "us-west2"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://apihub.us-west3.rep.googleapis.com/",
+      "location": "us-west3"
     }
   ],
   "fullyEncodeReservedExpansion": true,
@@ -369,7 +384,7 @@
                   "type": "string"
                 },
                 "pageSize": {
-                  "description": "Optional. The maximum number of results to return. Default to 100.",
+                  "description": "Optional. The maximum number of results to return. Default to 50.",
                   "format": "int32",
                   "location": "query",
                   "type": "integer"
@@ -680,7 +695,7 @@
                       "type": "string"
                     },
                     "updateMask": {
-                      "description": "Optional. The list of fields to update.",
+                      "description": "Required. The list of fields to update.",
                       "format": "google-fieldmask",
                       "location": "query",
                       "type": "string"
@@ -1212,7 +1227,7 @@
                           ]
                         },
                         "patch": {
-                          "description": "Update an operation in an API version. The following fields in the ApiOperation resource can be updated: * details.description * details.documentation * details.http_operation.path * details.http_operation.method * details.deprecated * attributes * details.mcp_tool.title * details.mcp_tool.description * details.mcp_tool.input_schema * details.mcp_tool.output_schema * details.input_schema * details.output_schema * details.mcp_tool.annotations.title * details.mcp_tool.annotations.read_only_hint * details.mcp_tool.annotations.destructive_hint * details.mcp_tool.annotations.idempotent_hint * details.mcp_tool.annotations.open_world_hint * details.mcp_tool.annotations.additional_hints The update_mask should be used to specify the fields being updated. An operation can be updated only if the operation was created via CreateApiOperation API. If the operation was created by parsing the spec, then it can be edited by updating the spec.",
+                          "description": "Update an operation in an API version. The following fields in the ApiOperation resource can be updated: * details.description * details.documentation * details.http_operation.path * details.http_operation.method * details.deprecated * attributes * details.mcp_tool.title * details.mcp_tool.description * details.mcp_tool.input_schema * details.mcp_tool.output_schema * details.input_schema * details.output_schema * details.mcp_tool.annotations.title * details.mcp_tool.annotations.read_only_hint * details.mcp_tool.annotations.destructive_hint * details.mcp_tool.annotations.idempotent_hint * details.mcp_tool.annotations.open_world_hint * details.mcp_tool.annotations.additional_hints * details.mcp_tool.icons * details.mcp_tool.meta The update_mask should be used to specify the fields being updated. An operation can be updated only if the operation was created via CreateApiOperation API. If the operation was created by parsing the spec, then it can be edited by updating the spec.",
                           "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/apis/{apisId}/versions/{versionsId}/operations/{operationsId}",
                           "httpMethod": "PATCH",
                           "id": "apihub.projects.locations.apis.versions.operations.patch",
@@ -3599,13 +3614,81 @@
       }
     }
   },
-  "revision": "20261104",
+  "revision": "20261207",
   "rootUrl": "https://apihub.googleapis.com/",
   "schemas": {
     "Empty": {
       "description": "A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }",
       "id": "Empty",
       "properties": {},
+      "type": "object"
+    },
+    "GoogleCloudApihubV1A2AAgentSkill": {
+      "description": "A distinct capability or function that an agent can perform, as declared in an A2A Agent Card.",
+      "id": "GoogleCloudApihubV1A2AAgentSkill",
+      "properties": {
+        "description": {
+          "description": "Required. A detailed description of what the skill does.",
+          "type": "string"
+        },
+        "examples": {
+          "description": "Optional. Example prompts or scenarios the skill can handle.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "Required. A unique identifier for the skill within the agent card.",
+          "type": "string"
+        },
+        "inputModes": {
+          "description": "Optional. Supported input media types for this skill.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Required. A human-readable name for the skill.",
+          "type": "string"
+        },
+        "outputModes": {
+          "description": "Optional. Supported output media types for this skill.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "securityRequirements": {
+          "description": "Optional. Security schemes required to invoke this skill.",
+          "items": {
+            "$ref": "GoogleCloudApihubV1A2ASecurityRequirement"
+          },
+          "type": "array"
+        },
+        "tags": {
+          "description": "Required. Keywords describing the skill's capabilities.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudApihubV1A2ASecurityRequirement": {
+      "description": "A set of security schemes and their required scopes that must be satisfied to invoke a skill.",
+      "id": "GoogleCloudApihubV1A2ASecurityRequirement",
+      "properties": {
+        "schemes": {
+          "additionalProperties": {
+            "$ref": "GoogleCloudApihubV1StringList"
+          },
+          "description": "Optional. Map of security scheme name to the list of required scopes for that scheme.",
+          "type": "object"
+        }
+      },
       "type": "object"
     },
     "GoogleCloudApihubV1APIMetadata": {
@@ -3788,7 +3871,7 @@
       "id": "GoogleCloudApihubV1AgentRegistrySyncConfig",
       "properties": {
         "disabled": {
-          "description": "Optional. If true, the MCP data sync to the Agent Registry will be disabled. The default value is false.",
+          "description": "Optional. If true, agents and MCP servers in the API Hub instance do not sync to the Agent Registry. The default value is false.",
           "type": "boolean"
         }
       },
@@ -4489,7 +4572,7 @@
       "properties": {
         "agentRegistrySyncConfig": {
           "$ref": "GoogleCloudApihubV1AgentRegistrySyncConfig",
-          "description": "Optional. The configuration for syncing MCP data in the API Hub instance to the Agent Registry."
+          "description": "Optional. The configuration for syncing agents and MCP servers in the API Hub instance to the Agent Registry. The update mask path `config.agent_registry_sync_config` changes `disabled` only."
         },
         "cmekKeyName": {
           "description": "Optional. The Customer Managed Encryption Key (CMEK) used for data encryption. The CMEK name should follow the format of `projects/([^/]+)/locations/([^/]+)/keyRings/([^/]+)/cryptoKeys/([^/]+)`, where the location must match the instance location. If the CMEK is not provided, a GMEK will be created for the instance.",
@@ -5547,7 +5630,7 @@
           "description": "Configuration for Apigee X and Apigee Hybrid gateways."
         },
         "pluginInstance": {
-          "description": "Required. The name of the gateway plugin instance for which the config is to be specified. Format: projects/{project}/locations/{location}/plugins/{plugin}/pluginInstances/{plugin_instance}",
+          "description": "Required. The name of the gateway plugin instance for which the config is to be specified. Format: projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}",
           "type": "string"
         }
       },
@@ -6464,6 +6547,42 @@
       },
       "type": "object"
     },
+    "GoogleCloudApihubV1McpIcon": {
+      "description": "An icon an MCP server provides for a tool. API Hub does not fetch `uri`.",
+      "id": "GoogleCloudApihubV1McpIcon",
+      "properties": {
+        "mimeType": {
+          "description": "Optional. IANA media type of the icon, for example `image/png`. See https://www.iana.org/assignments/media-types/media-types.xhtml.",
+          "type": "string"
+        },
+        "sizes": {
+          "description": "Optional. Sizes the icon is available in, each `WIDTHxHEIGHT` in pixels (for example `48x48`) or `any` for scalable formats such as `image/svg+xml`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "theme": {
+          "description": "Optional. Theme the icon is designed for.",
+          "enum": [
+            "THEME_UNSPECIFIED",
+            "LIGHT",
+            "DARK"
+          ],
+          "enumDescriptions": [
+            "No theme specified; the icon suits any background.",
+            "For light backgrounds.",
+            "For dark backgrounds."
+          ],
+          "type": "string"
+        },
+        "uri": {
+          "description": "Required. URI of the icon. Must use the `https` (with a host) or `data` scheme, at most 50,000 bytes.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudApihubV1McpServerConfig": {
       "description": "MCP-specific server configuration.",
       "id": "GoogleCloudApihubV1McpServerConfig",
@@ -6494,9 +6613,24 @@
           "description": "Optional. Description of what the tool does.",
           "type": "string"
         },
+        "icons": {
+          "description": "Optional. Icons for the tool. Order is preserved.",
+          "items": {
+            "$ref": "GoogleCloudApihubV1McpIcon"
+          },
+          "type": "array"
+        },
         "inputSchema": {
           "$ref": "GoogleCloudApihubV1OperationSchema",
           "description": "Optional. Input schema for the operation. This can be parsed only from MCP schema type."
+        },
+        "meta": {
+          "additionalProperties": {
+            "description": "Properties of the object.",
+            "type": "any"
+          },
+          "description": "Optional. Free-form `_meta` object from the MCP tool definition. An empty object is returned as absent.",
+          "type": "object"
         },
         "name": {
           "description": "Required. The name of the tool, unique within its parent scope (version).",
@@ -6517,6 +6651,10 @@
       "description": "A tool exposed by the MCP server. Each tool wraps exactly one API Hub operation under a caller-supplied identifier.",
       "id": "GoogleCloudApihubV1McpToolConfig",
       "properties": {
+        "basePath": {
+          "description": "Optional. The reverse-proxy base path to serve this tool from. For Apigee X, must be a base path of an Apigee deployment of the tool's spec in `target_project`, in the same environment group as the target environment. If unset, the first base path of the oldest such deployment is used.",
+          "type": "string"
+        },
         "description": {
           "description": "Required. Description of what the tool does and how it is used. Description serves as key reference for the agent to know about the tool capabilities.",
           "type": "string"
@@ -6658,6 +6796,10 @@
       "description": "The operation details parsed from the spec.",
       "id": "GoogleCloudApihubV1OperationDetails",
       "properties": {
+        "a2aAgentSkill": {
+          "$ref": "GoogleCloudApihubV1A2AAgentSkill",
+          "description": "The A2A Agent Skill Operation, representing a distinct capability or function declared in an A2A Agent Card. Skill Operations can only be created by uploading an A2A Agent Card spec (spec_type=a2a-agent-card); direct creation via CreateApiOperation is rejected."
+        },
         "deprecated": {
           "description": "Optional. For OpenAPI spec, this will be set if `operation.deprecated`is marked as `true` in the spec.",
           "type": "boolean"
@@ -7523,7 +7665,7 @@
       "id": "GoogleCloudApihubV1SpecContents",
       "properties": {
         "contents": {
-          "description": "Required. The contents of the spec. The contents should be base64 encoded while calling the OnePlatform APIs like CreateSpec, UpdateSpec and CollectApiData.",
+          "description": "Required. The contents of the spec. The contents should be base64 encoded when calling methods such as CreateSpec, UpdateSpec and CollectApiData.",
           "format": "byte",
           "type": "string"
         },
@@ -7589,6 +7731,20 @@
       "properties": {
         "values": {
           "description": "Required. The attribute values in case attribute data type is string or JSON.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudApihubV1StringList": {
+      "description": "A list of strings.",
+      "id": "GoogleCloudApihubV1StringList",
+      "properties": {
+        "values": {
+          "description": "The string values.",
           "items": {
             "type": "string"
           },

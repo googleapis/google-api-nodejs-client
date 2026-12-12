@@ -475,6 +475,19 @@ export namespace searchconsole_v1 {
      */
     testStatus?: Schema$TestStatus;
   }
+  /**
+   * Information about a platform property.
+   */
+  export interface Schema$ScPlatformProperty {
+    /**
+     * The profile handle. May be unset.
+     */
+    handle?: string | null;
+    /**
+     * The content platform.
+     */
+    platform?: string | null;
+  }
   export interface Schema$SearchAnalyticsQueryRequest {
     /**
      * [Optional; Default is \"auto\"] How data is aggregated. If aggregated by property, all data for the same property is aggregated; if aggregated by page, all data is aggregated by canonical URI. If you filter or group by page, choose AUTO; otherwise you can aggregate either by property or by page, depending on how you want your data calculated; see the help documentation to learn how data is calculated differently by site versus by page. **Note:** If you group or filter by page, you cannot aggregate by property. If you specify any value other than AUTO, the aggregation type in the result will match the requested type, or if you request an invalid type, you will get an error. The API will never change your aggregation type if the requested type is invalid.
@@ -500,6 +513,10 @@ export namespace searchconsole_v1 {
      * [Optional; Default is 1000] The maximum number of rows to return. Must be a number from 1 to 25,000 (inclusive).
      */
     rowLimit?: number | null;
+    /**
+     * Optional. [Optional] The performance scope within the requested `type`: overall performance (default), or performance in generative AI features only.
+     */
+    scope?: string | null;
     /**
      * [Optional; Default is \"web\"] The search type to filter for.
      */
@@ -598,6 +615,10 @@ export namespace searchconsole_v1 {
      * The user's permission level for the site.
      */
     permissionLevel?: string | null;
+    /**
+     * Set for platform properties (site URLs starting with `sc-creator-profile:`).
+     */
+    platformProperty?: Schema$ScPlatformProperty;
     /**
      * The URL of the site.
      */
@@ -715,6 +736,7 @@ export namespace searchconsole_v1 {
      *       //   "dimensions": [],
      *       //   "endDate": "my_endDate",
      *       //   "rowLimit": 0,
+     *       //   "scope": "my_scope",
      *       //   "searchType": "my_searchType",
      *       //   "startDate": "my_startDate",
      *       //   "startRow": 0,
@@ -1755,6 +1777,7 @@ export namespace searchconsole_v1 {
      *   // Example response
      *   // {
      *   //   "permissionLevel": "my_permissionLevel",
+     *   //   "platformProperty": {},
      *   //   "siteUrl": "my_siteUrl"
      *   // }
      * }

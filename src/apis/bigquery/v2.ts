@@ -525,6 +525,10 @@ export namespace bigquery_v2 {
      * Optional. The table format the metadata only snapshots are stored in.
      */
     tableFormat?: string | null;
+    /**
+     * Optional. The format version of the table. ICEBERG supported format versions: "2" (Default), "3".
+     */
+    tableFormatVersion?: string | null;
   }
   export interface Schema$BigQueryModelTraining {
     /**
@@ -1035,7 +1039,7 @@ export namespace bigquery_v2 {
      */
     externalDatasetReference?: Schema$ExternalDatasetReference;
     /**
-     * Optional. The failover reservation associated with the dataset in the regionless format. Example: .. To learn about about failover reservations see: https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery#overview
+     * Optional. The failover reservation associated with the dataset, in regionless format. For example, `{admin_project\}.{failover_reservation\}`. To learn about failover reservations, see [Managed disaster recovery overview](https://cloud.google.com/bigquery/docs/managed-disaster-recovery#overview).
      */
     failoverReservationId?: string | null;
     /**
@@ -1328,6 +1332,35 @@ export namespace bigquery_v2 {
      * Optional. Describes the Cloud KMS encryption key that will be used to protect destination BigQuery table. The BigQuery Service Account associated with your project requires access to this encryption key.
      */
     kmsKeyName?: string | null;
+  }
+  /**
+   * GenAi stats for a single model endpoint and traffic type.
+   */
+  export interface Schema$EndpointGenAiStats {
+    /**
+     * List of modalities that were cached in the request input. There will be one ModalityTokenCount per modality and hence cache_tokens_details will be at most size N where N is the number of supported modalities.
+     */
+    cacheTokensDetails?: Schema$ModalityTokenCount[];
+    /**
+     * List of modalities that were returned in the response. There will be one ModalityTokenCount per modality and hence candidates_tokens_details will be at most size N where N is the number of supported modalities.
+     */
+    candidatesTokensDetails?: Schema$ModalityTokenCount[];
+    /**
+     * Name of model endpoint that returns token information. e.g. gemini-2.0-flash, text-embedding-004, etc
+     */
+    endpoint?: string | null;
+    /**
+     * List of modalities that were processed in the request input. There will be one ModalityTokenCount per modality and hence prompt_tokens_details will be at most size N where N is the number of supported modalities.
+     */
+    promptTokensDetails?: Schema$ModalityTokenCount[];
+    /**
+     * Total number of tokens present in thoughts output.
+     */
+    thoughtsTokenCount?: string | null;
+    /**
+     * Traffic type. This shows whether a request consumes Pay-As-You-Go or Provisioned Throughput quota.
+     */
+    trafficType?: string | null;
   }
   /**
    * A single entry in the confusion matrix.
@@ -1929,6 +1962,10 @@ export namespace bigquery_v2 {
    * GenAi stats for the query job.
    */
   export interface Schema$GenAiStats {
+    /**
+     * List of GenAiStats for the query job. Each item in the list represents the token consumption for each model endpoint and traffic type that the query was inferencing against. We only reports up to 50 items.
+     */
+    endpointStats?: Schema$EndpointGenAiStats[];
     /**
      * Job level error stats across all GenAi functions
      */
@@ -2934,6 +2971,10 @@ export namespace bigquery_v2 {
      */
     operationType?: string | null;
     /**
+     * Optional. Optional. Indicates whether to recover a table from fail-safe storage when copying from a source table with a time-travel decorator (`table@`). Only supported for single-region `COPY` operations (`operation_type` is `COPY` or `OPERATION_TYPE_UNSPECIFIED`).
+     */
+    recoverFromFailsafeStorage?: boolean | null;
+    /**
      * [Pick one] Source table to copy.
      */
     sourceTable?: Schema$TableReference;
@@ -3643,6 +3684,19 @@ export namespace bigquery_v2 {
      * Output only. Training type of the job.
      */
     trainingType?: string | null;
+  }
+  /**
+   * Modality token count for a single modality.
+   */
+  export interface Schema$ModalityTokenCount {
+    /**
+     * The modality associated with this token count.
+     */
+    modality?: string | null;
+    /**
+     * Number of tokens.
+     */
+    tokenCount?: string | null;
   }
   export interface Schema$Model {
     /**
@@ -4467,43 +4521,43 @@ export namespace bigquery_v2 {
     speechRecognizer?: string | null;
   }
   /**
-   * The replica metadata of the dataset. If the dataset has two or more replicas, it's considered a cross region replicated (CRR) dataset.
+   * The replica metadata of the dataset. If the dataset has two or more replicas, it's considered a cross-region replicated (CRR) dataset.
    */
   export interface Schema$Replica {
     /**
-     * Output only. The time when the backfill was completed and replica is ready to use.
+     * Output only. The time when the backfill was completed and the replica is ready to use.
      */
     backfillCompletionTime?: string | null;
     /**
-     * Output only. The timestamp when the replica was created. For any dataset's first replica, this should be set to the dataset's creation_time.
+     * Output only. The timestamp when the replica was created. For any dataset's first replica, this matches the dataset's `creation_time`.
      */
     creationTime?: string | null;
     /**
-     * Output only. Failover reservation ID for the replica's region if this replica is used for DR. Fully-qualified format, e.g. "projects/some-project/locations/US/reservations/some-reservation" The location portion of the format is upper case if "US" or "EU", otherwise a lower case cloud region like "asia-northeast1".
+     * Output only. The failover reservation resource name for the replica's region if this replica is used for disaster recovery (DR). Fully-qualified format, for example: "projects/{project\}/locations/{location\}/reservations/{reservation\}". The location portion of the format is uppercase if "US" or "EU", otherwise a lowercase cloud region like "asia-northeast1".
      */
     failoverReservationUri?: string | null;
     /**
-     * Required. The user-visible string identifier for this dataset replica. This is generally named after the region.
+     * Required. The user-visible string identifier for this dataset replica. For example, `us-east4-replica`.
      */
     id?: string | null;
     /**
-     * Required. The logical bigquery region where this replica is located. This is upper case if "US" or "EU", otherwise a lower case cloud region like "asia-northeast1".
+     * Required. The logical BigQuery region where this replica is located. This is uppercase if "US" or "EU", otherwise a lowercase cloud region like "asia-northeast1". For more information, see [Dataset locations](https://cloud.google.com/bigquery/docs/locations).
      */
     location?: string | null;
     /**
-     * Output only. After a new primary assignment is made, this is the time that the dataset's data has been fully replicated to the replica, and after which the system will use current reads in the new primary replica.
+     * Output only. After a new primary assignment is made, this is the time that the dataset's data has been fully replicated to the replica, and after which the system uses current reads in the new primary replica.
      */
     primaryAssignmentCompletionTime?: string | null;
     /**
-     * Output only. The time at which the replica was assigned primary. Only one replica will have this field populated at any point.
+     * Output only. The time at which the replica was assigned primary. Only one replica has this field populated at any point.
      */
     primaryAssignmentTime?: string | null;
     /**
-     * Optional. Contains modify options on the replica such as set a kms key on the replica.
+     * Optional. Contains modification options for the replica, such as setting a Cloud KMS key.
      */
     replicaOptions?: Schema$ReplicaOptions;
     /**
-     * Output only. Gives an explicit indicator of the replica primary state.
+     * Output only. The current replication state of the replica.
      */
     replicaState?: string | null;
   }
@@ -4512,7 +4566,7 @@ export namespace bigquery_v2 {
    */
   export interface Schema$ReplicaOptions {
     /**
-     * Optional. Default KMS encryption key name.
+     * Optional. The default Cloud KMS encryption key resource name for the replica.
      */
     defaultKmsKeyName?: string | null;
   }

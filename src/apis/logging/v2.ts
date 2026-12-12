@@ -1055,7 +1055,7 @@ export namespace logging_v2 {
      */
     lifecycleState?: string | null;
     /**
-     * Optional. Whether the bucket is locked.The retention period on a locked bucket cannot be changed. Locked buckets may only be deleted if they are empty.
+     * Optional. Whether the bucket is locked.The retention period on a locked bucket cannot be changed. Locked buckets cannot be deleted.
      */
     locked?: boolean | null;
     /**

@@ -9147,7 +9147,7 @@
       }
     }
   },
-  "revision": "20260911",
+  "revision": "20261204",
   "rootUrl": "https://logging.googleapis.com/",
   "schemas": {
     "AppHub": {
@@ -10443,7 +10443,7 @@
           "type": "string"
         },
         "locked": {
-          "description": "Optional. Whether the bucket is locked.The retention period on a locked bucket cannot be changed. Locked buckets may only be deleted if they are empty.",
+          "description": "Optional. Whether the bucket is locked.The retention period on a locked bucket cannot be changed. Locked buckets cannot be deleted.",
           "type": "boolean"
         },
         "name": {

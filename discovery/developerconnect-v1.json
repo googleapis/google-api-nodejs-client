@@ -2387,7 +2387,7 @@
       }
     }
   },
-  "revision": "20261202",
+  "revision": "20261208",
   "rootUrl": "https://developerconnect.googleapis.com/",
   "schemas": {
     "AccountConnector": {
@@ -4083,7 +4083,7 @@
       "properties": {
         "pullRequest": {
           "$ref": "PullRequest",
-          "description": "Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref."
+          "description": "Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref, source_branch_deletion_policy."
         }
       },
       "type": "object"
@@ -4363,6 +4363,20 @@
             "The mergeability state is currently being computed asynchronously by the upstream SCM provider."
           ],
           "readOnly": true,
+          "type": "string"
+        },
+        "sourceBranchDeletionPolicy": {
+          "description": "Optional. Policy for deleting the source branch when the Pull Request is merged. Currently supported only for GitLab and GitLab Enterprise; ignored when opening a Pull Request on other providers, and left `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` in responses when not populated by the provider. If `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` when opening a Pull Request, the upstream repository's default setting is used.",
+          "enum": [
+            "SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED",
+            "DELETE_ON_MERGE",
+            "KEEP_ON_MERGE"
+          ],
+          "enumDescriptions": [
+            "Default value. Uses the upstream repository's default setting.",
+            "Delete the source branch when the pull request is merged.",
+            "Keep the source branch when the pull request is merged."
+          ],
           "type": "string"
         },
         "state": {

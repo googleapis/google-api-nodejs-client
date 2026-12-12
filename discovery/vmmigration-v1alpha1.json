@@ -1482,6 +1482,90 @@
                 },
                 "migratingVms": {
                   "methods": {
+                    "batchCreate": {
+                      "description": "Creates a batch of MigratingVms in a given Source, or across Sources in a given project and location.",
+                      "flatPath": "v1alpha1/projects/{projectsId}/locations/{locationsId}/sources/{sourcesId}/migratingVms:batchCreate",
+                      "httpMethod": "POST",
+                      "id": "vmmigration.projects.locations.sources.migratingVms.batchCreate",
+                      "parameterOrder": [
+                        "parent"
+                      ],
+                      "parameters": {
+                        "parent": {
+                          "description": "Required. The parent resource shared by all MigratingVms being created. Format: `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the wildcard `-` to create MigratingVms across multiple sources in the same project and location. If no wildcard is used, the `parent` field in each child request can either be empty or match this field. If `-` is used, each child request must specify a concrete `parent` matching the project and location in this field.",
+                          "location": "path",
+                          "pattern": "^projects/[^/]+/locations/[^/]+/sources/[^/]+$",
+                          "required": true,
+                          "type": "string"
+                        }
+                      },
+                      "path": "v1alpha1/{+parent}/migratingVms:batchCreate",
+                      "request": {
+                        "$ref": "BatchCreateMigratingVmsRequest"
+                      },
+                      "response": {
+                        "$ref": "Operation"
+                      },
+                      "scopes": [
+                        "https://www.googleapis.com/auth/cloud-platform"
+                      ]
+                    },
+                    "batchFinalizeMigrations": {
+                      "description": "Finalizes migration for a batch of MigratingVms in a given Source, or across Sources in a given project and location. Only applicable after cutover is done.",
+                      "flatPath": "v1alpha1/projects/{projectsId}/locations/{locationsId}/sources/{sourcesId}/migratingVms:batchFinalizeMigrations",
+                      "httpMethod": "POST",
+                      "id": "vmmigration.projects.locations.sources.migratingVms.batchFinalizeMigrations",
+                      "parameterOrder": [
+                        "parent"
+                      ],
+                      "parameters": {
+                        "parent": {
+                          "description": "Required. The parent resource shared by all MigratingVms in the batch. Format: `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the wildcard `-` to act across multiple sources in the same project and location. Each child `migrating_vm` resource must belong to the specified project, location, and non-wildcard source.",
+                          "location": "path",
+                          "pattern": "^projects/[^/]+/locations/[^/]+/sources/[^/]+$",
+                          "required": true,
+                          "type": "string"
+                        }
+                      },
+                      "path": "v1alpha1/{+parent}/migratingVms:batchFinalizeMigrations",
+                      "request": {
+                        "$ref": "BatchFinalizeMigrationsRequest"
+                      },
+                      "response": {
+                        "$ref": "Operation"
+                      },
+                      "scopes": [
+                        "https://www.googleapis.com/auth/cloud-platform"
+                      ]
+                    },
+                    "batchStartMigrations": {
+                      "description": "Starts migration for a batch of MigratingVms in a given Source, or across Sources in a given project and location.",
+                      "flatPath": "v1alpha1/projects/{projectsId}/locations/{locationsId}/sources/{sourcesId}/migratingVms:batchStartMigrations",
+                      "httpMethod": "POST",
+                      "id": "vmmigration.projects.locations.sources.migratingVms.batchStartMigrations",
+                      "parameterOrder": [
+                        "parent"
+                      ],
+                      "parameters": {
+                        "parent": {
+                          "description": "Required. The parent resource shared by all MigratingVms in the batch. Format: `projects/{project}/locations/{location}/sources/{source}` The `source` segment may be the wildcard `-` to act across multiple sources in the same project and location. Each child `migrating_vm` resource must belong to the specified project, location, and non-wildcard source.",
+                          "location": "path",
+                          "pattern": "^projects/[^/]+/locations/[^/]+/sources/[^/]+$",
+                          "required": true,
+                          "type": "string"
+                        }
+                      },
+                      "path": "v1alpha1/{+parent}/migratingVms:batchStartMigrations",
+                      "request": {
+                        "$ref": "BatchStartMigrationsRequest"
+                      },
+                      "response": {
+                        "$ref": "Operation"
+                      },
+                      "scopes": [
+                        "https://www.googleapis.com/auth/cloud-platform"
+                      ]
+                    },
                     "create": {
                       "description": "Creates a new MigratingVm in a given Source.",
                       "flatPath": "v1alpha1/projects/{projectsId}/locations/{locationsId}/sources/{sourcesId}/migratingVms",
@@ -1829,6 +1913,34 @@
                   "resources": {
                     "cloneJobs": {
                       "methods": {
+                        "batchCreate": {
+                          "description": "Initiates CloneJobs for a batch of MigratingVms.",
+                          "flatPath": "v1alpha1/projects/{projectsId}/locations/{locationsId}/sources/{sourcesId}/migratingVms/{migratingVmsId}/cloneJobs:batchCreate",
+                          "httpMethod": "POST",
+                          "id": "vmmigration.projects.locations.sources.migratingVms.cloneJobs.batchCreate",
+                          "parameterOrder": [
+                            "parent"
+                          ],
+                          "parameters": {
+                            "parent": {
+                              "description": "Required. The parent resource shared by all CloneJobs being created. Format: `projects/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}` The `source` and `migrating_vm` segments may be the wildcard `-` to create CloneJobs across multiple sources or MigratingVms in the same project and location. If no wildcard is used, the `parent` field in each child request can either be empty or match this field. If `-` is used, each child request must specify a concrete `parent` matching all non-wildcard segments of this field.",
+                              "location": "path",
+                              "pattern": "^projects/[^/]+/locations/[^/]+/sources/[^/]+/migratingVms/[^/]+$",
+                              "required": true,
+                              "type": "string"
+                            }
+                          },
+                          "path": "v1alpha1/{+parent}/cloneJobs:batchCreate",
+                          "request": {
+                            "$ref": "BatchCreateCloneJobsRequest"
+                          },
+                          "response": {
+                            "$ref": "Operation"
+                          },
+                          "scopes": [
+                            "https://www.googleapis.com/auth/cloud-platform"
+                          ]
+                        },
                         "cancel": {
                           "description": "Initiates the cancellation of a running clone job.",
                           "flatPath": "v1alpha1/projects/{projectsId}/locations/{locationsId}/sources/{sourcesId}/migratingVms/{migratingVmsId}/cloneJobs/{cloneJobsId}:cancel",
@@ -1970,6 +2082,34 @@
                     },
                     "cutoverJobs": {
                       "methods": {
+                        "batchCreate": {
+                          "description": "Initiates CutoverJobs for a batch of MigratingVms.",
+                          "flatPath": "v1alpha1/projects/{projectsId}/locations/{locationsId}/sources/{sourcesId}/migratingVms/{migratingVmsId}/cutoverJobs:batchCreate",
+                          "httpMethod": "POST",
+                          "id": "vmmigration.projects.locations.sources.migratingVms.cutoverJobs.batchCreate",
+                          "parameterOrder": [
+                            "parent"
+                          ],
+                          "parameters": {
+                            "parent": {
+                              "description": "Required. The parent resource shared by all CutoverJobs being created. Format: `projects/{project}/locations/{location}/sources/{source}/migratingVms/{migrating_vm}` The `source` and `migrating_vm` segments may be the wildcard `-` to create CutoverJobs across multiple sources or MigratingVms in the same project and location. If no wildcard is used, the `parent` field in each child request can either be empty or match this field. If `-` is used, each child request must specify a concrete `parent` matching all non-wildcard segments of this field.",
+                              "location": "path",
+                              "pattern": "^projects/[^/]+/locations/[^/]+/sources/[^/]+/migratingVms/[^/]+$",
+                              "required": true,
+                              "type": "string"
+                            }
+                          },
+                          "path": "v1alpha1/{+parent}/cutoverJobs:batchCreate",
+                          "request": {
+                            "$ref": "BatchCreateCutoverJobsRequest"
+                          },
+                          "response": {
+                            "$ref": "Operation"
+                          },
+                          "scopes": [
+                            "https://www.googleapis.com/auth/cloud-platform"
+                          ]
+                        },
                         "cancel": {
                           "description": "Initiates the cancellation of a running cutover job.",
                           "flatPath": "v1alpha1/projects/{projectsId}/locations/{locationsId}/sources/{sourcesId}/migratingVms/{migratingVmsId}/cutoverJobs/{cutoverJobsId}:cancel",
@@ -2548,7 +2688,7 @@
       }
     }
   },
-  "revision": "20261201",
+  "revision": "20261203",
   "rootUrl": "https://vmmigration.googleapis.com/",
   "schemas": {
     "AccessKeyCredentials": {
@@ -3292,6 +3432,148 @@
       },
       "type": "object"
     },
+    "BatchCreateCloneJobsRequest": {
+      "description": "Request message for 'BatchCreateCloneJobs' request.",
+      "id": "BatchCreateCloneJobsRequest",
+      "properties": {
+        "requestId": {
+          "description": "Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. It is also used to derive request IDs for the individual requests in the batch that do not set one. The request ID must be a valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported.",
+          "type": "string"
+        },
+        "requests": {
+          "description": "Required. The request messages specifying the CloneJobs to create. A maximum of 50 requests can be sent in a batch.",
+          "items": {
+            "$ref": "CreateCloneJobRequest"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "BatchCreateCutoverJobsRequest": {
+      "description": "Request message for 'BatchCreateCutoverJobs' request.",
+      "id": "BatchCreateCutoverJobsRequest",
+      "properties": {
+        "requestId": {
+          "description": "Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. It is also used to derive request IDs for the individual requests in the batch that do not set one. The request ID must be a valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported.",
+          "type": "string"
+        },
+        "requests": {
+          "description": "Required. The request messages specifying the CutoverJobs to create. A maximum of 50 requests can be sent in a batch.",
+          "items": {
+            "$ref": "CreateCutoverJobRequest"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "BatchCreateMigratingVmsRequest": {
+      "description": "Request message for 'BatchCreateMigratingVms' request.",
+      "id": "BatchCreateMigratingVmsRequest",
+      "properties": {
+        "requestId": {
+          "description": "Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. It is also used to derive request IDs for the individual requests in the batch that do not set one. The request ID must be a valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported.",
+          "type": "string"
+        },
+        "requests": {
+          "description": "Required. The request messages specifying the MigratingVms to create. A maximum of 50 requests can be sent in a batch.",
+          "items": {
+            "$ref": "CreateMigratingVmRequest"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "BatchFinalizeMigrationsRequest": {
+      "description": "Request message for 'BatchFinalizeMigrations' request.",
+      "id": "BatchFinalizeMigrationsRequest",
+      "properties": {
+        "requestId": {
+          "description": "Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported.",
+          "type": "string"
+        },
+        "requests": {
+          "description": "Required. The request messages specifying the MigratingVms to finalize migration for. A maximum of 50 requests can be sent in a batch.",
+          "items": {
+            "$ref": "FinalizeMigrationRequest"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "BatchOperationMetadata": {
+      "description": "Represents the metadata of a long-running batch operation.",
+      "id": "BatchOperationMetadata",
+      "properties": {
+        "apiVersion": {
+          "description": "Output only. API version used to start the operation.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "createTime": {
+          "description": "Output only. The time the operation was created.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        },
+        "endTime": {
+          "description": "Output only. The time the operation finished running.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        },
+        "failedRequests": {
+          "additionalProperties": {
+            "$ref": "Status"
+          },
+          "description": "Output only. Partial errors for the requests in the batch, keyed by the zero-based index of the failed item in `requests`.",
+          "readOnly": true,
+          "type": "object"
+        },
+        "requestedCancellation": {
+          "description": "Output only. Identifies whether the user has requested cancellation of the operation.",
+          "readOnly": true,
+          "type": "boolean"
+        },
+        "statusMessage": {
+          "description": "Output only. Human-readable status of the operation, if any.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "target": {
+          "description": "Output only. Server-defined resource path for the target of the operation.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "verb": {
+          "description": "Output only. Name of the verb executed by the operation.",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "BatchStartMigrationsRequest": {
+      "description": "Request message for 'BatchStartMigrations' request.",
+      "id": "BatchStartMigrationsRequest",
+      "properties": {
+        "requestId": {
+          "description": "Optional. A request ID to identify the batch request. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The request ID must be a valid UUID with the exception that the zero UUID `00000000-0000-0000-0000-000000000000` is not supported.",
+          "type": "string"
+        },
+        "requests": {
+          "description": "Required. The request messages specifying the MigratingVms to start migration for. A maximum of 50 requests can be sent in a batch.",
+          "items": {
+            "$ref": "StartMigrationRequest"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "BootDiskDefaults": {
       "description": "BootDiskDefaults hold information about the boot disk of a VM.",
       "id": "BootDiskDefaults",
@@ -4009,6 +4291,75 @@
       "description": "CopyingSourceDiskSnapshotStep contains specific step details.",
       "id": "CopyingSourceDiskSnapshotStep",
       "properties": {},
+      "type": "object"
+    },
+    "CreateCloneJobRequest": {
+      "description": "Request message for 'CreateCloneJob' request.",
+      "id": "CreateCloneJobRequest",
+      "properties": {
+        "cloneJob": {
+          "$ref": "CloneJob",
+          "description": "Required. The clone request body."
+        },
+        "cloneJobId": {
+          "description": "Required. The clone job identifier.",
+          "type": "string"
+        },
+        "parent": {
+          "description": "Required. The Clone's parent.",
+          "type": "string"
+        },
+        "requestId": {
+          "description": "A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CreateCutoverJobRequest": {
+      "description": "Request message for 'CreateCutoverJob' request.",
+      "id": "CreateCutoverJobRequest",
+      "properties": {
+        "cutoverJob": {
+          "$ref": "CutoverJob",
+          "description": "Required. The cutover request body."
+        },
+        "cutoverJobId": {
+          "description": "Required. The cutover job identifier.",
+          "type": "string"
+        },
+        "parent": {
+          "description": "Required. The Cutover's parent.",
+          "type": "string"
+        },
+        "requestId": {
+          "description": "A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CreateMigratingVmRequest": {
+      "description": "Request message for 'CreateMigratingVm' request.",
+      "id": "CreateMigratingVmRequest",
+      "properties": {
+        "migratingVm": {
+          "$ref": "MigratingVm",
+          "description": "Required. The create request body."
+        },
+        "migratingVmId": {
+          "description": "Required. The migratingVm identifier.",
+          "type": "string"
+        },
+        "parent": {
+          "description": "Required. The MigratingVm's parent.",
+          "type": "string"
+        },
+        "requestId": {
+          "description": "A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000).",
+          "type": "string"
+        }
+      },
       "type": "object"
     },
     "CreatingImageStep": {
@@ -4743,7 +5094,12 @@
     "FinalizeMigrationRequest": {
       "description": "Request message for 'FinalizeMigration' request.",
       "id": "FinalizeMigrationRequest",
-      "properties": {},
+      "properties": {
+        "migratingVm": {
+          "description": "Required. The name of the MigratingVm.",
+          "type": "string"
+        }
+      },
       "type": "object"
     },
     "Group": {
@@ -6415,7 +6771,12 @@
     "StartMigrationRequest": {
       "description": "Request message for 'StartMigrationRequest' request.",
       "id": "StartMigrationRequest",
-      "properties": {},
+      "properties": {
+        "migratingVm": {
+          "description": "Required. The name of the MigratingVm.",
+          "type": "string"
+        }
+      },
       "type": "object"
     },
     "Status": {

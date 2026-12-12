@@ -1616,7 +1616,7 @@
       }
     }
   },
-  "revision": "20260529",
+  "revision": "20261202",
   "rootUrl": "https://privateca.googleapis.com/",
   "schemas": {
     "AccessUrls": {
@@ -2706,6 +2706,25 @@
         },
         "cloudKmsKeyVersion": {
           "description": "The resource name for an existing Cloud KMS CryptoKeyVersion in the format `projects/*/locations/*/keyRings/*/cryptoKeys/*/cryptoKeyVersions/*`. This option enables full flexibility in the key's capabilities and properties.",
+          "type": "string"
+        },
+        "protectionLevel": {
+          "description": "Output only. The protection level of the CA's KMS key.",
+          "enum": [
+            "PROTECTION_LEVEL_UNSPECIFIED",
+            "SOFTWARE",
+            "HSM",
+            "EXTERNAL",
+            "EXTERNAL_VPC"
+          ],
+          "enumDescriptions": [
+            "Not specified.",
+            "Crypto operations are performed in software.",
+            "Crypto operations are performed in a Hardware Security Module.",
+            "Crypto operations are performed by an external key manager.",
+            "Crypto operations are performed in an EKM-over-VPC backend."
+          ],
+          "readOnly": true,
           "type": "string"
         }
       },

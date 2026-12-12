@@ -2811,7 +2811,7 @@
       }
     }
   },
-  "revision": "20261027",
+  "revision": "20261206",
   "rootUrl": "https://container.googleapis.com/",
   "schemas": {
     "AcceleratorConfig": {
@@ -3859,7 +3859,7 @@
         },
         "initialNodeCount": {
           "deprecated": true,
-          "description": "The number of nodes to create in this cluster. You must ensure that your Compute Engine [resource quota](https://cloud.google.com/compute/quotas) is sufficient for this number of instances. You must also have available firewall and routes quota. For requests, this field should only be used in lieu of a \"node_pool\" object, since this configuration (along with the \"node_config\") will be used to create a \"NodePool\" object with an auto-generated name. Do not use this and a node_pool at the same time. This field is deprecated, use node_pool.initial_node_count instead.",
+          "description": "The number of nodes to create in this cluster. You must ensure that your Compute Engine [resource quota](https://cloud.google.com/compute/quotas) is sufficient for this number of instances. You must also have available firewall and routes quota. For requests, this field should only be used in lieu of a \"node_pool\" object, since this configuration (along with the \"node_config\") will be used to create a \"NodePool\" object with an auto-generated name. Do not use this and a node_pool at the same time. If this field is unset or 0 and no \"node_pool\" is specified, the cluster is created without any node pool on GKE versions that support it. On earlier versions, the request is rejected with an INVALID_ARGUMENT error. This field is deprecated, use node_pool.initial_node_count instead.",
           "format": "int32",
           "type": "integer"
         },
@@ -3956,7 +3956,7 @@
         "nodeConfig": {
           "$ref": "NodeConfig",
           "deprecated": true,
-          "description": "Parameters used in creating the cluster's nodes. For requests, this field should only be used in lieu of a \"node_pool\" object, since this configuration (along with the \"initial_node_count\") will be used to create a \"NodePool\" object with an auto-generated name. Do not use this and a node_pool at the same time. For responses, this field will be populated with the node configuration of the first node pool. (For configuration of each node pool, see `node_pool.config`) If unspecified, the defaults are used. This field is deprecated, use node_pool.config instead."
+          "description": "Parameters used in creating the cluster's nodes. For requests, this field should only be used in lieu of a \"node_pool\" object, since this configuration (along with the \"initial_node_count\") will be used to create a \"NodePool\" object with an auto-generated name. Do not use this and a node_pool at the same time. If no node pool is created (see \"initial_node_count\"), this field is ignored. For responses, this field will be populated with the node configuration of the first node pool, and is unset if the cluster has no node pools. (For configuration of each node pool, see `node_pool.config`) If unspecified, the defaults are used. This field is deprecated, use node_pool.config instead."
         },
         "nodeCreationConfig": {
           "$ref": "NodeCreationConfig",
@@ -3977,7 +3977,7 @@
           "description": "Default NodePool settings for the entire cluster. These settings are overridden if specified on the specific NodePool object."
         },
         "nodePools": {
-          "description": "The node pools associated with this cluster. This field should not be set if \"node_config\" or \"initial_node_count\" are specified.",
+          "description": "The node pools associated with this cluster. This field should not be set if \"node_config\" or \"initial_node_count\" are specified. This list can be empty, for example for a cluster created without a node pool (see \"initial_node_count\").",
           "items": {
             "$ref": "NodePool"
           },
@@ -4183,6 +4183,10 @@
             "$ref": "ResourceLimit"
           },
           "type": "array"
+        },
+        "scaleToZeroConfig": {
+          "$ref": "ScaleToZeroConfig",
+          "description": "Optional. Configuration for scale-to-zero."
         }
       },
       "type": "object"
@@ -4374,6 +4378,10 @@
           "$ref": "GcfsConfig",
           "description": "The desired GCFS config for the cluster"
         },
+        "desiredGranularNatConfig": {
+          "$ref": "GranularNATConfig",
+          "description": "Optional. The desired Granular NAT configuration for the cluster."
+        },
         "desiredIdentityServiceConfig": {
           "$ref": "IdentityServiceConfig",
           "description": "The desired Identity Service component configuration."
@@ -4463,6 +4471,22 @@
         "desiredNetworkPerformanceConfig": {
           "$ref": "ClusterNetworkPerformanceConfig",
           "description": "The desired network performance config."
+        },
+        "desiredNetworkSuite": {
+          "description": "Optional. The desired network suite tier for the cluster.",
+          "enum": [
+            "NETWORK_SUITE_UNSPECIFIED",
+            "NETWORK_SUITE_ESSENTIALS",
+            "NETWORK_SUITE_STANDARD",
+            "NETWORK_SUITE_ENTERPRISE"
+          ],
+          "enumDescriptions": [
+            "Default value.",
+            "Free tier offering basic networking capabilities.",
+            "Paid tier offering advanced networking capabilities.",
+            "Premium tier offering enterprise networking capabilities."
+          ],
+          "type": "string"
         },
         "desiredNetworkTierConfig": {
           "$ref": "NetworkTierConfig",
@@ -5231,6 +5255,10 @@
       "description": "DefaultComputeClassConfig defines default compute class configuration.",
       "id": "DefaultComputeClassConfig",
       "properties": {
+        "computeClass": {
+          "description": "Optional. Name of the default compute class.",
+          "type": "string"
+        },
         "enabled": {
           "description": "Enables default compute class.",
           "type": "boolean"
@@ -5928,6 +5956,17 @@
       "properties": {
         "enabled": {
           "description": "Whether the Backup for GKE agent is enabled for this cluster.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "GranularNATConfig": {
+      "description": "GranularNATConfig contains the configuration of Granular NAT for the cluster.",
+      "id": "GranularNATConfig",
+      "properties": {
+        "enabled": {
+          "description": "Optional. Enables Granular NAT for this cluster if true.",
           "type": "boolean"
         }
       },
@@ -7132,6 +7171,10 @@
           "$ref": "GatewayAPIConfig",
           "description": "GatewayAPIConfig contains the desired config of Gateway API on this cluster."
         },
+        "granularNatConfig": {
+          "$ref": "GranularNATConfig",
+          "description": "Optional. Configuration of Granular NAT for this cluster."
+        },
         "inTransitEncryptionConfig": {
           "description": "Specify the details of in-transit encryption. Now named inter-node transparent encryption.",
           "enum": [
@@ -7154,6 +7197,22 @@
         "networkPerformanceConfig": {
           "$ref": "ClusterNetworkPerformanceConfig",
           "description": "Network bandwidth tier configuration."
+        },
+        "networkSuite": {
+          "description": "Optional. The network suite tier for this cluster.",
+          "enum": [
+            "NETWORK_SUITE_UNSPECIFIED",
+            "NETWORK_SUITE_ESSENTIALS",
+            "NETWORK_SUITE_STANDARD",
+            "NETWORK_SUITE_ENTERPRISE"
+          ],
+          "enumDescriptions": [
+            "Default value.",
+            "Free tier offering basic networking capabilities.",
+            "Paid tier offering advanced networking capabilities.",
+            "Premium tier offering enterprise networking capabilities."
+          ],
+          "type": "string"
         },
         "privateIpv6GoogleAccess": {
           "description": "The desired state of IPv6 connectivity to Google Services. By default, no private IPv6 access to or from Google Services (all access will be via IPv4)",
@@ -9274,6 +9333,22 @@
       },
       "type": "object"
     },
+    "ScaleToZeroConfig": {
+      "description": "ScaleToZeroConfig contains configuration for cluster scale-to-zero.",
+      "id": "ScaleToZeroConfig",
+      "properties": {
+        "delay": {
+          "description": "Optional. Delay before cluster is scaled down to 0 nodes by Cluster Autoscaler. Must be between `0` seconds and `3` hours, inclusive. Default value is `3` hours. On Standard clusters, `delay` can only be set when `enabled` is `true`.",
+          "format": "google-duration",
+          "type": "string"
+        },
+        "enabled": {
+          "description": "Optional. Specifies whether Cluster Autoscaler should scale down the cluster to 0 nodes when there are no non-system workloads running. Defaults to `false` on Standard clusters. On Autopilot clusters, scale-to-zero is always enabled and `enabled` can't be set to `false`.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
     "ScheduleUpgradeConfig": {
       "description": "Configuration for scheduled upgrades on the cluster.",
       "id": "ScheduleUpgradeConfig",
@@ -10997,12 +11072,14 @@
           "enum": [
             "OS_VERSION_UNSPECIFIED",
             "OS_VERSION_LTSC2019",
-            "OS_VERSION_LTSC2022"
+            "OS_VERSION_LTSC2022",
+            "OS_VERSION_LTSC2025"
           ],
           "enumDescriptions": [
             "When OSVersion is not specified.",
             "LTSC2019 specifies to use LTSC2019 as the Windows Servercore Base Image.",
-            "LTSC2022 specifies to use LTSC2022 as the Windows Servercore Base Image."
+            "LTSC2022 specifies to use LTSC2022 as the Windows Servercore Base Image.",
+            "LTSC2025 specifies to use LTSC2025 as the Windows Servercore Base Image."
           ],
           "type": "string"
         }
@@ -11017,9 +11094,18 @@
           "description": "Optional. The GCP Secret Manager URI for the Wiz API key secret. Format: \"projects/{project_id}/secrets/{secret_name}/versions/{version}\" or Format: \"projects/{project_id}/locations/{location_id}/secrets/{secret_name}/versions/{version}\"",
           "type": "string"
         },
+        "effectiveImageTag": {
+          "description": "Output only. The image tag GKE runs for the Wiz Sensor: \"v1\" when `image_tag` is unset, otherwise `image_tag`, unless a pinned version is below GKE's minimum supported sensor version, in which case it is that minimum.",
+          "readOnly": true,
+          "type": "string"
+        },
         "enabled": {
           "description": "Optional. Whether the Wiz Sensor add-on is enabled for this cluster.",
           "type": "boolean"
+        },
+        "imageTag": {
+          "description": "Optional. The Wiz Sensor image tag to run. Use \"v1\" or \"v1-prev\" to follow Wiz's auto-update tags, or a sensor version such as \"1.0.12603\" to pin the sensor to that release. If unset, the sensor runs the \"v1\" tag; GKE doesn't fill in this field. If a pinned version is below GKE's minimum supported sensor version, GKE runs the minimum instead and reports it in `effective_image_tag`.",
+          "type": "string"
         },
         "proxySecretUri": {
           "description": "Optional. The GCP Secret Manager URI for the Wiz proxy configuration. Format: \"projects/{project_id}/secrets/{secret_name}/versions/{version}\" or Format: \"projects/{project_id}/locations/{location_id}/secrets/{secret_name}/versions/{version}\"",
@@ -11028,6 +11114,10 @@
         "registrySecretUri": {
           "description": "Optional. The GCP Secret Manager URI for the Wiz registry secret. Format: \"projects/{project_id}/secrets/{secret_name}/versions/{version}\" or Format: \"projects/{project_id}/locations/{location_id}/secrets/{secret_name}/versions/{version}\"",
           "type": "string"
+        },
+        "systemCriticalPriorityEnabled": {
+          "description": "Optional. When true, the Wiz Sensor DaemonSet runs with the system-node-critical priority class, so it can preempt lower-priority pods to get scheduled and is among the last pods evicted under node pressure. Defaults to false.",
+          "type": "boolean"
         }
       },
       "type": "object"

@@ -596,6 +596,10 @@ export namespace dataform_v1 {
      */
     operations?: Schema$Operations;
     /**
+     * The property graph created by this action.
+     */
+    propertyGraph?: Schema$PropertyGraph;
+    /**
      * The database relation created/updated by this action.
      */
     relation?: Schema$Relation;
@@ -1000,6 +1004,127 @@ export namespace dataform_v1 {
     url?: string | null;
   }
   /**
+   * An edge table entry in the property graph schema.
+   */
+  export interface Schema$GraphEdgeTable {
+    /**
+     * Backing table.
+     */
+    dataSource?: Schema$Target;
+    /**
+     * Destination endpoint.
+     */
+    destination?: Schema$GraphEndpoint;
+    /**
+     * Edge table name.
+     */
+    edgeName?: string | null;
+    /**
+     * Key columns.
+     */
+    keys?: string[] | null;
+    /**
+     * Attached labels.
+     */
+    labels?: Schema$GraphLabel[];
+    /**
+     * Source endpoint.
+     */
+    source?: Schema$GraphEndpoint;
+  }
+  /**
+   * Join specification linking an edge table to a node table.
+   */
+  export interface Schema$GraphEndpoint {
+    /**
+     * Join columns on the edge table.
+     */
+    edgeColumns?: string[] | null;
+    /**
+     * Referenced node table name.
+     */
+    node?: string | null;
+    /**
+     * Join columns on the node table.
+     */
+    nodeColumns?: string[] | null;
+  }
+  /**
+   * A field exposed by a label.
+   */
+  export interface Schema$GraphField {
+    /**
+     * Human-readable description of the field.
+     */
+    description?: string | null;
+    /**
+     * Optional SQL expression. If empty, maps to a source column.
+     */
+    expression?: string | null;
+    /**
+     * Field name.
+     */
+    fieldName?: string | null;
+    /**
+     * Alternative names for the field.
+     */
+    synonyms?: string[] | null;
+  }
+  /**
+   * A label attached to a node table or edge table.
+   */
+  export interface Schema$GraphLabel {
+    /**
+     * If true, expose all source columns as fields.
+     */
+    allColumns?: boolean | null;
+    /**
+     * Human-readable description of the label.
+     */
+    description?: string | null;
+    /**
+     * Columns to exclude when all_columns is true.
+     */
+    excludedColumns?: string[] | null;
+    /**
+     * Fields exposed by this label.
+     */
+    fields?: Schema$GraphField[];
+    /**
+     * Whether this is the default label for its container.
+     */
+    isDefault?: boolean | null;
+    /**
+     * Label name.
+     */
+    labelName?: string | null;
+    /**
+     * Alternative names for the label.
+     */
+    synonyms?: string[] | null;
+  }
+  /**
+   * A node table entry in the property graph schema.
+   */
+  export interface Schema$GraphNodeTable {
+    /**
+     * Backing table.
+     */
+    dataSource?: Schema$Target;
+    /**
+     * Key columns.
+     */
+    keys?: string[] | null;
+    /**
+     * Attached labels.
+     */
+    labels?: Schema$GraphLabel[];
+    /**
+     * Node table name.
+     */
+    nodeName?: string | null;
+  }
+  /**
    * Contains metadata about the IAM policy override for a given Dataform resource. If is_active is true, this the policy encoded in iam_policy_name is the source of truth for this resource. Will be provided in internal ESV2 views for: Workspaces, Repositories, Folders, TeamFolders.
    */
   export interface Schema$IamPolicyOverrideView {
@@ -1085,6 +1210,10 @@ export namespace dataform_v1 {
      */
     concurrentActionsLimit?: number | null;
     /**
+     * Output only. Indicates whether OpenLineage events are emitted for actions in this workflow invocation. Reflects the resolved emission state (from `workflow_settings.yaml` and `lineage_emission_mode`).
+     */
+    effectiveLineageEmissionMode?: string | null;
+    /**
      * Optional. Configuration for end user authentication. Do not set if `service_account` is used.
      */
     endUserAuthConfig?: Schema$EndUserAuthenticationConfig;
@@ -1104,6 +1233,10 @@ export namespace dataform_v1 {
      * Optional. The set of action identifiers to include.
      */
     includedTargets?: Schema$Target[];
+    /**
+     * Optional. Override for OpenLineage emission (set on an invocation or a WorkflowConfig).
+     */
+    lineageEmissionMode?: string | null;
     /**
      * Optional. Specifies the priority for query execution in BigQuery. More information can be found at https://cloud.google.com/bigquery/docs/running-queries#queries.
      */
@@ -1570,6 +1703,35 @@ export namespace dataform_v1 {
      * Output only. If true, this resource is user-scoped, meaning it is either a workspace or sourced from a workspace.
      */
     userScoped?: boolean | null;
+  }
+  /**
+   * Represents a BigQuery property graph action. Defines a graph schema over one or more source tables (node tables) joined by relationship tables (edge tables), rendered as a CREATE PROPERTY GRAPH DDL statement.
+   */
+  export interface Schema$PropertyGraph {
+    /**
+     * A list of actions that this action depends on.
+     */
+    dependencyTargets?: Schema$Target[];
+    /**
+     * Human-readable description of the property graph.
+     */
+    description?: string | null;
+    /**
+     * Whether this action is disabled (i.e. should not be run).
+     */
+    disabled?: boolean | null;
+    /**
+     * Edge tables in the property graph.
+     */
+    edges?: Schema$GraphEdgeTable[];
+    /**
+     * Rendered CREATE PROPERTY GRAPH DDL body.
+     */
+    graphBody?: string | null;
+    /**
+     * Node tables in the property graph.
+     */
+    nodes?: Schema$GraphNodeTable[];
   }
   /**
    * `PullGitCommits` request message.

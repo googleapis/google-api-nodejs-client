@@ -1543,6 +1543,158 @@
                   ]
                 }
               }
+            },
+            "loyaltyPrograms": {
+              "methods": {
+                "create": {
+                  "description": "Creates a new `LoyaltyProgram`.",
+                  "flatPath": "accounts/v1/accounts/{accountsId}/programs/{programsId}/loyaltyPrograms",
+                  "httpMethod": "POST",
+                  "id": "merchantapi.accounts.programs.loyaltyPrograms.create",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "parent": {
+                      "description": "Required. The account and program which owns the `LoyaltyProgram`. Format: `accounts/{account}/programs/{program}`.",
+                      "location": "path",
+                      "pattern": "^accounts/[^/]+/programs/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "accounts/v1/{+parent}/loyaltyPrograms",
+                  "request": {
+                    "$ref": "CreateLoyaltyProgramRequest"
+                  },
+                  "response": {
+                    "$ref": "AccountLoyaltyProgram"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/content"
+                  ]
+                },
+                "delete": {
+                  "description": "Deletes the `LoyaltyProgram` matching the requested name.",
+                  "flatPath": "accounts/v1/accounts/{accountsId}/programs/{programsId}/loyaltyPrograms/{loyaltyProgramsId}",
+                  "httpMethod": "DELETE",
+                  "id": "merchantapi.accounts.programs.loyaltyPrograms.delete",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. The name of the `LoyaltyProgram` to delete. Format: `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}`",
+                      "location": "path",
+                      "pattern": "^accounts/[^/]+/programs/[^/]+/loyaltyPrograms/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "accounts/v1/{+name}",
+                  "response": {
+                    "$ref": "Empty"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/content"
+                  ]
+                },
+                "get": {
+                  "description": "Retrieves a `LoyaltyProgram` matching the requested name.",
+                  "flatPath": "accounts/v1/accounts/{accountsId}/programs/{programsId}/loyaltyPrograms/{loyaltyProgramsId}",
+                  "httpMethod": "GET",
+                  "id": "merchantapi.accounts.programs.loyaltyPrograms.get",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. The `LoyaltyProgram` to be retrieved. Format: `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}`.",
+                      "location": "path",
+                      "pattern": "^accounts/[^/]+/programs/[^/]+/loyaltyPrograms/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "accounts/v1/{+name}",
+                  "response": {
+                    "$ref": "AccountLoyaltyProgram"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/content"
+                  ]
+                },
+                "list": {
+                  "description": "Retrieves a list of `LoyaltyProgram` for the account.",
+                  "flatPath": "accounts/v1/accounts/{accountsId}/programs/{programsId}/loyaltyPrograms",
+                  "httpMethod": "GET",
+                  "id": "merchantapi.accounts.programs.loyaltyPrograms.list",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "pageSize": {
+                      "description": "Optional. The maximum number of `LoyaltyProgram` per page to return. The service may return fewer than this value. If unspecified, a list of 50 `LoyaltyProgram` will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.",
+                      "format": "int32",
+                      "location": "query",
+                      "type": "integer"
+                    },
+                    "pageToken": {
+                      "description": "Optional. A page token, received from a previous `ListLoyaltyPrograms` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListLoyaltyPrograms` must match the call that provided the page token.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "parent": {
+                      "description": "Required. The account and program which owns the list of `LoyaltyProgram`. Format: `accounts/{account}/programs/{program}`.",
+                      "location": "path",
+                      "pattern": "^accounts/[^/]+/programs/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "accounts/v1/{+parent}/loyaltyPrograms",
+                  "response": {
+                    "$ref": "ListLoyaltyProgramsResponse"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/content"
+                  ]
+                },
+                "patch": {
+                  "description": "Updates the `LoyaltyProgram` matching the requested name.",
+                  "flatPath": "accounts/v1/accounts/{accountsId}/programs/{programsId}/loyaltyPrograms/{loyaltyProgramsId}",
+                  "httpMethod": "PATCH",
+                  "id": "merchantapi.accounts.programs.loyaltyPrograms.patch",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Identifier. The resource name of the `LoyaltyProgram`. Format: `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}` For example, `accounts/123456/programs/loyalty/loyaltyPrograms/my_loyalty_program`.",
+                      "location": "path",
+                      "pattern": "^accounts/[^/]+/programs/[^/]+/loyaltyPrograms/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    },
+                    "updateMask": {
+                      "description": "Optional. The comma-separated field mask indicating the fields to update. If unset, a full replacement will be performed. Otherwise, a partial update will be performed. For example, an `update_mask` of `\"program_name,signup_url\"` would only update the `program_name` and `signup_url` fields of the `LoyaltyProgram`. Both snake_case and camelCase are supported. For repeated fields that need to be updated, the entire repeated field will be replaced. It is recommended to do a GET request on the `LoyaltyProgram` first to get the current values of the repeated fields.",
+                      "format": "google-fieldmask",
+                      "location": "query",
+                      "type": "string"
+                    }
+                  },
+                  "path": "accounts/v1/{+name}",
+                  "request": {
+                    "$ref": "AccountLoyaltyProgram"
+                  },
+                  "response": {
+                    "$ref": "AccountLoyaltyProgram"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/content"
+                  ]
+                }
+              }
             }
           }
         },
@@ -2438,7 +2590,7 @@
       }
     }
   },
-  "revision": "20261201",
+  "revision": "20261209",
   "rootUrl": "https://merchantapi.googleapis.com/",
   "schemas": {
     "About": {
@@ -2592,6 +2744,55 @@
         "title": {
           "description": "The localized title of the issue.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AccountLoyaltyProgram": {
+      "description": "A loyalty program for a merchant. For more information, see [Manage loyalty programs](https://developers.google.com/merchant/api/guides/loyalty/loyalty-programs).",
+      "id": "AccountLoyaltyProgram",
+      "properties": {
+        "advancedSettings": {
+          "$ref": "AdvancedSettings",
+          "description": "Optional. The settings controlling the behavior of the `LoyaltyProgram`. This includes whether targeted and untargeted loyalty prices are displayed."
+        },
+        "name": {
+          "description": "Identifier. The resource name of the `LoyaltyProgram`. Format: `accounts/{account}/programs/{program}/loyaltyPrograms/{loyalty_program}` For example, `accounts/123456/programs/loyalty/loyaltyPrograms/my_loyalty_program`.",
+          "type": "string"
+        },
+        "programDescriptions": {
+          "description": "Required. A list of free-form string descriptions for the `LoyaltyProgram`. A `program_description` should not exceed a length of 39 characters. Only the first program description will be displayed to users.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "programName": {
+          "description": "Required. The name of the `LoyaltyProgram` that will be displayed to users. The `program_name` can have a max length of 25 characters.",
+          "type": "string"
+        },
+        "regionCodes": {
+          "description": "Required. The countries where you want to showcase `LoyaltyProgram`. The countries are represented as CLDR region codes (e.g., \"US\", \"CH\").",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reviewResult": {
+          "$ref": "ReviewResult",
+          "description": "Output only. Review result of the `LoyaltyProgram`. After submitting a new or updated `LoyaltyProgram`, the review process will begin and the review status will be UNDER_REVIEW. The `LoyaltyProgram` will be updated to APPROVED or REJECTED once the review is complete.",
+          "readOnly": true
+        },
+        "signupUrl": {
+          "description": "Required. Signup URL for the `LoyaltyProgram`. When the Signup URL from the tier level is missing, this program-level one will be used as a default. This must be a valid URL pattern to be acceptable.",
+          "type": "string"
+        },
+        "tiers": {
+          "description": "Required. Tiers of the `LoyaltyProgram`. A loyalty program must have at least 1 tier and can have up to 7 tiers.",
+          "items": {
+            "$ref": "LoyaltyProgramTier"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -2776,6 +2977,21 @@
       },
       "type": "object"
     },
+    "AdvancedSettings": {
+      "description": "Settings that control the behavior of the `LoyaltyProgram`, such as where it is shown.",
+      "id": "AdvancedSettings",
+      "properties": {
+        "hideDisplayFromMembers": {
+          "description": "Optional. Controls whether your `LoyaltyProgram` benefits are hidden from users who are matched to the member lists you have shared with Google. If this optional value is not provided, your loyalty benefits are displayed to these users. This setting, currently, only works for paid listings.",
+          "type": "boolean"
+        },
+        "hideDisplayFromNonMembers": {
+          "description": "Optional. Controls whether your `LoyaltyProgram` benefits are hidden from users who are not matched to any member lists you have shared with Google. If this optional value is not provided, your loyalty benefits will be displayed to these users. This setting, currently, only works for paid listings.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
     "ApproveAccountServiceRequest": {
       "description": "Request to approve an account service.",
       "id": "ApproveAccountServiceRequest",
@@ -2949,6 +3165,17 @@
             "$ref": "Region"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "BrandedCard": {
+      "description": "Requirement to have a branded credit card.",
+      "id": "BrandedCard",
+      "properties": {
+        "cardName": {
+          "description": "Required. Specifies the name of the card (e.g. \"Target RedCard\") for display purposes.",
+          "type": "string"
         }
       },
       "type": "object"
@@ -3288,6 +3515,21 @@
       },
       "type": "object"
     },
+    "CreateLoyaltyProgramRequest": {
+      "description": "Request message for `CreateLoyaltyProgram`.",
+      "id": "CreateLoyaltyProgramRequest",
+      "properties": {
+        "loyaltyProgram": {
+          "$ref": "AccountLoyaltyProgram",
+          "description": "Required. The `LoyaltyProgram` to create."
+        },
+        "programLabel": {
+          "description": "Required. A unique identifier for the `LoyaltyProgram`. This `program_label` will not be displayed to users. The `program_label` must not contain spaces. This identifier can have a max length of 25 characters. The `program_label` cannot be changed once set. This `program_label` will be used to generate `loyalty_program.name`, which will have the format: `accounts/{account}/programs/{program}/loyaltyPrograms/{program_label}`.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "CreateRegionRequest": {
       "description": "Request message for the `CreateRegion` method.",
       "id": "CreateRegionRequest",
@@ -3554,6 +3796,22 @@
         "nextPageToken": {
           "description": "A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "FixedRewardRule": {
+      "description": "Fixed reward rule for points redemption, where a certain number of points can be redeemed for a fixed reward (e.g., $5.00 off with 500 points).",
+      "id": "FixedRewardRule",
+      "properties": {
+        "requiredPoints": {
+          "description": "Optional. The number of points required to redeem the reward.",
+          "format": "int64",
+          "type": "string"
+        },
+        "reward": {
+          "$ref": "RedemptionReward",
+          "description": "Optional. The reward to be redeemed when the required points are met. Can be a fixed currency amount (e.g., $5.00 off) or a percentage discount (e.g., 15 for 15% off)."
         }
       },
       "type": "object"
@@ -4184,6 +4442,24 @@
       },
       "type": "object"
     },
+    "ListLoyaltyProgramsResponse": {
+      "description": "Response message for `ListLoyaltyPrograms`.",
+      "id": "ListLoyaltyProgramsResponse",
+      "properties": {
+        "loyaltyPrograms": {
+          "description": "The `LoyaltyProgram` list for the merchant.",
+          "items": {
+            "$ref": "AccountLoyaltyProgram"
+          },
+          "type": "array"
+        },
+        "nextPageToken": {
+          "description": "A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "ListOmnichannelSettingsResponse": {
       "description": "Response message for the ListOmnichannelSettings method.",
       "id": "ListOmnichannelSettingsResponse",
@@ -4329,6 +4605,42 @@
       },
       "type": "object"
     },
+    "LoyaltyPoints": {
+      "description": "Points required to reach or maintain a particular tier.",
+      "id": "LoyaltyPoints",
+      "properties": {
+        "frequency": {
+          "description": "Optional. The earning frequency of the points, for example per year, per month. The field does not need to be set if the points are total accumulated or lifetime points.",
+          "enum": [
+            "CALENDAR_PERIOD_UNSPECIFIED",
+            "DAY",
+            "WEEK",
+            "FORTNIGHT",
+            "MONTH",
+            "QUARTER",
+            "HALF",
+            "YEAR"
+          ],
+          "enumDescriptions": [
+            "Undefined period, raises an error.",
+            "A day.",
+            "A week. Weeks begin on Monday, following [ISO 8601](https://en.wikipedia.org/wiki/ISO_week_date).",
+            "A fortnight. The first calendar fortnight of the year begins at the start of week 1 according to [ISO 8601](https://en.wikipedia.org/wiki/ISO_week_date).",
+            "A month.",
+            "A quarter. Quarters start on dates 1-Jan, 1-Apr, 1-Jul, and 1-Oct of each year.",
+            "A half-year. Half-years start on dates 1-Jan and 1-Jul.",
+            "A year."
+          ],
+          "type": "string"
+        },
+        "pointAmount": {
+          "description": "Required. Number of points required.",
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "LoyaltyProgram": {
       "description": "[Loyalty program](https://support.google.com/merchants/answer/12922446) provided by a business.",
       "id": "LoyaltyProgram",
@@ -4347,12 +4659,108 @@
       },
       "type": "object"
     },
+    "LoyaltyProgramTier": {
+      "description": "A tier of a `LoyaltyProgram`.",
+      "id": "LoyaltyProgramTier",
+      "properties": {
+        "requirements": {
+          "$ref": "LoyaltyProgramTierRequirements",
+          "description": "Required. Requirements to join/advance to the given membership tier."
+        },
+        "signupUrl": {
+          "description": "Optional. Signup URL for the tier. If this optional field is not provided, the program-level signup URL will be used as a default.",
+          "type": "string"
+        },
+        "tierBenefits": {
+          "description": "Required. A list of benefits for the `LoyaltyProgramTier`. Each benefit is either structured or a free-form string. All tier benefits will be displayed to users as a list. Structured benefits will be used to generate a description of the benefit. For example, a `points_earning_benefit` with a `points_earning_benefit_annotation` of 5 points per $1 spent will be displayed to users as \"5 points earned per $1 spent\". Only one `points_earning_benefit` and one `shipping_benefit` are allowed per tier, while up to 10 `points_redemption_benefit` are allowed per tier. Free-form strings will be displayed to users as-is. A maximum of 10 free-form string benefits are allowed per tier. These constraints are enforced during API requests.",
+          "items": {
+            "$ref": "TierBenefit"
+          },
+          "type": "array"
+        },
+        "tierLabel": {
+          "description": "Required. The label of the tier. The label may not contain any spaces and can have a max length of 25 characters.",
+          "type": "string"
+        },
+        "tierName": {
+          "description": "Required. The name displayed to users for the tier. The `tier_name` can have a max length of 25 characters.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "LoyaltyProgramTierRequirements": {
+      "description": "The requirements to join a particular tier of a `LoyaltyProgram`.",
+      "id": "LoyaltyProgramTierRequirements",
+      "properties": {
+        "brandedCard": {
+          "$ref": "BrandedCard",
+          "description": "Requirement to have a branded card to join the tier and use it during checkout to receive benefits."
+        },
+        "freeToJoin": {
+          "description": "Whether the tier is free to join or not.",
+          "type": "boolean"
+        },
+        "loyaltyPointAccumulation": {
+          "$ref": "LoyaltyPoints",
+          "description": "Requirement to have a certain number of points to qualify as a member of the tier."
+        },
+        "membershipFee": {
+          "$ref": "MembershipCost",
+          "description": "Requirement to pay a membership fee in order to qualify as a member of the tier."
+        },
+        "orderPlacement": {
+          "$ref": "PlacedOrders",
+          "description": "Requirement to place a certain number of orders to qualify as a member of the tier."
+        },
+        "purchaseSpending": {
+          "$ref": "MembershipCost",
+          "description": "Requirement to spend with the merchant in order to qualify as a member of the tier."
+        }
+      },
+      "type": "object"
+    },
     "LoyaltyProgramTiers": {
       "description": "Subset of a business's loyalty program.",
       "id": "LoyaltyProgramTiers",
       "properties": {
         "tierLabel": {
           "description": "The tier label [tier_label] sub-attribute differentiates offer level benefits between each tier. This value is also set in your program settings in Merchant Center, and is required for data source changes even if your loyalty program only has 1 tier.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "MembershipCost": {
+      "description": "Membership cost required to join a particular tier.",
+      "id": "MembershipCost",
+      "properties": {
+        "amount": {
+          "$ref": "Money",
+          "description": "Required. The amount required to pay or spend for the given frequency to qualify as a member of the tier."
+        },
+        "frequency": {
+          "description": "Optional. The frequency of the payment or spending requirement. Example: per year, per month. If unset, a one-time payment is assumed.",
+          "enum": [
+            "CALENDAR_PERIOD_UNSPECIFIED",
+            "DAY",
+            "WEEK",
+            "FORTNIGHT",
+            "MONTH",
+            "QUARTER",
+            "HALF",
+            "YEAR"
+          ],
+          "enumDescriptions": [
+            "Undefined period, raises an error.",
+            "A day.",
+            "A week. Weeks begin on Monday, following [ISO 8601](https://en.wikipedia.org/wiki/ISO_week_date).",
+            "A fortnight. The first calendar fortnight of the year begins at the start of week 1 according to [ISO 8601](https://en.wikipedia.org/wiki/ISO_week_date).",
+            "A month.",
+            "A quarter. Quarters start on dates 1-Jan, 1-Apr, 1-Jul, and 1-Oct of each year.",
+            "A half-year. Half-years start on dates 1-Jan and 1-Jul.",
+            "A year."
+          ],
           "type": "string"
         }
       },
@@ -4368,6 +4776,27 @@
             "$ref": "StoreCodeSetWithMov"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "Money": {
+      "description": "Represents an amount of money with its currency type.",
+      "id": "Money",
+      "properties": {
+        "currencyCode": {
+          "description": "The three-letter currency code defined in ISO 4217.",
+          "type": "string"
+        },
+        "nanos": {
+          "description": "Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "units": {
+          "description": "The whole units of the amount. For example if `currencyCode` is `\"USD\"`, then 1 unit is one US dollar.",
+          "format": "int64",
+          "type": "string"
         }
       },
       "type": "object"
@@ -4618,6 +5047,101 @@
         "uri": {
           "description": "Required. Pickup product page URI. It is only used for the review of pickup serving. This URI domain should match with the business's homepage.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "PlacedOrders": {
+      "description": "Requirement to place a certain number of orders.",
+      "id": "PlacedOrders",
+      "properties": {
+        "frequency": {
+          "description": "Optional. The cadence/frequency for placing these orders, if applicable. For example, orders placed per year. The field does not need to be set if the orders are lifetime orders.",
+          "enum": [
+            "CALENDAR_PERIOD_UNSPECIFIED",
+            "DAY",
+            "WEEK",
+            "FORTNIGHT",
+            "MONTH",
+            "QUARTER",
+            "HALF",
+            "YEAR"
+          ],
+          "enumDescriptions": [
+            "Undefined period, raises an error.",
+            "A day.",
+            "A week. Weeks begin on Monday, following [ISO 8601](https://en.wikipedia.org/wiki/ISO_week_date).",
+            "A fortnight. The first calendar fortnight of the year begins at the start of week 1 according to [ISO 8601](https://en.wikipedia.org/wiki/ISO_week_date).",
+            "A month.",
+            "A quarter. Quarters start on dates 1-Jan, 1-Apr, 1-Jul, and 1-Oct of each year.",
+            "A half-year. Half-years start on dates 1-Jan and 1-Jul.",
+            "A year."
+          ],
+          "type": "string"
+        },
+        "orderCount": {
+          "description": "Required. Number of orders required.",
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "PointsEarningBenefit": {
+      "description": "Benefit that gives points to the user. If `minimum_money_spent` is set, then the benefit will only be applied to orders larger than the `minimum_money_spent`. The rate at which points are earned is determined by the `points_earning_benefit_annotation`.",
+      "id": "PointsEarningBenefit",
+      "properties": {
+        "disableGlobalApplicability": {
+          "description": "Optional. By default, the `points_earning_benefit` will be applied to all products. When this field is true, the `points_earning_benefit` will only be applied to eligible products.",
+          "type": "boolean"
+        },
+        "minimumMoneySpent": {
+          "$ref": "Money",
+          "description": "Optional. The amount of money required to spend in order to earn points. For example, a value of $25.00 means point earnings are only applied to orders over $25.00."
+        },
+        "pointsEarningBenefitAnnotation": {
+          "$ref": "PointsEarningBenefitAnnotation",
+          "description": "Required. Annotation for the point benefit."
+        },
+        "taxRate": {
+          "description": "Optional. Optionally, define the tax rate for accurate points calculation.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "PointsEarningBenefitAnnotation": {
+      "description": "Structured metadata for point benefit annotation. For example, $points_earned points per $amount_spent spent.",
+      "id": "PointsEarningBenefitAnnotation",
+      "properties": {
+        "amountSpent": {
+          "$ref": "Money",
+          "description": "Required. The amount spent to earn $points_earned points."
+        },
+        "pointsEarned": {
+          "description": "Required. The points earned for each $amount_spent spent. If the calculated amount of points is not an integer, the points will be rounded down to the nearest integer.",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "PointsRedemptionBenefit": {
+      "description": "Redemption rules for points redemption.",
+      "id": "PointsRedemptionBenefit",
+      "properties": {
+        "fixedRewardRule": {
+          "$ref": "FixedRewardRule",
+          "description": "Strategy where a fixed amount of points can redeem a fixed reward. For example, 500 points can redeem $5.00 off."
+        },
+        "maxDiscountValue": {
+          "$ref": "Money",
+          "description": "Optional. Maximum discount value (e.g., 30% off with 10K points, max $50 discount)."
+        },
+        "minimumOrderValue": {
+          "$ref": "Money",
+          "description": "Optional. Spending thresholds for the points redemption rule."
         }
       },
       "type": "object"
@@ -5059,6 +5583,22 @@
       },
       "type": "object"
     },
+    "RedemptionReward": {
+      "description": "Reward that can be redeemed with points when the conditions are met.",
+      "id": "RedemptionReward",
+      "properties": {
+        "amountOff": {
+          "$ref": "Money",
+          "description": "Fixed currency amount (e.g., $5.00 off)"
+        },
+        "percentOff": {
+          "description": "Percentage discount. For example, 15 for 15% off.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "Region": {
       "description": "Represents a geographic region that you can use as a target with both the `RegionalInventory` and `ShippingSettings` services. You can define regions as collections of either postal codes, radius areas or, in some countries, using predefined geotargets. A region must be defined by specifying exactly one of `postal_code_area`, `geotarget_area`, or `radius_area`. For more information, see [Set up regions ](https://support.google.com/merchants/answer/7410946#zippy=%2Ccreate-a-new-region), [Create and update regions](https://developers.google.com/merchant/api/guides/accounts/regions), and [Manage region batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).",
       "id": "Region",
@@ -5211,6 +5751,79 @@
       },
       "type": "object"
     },
+    "ReviewResult": {
+      "description": "Indicates the review result of the `LoyaltyProgram`.",
+      "id": "ReviewResult",
+      "properties": {
+        "rejectReason": {
+          "description": "Output only. Provides a `reject_reason` to indicate the reason the `LoyaltyProgram` was rejected.",
+          "enum": [
+            "REJECT_REASON_UNSPECIFIED",
+            "BROKEN_PROGRAM_LEVEL_URL",
+            "BROKEN_PROGRAM_URL",
+            "NUMBER_OF_PROGRAM_LEVEL_DOES_NOT_MATCH_WEBSITE",
+            "PROGRAM_DESCRIPTION_DOES_NOT_MATCH_WEBSITE",
+            "PROGRAM_DESCRIPTION_DOES_NOT_MEET_STANDARDS",
+            "PROGRAM_LABEL_DOES_NOT_MEET_STANDARDS",
+            "PROGRAM_LEVEL_BENEFIT_DOES_NOT_MATCH_WEBSITE",
+            "PROGRAM_LEVEL_BENEFIT_DOES_NOT_MEET_STANDARDS",
+            "PROGRAM_LEVEL_LABEL_DOES_NOT_MEET_STANDARDS",
+            "PROGRAM_LEVEL_NAME_DOES_NOT_MATCH_WEBSITE",
+            "PROGRAM_LEVEL_NAME_DOES_NOT_MEET_STANDARDS",
+            "PROGRAM_NAME_DOES_NOT_MATCH_WEBSITE",
+            "PROGRAM_NAME_DOES_NOT_MEET_STANDARDS",
+            "MEMBER_PRICE_BENEFIT_MISMATCH",
+            "MEMBER_SHIPPING_BENEFIT_MISMATCH",
+            "RESTRICTED_PARTICIPATION",
+            "UNSUPPORTED_COUNTRY",
+            "UNSTRUCTURED_PROGRAM",
+            "PROMOTIONAL_OFFER_NOT_PROGRAM"
+          ],
+          "enumDescriptions": [
+            "Default value. This value is unused.",
+            "The URL that should show the `LoyaltyProgram` tiers is broken or incorrect.",
+            "The signup URL submitted is broken or incorrect.",
+            "The number of tiers submitted does not match what is on the website.",
+            "The description submitted does not match the description on the website.",
+            "The program description does not meet Google's editorial standards.",
+            "The program label does not meet Google's editorial standards.",
+            "The benefits submitted do not match what is on the website.",
+            "The tier benefit does not meet Google's editorial standards.",
+            "The tier label does not meet Google's editorial standards.",
+            "The tier name submitted does not match the tier name on the website.",
+            "The tier name does not meet Google's editorial standards.",
+            "The program name submitted does not match the name on the website.",
+            "The program name does not meet Google's editorial standards.",
+            "The `LoyaltyProgram` was not accepted. The loyalty pricing submitted in the product data does not match what is shown on the website. Review and update the product data to ensure accurate prices are submitted. Once updated, contact the support team for re-review.",
+            "The `LoyaltyProgram` was not accepted. The shipping policy for loyalty tiers does not match the info on the website. Review and update the shipping policy to ensure accurate cost and speed are submitted. Once updated, contact the support team for re-review.",
+            "The `LoyaltyProgram` does not allow every individual to join.",
+            "The `LoyaltyProgram` is not in the supported country.",
+            "The `LoyaltyProgram` is a newsletter or text signup and not a structured `LoyaltyProgram`.",
+            "It's a promotional offer rather than a `LoyaltyProgram`."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "reviewStatus": {
+          "description": "Output only. Indicates the review status of the `LoyaltyProgram`.",
+          "enum": [
+            "STATE_UNSPECIFIED",
+            "UNDER_REVIEW",
+            "APPROVED",
+            "REJECTED"
+          ],
+          "enumDescriptions": [
+            "Default value. This value is unused.",
+            "Under review.",
+            "Approved.",
+            "Rejected."
+          ],
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "Row": {
       "description": "Include a list of cells.",
       "id": "Row",
@@ -5291,7 +5904,7 @@
           "description": "Optional. Table of per store minimum order values for the pickup fulfillment type. Cannot be set together with `minimum_order_value`."
         },
         "rateGroups": {
-          "description": "Optional. Shipping rate group definitions. Only the last one is allowed to have an empty `applicable_shipping_labels`, which means \"everything else\". The other `applicable_shipping_labels` must not overlap.",
+          "description": "Optional. Shipping rate group definitions. Only the last one is allowed to have an empty `applicable_shipping_labels`, which means \"everything else\". The other `applicable_shipping_labels` must not overlap. At least one rate group is required for each service passed to `InsertShippingSettings`. Omitting `rate_groups` for a service fails with `INVALID_ARGUMENT`.",
           "items": {
             "$ref": "RateGroup"
           },
@@ -5335,6 +5948,17 @@
         "provider": {
           "description": "Required. The provider of the service. This is a reference to an account such as `providers/123` or `accounts/123`. The same provider must be specified in at least one of the `service` fields.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ShippingBenefit": {
+      "description": "Benefit provided to the user which relates to shipping.",
+      "id": "ShippingBenefit",
+      "properties": {
+        "hasShippingBenefit": {
+          "description": "Required. Indicate whether or not that this tier has a shipping benefit.",
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -5437,6 +6061,30 @@
       },
       "type": "object"
     },
+    "StructuredBenefit": {
+      "description": "Benefit of a `LoyaltyProgram` tier in a structured form.",
+      "id": "StructuredBenefit",
+      "properties": {
+        "customId": {
+          "description": "Optional. Merchant-provided identifier for the benefit rule.",
+          "format": "int64",
+          "type": "string"
+        },
+        "pointsEarningBenefit": {
+          "$ref": "PointsEarningBenefit",
+          "description": "Points earning benefit."
+        },
+        "pointsRedemptionBenefit": {
+          "$ref": "PointsRedemptionBenefit",
+          "description": "Points redemption benefit."
+        },
+        "shippingBenefit": {
+          "$ref": "ShippingBenefit",
+          "description": "Shipping benefit."
+        }
+      },
+      "type": "object"
+    },
     "Table": {
       "description": "A table defining the rate group, when `single_value` is not expressive enough.",
       "id": "Table",
@@ -5529,6 +6177,21 @@
             "Terms of Service for the Merchant Center application."
           ],
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TierBenefit": {
+      "description": "A benefit for a `LoyaltyProgramTier`. Each tier must have at least 1 benefit.",
+      "id": "TierBenefit",
+      "properties": {
+        "otherBenefit": {
+          "description": "A benefit that is described using a free-form string. Free-form benefits have a maximum length of 39 characters. For example: \"Free gift on your birthday\".",
+          "type": "string"
+        },
+        "structuredBenefit": {
+          "$ref": "StructuredBenefit",
+          "description": "A specific benefit which is described using metadata rather than a free-form string. For example, a shipping benefit or a points benefit."
         }
       },
       "type": "object"

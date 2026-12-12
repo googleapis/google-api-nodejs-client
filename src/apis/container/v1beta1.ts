@@ -125,6 +125,31 @@ export namespace container_v1beta1 {
   }
 
   /**
+   * Settings for automatic network configuration based on machine type.
+   */
+  export interface Schema$AcceleratorAutoConfig {
+    /**
+     * Optional. If true, automatically creates non-shareable VPCs for MRDMA. Not supported for bare-metal RDMA machine types, which require a pre-created MRDMA VPC in mrdma_network. For other MRDMA machine types, either provide mrdma_network or set auto_create_local_mrdma_network to true.
+     */
+    autoCreateLocalMrdmaNetwork?: boolean | null;
+    /**
+     * Optional. Whether to place all Host NICs in the default network of the cluster.
+     */
+    hostNicSameVpc?: boolean | null;
+    /**
+     * Optional. The target machine type (e.g., "a3-highgpu-8g").
+     */
+    machineType?: string | null;
+    /**
+     * Optional. Existing Compute Engine VPC to be used by all MRDMA NICs. Bare-metal RDMA machine types require a pre-created MRDMA VPC configured with a roce-metal network profile. For other MRDMA machine types, either provide mrdma_network or set auto_create_local_mrdma_network to true.
+     */
+    mrdmaNetwork?: string | null;
+    /**
+     * Optional. Compute Engine Network Profile for MRDMA accelerator NICs.
+     */
+    mrdmaNetworkProfile?: string | null;
+  }
+  /**
    * AcceleratorConfig represents a Hardware Accelerator request.
    */
   export interface Schema$AcceleratorConfig {
@@ -152,6 +177,67 @@ export namespace container_v1beta1 {
      * The number of time-shared GPU resources to expose for each physical GPU.
      */
     maxTimeSharedClientsPerGpu?: string | null;
+  }
+  /**
+   * Represents a network configuration profile for accelerator-optimized VMs, enabling features like multi-NIC, RDMA, etc. This resource is currently associated with a single GKE cluster.
+   */
+  export interface Schema$AcceleratorNetworkProfile {
+    /**
+     * Optional. Annotations for client tools to store arbitrary metadata.
+     */
+    annotations?: {[key: string]: string} | null;
+    /**
+     * Optional. Configuration for automatically generated network settings based on the machine type.
+     */
+    autoConfig?: Schema$AcceleratorAutoConfig;
+    /**
+     * Optional. Immutable. The name of the GKE cluster this profile is associated with.
+     */
+    cluster?: string | null;
+    /**
+     * Output only. [Output Only] Timestamp when this resource was created.
+     */
+    createTime?: string | null;
+    /**
+     * Optional. A human-readable description of the profile. Maximum length is 256 characters.
+     */
+    description?: string | null;
+    /**
+     * Output only. [Output Only] A human-readable message indicating details about the current state. This field is only used to save the reason why the resource is in a failed state.
+     */
+    errorMessage?: string | null;
+    /**
+     * Output only. A server-assigned unique identifier for this resource.
+     */
+    id?: string | null;
+    /**
+     * Optional. Labels for organizing and filtering resources.
+     */
+    labels?: {[key: string]: string} | null;
+    /**
+     * Output only. [Output Only] The current lifecycle state of this profile.
+     */
+    lifecycleState?: string | null;
+    /**
+     * Optional. The maximum number of nodes that may use this profile. Guides the sizing of underlying network resources like subnets. If not specified, defaults to 65,536.
+     */
+    maxNodeCount?: number | null;
+    /**
+     * Identifier. The resource name of the AcceleratorNetworkProfile. The identifier component (the final part of the name) must be unique within the specified location. Format: projects/{project\}/locations/{location\}/acceleratorNetworkProfiles/{accelerator_network_profile\}
+     */
+    name?: string | null;
+    /**
+     * Optional. The list of network configurations that matches the NIC of the node VM.
+     */
+    nicConfigs?: Schema$NicConfig[];
+    /**
+     * Optional. Immutable. Compute zones in which the profile's RDMA network fabric resources are provisioned. Required when creating a profile for an RDMA machine type in a regional `location`; rejected for machine types that do not support RDMA.
+     */
+    rdmaLocations?: string[] | null;
+    /**
+     * Output only. [Output Only] Timestamp when this resource was last updated.
+     */
+    updateTime?: string | null;
   }
   /**
    * AccurateTimeConfig contains configuration for the accurate time synchronization feature.
@@ -956,7 +1042,7 @@ export namespace container_v1beta1 {
      */
     initialClusterVersion?: string | null;
     /**
-     * The number of nodes to create in this cluster. You must ensure that your Compute Engine [resource quota](https://cloud.google.com/compute/quotas) is sufficient for this number of instances. You must also have available firewall and routes quota. For requests, this field should only be used in lieu of a "node_pool" object, since this configuration (along with the "node_config") will be used to create a "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. This field is deprecated, use node_pool.initial_node_count instead.
+     * The number of nodes to create in this cluster. You must ensure that your Compute Engine [resource quota](https://cloud.google.com/compute/quotas) is sufficient for this number of instances. You must also have available firewall and routes quota. For requests, this field should only be used in lieu of a "node_pool" object, since this configuration (along with the "node_config") will be used to create a "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. If this field is unset or 0 and no "node_pool" is specified, the cluster is created without any node pool on GKE versions that support it. On earlier versions, the request is rejected with an INVALID_ARGUMENT error. This field is deprecated, use node_pool.initial_node_count instead.
      */
     initialNodeCount?: number | null;
     /**
@@ -1048,7 +1134,7 @@ export namespace container_v1beta1 {
      */
     networkPolicy?: Schema$NetworkPolicy;
     /**
-     * Parameters used in creating the cluster's nodes. For requests, this field should only be used in lieu of a "node_pool" object, since this configuration (along with the "initial_node_count") will be used to create a "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. For responses, this field will be populated with the node configuration of the first node pool. (For configuration of each node pool, see `node_pool.config`) If unspecified, the defaults are used. This field is deprecated, use node_pool.config instead.
+     * Parameters used in creating the cluster's nodes. For requests, this field should only be used in lieu of a "node_pool" object, since this configuration (along with the "initial_node_count") will be used to create a "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. If no node pool is created (see "initial_node_count"), this field is ignored. For responses, this field will be populated with the node configuration of the first node pool, and is unset if the cluster has no node pools. (For configuration of each node pool, see `node_pool.config`) If unspecified, the defaults are used. This field is deprecated, use node_pool.config instead.
      */
     nodeConfig?: Schema$NodeConfig;
     /**
@@ -1068,7 +1154,7 @@ export namespace container_v1beta1 {
      */
     nodePoolDefaults?: Schema$NodePoolDefaults;
     /**
-     * The node pools associated with this cluster. This field should not be set if "node_config" or "initial_node_count" are specified.
+     * The node pools associated with this cluster. This field should not be set if "node_config" or "initial_node_count" are specified. This list can be empty, for example for a cluster created without a node pool (see "initial_node_count").
      */
     nodePools?: Schema$NodePool[];
     /**
@@ -1241,9 +1327,17 @@ export namespace container_v1beta1 {
      */
     enableNodeAutoprovisioning?: boolean | null;
     /**
+     * Optional. Disable GKE managed autoscaling in the cluster. This setting disables the CA component in the cluster. It is used to enable self-hosting of GKE CA by customer.
+     */
+    managedAutoscalingDisabled?: boolean | null;
+    /**
      * Contains global constraints regarding minimum and maximum amount of resources in the cluster.
      */
     resourceLimits?: Schema$ResourceLimit[];
+    /**
+     * Optional. Configuration for scale-to-zero.
+     */
+    scaleToZeroConfig?: Schema$ScaleToZeroConfig;
   }
   /**
    * Configuration of all network bandwidth tiers
@@ -1417,6 +1511,10 @@ export namespace container_v1beta1 {
      */
     desiredGcfsConfig?: Schema$GcfsConfig;
     /**
+     * Optional. The desired Granular NAT configuration for the cluster.
+     */
+    desiredGranularNatConfig?: Schema$GranularNATConfig;
+    /**
      * HostMaintenancePolicy contains the desired maintenance policy for the Google Compute Engine hosts.
      */
     desiredHostMaintenancePolicy?: Schema$HostMaintenancePolicy;
@@ -1500,6 +1598,10 @@ export namespace container_v1beta1 {
      * The desired network performance config.
      */
     desiredNetworkPerformanceConfig?: Schema$ClusterNetworkPerformanceConfig;
+    /**
+     * Optional. The desired network suite tier for the cluster.
+     */
+    desiredNetworkSuite?: string | null;
     /**
      * The desired network tier configuration for the cluster.
      */
@@ -2022,6 +2124,10 @@ export namespace container_v1beta1 {
    */
   export interface Schema$DefaultComputeClassConfig {
     /**
+     * Optional. Name of the default compute class.
+     */
+    computeClass?: string | null;
+    /**
      * Enables default compute class.
      */
     enabled?: boolean | null;
@@ -2538,6 +2644,15 @@ export namespace container_v1beta1 {
     maxSharedClientsPerGpu?: string | null;
   }
   /**
+   * GranularNATConfig contains the configuration of Granular NAT for the cluster.
+   */
+  export interface Schema$GranularNATConfig {
+    /**
+     * Optional. Enables Granular NAT for this cluster if true.
+     */
+    enabled?: boolean | null;
+  }
+  /**
    * Configuration for the High Scale Checkpointing.
    */
   export interface Schema$HighScaleCheckpointingConfig {
@@ -3021,6 +3136,19 @@ export namespace container_v1beta1 {
     transparentHugepageEnabled?: string | null;
   }
   /**
+   * Response message for listing AcceleratorNetworkProfiles.
+   */
+  export interface Schema$ListAcceleratorNetworkProfilesResponse {
+    /**
+     * A list of AcceleratorNetworkProfile resources in the specified parent.
+     */
+    acceleratorNetworkProfiles?: Schema$AcceleratorNetworkProfile[];
+    /**
+     * A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages.
+     */
+    nextPageToken?: string | null;
+  }
+  /**
    * ListClustersResponse is the result of ListClustersRequest.
    */
   export interface Schema$ListClustersResponse {
@@ -3436,6 +3564,10 @@ export namespace container_v1beta1 {
      */
     gatewayApiConfig?: Schema$GatewayAPIConfig;
     /**
+     * Optional. Configuration of Granular NAT for this cluster.
+     */
+    granularNatConfig?: Schema$GranularNATConfig;
+    /**
      * Specify the details of in-transit encryption.
      */
     inTransitEncryptionConfig?: string | null;
@@ -3447,6 +3579,10 @@ export namespace container_v1beta1 {
      * Network bandwidth tier configuration.
      */
     networkPerformanceConfig?: Schema$ClusterNetworkPerformanceConfig;
+    /**
+     * Optional. The network suite tier for this cluster.
+     */
+    networkSuite?: string | null;
     /**
      * The desired state of IPv6 connectivity to Google Services. By default, no private IPv6 access to or from Google Services (all access will be via IPv4)
      */
@@ -3512,6 +3648,39 @@ export namespace container_v1beta1 {
      * Network tier configuration.
      */
     networkTier?: string | null;
+  }
+  /**
+   * Configuration for each network interface.
+   */
+  export interface Schema$NicConfig {
+    /**
+     * Optional. The full resource name of the Compute Engine Internal Range for allocating the subnet's primary range. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings.
+     */
+    internalRange?: string | null;
+    /**
+     * Optional. MTU of the NIC. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings.
+     */
+    mtu?: number | null;
+    /**
+     * Optional. The full resource name of the Compute Engine VPC to attach this NIC to. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings.
+     */
+    network?: string | null;
+    /**
+     * Optional. Compute Engine Network Profile URL/ID attached to the network. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings.
+     */
+    networkProfile?: string | null;
+    /**
+     * Optional. IP stack type for the NIC. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings.
+     */
+    stackType?: string | null;
+    /**
+     * Optional. The full resource name of the Compute Engine subnetwork to attach this NIC to. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings.
+     */
+    subnetwork?: string | null;
+    /**
+     * Optional. The type of the NIC. Currently supports GVNIC, IRDMA, MRDMA and IDPF. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings.
+     */
+    type?: string | null;
   }
   /**
    * Specifies the NodeAffinity key, values, and affinity operator according to [shared sole tenant node group affinities](https://cloud.google.com/compute/docs/nodes/sole-tenant-nodes#node_affinity_and_anti-affinity).
@@ -3943,7 +4112,7 @@ export namespace container_v1beta1 {
    */
   export interface Schema$NodeNetworkConfig {
     /**
-     * Immutable. The accelerator network profile for the node pool. For now the only valid value is "auto". If specified, the network configuration of the nodes in this node pool will be managed by this profile for the supported machine types, zone, etc.
+     * Immutable. The accelerator network profile for the node pool. Set to "auto" to have GKE create and manage a profile for the node pool's machine type, or set to the name of an existing AcceleratorNetworkProfile that belongs to the same cluster. If specified, the network configuration of the nodes in this node pool is managed by the profile.
      */
     acceleratorNetworkProfile?: string | null;
     /**
@@ -4954,6 +5123,19 @@ export namespace container_v1beta1 {
      * Type of the sandbox to use for the node.
      */
     type?: string | null;
+  }
+  /**
+   * ScaleToZeroConfig contains configuration for cluster scale-to-zero.
+   */
+  export interface Schema$ScaleToZeroConfig {
+    /**
+     * Optional. Delay before cluster is scaled down to 0 nodes by Cluster Autoscaler. Must be between `0` seconds and `3` hours, inclusive. Default value is `3` hours. On Standard clusters, `delay` can only be set when `enabled` is `true`.
+     */
+    delay?: string | null;
+    /**
+     * Optional. Specifies whether Cluster Autoscaler should scale down the cluster to 0 nodes when there are no non-system workloads running. Defaults to `false` on Standard clusters. On Autopilot clusters, scale-to-zero is always enabled and `enabled` can't be set to `false`.
+     */
+    enabled?: boolean | null;
   }
   /**
    * Configuration for scheduled upgrades on the cluster.
@@ -6250,9 +6432,17 @@ export namespace container_v1beta1 {
      */
     apiKeySecretUri?: string | null;
     /**
+     * Output only. The image tag GKE runs for the Wiz Sensor: "v1" when `image_tag` is unset, otherwise `image_tag`, unless a pinned version is below GKE's minimum supported sensor version, in which case it is that minimum.
+     */
+    effectiveImageTag?: string | null;
+    /**
      * Optional. Whether the Wiz Sensor add-on is enabled for this cluster.
      */
     enabled?: boolean | null;
+    /**
+     * Optional. The Wiz Sensor image tag to run. Use "v1" or "v1-prev" to follow Wiz's auto-update tags, or a sensor version such as "1.0.12603" to pin the sensor to that release. If unset, the sensor runs the "v1" tag; GKE doesn't fill in this field. If a pinned version is below GKE's minimum supported sensor version, GKE runs the minimum instead and reports it in `effective_image_tag`.
+     */
+    imageTag?: string | null;
     /**
      * Optional. The GCP Secret Manager URI for the Wiz proxy configuration. Format: "projects/{project_id\}/secrets/{secret_name\}/versions/{version\}" or Format: "projects/{project_id\}/locations/{location_id\}/secrets/{secret_name\}/versions/{version\}"
      */
@@ -6261,6 +6451,10 @@ export namespace container_v1beta1 {
      * Optional. The GCP Secret Manager URI for the Wiz registry secret. Format: "projects/{project_id\}/secrets/{secret_name\}/versions/{version\}" or Format: "projects/{project_id\}/locations/{location_id\}/secrets/{secret_name\}/versions/{version\}"
      */
     registrySecretUri?: string | null;
+    /**
+     * Optional. When true, the Wiz Sensor DaemonSet runs with the system-node-critical priority class, so it can preempt lower-priority pods to get scheduled and is among the last pods evicted under node pressure. Defaults to false.
+     */
+    systemCriticalPriorityEnabled?: boolean | null;
   }
   /**
    * Configuration for direct-path (via ALTS) with workload identity. This feature is not officially supported for external customers in Kubernetes Engine when using Workload Identity.
@@ -6547,10 +6741,15 @@ export namespace container_v1beta1 {
 
   export class Resource$Projects$Locations {
     context: APIRequestContext;
+    acceleratorNetworkProfiles: Resource$Projects$Locations$Acceleratornetworkprofiles;
     clusters: Resource$Projects$Locations$Clusters;
     operations: Resource$Projects$Locations$Operations;
     constructor(context: APIRequestContext) {
       this.context = context;
+      this.acceleratorNetworkProfiles =
+        new Resource$Projects$Locations$Acceleratornetworkprofiles(
+          this.context
+        );
       this.clusters = new Resource$Projects$Locations$Clusters(this.context);
       this.operations = new Resource$Projects$Locations$Operations(
         this.context
@@ -6868,6 +7067,694 @@ export namespace container_v1beta1 {
   export interface Params$Resource$Projects$Locations$List extends StandardParameters {
     /**
      * Required. Contains the name of the resource requested. Specified in the format `projects/x`.
+     */
+    parent?: string;
+  }
+
+  export class Resource$Projects$Locations$Acceleratornetworkprofiles {
+    context: APIRequestContext;
+    constructor(context: APIRequestContext) {
+      this.context = context;
+    }
+
+    /**
+     * Creates a new AcceleratorNetworkProfile. The name of the profile must be unique within the specified location, even across different clusters.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/container.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const container = google.container('v1beta1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/container',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res =
+     *     await container.projects.locations.acceleratorNetworkProfiles.create({
+     *       // Required. The ID to use for the AcceleratorNetworkProfile, which will become the final component of the profile's resource name. This ID must be unique within the project and location across all clusters.
+     *       acceleratorNetworkProfileId: 'placeholder-value',
+     *       // Required. The parent resource in which this profile will be created. Format: projects/{project\}/locations/{location\}
+     *       parent: 'projects/my-project/locations/my-location',
+     *
+     *       // Request body metadata
+     *       requestBody: {
+     *         // request body parameters
+     *         // {
+     *         //   "annotations": {},
+     *         //   "autoConfig": {},
+     *         //   "cluster": "my_cluster",
+     *         //   "createTime": "my_createTime",
+     *         //   "description": "my_description",
+     *         //   "errorMessage": "my_errorMessage",
+     *         //   "id": "my_id",
+     *         //   "labels": {},
+     *         //   "lifecycleState": "my_lifecycleState",
+     *         //   "maxNodeCount": 0,
+     *         //   "name": "my_name",
+     *         //   "nicConfigs": [],
+     *         //   "rdmaLocations": [],
+     *         //   "updateTime": "my_updateTime"
+     *         // }
+     *       },
+     *     });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "clusterConditions": [],
+     *   //   "detail": "my_detail",
+     *   //   "endTime": "my_endTime",
+     *   //   "error": {},
+     *   //   "location": "my_location",
+     *   //   "name": "my_name",
+     *   //   "nodepoolConditions": [],
+     *   //   "operationType": "my_operationType",
+     *   //   "progress": {},
+     *   //   "selfLink": "my_selfLink",
+     *   //   "startTime": "my_startTime",
+     *   //   "status": "my_status",
+     *   //   "statusMessage": "my_statusMessage",
+     *   //   "targetLink": "my_targetLink",
+     *   //   "zone": "my_zone"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    create(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Create,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    create(
+      params?: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Create,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    create(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Create,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    create(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Create,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    create(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Create,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    create(callback: BodyResponseCallback<Schema$Operation>): void;
+    create(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Create
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Create;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Create;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://container.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl + '/v1beta1/{+parent}/acceleratorNetworkProfiles'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+
+    /**
+     * Deletes a specific AcceleratorNetworkProfile.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/container.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const container = google.container('v1beta1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/container',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res =
+     *     await container.projects.locations.acceleratorNetworkProfiles.delete({
+     *       // Required. The name of the AcceleratorNetworkProfile to delete. Format: projects/{project\}/locations/{location\}/acceleratorNetworkProfiles/{accelerator_network_profile\}
+     *       name: 'projects/my-project/locations/my-location/acceleratorNetworkProfiles/my-acceleratorNetworkProfile',
+     *     });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "clusterConditions": [],
+     *   //   "detail": "my_detail",
+     *   //   "endTime": "my_endTime",
+     *   //   "error": {},
+     *   //   "location": "my_location",
+     *   //   "name": "my_name",
+     *   //   "nodepoolConditions": [],
+     *   //   "operationType": "my_operationType",
+     *   //   "progress": {},
+     *   //   "selfLink": "my_selfLink",
+     *   //   "startTime": "my_startTime",
+     *   //   "status": "my_status",
+     *   //   "statusMessage": "my_statusMessage",
+     *   //   "targetLink": "my_targetLink",
+     *   //   "zone": "my_zone"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    delete(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Delete,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    delete(
+      params?: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Delete,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    delete(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Delete,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    delete(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Delete,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    delete(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Delete,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    delete(callback: BodyResponseCallback<Schema$Operation>): void;
+    delete(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Delete
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Delete;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Delete;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://container.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'DELETE',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+
+    /**
+     * Gets the details of a specific AcceleratorNetworkProfile.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/container.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const container = google.container('v1beta1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/container',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await container.projects.locations.acceleratorNetworkProfiles.get(
+     *     {
+     *       // Required. The name of the AcceleratorNetworkProfile to retrieve. Format: projects/{project\}/locations/{location\}/acceleratorNetworkProfiles/{accelerator_network_profile\}
+     *       name: 'projects/my-project/locations/my-location/acceleratorNetworkProfiles/my-acceleratorNetworkProfile',
+     *     },
+     *   );
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "annotations": {},
+     *   //   "autoConfig": {},
+     *   //   "cluster": "my_cluster",
+     *   //   "createTime": "my_createTime",
+     *   //   "description": "my_description",
+     *   //   "errorMessage": "my_errorMessage",
+     *   //   "id": "my_id",
+     *   //   "labels": {},
+     *   //   "lifecycleState": "my_lifecycleState",
+     *   //   "maxNodeCount": 0,
+     *   //   "name": "my_name",
+     *   //   "nicConfigs": [],
+     *   //   "rdmaLocations": [],
+     *   //   "updateTime": "my_updateTime"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    get(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Get,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    get(
+      params?: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Get,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$AcceleratorNetworkProfile>>;
+    get(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Get,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    get(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Get,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$AcceleratorNetworkProfile>,
+      callback: BodyResponseCallback<Schema$AcceleratorNetworkProfile>
+    ): void;
+    get(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Get,
+      callback: BodyResponseCallback<Schema$AcceleratorNetworkProfile>
+    ): void;
+    get(callback: BodyResponseCallback<Schema$AcceleratorNetworkProfile>): void;
+    get(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Get
+        | BodyResponseCallback<Schema$AcceleratorNetworkProfile>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$AcceleratorNetworkProfile>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$AcceleratorNetworkProfile>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$AcceleratorNetworkProfile>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Get;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Get;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://container.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$AcceleratorNetworkProfile>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$AcceleratorNetworkProfile>(parameters);
+      }
+    }
+
+    /**
+     * Lists all AcceleratorNetworkProfiles in a given project and location.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/container.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const container = google.container('v1beta1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/container',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res =
+     *     await container.projects.locations.acceleratorNetworkProfiles.list({
+     *       // Optional. The maximum number of profiles to return. The service may return fewer than this value. If unspecified, at most 50 profiles will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.
+     *       pageSize: 'placeholder-value',
+     *       // Optional. A page token, received from a previous `ListAcceleratorNetworkProfiles` call.
+     *       pageToken: 'placeholder-value',
+     *       // Required. The parent resource in which to list the profiles. Format: projects/{project\}/locations/{location\}
+     *       parent: 'projects/my-project/locations/my-location',
+     *     });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "acceleratorNetworkProfiles": [],
+     *   //   "nextPageToken": "my_nextPageToken"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    list(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$List,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    list(
+      params?: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$List,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$ListAcceleratorNetworkProfilesResponse>
+    >;
+    list(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$List,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    list(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$List,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$ListAcceleratorNetworkProfilesResponse>,
+      callback: BodyResponseCallback<Schema$ListAcceleratorNetworkProfilesResponse>
+    ): void;
+    list(
+      params: Params$Resource$Projects$Locations$Acceleratornetworkprofiles$List,
+      callback: BodyResponseCallback<Schema$ListAcceleratorNetworkProfilesResponse>
+    ): void;
+    list(
+      callback: BodyResponseCallback<Schema$ListAcceleratorNetworkProfilesResponse>
+    ): void;
+    list(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Acceleratornetworkprofiles$List
+        | BodyResponseCallback<Schema$ListAcceleratorNetworkProfilesResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ListAcceleratorNetworkProfilesResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ListAcceleratorNetworkProfilesResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$ListAcceleratorNetworkProfilesResponse>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Acceleratornetworkprofiles$List;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Acceleratornetworkprofiles$List;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://container.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl + '/v1beta1/{+parent}/acceleratorNetworkProfiles'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ListAcceleratorNetworkProfilesResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ListAcceleratorNetworkProfilesResponse>(
+          parameters
+        );
+      }
+    }
+  }
+
+  export interface Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Create extends StandardParameters {
+    /**
+     * Required. The ID to use for the AcceleratorNetworkProfile, which will become the final component of the profile's resource name. This ID must be unique within the project and location across all clusters.
+     */
+    acceleratorNetworkProfileId?: string;
+    /**
+     * Required. The parent resource in which this profile will be created. Format: projects/{project\}/locations/{location\}
+     */
+    parent?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$AcceleratorNetworkProfile;
+  }
+  export interface Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Delete extends StandardParameters {
+    /**
+     * Required. The name of the AcceleratorNetworkProfile to delete. Format: projects/{project\}/locations/{location\}/acceleratorNetworkProfiles/{accelerator_network_profile\}
+     */
+    name?: string;
+  }
+  export interface Params$Resource$Projects$Locations$Acceleratornetworkprofiles$Get extends StandardParameters {
+    /**
+     * Required. The name of the AcceleratorNetworkProfile to retrieve. Format: projects/{project\}/locations/{location\}/acceleratorNetworkProfiles/{accelerator_network_profile\}
+     */
+    name?: string;
+  }
+  export interface Params$Resource$Projects$Locations$Acceleratornetworkprofiles$List extends StandardParameters {
+    /**
+     * Optional. The maximum number of profiles to return. The service may return fewer than this value. If unspecified, at most 50 profiles will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.
+     */
+    pageSize?: number;
+    /**
+     * Optional. A page token, received from a previous `ListAcceleratorNetworkProfiles` call.
+     */
+    pageToken?: string;
+    /**
+     * Required. The parent resource in which to list the profiles. Format: projects/{project\}/locations/{location\}
      */
     parent?: string;
   }

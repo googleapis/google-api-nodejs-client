@@ -1306,7 +1306,7 @@
                       ]
                     },
                     "downloadRecreateInstallScript": {
-                      "description": "Downloads an install script for a specific Container MonitoringPoint.",
+                      "description": "Downloads an install script for a specific Container MonitoringPoint. Only MonitoringPoints whose `connection_status` isn't `ONLINE` can be recreated; otherwise, the request fails with `FAILED_PRECONDITION`.",
                       "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/networkMonitoringProviders/{networkMonitoringProvidersId}/monitoringPoints/{monitoringPointsId}:downloadRecreateInstallScript",
                       "httpMethod": "GET",
                       "id": "networkmanagement.projects.locations.networkMonitoringProviders.monitoringPoints.downloadRecreateInstallScript",
@@ -1814,7 +1814,7 @@
       }
     }
   },
-  "revision": "20261130",
+  "revision": "20261202",
   "rootUrl": "https://networkmanagement.googleapis.com/",
   "schemas": {
     "AbortInfo": {
@@ -2827,12 +2827,12 @@
             "If not specified, will default to INCLUDE_ALL_METADATA.",
             "Include all metadata fields.",
             "Exclude all metadata fields.",
-            "Include only custom fields (specified in metadata_fields)."
+            "Include only custom fields (specified in metadata_fields). If metadata_fields is empty, only base fields are exported (matching EXCLUDE_ALL_METADATA)."
           ],
           "type": "string"
         },
         "metadataFields": {
-          "description": "Custom metadata fields to include in the reported VPC flow logs. Can only be specified if \"metadata\" was set to CUSTOM_METADATA.",
+          "description": "Custom metadata fields to include in the reported VPC flow logs. Can only be specified if \"metadata\" was set to CUSTOM_METADATA. If empty when \"metadata\" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).",
           "items": {
             "type": "string"
           },
@@ -3479,6 +3479,47 @@
         },
         "podUri": {
           "description": "URI of a GKE Pod. For Pods in regional Clusters, the URI format is: `projects/{project}/locations/{location}/clusters/{cluster}/k8s/namespaces/{namespace}/pods/{pod}` For Pods in zonal Clusters, the URI format is: `projects/{project}/zones/{zone}/clusters/{cluster}/k8s/namespaces/{namespace}/pods/{pod}`",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleManagedServiceInfo": {
+      "description": "For display only. Metadata associated with ARRIVE_AT_GOOGLE_MANAGED_SERVICE state.",
+      "id": "GoogleManagedServiceInfo",
+      "properties": {
+        "ipAddress": {
+          "description": "IP address of the Google-managed service endpoint (if relevant).",
+          "type": "string"
+        },
+        "networkUri": {
+          "description": "URI of the Google-managed service endpoint network (if relevant). Format: `projects/{project}/global/networks/{network}`",
+          "type": "string"
+        },
+        "serviceType": {
+          "description": "Type of a Google-managed service.",
+          "enum": [
+            "SERVICE_TYPE_UNSPECIFIED",
+            "CLOUD_SQL",
+            "GKE_CLUSTER_CONTROL_PLANE",
+            "REDIS_CLUSTER",
+            "REDIS_INSTANCE",
+            "DMS_PRIVATE_CONNECTION",
+            "DATASTREAM_PRIVATE_CONNECTION"
+          ],
+          "enumDescriptions": [
+            "Service type is unspecified.",
+            "Cloud SQL Instance.",
+            "GKE Cluster control plane.",
+            "Redis Cluster.",
+            "Redis Instance.",
+            "DMS Private Connection.",
+            "Datastream Private Connection."
+          ],
+          "type": "string"
+        },
+        "serviceUri": {
+          "description": "URI of the Google-managed service. For example: * `\"projects/{project}/instances/{instance}\"` (Cloud SQL) * `\"projects/{project}/locations/{location}/instances/{instance}\"` (Redis Instance)",
           "type": "string"
         }
       },
@@ -5562,6 +5603,10 @@
           "$ref": "GkePodInfo",
           "description": "Display information of a Google Kubernetes Engine Pod."
         },
+        "googleManagedService": {
+          "$ref": "GoogleManagedServiceInfo",
+          "description": "Display information of a Google-managed service."
+        },
         "googleService": {
           "$ref": "GoogleServiceInfo",
           "description": "Display information of a Google service"
@@ -5676,6 +5721,7 @@
             "DIRECT_VPC_EGRESS_CONNECTION",
             "RESOLVE_DIRECT_VPC_INGRESS_DESTINATION_IP_ADDRESS",
             "SERVERLESS_EXTERNAL_CONNECTION",
+            "ARRIVE_AT_GOOGLE_MANAGED_SERVICE",
             "NGFW_PACKET_INSPECTION",
             "NAT",
             "SKIP_GKE_POD_IP_MASQUERADING",
@@ -5741,6 +5787,7 @@
             false,
             false,
             false,
+            false,
             false
           ],
           "enumDescriptions": [
@@ -5782,6 +5829,7 @@
             "Forwarding state: for packets originating from a serverless endpoint forwarded through Direct VPC egress.",
             "Forwarding state: resolving the destination IP address for a Cloud Run endpoint using Direct VPC ingress.",
             "Forwarding state: for packets originating from a serverless endpoint forwarded through public (external) connectivity.",
+            "Forwarding state: arriving at a Google-managed service endpoint.",
             "Forwarding state: Layer 7 packet inspection by the firewall endpoint based on the configured security profile group.",
             "Transition state: packet header translated. The `nat` field is populated with the translation information.",
             "Transition state: GKE Pod IP masquerading is skipped. The `ip_masquerading_skipped` field is populated with the reason.",
@@ -6024,12 +6072,12 @@
             "If not specified, will default to INCLUDE_ALL_METADATA.",
             "Include all metadata fields.",
             "Exclude all metadata fields.",
-            "Include only custom fields (specified in metadata_fields)."
+            "Include only custom fields (specified in metadata_fields). If metadata_fields is empty, only base fields are exported (matching EXCLUDE_ALL_METADATA)."
           ],
           "type": "string"
         },
         "metadataFields": {
-          "description": "Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if \"metadata\" was set to CUSTOM_METADATA.",
+          "description": "Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if \"metadata\" was set to CUSTOM_METADATA. If empty when \"metadata\" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).",
           "items": {
             "type": "string"
           },

@@ -322,12 +322,12 @@
                 "BASIC_REPLICA_METADATA_VIEW"
               ],
               "enumDescriptions": [
-                "The default value. Default to the FULL view.",
+                "The default value. Defaults to the BASIC view.",
                 "View metadata information for the dataset, such as friendlyName, description, labels, etc.",
                 "View ACL information for the dataset, which defines dataset access for one or more entities.",
+                "Includes everything from BASIC_REPLICA_METADATA_VIEW plus full replica information.",
                 "View both dataset metadata and ACL information.",
-                "View both dataset metadata and ACL information.",
-                "Includes everything from the BASIC view plus replication information. However, it will not include sync_status or other fields requiring cross-region requests."
+                "Includes everything from the BASIC view plus basic replication metadata, excluding fields that require cross-region requests."
               ],
               "location": "query",
               "type": "string"
@@ -2399,7 +2399,7 @@
       }
     }
   },
-  "revision": "20261107",
+  "revision": "20261130",
   "rootUrl": "https://bigquery.googleapis.com/",
   "schemas": {
     "AggregateClassificationMetrics": {
@@ -3120,6 +3120,10 @@
             "Default Value.",
             "Apache Iceberg format."
           ],
+          "type": "string"
+        },
+        "tableFormatVersion": {
+          "description": "Optional. The format version of the table. ICEBERG supported format versions: \"2\" (Default), \"3\".",
           "type": "string"
         }
       },
@@ -3862,7 +3866,7 @@
           "description": "Optional. Reference to a read-only external dataset defined in data catalogs outside of BigQuery. Filled out when the dataset type is EXTERNAL."
         },
         "failoverReservationId": {
-          "description": "Optional. The failover reservation associated with the dataset in the regionless format. Example: .. To learn about about failover reservations see: https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery#overview",
+          "description": "Optional. The failover reservation associated with the dataset, in regionless format. For example, `{admin_project}.{failover_reservation}`. To learn about failover reservations, see [Managed disaster recovery overview](https://cloud.google.com/bigquery/docs/managed-disaster-recovery#overview).",
           "type": "string"
         },
         "friendlyName": {
@@ -4312,6 +4316,57 @@
       "properties": {
         "kmsKeyName": {
           "description": "Optional. Describes the Cloud KMS encryption key that will be used to protect destination BigQuery table. The BigQuery Service Account associated with your project requires access to this encryption key.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "EndpointGenAiStats": {
+      "description": "GenAi stats for a single model endpoint and traffic type.",
+      "id": "EndpointGenAiStats",
+      "properties": {
+        "cacheTokensDetails": {
+          "description": "List of modalities that were cached in the request input. There will be one ModalityTokenCount per modality and hence cache_tokens_details will be at most size N where N is the number of supported modalities.",
+          "items": {
+            "$ref": "ModalityTokenCount"
+          },
+          "type": "array"
+        },
+        "candidatesTokensDetails": {
+          "description": "List of modalities that were returned in the response. There will be one ModalityTokenCount per modality and hence candidates_tokens_details will be at most size N where N is the number of supported modalities.",
+          "items": {
+            "$ref": "ModalityTokenCount"
+          },
+          "type": "array"
+        },
+        "endpoint": {
+          "description": "Name of model endpoint that returns token information. e.g. gemini-2.0-flash, text-embedding-004, etc",
+          "type": "string"
+        },
+        "promptTokensDetails": {
+          "description": "List of modalities that were processed in the request input. There will be one ModalityTokenCount per modality and hence prompt_tokens_details will be at most size N where N is the number of supported modalities.",
+          "items": {
+            "$ref": "ModalityTokenCount"
+          },
+          "type": "array"
+        },
+        "thoughtsTokenCount": {
+          "description": "Total number of tokens present in thoughts output.",
+          "format": "int64",
+          "type": "string"
+        },
+        "trafficType": {
+          "description": "Traffic type. This shows whether a request consumes Pay-As-You-Go or Provisioned Throughput quota.",
+          "enum": [
+            "TRAFFIC_TYPE_UNSPECIFIED",
+            "ON_DEMAND",
+            "PROVISIONED_THROUGHPUT"
+          ],
+          "enumDescriptions": [
+            "Unspecified request traffic type.",
+            "Type for Pay-As-You-Go traffic.",
+            "Type for Provisioned Throughput traffic."
+          ],
           "type": "string"
         }
       },
@@ -5110,6 +5165,13 @@
       "description": "GenAi stats for the query job.",
       "id": "GenAiStats",
       "properties": {
+        "endpointStats": {
+          "description": "List of GenAiStats for the query job. Each item in the list represents the token consumption for each model endpoint and traffic type that the query was inferencing against. We only reports up to 50 items.",
+          "items": {
+            "$ref": "EndpointGenAiStats"
+          },
+          "type": "array"
+        },
         "errorStats": {
           "$ref": "GenAiErrorStats",
           "description": "Job level error stats across all GenAi functions"
@@ -6480,6 +6542,10 @@
           ],
           "type": "string"
         },
+        "recoverFromFailsafeStorage": {
+          "description": "Optional. Optional. Indicates whether to recover a table from fail-safe storage when copying from a source table with a time-travel decorator (`table@`). Only supported for single-region `COPY` operations (`operation_type` is `COPY` or `OPERATION_TYPE_UNSPECIFIED`).",
+          "type": "boolean"
+        },
         "sourceTable": {
           "$ref": "TableReference",
           "description": "[Pick one] Source table to copy."
@@ -7688,6 +7754,38 @@
             "[Hyperparameter tuning training](https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-hp-tuning-overview)."
           ],
           "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ModalityTokenCount": {
+      "description": "Modality token count for a single modality.",
+      "id": "ModalityTokenCount",
+      "properties": {
+        "modality": {
+          "description": "The modality associated with this token count.",
+          "enum": [
+            "MODALITY_UNSPECIFIED",
+            "TEXT",
+            "IMAGE",
+            "VIDEO",
+            "AUDIO",
+            "DOCUMENT"
+          ],
+          "enumDescriptions": [
+            "Unspecified modality.",
+            "Plain text.",
+            "Image.",
+            "Video.",
+            "Audio.",
+            "Document, e.g. PDF."
+          ],
+          "type": "string"
+        },
+        "tokenCount": {
+          "description": "Number of tokens.",
+          "format": "int64",
           "type": "string"
         }
       },
@@ -8942,52 +9040,52 @@
       "type": "object"
     },
     "Replica": {
-      "description": "The replica metadata of the dataset. If the dataset has two or more replicas, it's considered a cross region replicated (CRR) dataset.",
+      "description": "The replica metadata of the dataset. If the dataset has two or more replicas, it's considered a cross-region replicated (CRR) dataset.",
       "id": "Replica",
       "properties": {
         "backfillCompletionTime": {
-          "description": "Output only. The time when the backfill was completed and replica is ready to use.",
+          "description": "Output only. The time when the backfill was completed and the replica is ready to use.",
           "format": "google-datetime",
           "readOnly": true,
           "type": "string"
         },
         "creationTime": {
-          "description": "Output only. The timestamp when the replica was created. For any dataset's first replica, this should be set to the dataset's creation_time.",
+          "description": "Output only. The timestamp when the replica was created. For any dataset's first replica, this matches the dataset's `creation_time`.",
           "format": "google-datetime",
           "readOnly": true,
           "type": "string"
         },
         "failoverReservationUri": {
-          "description": "Output only. Failover reservation ID for the replica's region if this replica is used for DR. Fully-qualified format, e.g. \"projects/some-project/locations/US/reservations/some-reservation\" The location portion of the format is upper case if \"US\" or \"EU\", otherwise a lower case cloud region like \"asia-northeast1\".",
+          "description": "Output only. The failover reservation resource name for the replica's region if this replica is used for disaster recovery (DR). Fully-qualified format, for example: \"projects/{project}/locations/{location}/reservations/{reservation}\". The location portion of the format is uppercase if \"US\" or \"EU\", otherwise a lowercase cloud region like \"asia-northeast1\".",
           "readOnly": true,
           "type": "string"
         },
         "id": {
-          "description": "Required. The user-visible string identifier for this dataset replica. This is generally named after the region.",
+          "description": "Required. The user-visible string identifier for this dataset replica. For example, `us-east4-replica`.",
           "type": "string"
         },
         "location": {
-          "description": "Required. The logical bigquery region where this replica is located. This is upper case if \"US\" or \"EU\", otherwise a lower case cloud region like \"asia-northeast1\".",
+          "description": "Required. The logical BigQuery region where this replica is located. This is uppercase if \"US\" or \"EU\", otherwise a lowercase cloud region like \"asia-northeast1\". For more information, see [Dataset locations](https://cloud.google.com/bigquery/docs/locations).",
           "type": "string"
         },
         "primaryAssignmentCompletionTime": {
-          "description": "Output only. After a new primary assignment is made, this is the time that the dataset's data has been fully replicated to the replica, and after which the system will use current reads in the new primary replica.",
+          "description": "Output only. After a new primary assignment is made, this is the time that the dataset's data has been fully replicated to the replica, and after which the system uses current reads in the new primary replica.",
           "format": "google-datetime",
           "readOnly": true,
           "type": "string"
         },
         "primaryAssignmentTime": {
-          "description": "Output only. The time at which the replica was assigned primary. Only one replica will have this field populated at any point.",
+          "description": "Output only. The time at which the replica was assigned primary. Only one replica has this field populated at any point.",
           "format": "google-datetime",
           "readOnly": true,
           "type": "string"
         },
         "replicaOptions": {
           "$ref": "ReplicaOptions",
-          "description": "Optional. Contains modify options on the replica such as set a kms key on the replica."
+          "description": "Optional. Contains modification options for the replica, such as setting a Cloud KMS key."
         },
         "replicaState": {
-          "description": "Output only. Gives an explicit indicator of the replica primary state.",
+          "description": "Output only. The current replication state of the replica.",
           "enum": [
             "REPLICA_STATE_UNSPECIFIED",
             "PRIMARY",
@@ -8998,11 +9096,11 @@
           ],
           "enumDescriptions": [
             "Should never be set.",
-            "Denotes that the replica is the primary. All routing by default goes to the primary and only the primary is writable.",
-            "Denotes that the replica is the secondary and is only readable.",
-            "This value for the replica where the new primary is going to be. At most one replica can have this value, and its only present when the dataset has a primary switch in progress.",
-            "This value for the replica where the last primary was, but is no longer assigned the primary. All routing still goes to this replica, but it is no longer writable. Only set on the old primary during a primary switch. At most one replica at any moment can have this value.",
-            "The replica is not queriable yet since it's still backfilling."
+            "The replica is the primary. All routing by default goes to the primary, and only the primary is writable.",
+            "The replica is the secondary and is read-only.",
+            "The replica where the new primary is going to be. At most one replica can have this value, and it's only present when the dataset has a primary switch in progress.",
+            "The replica that was previously the primary, but is no longer assigned as the primary. All routing still goes to this replica, but it is no longer writable. Only set on the old primary during a primary switch. At most one replica at any moment can have this value.",
+            "The replica is not queryable yet since it's still backfilling."
           ],
           "readOnly": true,
           "type": "string"
@@ -9015,7 +9113,7 @@
       "id": "ReplicaOptions",
       "properties": {
         "defaultKmsKeyName": {
-          "description": "Optional. Default KMS encryption key name.",
+          "description": "Optional. The default Cloud KMS encryption key resource name for the replica.",
           "type": "string"
         }
       },

@@ -1456,6 +1456,10 @@ export namespace discoveryengine_v1alpha {
      */
     parentPrograms?: string[] | null;
     /**
+     * Output only. Position of the program in its experiment's creation order, starting at 1 and unique within the experiment. Zero for programs created before the service assigned sequence numbers, and unset on `AcquirePrograms` responses.
+     */
+    sequenceNumber?: string | null;
+    /**
      * Output only. State of the program.
      */
     state?: string | null;
@@ -5898,7 +5902,7 @@ export namespace discoveryengine_v1alpha {
       ]: Schema$GoogleCloudDiscoveryengineV1alphaEngineFeaturePolicy;
     } | null;
     /**
-     * Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins`
+     * Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-memory-inferred` * `personalization-memory-user-defined` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `skill-upload` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins` * `mcp-apps`
      */
     features?: {[key: string]: string} | null;
     /**
@@ -12710,7 +12714,7 @@ export namespace discoveryengine_v1alpha {
      */
     enableVisualContentSummary?: boolean | null;
     /**
-     * Output only. Feature config for the engine to opt in or opt out of features. Supported keys: * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins`
+     * Output only. Feature config for the engine to opt in or opt out of features. Supported keys: * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-memory-inferred` * `personalization-memory-user-defined` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `skill-upload` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins` * `mcp-apps`
      */
     features?: {[key: string]: string} | null;
     /**
@@ -12834,7 +12838,7 @@ export namespace discoveryengine_v1alpha {
    */
   export interface Schema$GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfo {
     /**
-     * Output only. The `model_id` a client must send when the end-user picks the "Auto" entry (the empty `model_id`). Populated only for surfaces known to have no true "Auto" mode, where leaving the model unset would fall back to a platform default rather than a backend-chosen model. Empty on every other surface, where "Auto" is resolved server-side, and when none of the surface's ranked models is available. When set, it is always one of the non-empty `model_id`s present in `resolved_models`.
+     * Output only. The `model_id` a client must send when the end-user picks the "Auto" entry (the empty `model_id`). Populated only for surfaces known to have no true "Auto" mode, where leaving the model unset would fall back to a platform default rather than a backend-chosen model. Empty on every other surface, where "Auto" is resolved server-side, and when none of the surface's ranked models is eligible. When set, it is always one of the non-empty `model_id`s present in `resolved_models`.
      */
     autoModelId?: string | null;
     /**
@@ -12846,7 +12850,7 @@ export namespace discoveryengine_v1alpha {
      */
     resolvedModels?: Schema$GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfoResolvedModel[];
     /**
-     * Output only. Virtual models available in the selector, in display order. Kept separate from `resolved_models` for backward compatibility with clients that only send concrete model ids. Populated only on Sobi surfaces when a virtual model entry is offered and resolves to a concrete `model_id` present in `resolved_models`.
+     * Output only. Virtual models available in the selector, in display order. Kept separate from `resolved_models` for backward compatibility with clients that only send concrete model ids. Populated only on Sobi surfaces when a virtual model entry is offered and resolves to an eligible concrete `model_id`.
      */
     virtualModels?: Schema$GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfoVirtualModel[];
   }
@@ -12866,6 +12870,10 @@ export namespace discoveryengine_v1alpha {
      * Output only. Localized display name of the model (e.g. `Gemini 3.1 Pro`). Localized server-side based on the LookupWidgetConfigRequest.language_code and LookupWidgetConfigRequest.region_code of the request.
      */
     displayName?: string | null;
+    /**
+     * Output only. The effort level to run Sobi tasks on this model at (e.g. `high`). Empty means the backend names none. Valid values are those of `TaskSpec.ModelConfig.effort_level` in the Sobi TaskService API .
+     */
+    effortLevel?: string | null;
     /**
      * Output only. Groups models that render together in the selector. Models sharing a value form one group; empty means the model belongs to no group. Compared for equality only -- never parsed, and never shown to a user, so it is not localized.
      */
@@ -12921,15 +12929,15 @@ export namespace discoveryengine_v1alpha {
    */
   export interface Schema$GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfoVirtualModel {
     /**
-     * Output only. Display metadata and virtual identifier of the model (e.g. `gemini-flash-next`, `gemini-pro-next`).
+     * Output only. Display metadata and virtual identifier of the model (e.g. `gemini-flash-next`, `gemini-pro-next`, or empty string for "Auto"). `effort_level` is the one this virtual entry names for `target_model_id`, independent of that model's own entry in `resolved_models`.
      */
     model?: Schema$GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfoResolvedModel;
     /**
-     * Output only. The `ModelSelectionMode` enum value name to pass on Sobi Task API requests when this virtual entry is selected (e.g. `GEMINI_FLASH_NEXT`, `GEMINI_PRO_NEXT`). Valid values are the enum value names of `TaskSpec.ModelConfig.ModelSelectionMode` in the Sobi TaskService API . Clients should ignore virtual models whose `sobi_model_selection_mode` is unrecognized.
+     * Output only. The `ModelSelectionMode` enum value name to pass through on Sobi TaskService requests when this virtual entry is selected (e.g. `AUTO`, `GEMINI_FLASH_NEXT`, `GEMINI_PRO_NEXT`). May be empty when no specific selection mode applies. Valid values are the enum value names of `TaskSpec.ModelConfig.ModelSelectionMode` in the Sobi TaskService API .
      */
     sobiModelSelectionMode?: string | null;
     /**
-     * Output only. The concrete `model_id` from `resolved_models` that the client sends as the task's model when this virtual entry is selected.
+     * Output only. The concrete `model_id` that the client sends as the task's model when this virtual entry is selected. Always matches one of the non-empty `model_id`s present in `resolved_models`.
      */
     targetModelId?: string | null;
   }
@@ -14274,7 +14282,7 @@ export namespace discoveryengine_v1alpha {
       [key: string]: Schema$GoogleCloudDiscoveryengineV1betaEngineFeaturePolicy;
     } | null;
     /**
-     * Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins`
+     * Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-memory-inferred` * `personalization-memory-user-defined` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `skill-upload` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins` * `mcp-apps`
      */
     features?: {[key: string]: string} | null;
     /**
@@ -17745,7 +17753,7 @@ export namespace discoveryengine_v1alpha {
       [key: string]: Schema$GoogleCloudDiscoveryengineV1EngineFeaturePolicy;
     } | null;
     /**
-     * Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins`
+     * Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-memory-inferred` * `personalization-memory-user-defined` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `skill-upload` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins` * `mcp-apps`
      */
     features?: {[key: string]: string} | null;
     /**
@@ -19267,6 +19275,15 @@ export namespace discoveryengine_v1alpha {
     documentTitle?: string | null;
   }
   /**
+   * Response to a user query.
+   */
+  export interface Schema$GoogleCloudNotebooklmV1alphaAnswerResponse {
+    /**
+     * Response in markdown format. When streaming, this value is the total markdown string from the beginning. It may not exactly match the tailwind doc representation during intermediate steps; it will match when the answer is complete. Citation tags are not stripped from the text.
+     */
+    response?: string | null;
+  }
+  /**
    * An audio overview of a notebook. This is a summary of the notebook in audio format.
    */
   export interface Schema$GoogleCloudNotebooklmV1alphaAudioOverview {
@@ -19351,6 +19368,36 @@ export namespace discoveryengine_v1alpha {
      * Required. Names of sources to be deleted. Format: projects/{project\}/locations/{location\}/notebooks/{notebook\}/sources/{source\}
      */
     names?: string[] | null;
+  }
+  /**
+   * A citation is a reference to a source of information.
+   */
+  export interface Schema$GoogleCloudNotebooklmV1alphaCitation {
+    /**
+     * A unique identifier for the citation. Note: This is not stable across requests. Citations generated with the same data in different requests will have different object ids.
+     */
+    objectId?: Schema$GoogleCloudNotebooklmV1alphaObjectId;
+    /**
+     * This is a measure of relevance. Higher is more relevant.
+     */
+    score?: number | null;
+    /**
+     * The source that the citation came from.
+     */
+    sourceAttribution?: Schema$GoogleCloudNotebooklmV1alphaCitationSource;
+    /**
+     * The markdown text of the citation.
+     */
+    text?: string | null;
+  }
+  /**
+   * Identifies the origin of a citation (i.e. a specific revision of an ingested source, a larger block of arbitrary text, etc.)
+   */
+  export interface Schema$GoogleCloudNotebooklmV1alphaCitationSource {
+    /**
+     * The source revision of the citation.
+     */
+    ingestedSource?: Schema$GoogleCloudNotebooklmV1alphaSourceRevision;
   }
   /**
    * Customer-managed encryption configuration for Notebooks.
@@ -19546,6 +19593,15 @@ export namespace discoveryengine_v1alpha {
    */
   export interface Schema$GoogleCloudNotebooklmV1alphaFailureReasonYoutubeErrorVideoDeleted {}
   /**
+   * An action to perform a free form search.
+   */
+  export interface Schema$GoogleCloudNotebooklmV1alphaFreeFormAction {
+    /**
+     * The user query to perform a free form search.
+     */
+    userQuery?: string | null;
+  }
+  /**
    * Metadata about a google doc source.
    */
   export interface Schema$GoogleCloudNotebooklmV1alphaGoogleDocsSourceMetadata {
@@ -19557,6 +19613,41 @@ export namespace discoveryengine_v1alpha {
      * Output only. Revision id for the doc.
      */
     revisionId?: string | null;
+  }
+  /**
+   * The source of a citation.
+   */
+  export interface Schema$GoogleCloudNotebooklmV1alphaInputSource {
+    /**
+     * The source of the citation.
+     */
+    sourceId?: Schema$GoogleCloudNotebooklmV1alphaSourceId;
+  }
+  /**
+   * Request for NotebookService.InteractSources method.
+   */
+  export interface Schema$GoogleCloudNotebooklmV1alphaInteractSourcesRequest {
+    /**
+     * Represents a common action to perform, e.g. query search.
+     */
+    freeFormAction?: Schema$GoogleCloudNotebooklmV1alphaFreeFormAction;
+    /**
+     * Required. The sources to interact with.
+     */
+    inputSources?: Schema$GoogleCloudNotebooklmV1alphaInputSource[];
+  }
+  /**
+   * Response for NotebookService.InteractSources method.
+   */
+  export interface Schema$GoogleCloudNotebooklmV1alphaInteractSourcesResponse {
+    /**
+     * The citations which were used to generate the answer.
+     */
+    citations?: Schema$GoogleCloudNotebooklmV1alphaCitation[];
+    /**
+     * The response to the user.
+     */
+    response?: Schema$GoogleCloudNotebooklmV1alphaAnswerResponse;
   }
   /**
    * Response for NotebookService.ListRecentlyViewedNotebooks method.
@@ -19628,6 +19719,15 @@ export namespace discoveryengine_v1alpha {
      * A timestamp indicating the time that the current in session user has last viewed the project.
      */
     lastViewed?: string | null;
+  }
+  /**
+   * A unique identifier for an object.
+   */
+  export interface Schema$GoogleCloudNotebooklmV1alphaObjectId {
+    /**
+     * The id of the object.
+     */
+    id?: string | null;
   }
   /**
    * Request for NotebookService.ShareNotebook method.
@@ -19708,6 +19808,19 @@ export namespace discoveryengine_v1alpha {
      * Metadata for a youtube video source.
      */
     youtubeMetadata?: Schema$GoogleCloudNotebooklmV1alphaYoutubeMetadata;
+  }
+  /**
+   * A pairing of a Source ID with a Revision ID to uniquely identify a source at a particular instant in time.
+   */
+  export interface Schema$GoogleCloudNotebooklmV1alphaSourceRevision {
+    /**
+     * The revision ID of the referenced source.
+     */
+    revisionId?: string | null;
+    /**
+     * The ID of the source referenced. [(validator.rule) = { is_required: "true" \}];
+     */
+    source?: Schema$GoogleCloudNotebooklmV1alphaSourceId;
   }
   /**
    * Allows extension of Source Settings in the BatchCreateSources (Formerly AddSource request).
@@ -60215,7 +60328,7 @@ export namespace discoveryengine_v1alpha {
     }
 
     /**
-     * Creates a new AlphaEvolveExperiment.
+     * Creates a new AlphaEvolveExperiment. Pass `-` as the session ID in CreateAlphaEvolveExperimentRequest.parent to have the server create a new session carrying the `alpha-evolve` label for the experiment; the returned AlphaEvolveExperiment.name carries the concrete session ID for all subsequent calls.
      * @example
      * ```js
      * // Before running the sample:
@@ -60251,7 +60364,7 @@ export namespace discoveryengine_v1alpha {
      *   const res =
      *     await discoveryengine.projects.locations.collections.engines.sessions.alphaEvolveExperiments.create(
      *       {
-     *         // Required. The parent resource name (Session) of the experiment. Format: `projects/{project\}/locations/{location\}/collections/{collection\}/engines/{engine\}/sessions/{session\}`
+     *         // Required. The parent resource name (Session) of the experiment. Format: `projects/{project\}/locations/{location\}/collections/{collection\}/engines/{engine\}/sessions/{session\}` Use `-` as `{session\}` to have the server create a new session carrying the `alpha-evolve` label automatically.
      *         parent:
      *           'projects/my-project/locations/my-location/collections/my-collection/engines/my-engine/sessions/my-session',
      *
@@ -60688,7 +60801,7 @@ export namespace discoveryengine_v1alpha {
     }
 
     /**
-     * List all AlphaEvolveExperiments in a given session.
+     * Lists AlphaEvolveExperiments in a given session, or across the caller's sessions carrying the `alpha-evolve` label in the engine when the session ID is `-`. When listing across an engine (`sessions/-`), ListAlphaEvolveExperimentsRequest.page_size paginates over matching sessions rather than individual experiments: a page may come back with fewer experiments (including empty) while ListAlphaEvolveExperimentsResponse.next_page_token is still set, or with more than `page_size` experiments when a session holds multiple experiments. Only an empty `next_page_token` indicates the end. Sessions without the `alpha-evolve` label are not enumerated under `-` and must be listed by concrete session ID.
      * @example
      * ```js
      * // Before running the sample:
@@ -60724,11 +60837,11 @@ export namespace discoveryengine_v1alpha {
      *   const res =
      *     await discoveryengine.projects.locations.collections.engines.sessions.alphaEvolveExperiments.list(
      *       {
-     *         // Optional. The maximum number of experiments to return. The service may return fewer than this value.
+     *         // Optional. Defaults to 100; values above 1000 are coerced to 1000. For a concrete session, the maximum number of experiments to return. When `parent` uses wildcard session `-`, `page_size` bounds the number of matching sessions queried per page; a page may return fewer experiments (including zero) while `next_page_token` is non-empty, or more than `page_size` experiments when a session contains multiple experiments.
      *         pageSize: 'placeholder-value',
-     *         // Optional. A page token, received from a previous `ListAlphaEvolveExperiments` call. Provide this to retrieve the subsequent page.
+     *         // Optional. A page token received from a previous `ListAlphaEvolveExperiments` call. Provide this to retrieve the subsequent page. Page tokens are valid only for the listing mode (concrete session or `-`) that returned them; a token returned for `-` is also bound to its engine.
      *         pageToken: 'placeholder-value',
-     *         // Required. The parent resource name (Session) of the Session. Format: `projects/{project\}/locations/{location\}/collections/{collection\}/engines/{engine\}/sessions/{session\}`
+     *         // Required. The parent resource name (Session) of the experiments to list. Format: `projects/{project\}/locations/{location\}/collections/{collection\}/engines/{engine\}/sessions/{session\}` Use `-` as `{session\}` to list across the caller's sessions carrying the `alpha-evolve` label in the engine.
      *         parent:
      *           'projects/my-project/locations/my-location/collections/my-collection/engines/my-engine/sessions/my-session',
      *       },
@@ -61344,7 +61457,7 @@ export namespace discoveryengine_v1alpha {
   }
   export interface Params$Resource$Projects$Locations$Collections$Engines$Sessions$Alphaevolveexperiments$Create extends StandardParameters {
     /**
-     * Required. The parent resource name (Session) of the experiment. Format: `projects/{project\}/locations/{location\}/collections/{collection\}/engines/{engine\}/sessions/{session\}`
+     * Required. The parent resource name (Session) of the experiment. Format: `projects/{project\}/locations/{location\}/collections/{collection\}/engines/{engine\}/sessions/{session\}` Use `-` as `{session\}` to have the server create a new session carrying the `alpha-evolve` label automatically.
      */
     parent?: string;
 
@@ -61367,15 +61480,15 @@ export namespace discoveryengine_v1alpha {
   }
   export interface Params$Resource$Projects$Locations$Collections$Engines$Sessions$Alphaevolveexperiments$List extends StandardParameters {
     /**
-     * Optional. The maximum number of experiments to return. The service may return fewer than this value.
+     * Optional. Defaults to 100; values above 1000 are coerced to 1000. For a concrete session, the maximum number of experiments to return. When `parent` uses wildcard session `-`, `page_size` bounds the number of matching sessions queried per page; a page may return fewer experiments (including zero) while `next_page_token` is non-empty, or more than `page_size` experiments when a session contains multiple experiments.
      */
     pageSize?: number;
     /**
-     * Optional. A page token, received from a previous `ListAlphaEvolveExperiments` call. Provide this to retrieve the subsequent page.
+     * Optional. A page token received from a previous `ListAlphaEvolveExperiments` call. Provide this to retrieve the subsequent page. Page tokens are valid only for the listing mode (concrete session or `-`) that returned them; a token returned for `-` is also bound to its engine.
      */
     pageToken?: string;
     /**
-     * Required. The parent resource name (Session) of the Session. Format: `projects/{project\}/locations/{location\}/collections/{collection\}/engines/{engine\}/sessions/{session\}`
+     * Required. The parent resource name (Session) of the experiments to list. Format: `projects/{project\}/locations/{location\}/collections/{collection\}/engines/{engine\}/sessions/{session\}` Use `-` as `{session\}` to list across the caller's sessions carrying the `alpha-evolve` label in the engine.
      */
     parent?: string;
   }
@@ -61470,6 +61583,7 @@ export namespace discoveryengine_v1alpha {
      *           //   "lockToken": "my_lockToken",
      *           //   "name": "my_name",
      *           //   "parentPrograms": [],
+     *           //   "sequenceNumber": "my_sequenceNumber",
      *           //   "state": "my_state"
      *           // }
      *         },
@@ -61485,6 +61599,7 @@ export namespace discoveryengine_v1alpha {
      *   //   "lockToken": "my_lockToken",
      *   //   "name": "my_name",
      *   //   "parentPrograms": [],
+     *   //   "sequenceNumber": "my_sequenceNumber",
      *   //   "state": "my_state"
      *   // }
      * }
@@ -61647,6 +61762,7 @@ export namespace discoveryengine_v1alpha {
      *   //   "lockToken": "my_lockToken",
      *   //   "name": "my_name",
      *   //   "parentPrograms": [],
+     *   //   "sequenceNumber": "my_sequenceNumber",
      *   //   "state": "my_state"
      *   // }
      * }
@@ -84309,6 +84425,170 @@ export namespace discoveryengine_v1alpha {
     }
 
     /**
+     * Interacts with the sources of a notebook. Needs a side channel with the user's EUC.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/discoveryengine.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const discoveryengine = google.discoveryengine('v1alpha');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/discoveryengine.readwrite',
+     *       'https://www.googleapis.com/auth/discoveryengine.serving.readwrite',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res =
+     *     await discoveryengine.projects.locations.notebooks.interactSources({
+     *       // Required. Full resource name of Notebook, such as `projects/{project\}/locations/{location\}/notebooks/{notebook_id\}`.
+     *       name: 'projects/my-project/locations/my-location/notebooks/my-notebook',
+     *
+     *       // Request body metadata
+     *       requestBody: {
+     *         // request body parameters
+     *         // {
+     *         //   "freeFormAction": {},
+     *         //   "inputSources": []
+     *         // }
+     *       },
+     *     });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "citations": [],
+     *   //   "response": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    interactSources(
+      params: Params$Resource$Projects$Locations$Notebooks$Interactsources,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    interactSources(
+      params?: Params$Resource$Projects$Locations$Notebooks$Interactsources,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$GoogleCloudNotebooklmV1alphaInteractSourcesResponse>
+    >;
+    interactSources(
+      params: Params$Resource$Projects$Locations$Notebooks$Interactsources,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    interactSources(
+      params: Params$Resource$Projects$Locations$Notebooks$Interactsources,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$GoogleCloudNotebooklmV1alphaInteractSourcesResponse>,
+      callback: BodyResponseCallback<Schema$GoogleCloudNotebooklmV1alphaInteractSourcesResponse>
+    ): void;
+    interactSources(
+      params: Params$Resource$Projects$Locations$Notebooks$Interactsources,
+      callback: BodyResponseCallback<Schema$GoogleCloudNotebooklmV1alphaInteractSourcesResponse>
+    ): void;
+    interactSources(
+      callback: BodyResponseCallback<Schema$GoogleCloudNotebooklmV1alphaInteractSourcesResponse>
+    ): void;
+    interactSources(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Notebooks$Interactsources
+        | BodyResponseCallback<Schema$GoogleCloudNotebooklmV1alphaInteractSourcesResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$GoogleCloudNotebooklmV1alphaInteractSourcesResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$GoogleCloudNotebooklmV1alphaInteractSourcesResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$GoogleCloudNotebooklmV1alphaInteractSourcesResponse>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Notebooks$Interactsources;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Notebooks$Interactsources;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl =
+        options.rootUrl || 'https://discoveryengine.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1alpha/{+name}:interactSources').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$GoogleCloudNotebooklmV1alphaInteractSourcesResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$GoogleCloudNotebooklmV1alphaInteractSourcesResponse>(
+          parameters
+        );
+      }
+    }
+
+    /**
      * Lists the notebooks ordered by last view time.
      * @example
      * ```js
@@ -84653,6 +84933,17 @@ export namespace discoveryengine_v1alpha {
      * Required. Full resource name of Notebook, such as `projects/{project\}/locations/{location\}/notebooks/{notebook_id\}`.
      */
     name?: string;
+  }
+  export interface Params$Resource$Projects$Locations$Notebooks$Interactsources extends StandardParameters {
+    /**
+     * Required. Full resource name of Notebook, such as `projects/{project\}/locations/{location\}/notebooks/{notebook_id\}`.
+     */
+    name?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$GoogleCloudNotebooklmV1alphaInteractSourcesRequest;
   }
   export interface Params$Resource$Projects$Locations$Notebooks$Listrecentlyviewed extends StandardParameters {
     /**
@@ -90275,7 +90566,7 @@ export namespace discoveryengine_v1alpha {
      *   // Do the magic
      *   const res =
      *     await discoveryengine.projects.locations.userStores.userLicenses.list({
-     *       // Optional. Filter for the list request. Supported fields: * `license_assignment_state` * `user_principal` * Examples: * `license_assignment_state = ASSIGNED` to list assigned user licenses. * `license_assignment_state = NO_LICENSE` to list not licensed users. * `license_assignment_state = NO_LICENSE_ATTEMPTED_LOGIN` to list users who attempted login but no license assigned. * `license_assignment_state != NO_LICENSE_ATTEMPTED_LOGIN` to filter out users who attempted login but no license assigned. * `user_principal = user1@example.com` to list user license for `user1@example.com`.
+     *       // Optional. Filter for the list request. Supported fields: * `license_assignment_state` * `user_principal` * Examples: * `license_assignment_state = ASSIGNED` to list assigned user licenses. * `license_assignment_state = NO_LICENSE` to list not licensed users. * `license_assignment_state = NO_LICENSE_ATTEMPTED_LOGIN` to list users who attempted login but no license assigned. * `license_assignment_state != NO_LICENSE_ATTEMPTED_LOGIN` to filter out users who attempted login but no license assigned. * `user_principal = user1@example.com` to list user license for `user1@example.com`. * `containsCaseInsensitive(user_principal, "ann")` to list user licenses whose `user_principal` contains `ann`, ignoring case. The text must be a double-quoted string of 1 to 256 bytes in UTF-8. In it, a backslash escapes a double quote or a backslash, and no other character. The function is supported only for `user_principal`. Combine terms with a comma; every term must match. For example: `license_assignment_state = ASSIGNED, containsCaseInsensitive(user_principal, "ann")`.
      *       filter: 'placeholder-value',
      *       // Optional. The order in which the UserLicenses are listed. The value must be a comma-separated list of fields. Default sorting order is ascending. To specify descending order for a field, append a " desc" suffix. Redundant space characters in the syntax are insignificant. Supported fields (only `user_principal` is supported for now): * `user_principal` If not set, the default ordering is by `user_principal`. Examples: * `user_principal` to order by `user_principal` in ascending order. * `user_principal desc` to order by `user_principal` in descending order.
      *       orderBy: 'placeholder-value',
@@ -90417,7 +90708,7 @@ export namespace discoveryengine_v1alpha {
   }
   export interface Params$Resource$Projects$Locations$Userstores$Userlicenses$List extends StandardParameters {
     /**
-     * Optional. Filter for the list request. Supported fields: * `license_assignment_state` * `user_principal` * Examples: * `license_assignment_state = ASSIGNED` to list assigned user licenses. * `license_assignment_state = NO_LICENSE` to list not licensed users. * `license_assignment_state = NO_LICENSE_ATTEMPTED_LOGIN` to list users who attempted login but no license assigned. * `license_assignment_state != NO_LICENSE_ATTEMPTED_LOGIN` to filter out users who attempted login but no license assigned. * `user_principal = user1@example.com` to list user license for `user1@example.com`.
+     * Optional. Filter for the list request. Supported fields: * `license_assignment_state` * `user_principal` * Examples: * `license_assignment_state = ASSIGNED` to list assigned user licenses. * `license_assignment_state = NO_LICENSE` to list not licensed users. * `license_assignment_state = NO_LICENSE_ATTEMPTED_LOGIN` to list users who attempted login but no license assigned. * `license_assignment_state != NO_LICENSE_ATTEMPTED_LOGIN` to filter out users who attempted login but no license assigned. * `user_principal = user1@example.com` to list user license for `user1@example.com`. * `containsCaseInsensitive(user_principal, "ann")` to list user licenses whose `user_principal` contains `ann`, ignoring case. The text must be a double-quoted string of 1 to 256 bytes in UTF-8. In it, a backslash escapes a double quote or a backslash, and no other character. The function is supported only for `user_principal`. Combine terms with a comma; every term must match. For example: `license_assignment_state = ASSIGNED, containsCaseInsensitive(user_principal, "ann")`.
      */
     filter?: string;
     /**

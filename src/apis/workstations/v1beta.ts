@@ -242,7 +242,7 @@ export namespace workstations_v1beta {
      */
     image?: string | null;
     /**
-     * Optional. If set, overrides the USER specified in the image with the given uid.
+     * Optional. Deprecated: Specify USER in your container image instead. This still runs the container in privileged mode.
      */
     runAsUser?: number | null;
     /**

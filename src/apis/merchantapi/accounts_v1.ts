@@ -236,6 +236,43 @@ export namespace merchantapi_accounts_v1 {
     title?: string | null;
   }
   /**
+   * A loyalty program for a merchant. For more information, see [Manage loyalty programs](https://developers.google.com/merchant/api/guides/loyalty/loyalty-programs).
+   */
+  export interface Schema$AccountLoyaltyProgram {
+    /**
+     * Optional. The settings controlling the behavior of the `LoyaltyProgram`. This includes whether targeted and untargeted loyalty prices are displayed.
+     */
+    advancedSettings?: Schema$AdvancedSettings;
+    /**
+     * Identifier. The resource name of the `LoyaltyProgram`. Format: `accounts/{account\}/programs/{program\}/loyaltyPrograms/{loyalty_program\}` For example, `accounts/123456/programs/loyalty/loyaltyPrograms/my_loyalty_program`.
+     */
+    name?: string | null;
+    /**
+     * Required. A list of free-form string descriptions for the `LoyaltyProgram`. A `program_description` should not exceed a length of 39 characters. Only the first program description will be displayed to users.
+     */
+    programDescriptions?: string[] | null;
+    /**
+     * Required. The name of the `LoyaltyProgram` that will be displayed to users. The `program_name` can have a max length of 25 characters.
+     */
+    programName?: string | null;
+    /**
+     * Required. The countries where you want to showcase `LoyaltyProgram`. The countries are represented as CLDR region codes (e.g., "US", "CH").
+     */
+    regionCodes?: string[] | null;
+    /**
+     * Output only. Review result of the `LoyaltyProgram`. After submitting a new or updated `LoyaltyProgram`, the review process will begin and the review status will be UNDER_REVIEW. The `LoyaltyProgram` will be updated to APPROVED or REJECTED once the review is complete.
+     */
+    reviewResult?: Schema$ReviewResult;
+    /**
+     * Required. Signup URL for the `LoyaltyProgram`. When the Signup URL from the tier level is missing, this program-level one will be used as a default. This must be a valid URL pattern to be acceptable.
+     */
+    signupUrl?: string | null;
+    /**
+     * Required. Tiers of the `LoyaltyProgram`. A loyalty program must have at least 1 tier and can have up to 7 tiers.
+     */
+    tiers?: Schema$LoyaltyProgramTier[];
+  }
+  /**
    * `AccountManagement` payload.
    */
   export interface Schema$AccountManagement {}
@@ -389,6 +426,19 @@ export namespace merchantapi_accounts_v1 {
     verificationMailSettings?: Schema$VerificationMailSettings;
   }
   /**
+   * Settings that control the behavior of the `LoyaltyProgram`, such as where it is shown.
+   */
+  export interface Schema$AdvancedSettings {
+    /**
+     * Optional. Controls whether your `LoyaltyProgram` benefits are hidden from users who are matched to the member lists you have shared with Google. If this optional value is not provided, your loyalty benefits are displayed to these users. This setting, currently, only works for paid listings.
+     */
+    hideDisplayFromMembers?: boolean | null;
+    /**
+     * Optional. Controls whether your `LoyaltyProgram` benefits are hidden from users who are not matched to any member lists you have shared with Google. If this optional value is not provided, your loyalty benefits will be displayed to these users. This setting, currently, only works for paid listings.
+     */
+    hideDisplayFromNonMembers?: boolean | null;
+  }
+  /**
    * Request to approve an account service.
    */
   export interface Schema$ApproveAccountServiceRequest {}
@@ -521,6 +571,15 @@ export namespace merchantapi_accounts_v1 {
      * The updated region(s).
      */
     regions?: Schema$Region[];
+  }
+  /**
+   * Requirement to have a branded credit card.
+   */
+  export interface Schema$BrandedCard {
+    /**
+     * Required. Specifies the name of the card (e.g. "Target RedCard") for display purposes.
+     */
+    cardName?: string | null;
   }
   /**
    * Business days of the warehouse.
@@ -696,6 +755,19 @@ export namespace merchantapi_accounts_v1 {
      * Optional. Users to be added to the account.
      */
     user?: Schema$AddUser[];
+  }
+  /**
+   * Request message for `CreateLoyaltyProgram`.
+   */
+  export interface Schema$CreateLoyaltyProgramRequest {
+    /**
+     * Required. The `LoyaltyProgram` to create.
+     */
+    loyaltyProgram?: Schema$AccountLoyaltyProgram;
+    /**
+     * Required. A unique identifier for the `LoyaltyProgram`. This `program_label` will not be displayed to users. The `program_label` must not contain spaces. This identifier can have a max length of 25 characters. The `program_label` cannot be changed once set. This `program_label` will be used to generate `loyalty_program.name`, which will have the format: `accounts/{account\}/programs/{program\}/loyaltyPrograms/{program_label\}`.
+     */
+    programLabel?: string | null;
   }
   /**
    * Request message for the `CreateRegion` method.
@@ -895,6 +967,19 @@ export namespace merchantapi_accounts_v1 {
      * A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages.
      */
     nextPageToken?: string | null;
+  }
+  /**
+   * Fixed reward rule for points redemption, where a certain number of points can be redeemed for a fixed reward (e.g., $5.00 off with 500 points).
+   */
+  export interface Schema$FixedRewardRule {
+    /**
+     * Optional. The number of points required to redeem the reward.
+     */
+    requiredPoints?: string | null;
+    /**
+     * Optional. The reward to be redeemed when the required points are met. Can be a fixed currency amount (e.g., $5.00 off) or a percentage discount (e.g., 15 for 15% off).
+     */
+    reward?: Schema$RedemptionReward;
   }
   /**
    * Collection of information related to a Google Business Profile (GBP) account. For more information, see [Link a Google business profile](https://developers.google.com/merchant/api/guides/accounts/link-business-profile).
@@ -1242,6 +1327,19 @@ export namespace merchantapi_accounts_v1 {
     nextPageToken?: string | null;
   }
   /**
+   * Response message for `ListLoyaltyPrograms`.
+   */
+  export interface Schema$ListLoyaltyProgramsResponse {
+    /**
+     * The `LoyaltyProgram` list for the merchant.
+     */
+    loyaltyPrograms?: Schema$AccountLoyaltyProgram[];
+    /**
+     * A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages.
+     */
+    nextPageToken?: string | null;
+  }
+  /**
    * Response message for the ListOmnichannelSettings method.
    */
   export interface Schema$ListOmnichannelSettingsResponse {
@@ -1346,6 +1444,19 @@ export namespace merchantapi_accounts_v1 {
     locationIds?: string[] | null;
   }
   /**
+   * Points required to reach or maintain a particular tier.
+   */
+  export interface Schema$LoyaltyPoints {
+    /**
+     * Optional. The earning frequency of the points, for example per year, per month. The field does not need to be set if the points are total accumulated or lifetime points.
+     */
+    frequency?: string | null;
+    /**
+     * Required. Number of points required.
+     */
+    pointAmount?: string | null;
+  }
+  /**
    * [Loyalty program](https://support.google.com/merchants/answer/12922446) provided by a business.
    */
   export interface Schema$LoyaltyProgram {
@@ -1359,6 +1470,60 @@ export namespace merchantapi_accounts_v1 {
     programLabel?: string | null;
   }
   /**
+   * A tier of a `LoyaltyProgram`.
+   */
+  export interface Schema$LoyaltyProgramTier {
+    /**
+     * Required. Requirements to join/advance to the given membership tier.
+     */
+    requirements?: Schema$LoyaltyProgramTierRequirements;
+    /**
+     * Optional. Signup URL for the tier. If this optional field is not provided, the program-level signup URL will be used as a default.
+     */
+    signupUrl?: string | null;
+    /**
+     * Required. A list of benefits for the `LoyaltyProgramTier`. Each benefit is either structured or a free-form string. All tier benefits will be displayed to users as a list. Structured benefits will be used to generate a description of the benefit. For example, a `points_earning_benefit` with a `points_earning_benefit_annotation` of 5 points per $1 spent will be displayed to users as "5 points earned per $1 spent". Only one `points_earning_benefit` and one `shipping_benefit` are allowed per tier, while up to 10 `points_redemption_benefit` are allowed per tier. Free-form strings will be displayed to users as-is. A maximum of 10 free-form string benefits are allowed per tier. These constraints are enforced during API requests.
+     */
+    tierBenefits?: Schema$TierBenefit[];
+    /**
+     * Required. The label of the tier. The label may not contain any spaces and can have a max length of 25 characters.
+     */
+    tierLabel?: string | null;
+    /**
+     * Required. The name displayed to users for the tier. The `tier_name` can have a max length of 25 characters.
+     */
+    tierName?: string | null;
+  }
+  /**
+   * The requirements to join a particular tier of a `LoyaltyProgram`.
+   */
+  export interface Schema$LoyaltyProgramTierRequirements {
+    /**
+     * Requirement to have a branded card to join the tier and use it during checkout to receive benefits.
+     */
+    brandedCard?: Schema$BrandedCard;
+    /**
+     * Whether the tier is free to join or not.
+     */
+    freeToJoin?: boolean | null;
+    /**
+     * Requirement to have a certain number of points to qualify as a member of the tier.
+     */
+    loyaltyPointAccumulation?: Schema$LoyaltyPoints;
+    /**
+     * Requirement to pay a membership fee in order to qualify as a member of the tier.
+     */
+    membershipFee?: Schema$MembershipCost;
+    /**
+     * Requirement to place a certain number of orders to qualify as a member of the tier.
+     */
+    orderPlacement?: Schema$PlacedOrders;
+    /**
+     * Requirement to spend with the merchant in order to qualify as a member of the tier.
+     */
+    purchaseSpending?: Schema$MembershipCost;
+  }
+  /**
    * Subset of a business's loyalty program.
    */
   export interface Schema$LoyaltyProgramTiers {
@@ -1368,6 +1533,19 @@ export namespace merchantapi_accounts_v1 {
     tierLabel?: string | null;
   }
   /**
+   * Membership cost required to join a particular tier.
+   */
+  export interface Schema$MembershipCost {
+    /**
+     * Required. The amount required to pay or spend for the given frequency to qualify as a member of the tier.
+     */
+    amount?: Schema$Money;
+    /**
+     * Optional. The frequency of the payment or spending requirement. Example: per year, per month. If unset, a one-time payment is assumed.
+     */
+    frequency?: string | null;
+  }
+  /**
    * Table of per store minimum order values for the pickup fulfillment type.
    */
   export interface Schema$MinimumOrderValueTable {
@@ -1375,6 +1553,23 @@ export namespace merchantapi_accounts_v1 {
      * Required. A list of store code sets sharing the same minimum order value (MOV). At least two sets are required and the last one must be empty, which signifies 'MOV for all other stores'. Each store code can only appear once across all the sets. All prices within a service must have the same currency.
      */
     storeCodeSetWithMovs?: Schema$StoreCodeSetWithMov[];
+  }
+  /**
+   * Represents an amount of money with its currency type.
+   */
+  export interface Schema$Money {
+    /**
+     * The three-letter currency code defined in ISO 4217.
+     */
+    currencyCode?: string | null;
+    /**
+     * Number of nano (10^-9) units of the amount. The value must be between -999,999,999 and +999,999,999 inclusive. If `units` is positive, `nanos` must be positive or zero. If `units` is zero, `nanos` can be positive, zero, or negative. If `units` is negative, `nanos` must be negative or zero. For example $-1.75 is represented as `units`=-1 and `nanos`=-750,000,000.
+     */
+    nanos?: number | null;
+    /**
+     * The whole units of the amount. For example if `currencyCode` is `"USD"`, then 1 unit is one US dollar.
+     */
+    units?: string | null;
   }
   /**
    * Collection of information related to the omnichannel settings of a merchant. For more information, see [Manage omnichannel settings](https://developers.google.com/merchant/api/guides/accounts/manage-omnichannel-settings).
@@ -1524,6 +1719,70 @@ export namespace merchantapi_accounts_v1 {
      * Required. Pickup product page URI. It is only used for the review of pickup serving. This URI domain should match with the business's homepage.
      */
     uri?: string | null;
+  }
+  /**
+   * Requirement to place a certain number of orders.
+   */
+  export interface Schema$PlacedOrders {
+    /**
+     * Optional. The cadence/frequency for placing these orders, if applicable. For example, orders placed per year. The field does not need to be set if the orders are lifetime orders.
+     */
+    frequency?: string | null;
+    /**
+     * Required. Number of orders required.
+     */
+    orderCount?: string | null;
+  }
+  /**
+   * Benefit that gives points to the user. If `minimum_money_spent` is set, then the benefit will only be applied to orders larger than the `minimum_money_spent`. The rate at which points are earned is determined by the `points_earning_benefit_annotation`.
+   */
+  export interface Schema$PointsEarningBenefit {
+    /**
+     * Optional. By default, the `points_earning_benefit` will be applied to all products. When this field is true, the `points_earning_benefit` will only be applied to eligible products.
+     */
+    disableGlobalApplicability?: boolean | null;
+    /**
+     * Optional. The amount of money required to spend in order to earn points. For example, a value of $25.00 means point earnings are only applied to orders over $25.00.
+     */
+    minimumMoneySpent?: Schema$Money;
+    /**
+     * Required. Annotation for the point benefit.
+     */
+    pointsEarningBenefitAnnotation?: Schema$PointsEarningBenefitAnnotation;
+    /**
+     * Optional. Optionally, define the tax rate for accurate points calculation.
+     */
+    taxRate?: number | null;
+  }
+  /**
+   * Structured metadata for point benefit annotation. For example, $points_earned points per $amount_spent spent.
+   */
+  export interface Schema$PointsEarningBenefitAnnotation {
+    /**
+     * Required. The amount spent to earn $points_earned points.
+     */
+    amountSpent?: Schema$Money;
+    /**
+     * Required. The points earned for each $amount_spent spent. If the calculated amount of points is not an integer, the points will be rounded down to the nearest integer.
+     */
+    pointsEarned?: number | null;
+  }
+  /**
+   * Redemption rules for points redemption.
+   */
+  export interface Schema$PointsRedemptionBenefit {
+    /**
+     * Strategy where a fixed amount of points can redeem a fixed reward. For example, 500 points can redeem $5.00 off.
+     */
+    fixedRewardRule?: Schema$FixedRewardRule;
+    /**
+     * Optional. Maximum discount value (e.g., 30% off with 10K points, max $50 discount).
+     */
+    maxDiscountValue?: Schema$Money;
+    /**
+     * Optional. Spending thresholds for the points redemption rule.
+     */
+    minimumOrderValue?: Schema$Money;
   }
   /**
    * The available policies.
@@ -1781,6 +2040,19 @@ export namespace merchantapi_accounts_v1 {
     subtables?: Schema$Table[];
   }
   /**
+   * Reward that can be redeemed with points when the conditions are met.
+   */
+  export interface Schema$RedemptionReward {
+    /**
+     * Fixed currency amount (e.g., $5.00 off)
+     */
+    amountOff?: Schema$Money;
+    /**
+     * Percentage discount. For example, 15 for 15% off.
+     */
+    percentOff?: number | null;
+  }
+  /**
    * Represents a geographic region that you can use as a target with both the `RegionalInventory` and `ShippingSettings` services. You can define regions as collections of either postal codes, radius areas or, in some countries, using predefined geotargets. A region must be defined by specifying exactly one of `postal_code_area`, `geotarget_area`, or `radius_area`. For more information, see [Set up regions ](https://support.google.com/merchants/answer/7410946#zippy=%2Ccreate-a-new-region), [Create and update regions](https://developers.google.com/merchant/api/guides/accounts/regions), and [Manage region batching](https://developers.google.com/merchant/api/guides/accounts/manage-region-batching).
    */
   export interface Schema$Region {
@@ -1896,6 +2168,19 @@ export namespace merchantapi_accounts_v1 {
     type?: string | null;
   }
   /**
+   * Indicates the review result of the `LoyaltyProgram`.
+   */
+  export interface Schema$ReviewResult {
+    /**
+     * Output only. Provides a `reject_reason` to indicate the reason the `LoyaltyProgram` was rejected.
+     */
+    rejectReason?: string | null;
+    /**
+     * Output only. Indicates the review status of the `LoyaltyProgram`.
+     */
+    reviewStatus?: string | null;
+  }
+  /**
    * Include a list of cells.
    */
   export interface Schema$Row {
@@ -1959,7 +2244,7 @@ export namespace merchantapi_accounts_v1 {
      */
     minimumOrderValueTable?: Schema$MinimumOrderValueTable;
     /**
-     * Optional. Shipping rate group definitions. Only the last one is allowed to have an empty `applicable_shipping_labels`, which means "everything else". The other `applicable_shipping_labels` must not overlap.
+     * Optional. Shipping rate group definitions. Only the last one is allowed to have an empty `applicable_shipping_labels`, which means "everything else". The other `applicable_shipping_labels` must not overlap. At least one rate group is required for each service passed to `InsertShippingSettings`. Omitting `rate_groups` for a service fails with `INVALID_ARGUMENT`.
      */
     rateGroups?: Schema$RateGroup[];
     /**
@@ -1987,6 +2272,15 @@ export namespace merchantapi_accounts_v1 {
      * Required. The provider of the service. This is a reference to an account such as `providers/123` or `accounts/123`. The same provider must be specified in at least one of the `service` fields.
      */
     provider?: string | null;
+  }
+  /**
+   * Benefit provided to the user which relates to shipping.
+   */
+  export interface Schema$ShippingBenefit {
+    /**
+     * Required. Indicate whether or not that this tier has a shipping benefit.
+     */
+    hasShippingBenefit?: boolean | null;
   }
   /**
    * The Merchant Center account's [shipping settings](https://support.google.com/merchants/answer/6069284). The `ShippingSettings` resource lets you retrieve and update the shipping settings of your advanced account and all its associated sub-accounts. For more information, see [Manage shipping settings](https://developers.google.com/merchant/api/guides/accounts/manage-shipping-settings).
@@ -2055,6 +2349,27 @@ export namespace merchantapi_accounts_v1 {
      * Indicates whether all stores, or selected stores, listed by this business provide local delivery.
      */
     storeServiceType?: string | null;
+  }
+  /**
+   * Benefit of a `LoyaltyProgram` tier in a structured form.
+   */
+  export interface Schema$StructuredBenefit {
+    /**
+     * Optional. Merchant-provided identifier for the benefit rule.
+     */
+    customId?: string | null;
+    /**
+     * Points earning benefit.
+     */
+    pointsEarningBenefit?: Schema$PointsEarningBenefit;
+    /**
+     * Points redemption benefit.
+     */
+    pointsRedemptionBenefit?: Schema$PointsRedemptionBenefit;
+    /**
+     * Shipping benefit.
+     */
+    shippingBenefit?: Schema$ShippingBenefit;
   }
   /**
    * A table defining the rate group, when `single_value` is not expressive enough.
@@ -2126,6 +2441,19 @@ export namespace merchantapi_accounts_v1 {
      * Required. Terms of Service kind associated with the particular version.
      */
     termsOfServiceKind?: string | null;
+  }
+  /**
+   * A benefit for a `LoyaltyProgramTier`. Each tier must have at least 1 benefit.
+   */
+  export interface Schema$TierBenefit {
+    /**
+     * A benefit that is described using a free-form string. Free-form benefits have a maximum length of 39 characters. For example: "Free gift on your birthday".
+     */
+    otherBenefit?: string | null;
+    /**
+     * A specific benefit which is described using metadata rather than a free-form string. For example, a shipping benefit or a points benefit.
+     */
+    structuredBenefit?: Schema$StructuredBenefit;
   }
   /**
    * Represents a time zone from the [IANA Time Zone Database](https://www.iana.org/time-zones).
@@ -8730,9 +9058,13 @@ export namespace merchantapi_accounts_v1 {
   export class Resource$Accounts$Programs {
     context: APIRequestContext;
     checkoutSettings: Resource$Accounts$Programs$Checkoutsettings;
+    loyaltyPrograms: Resource$Accounts$Programs$Loyaltyprograms;
     constructor(context: APIRequestContext) {
       this.context = context;
       this.checkoutSettings = new Resource$Accounts$Programs$Checkoutsettings(
+        this.context
+      );
+      this.loyaltyPrograms = new Resource$Accounts$Programs$Loyaltyprograms(
         this.context
       );
     }
@@ -10013,6 +10345,807 @@ export namespace merchantapi_accounts_v1 {
      * Request body metadata
      */
     requestBody?: Schema$CheckoutSettings;
+  }
+
+  export class Resource$Accounts$Programs$Loyaltyprograms {
+    context: APIRequestContext;
+    constructor(context: APIRequestContext) {
+      this.context = context;
+    }
+
+    /**
+     * Creates a new `LoyaltyProgram`.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/merchantapi.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const merchantapi = google.merchantapi('accounts_v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/content'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await merchantapi.accounts.programs.loyaltyPrograms.create({
+     *     // Required. The account and program which owns the `LoyaltyProgram`. Format: `accounts/{account\}/programs/{program\}`.
+     *     parent: 'accounts/my-account/programs/my-program',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "loyaltyProgram": {},
+     *       //   "programLabel": "my_programLabel"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "advancedSettings": {},
+     *   //   "name": "my_name",
+     *   //   "programDescriptions": [],
+     *   //   "programName": "my_programName",
+     *   //   "regionCodes": [],
+     *   //   "reviewResult": {},
+     *   //   "signupUrl": "my_signupUrl",
+     *   //   "tiers": []
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    create(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Create,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    create(
+      params?: Params$Resource$Accounts$Programs$Loyaltyprograms$Create,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$AccountLoyaltyProgram>>;
+    create(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Create,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    create(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Create,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$AccountLoyaltyProgram>,
+      callback: BodyResponseCallback<Schema$AccountLoyaltyProgram>
+    ): void;
+    create(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Create,
+      callback: BodyResponseCallback<Schema$AccountLoyaltyProgram>
+    ): void;
+    create(callback: BodyResponseCallback<Schema$AccountLoyaltyProgram>): void;
+    create(
+      paramsOrCallback?:
+        | Params$Resource$Accounts$Programs$Loyaltyprograms$Create
+        | BodyResponseCallback<Schema$AccountLoyaltyProgram>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$AccountLoyaltyProgram>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$AccountLoyaltyProgram>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$AccountLoyaltyProgram>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Accounts$Programs$Loyaltyprograms$Create;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Accounts$Programs$Loyaltyprograms$Create;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://merchantapi.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/accounts/v1/{+parent}/loyaltyPrograms').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$AccountLoyaltyProgram>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$AccountLoyaltyProgram>(parameters);
+      }
+    }
+
+    /**
+     * Deletes the `LoyaltyProgram` matching the requested name.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/merchantapi.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const merchantapi = google.merchantapi('accounts_v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/content'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await merchantapi.accounts.programs.loyaltyPrograms.delete({
+     *     // Required. The name of the `LoyaltyProgram` to delete. Format: `accounts/{account\}/programs/{program\}/loyaltyPrograms/{loyalty_program\}`
+     *     name: 'accounts/my-account/programs/my-program/loyaltyPrograms/my-loyaltyProgram',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {}
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    delete(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Delete,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    delete(
+      params?: Params$Resource$Accounts$Programs$Loyaltyprograms$Delete,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Empty>>;
+    delete(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Delete,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    delete(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Delete,
+      options: MethodOptions | BodyResponseCallback<Schema$Empty>,
+      callback: BodyResponseCallback<Schema$Empty>
+    ): void;
+    delete(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Delete,
+      callback: BodyResponseCallback<Schema$Empty>
+    ): void;
+    delete(callback: BodyResponseCallback<Schema$Empty>): void;
+    delete(
+      paramsOrCallback?:
+        | Params$Resource$Accounts$Programs$Loyaltyprograms$Delete
+        | BodyResponseCallback<Schema$Empty>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Empty>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Empty> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Empty>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Accounts$Programs$Loyaltyprograms$Delete;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Accounts$Programs$Loyaltyprograms$Delete;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://merchantapi.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/accounts/v1/{+name}').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'DELETE',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Empty>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Empty>(parameters);
+      }
+    }
+
+    /**
+     * Retrieves a `LoyaltyProgram` matching the requested name.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/merchantapi.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const merchantapi = google.merchantapi('accounts_v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/content'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await merchantapi.accounts.programs.loyaltyPrograms.get({
+     *     // Required. The `LoyaltyProgram` to be retrieved. Format: `accounts/{account\}/programs/{program\}/loyaltyPrograms/{loyalty_program\}`.
+     *     name: 'accounts/my-account/programs/my-program/loyaltyPrograms/my-loyaltyProgram',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "advancedSettings": {},
+     *   //   "name": "my_name",
+     *   //   "programDescriptions": [],
+     *   //   "programName": "my_programName",
+     *   //   "regionCodes": [],
+     *   //   "reviewResult": {},
+     *   //   "signupUrl": "my_signupUrl",
+     *   //   "tiers": []
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    get(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Get,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    get(
+      params?: Params$Resource$Accounts$Programs$Loyaltyprograms$Get,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$AccountLoyaltyProgram>>;
+    get(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Get,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    get(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Get,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$AccountLoyaltyProgram>,
+      callback: BodyResponseCallback<Schema$AccountLoyaltyProgram>
+    ): void;
+    get(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Get,
+      callback: BodyResponseCallback<Schema$AccountLoyaltyProgram>
+    ): void;
+    get(callback: BodyResponseCallback<Schema$AccountLoyaltyProgram>): void;
+    get(
+      paramsOrCallback?:
+        | Params$Resource$Accounts$Programs$Loyaltyprograms$Get
+        | BodyResponseCallback<Schema$AccountLoyaltyProgram>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$AccountLoyaltyProgram>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$AccountLoyaltyProgram>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$AccountLoyaltyProgram>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Accounts$Programs$Loyaltyprograms$Get;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Accounts$Programs$Loyaltyprograms$Get;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://merchantapi.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/accounts/v1/{+name}').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$AccountLoyaltyProgram>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$AccountLoyaltyProgram>(parameters);
+      }
+    }
+
+    /**
+     * Retrieves a list of `LoyaltyProgram` for the account.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/merchantapi.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const merchantapi = google.merchantapi('accounts_v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/content'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await merchantapi.accounts.programs.loyaltyPrograms.list({
+     *     // Optional. The maximum number of `LoyaltyProgram` per page to return. The service may return fewer than this value. If unspecified, a list of 50 `LoyaltyProgram` will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.
+     *     pageSize: 'placeholder-value',
+     *     // Optional. A page token, received from a previous `ListLoyaltyPrograms` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListLoyaltyPrograms` must match the call that provided the page token.
+     *     pageToken: 'placeholder-value',
+     *     // Required. The account and program which owns the list of `LoyaltyProgram`. Format: `accounts/{account\}/programs/{program\}`.
+     *     parent: 'accounts/my-account/programs/my-program',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "loyaltyPrograms": [],
+     *   //   "nextPageToken": "my_nextPageToken"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    list(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$List,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    list(
+      params?: Params$Resource$Accounts$Programs$Loyaltyprograms$List,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$ListLoyaltyProgramsResponse>>;
+    list(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$List,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    list(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$List,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$ListLoyaltyProgramsResponse>,
+      callback: BodyResponseCallback<Schema$ListLoyaltyProgramsResponse>
+    ): void;
+    list(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$List,
+      callback: BodyResponseCallback<Schema$ListLoyaltyProgramsResponse>
+    ): void;
+    list(
+      callback: BodyResponseCallback<Schema$ListLoyaltyProgramsResponse>
+    ): void;
+    list(
+      paramsOrCallback?:
+        | Params$Resource$Accounts$Programs$Loyaltyprograms$List
+        | BodyResponseCallback<Schema$ListLoyaltyProgramsResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ListLoyaltyProgramsResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ListLoyaltyProgramsResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$ListLoyaltyProgramsResponse>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Accounts$Programs$Loyaltyprograms$List;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Accounts$Programs$Loyaltyprograms$List;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://merchantapi.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/accounts/v1/{+parent}/loyaltyPrograms').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ListLoyaltyProgramsResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ListLoyaltyProgramsResponse>(parameters);
+      }
+    }
+
+    /**
+     * Updates the `LoyaltyProgram` matching the requested name.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/merchantapi.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const merchantapi = google.merchantapi('accounts_v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/content'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await merchantapi.accounts.programs.loyaltyPrograms.patch({
+     *     // Identifier. The resource name of the `LoyaltyProgram`. Format: `accounts/{account\}/programs/{program\}/loyaltyPrograms/{loyalty_program\}` For example, `accounts/123456/programs/loyalty/loyaltyPrograms/my_loyalty_program`.
+     *     name: 'accounts/my-account/programs/my-program/loyaltyPrograms/my-loyaltyProgram',
+     *     // Optional. The comma-separated field mask indicating the fields to update. If unset, a full replacement will be performed. Otherwise, a partial update will be performed. For example, an `update_mask` of `"program_name,signup_url"` would only update the `program_name` and `signup_url` fields of the `LoyaltyProgram`. Both snake_case and camelCase are supported. For repeated fields that need to be updated, the entire repeated field will be replaced. It is recommended to do a GET request on the `LoyaltyProgram` first to get the current values of the repeated fields.
+     *     updateMask: 'placeholder-value',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "advancedSettings": {},
+     *       //   "name": "my_name",
+     *       //   "programDescriptions": [],
+     *       //   "programName": "my_programName",
+     *       //   "regionCodes": [],
+     *       //   "reviewResult": {},
+     *       //   "signupUrl": "my_signupUrl",
+     *       //   "tiers": []
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "advancedSettings": {},
+     *   //   "name": "my_name",
+     *   //   "programDescriptions": [],
+     *   //   "programName": "my_programName",
+     *   //   "regionCodes": [],
+     *   //   "reviewResult": {},
+     *   //   "signupUrl": "my_signupUrl",
+     *   //   "tiers": []
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    patch(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Patch,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    patch(
+      params?: Params$Resource$Accounts$Programs$Loyaltyprograms$Patch,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$AccountLoyaltyProgram>>;
+    patch(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Patch,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    patch(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Patch,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$AccountLoyaltyProgram>,
+      callback: BodyResponseCallback<Schema$AccountLoyaltyProgram>
+    ): void;
+    patch(
+      params: Params$Resource$Accounts$Programs$Loyaltyprograms$Patch,
+      callback: BodyResponseCallback<Schema$AccountLoyaltyProgram>
+    ): void;
+    patch(callback: BodyResponseCallback<Schema$AccountLoyaltyProgram>): void;
+    patch(
+      paramsOrCallback?:
+        | Params$Resource$Accounts$Programs$Loyaltyprograms$Patch
+        | BodyResponseCallback<Schema$AccountLoyaltyProgram>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$AccountLoyaltyProgram>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$AccountLoyaltyProgram>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$AccountLoyaltyProgram>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Accounts$Programs$Loyaltyprograms$Patch;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Accounts$Programs$Loyaltyprograms$Patch;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://merchantapi.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/accounts/v1/{+name}').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'PATCH',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$AccountLoyaltyProgram>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$AccountLoyaltyProgram>(parameters);
+      }
+    }
+  }
+
+  export interface Params$Resource$Accounts$Programs$Loyaltyprograms$Create extends StandardParameters {
+    /**
+     * Required. The account and program which owns the `LoyaltyProgram`. Format: `accounts/{account\}/programs/{program\}`.
+     */
+    parent?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$CreateLoyaltyProgramRequest;
+  }
+  export interface Params$Resource$Accounts$Programs$Loyaltyprograms$Delete extends StandardParameters {
+    /**
+     * Required. The name of the `LoyaltyProgram` to delete. Format: `accounts/{account\}/programs/{program\}/loyaltyPrograms/{loyalty_program\}`
+     */
+    name?: string;
+  }
+  export interface Params$Resource$Accounts$Programs$Loyaltyprograms$Get extends StandardParameters {
+    /**
+     * Required. The `LoyaltyProgram` to be retrieved. Format: `accounts/{account\}/programs/{program\}/loyaltyPrograms/{loyalty_program\}`.
+     */
+    name?: string;
+  }
+  export interface Params$Resource$Accounts$Programs$Loyaltyprograms$List extends StandardParameters {
+    /**
+     * Optional. The maximum number of `LoyaltyProgram` per page to return. The service may return fewer than this value. If unspecified, a list of 50 `LoyaltyProgram` will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.
+     */
+    pageSize?: number;
+    /**
+     * Optional. A page token, received from a previous `ListLoyaltyPrograms` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListLoyaltyPrograms` must match the call that provided the page token.
+     */
+    pageToken?: string;
+    /**
+     * Required. The account and program which owns the list of `LoyaltyProgram`. Format: `accounts/{account\}/programs/{program\}`.
+     */
+    parent?: string;
+  }
+  export interface Params$Resource$Accounts$Programs$Loyaltyprograms$Patch extends StandardParameters {
+    /**
+     * Identifier. The resource name of the `LoyaltyProgram`. Format: `accounts/{account\}/programs/{program\}/loyaltyPrograms/{loyalty_program\}` For example, `accounts/123456/programs/loyalty/loyaltyPrograms/my_loyalty_program`.
+     */
+    name?: string;
+    /**
+     * Optional. The comma-separated field mask indicating the fields to update. If unset, a full replacement will be performed. Otherwise, a partial update will be performed. For example, an `update_mask` of `"program_name,signup_url"` would only update the `program_name` and `signup_url` fields of the `LoyaltyProgram`. Both snake_case and camelCase are supported. For repeated fields that need to be updated, the entire repeated field will be replaced. It is recommended to do a GET request on the `LoyaltyProgram` first to get the current values of the repeated fields.
+     */
+    updateMask?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$AccountLoyaltyProgram;
   }
 
   export class Resource$Accounts$Regions {

@@ -188,7 +188,7 @@ export namespace auditmanager_v1 {
     scopeId?: string | null;
   }
   /**
-   * An audit schedule, in one of the following formats: * `projects/{project\}/locations/{location\}/auditSchedules/{audit_schedule\}` * `folders/{folder\}/locations/{location\}/auditSchedules/{audit_schedule\}`
+   * An audit schedule, in one of the following formats: * `projects/{project\}/locations/{location\}/auditSchedules/{audit_schedule\}` * `folders/{folder\}/locations/{location\}/auditSchedules/{audit_schedule\}` * `organizations/{organization\}/locations/{location\}/auditSchedules/{audit_schedule\}`
    */
   export interface Schema$AuditSchedule {
     /**
@@ -1515,7 +1515,7 @@ export namespace auditmanager_v1 {
     }
 
     /**
-     * Creates a new audit schedule in a given project and location.
+     * Creates a new audit schedule in a given location for an organization, folder, or project.
      * @example
      * ```js
      * // Before running the sample:
@@ -1550,7 +1550,7 @@ export namespace auditmanager_v1 {
      *   const res = await auditmanager.folders.locations.auditSchedules.create({
      *     // Required. ID to use for the audit schedule, which becomes the final component of the audit schedule's resource name.
      *     auditScheduleId: 'placeholder-value',
-     *     // Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}`
+     *     // Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}` * `organizations/{organization\}/locations/{location\}`
      *     parent: 'folders/my-folder/locations/my-location',
      *     // Optional. If `true`, only validates the request and does not create the audit schedule. This executes standard request validation (such as schema, framework existence, scope, and IAM checks) and skips the apply phase. Use this field for the following purposes: * **Infrastructure as Code (IaC)**: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. * **User Interface Validation**: Enable real-time form and permission validation in custom UIs before submitting requests. * **CI/CD & Automation**: Test your scripts, permissions, and parameters safely without consuming resource quotas.
      *     validateOnly: 'placeholder-value',
@@ -1843,7 +1843,7 @@ export namespace auditmanager_v1 {
     }
 
     /**
-     * Lists audit schedules in a given project and location.
+     * Lists audit schedules in a given location for an organization, folder, or project.
      * @example
      * ```js
      * // Before running the sample:
@@ -2173,7 +2173,7 @@ export namespace auditmanager_v1 {
      */
     auditScheduleId?: string;
     /**
-     * Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}`
+     * Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}` * `organizations/{organization\}/locations/{location\}`
      */
     parent?: string;
     /**
@@ -3924,7 +3924,7 @@ export namespace auditmanager_v1 {
     }
 
     /**
-     * Creates a new audit schedule in a given project and location.
+     * Creates a new audit schedule in a given location for an organization, folder, or project.
      * @example
      * ```js
      * // Before running the sample:
@@ -3959,7 +3959,7 @@ export namespace auditmanager_v1 {
      *   const res = await auditmanager.organizations.locations.auditSchedules.create({
      *     // Required. ID to use for the audit schedule, which becomes the final component of the audit schedule's resource name.
      *     auditScheduleId: 'placeholder-value',
-     *     // Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}`
+     *     // Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}` * `organizations/{organization\}/locations/{location\}`
      *     parent: 'organizations/my-organization/locations/my-location',
      *     // Optional. If `true`, only validates the request and does not create the audit schedule. This executes standard request validation (such as schema, framework existence, scope, and IAM checks) and skips the apply phase. Use this field for the following purposes: * **Infrastructure as Code (IaC)**: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. * **User Interface Validation**: Enable real-time form and permission validation in custom UIs before submitting requests. * **CI/CD & Automation**: Test your scripts, permissions, and parameters safely without consuming resource quotas.
      *     validateOnly: 'placeholder-value',
@@ -4254,7 +4254,7 @@ export namespace auditmanager_v1 {
     }
 
     /**
-     * Lists audit schedules in a given project and location.
+     * Lists audit schedules in a given location for an organization, folder, or project.
      * @example
      * ```js
      * // Before running the sample:
@@ -4586,7 +4586,7 @@ export namespace auditmanager_v1 {
      */
     auditScheduleId?: string;
     /**
-     * Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}`
+     * Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}` * `organizations/{organization\}/locations/{location\}`
      */
     parent?: string;
     /**
@@ -7276,7 +7276,7 @@ export namespace auditmanager_v1 {
     }
 
     /**
-     * Creates a new audit schedule in a given project and location.
+     * Creates a new audit schedule in a given location for an organization, folder, or project.
      * @example
      * ```js
      * // Before running the sample:
@@ -7311,7 +7311,7 @@ export namespace auditmanager_v1 {
      *   const res = await auditmanager.projects.locations.auditSchedules.create({
      *     // Required. ID to use for the audit schedule, which becomes the final component of the audit schedule's resource name.
      *     auditScheduleId: 'placeholder-value',
-     *     // Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}`
+     *     // Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}` * `organizations/{organization\}/locations/{location\}`
      *     parent: 'projects/my-project/locations/my-location',
      *     // Optional. If `true`, only validates the request and does not create the audit schedule. This executes standard request validation (such as schema, framework existence, scope, and IAM checks) and skips the apply phase. Use this field for the following purposes: * **Infrastructure as Code (IaC)**: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. * **User Interface Validation**: Enable real-time form and permission validation in custom UIs before submitting requests. * **CI/CD & Automation**: Test your scripts, permissions, and parameters safely without consuming resource quotas.
      *     validateOnly: 'placeholder-value',
@@ -7604,7 +7604,7 @@ export namespace auditmanager_v1 {
     }
 
     /**
-     * Lists audit schedules in a given project and location.
+     * Lists audit schedules in a given location for an organization, folder, or project.
      * @example
      * ```js
      * // Before running the sample:
@@ -7934,7 +7934,7 @@ export namespace auditmanager_v1 {
      */
     auditScheduleId?: string;
     /**
-     * Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}`
+     * Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}` * `organizations/{organization\}/locations/{location\}`
      */
     parent?: string;
     /**

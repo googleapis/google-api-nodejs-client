@@ -31,13 +31,13 @@
     },
     {
       "description": "Regional Endpoint",
-      "endpointUrl": "https://auditmanager.europe-west1.rep.googleapis.com/",
-      "location": "europe-west1"
+      "endpointUrl": "https://auditmanager.asia-south1.rep.googleapis.com/",
+      "location": "asia-south1"
     },
     {
       "description": "Regional Endpoint",
-      "endpointUrl": "https://auditmanager.asia-south1.rep.googleapis.com/",
-      "location": "asia-south1"
+      "endpointUrl": "https://auditmanager.europe-west1.rep.googleapis.com/",
+      "location": "europe-west1"
     }
   ],
   "fullyEncodeReservedExpansion": true,
@@ -264,7 +264,7 @@
             "auditSchedules": {
               "methods": {
                 "create": {
-                  "description": "Creates a new audit schedule in a given project and location.",
+                  "description": "Creates a new audit schedule in a given location for an organization, folder, or project.",
                   "flatPath": "v1/folders/{foldersId}/locations/{locationsId}/auditSchedules",
                   "httpMethod": "POST",
                   "id": "auditmanager.folders.locations.auditSchedules.create",
@@ -278,7 +278,7 @@
                       "type": "string"
                     },
                     "parent": {
-                      "description": "Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`",
+                      "description": "Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}`",
                       "location": "path",
                       "pattern": "^folders/[^/]+/locations/[^/]+$",
                       "required": true,
@@ -329,7 +329,7 @@
                   ]
                 },
                 "list": {
-                  "description": "Lists audit schedules in a given project and location.",
+                  "description": "Lists audit schedules in a given location for an organization, folder, or project.",
                   "flatPath": "v1/folders/{foldersId}/locations/{locationsId}/auditSchedules",
                   "httpMethod": "GET",
                   "id": "auditmanager.folders.locations.auditSchedules.list",
@@ -750,7 +750,7 @@
             "auditSchedules": {
               "methods": {
                 "create": {
-                  "description": "Creates a new audit schedule in a given project and location.",
+                  "description": "Creates a new audit schedule in a given location for an organization, folder, or project.",
                   "flatPath": "v1/organizations/{organizationsId}/locations/{locationsId}/auditSchedules",
                   "httpMethod": "POST",
                   "id": "auditmanager.organizations.locations.auditSchedules.create",
@@ -764,7 +764,7 @@
                       "type": "string"
                     },
                     "parent": {
-                      "description": "Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`",
+                      "description": "Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}`",
                       "location": "path",
                       "pattern": "^organizations/[^/]+/locations/[^/]+$",
                       "required": true,
@@ -815,7 +815,7 @@
                   ]
                 },
                 "list": {
-                  "description": "Lists audit schedules in a given project and location.",
+                  "description": "Lists audit schedules in a given location for an organization, folder, or project.",
                   "flatPath": "v1/organizations/{organizationsId}/locations/{locationsId}/auditSchedules",
                   "httpMethod": "GET",
                   "id": "auditmanager.organizations.locations.auditSchedules.list",
@@ -1442,7 +1442,7 @@
             "auditSchedules": {
               "methods": {
                 "create": {
-                  "description": "Creates a new audit schedule in a given project and location.",
+                  "description": "Creates a new audit schedule in a given location for an organization, folder, or project.",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/auditSchedules",
                   "httpMethod": "POST",
                   "id": "auditmanager.projects.locations.auditSchedules.create",
@@ -1456,7 +1456,7 @@
                       "type": "string"
                     },
                     "parent": {
-                      "description": "Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`",
+                      "description": "Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}`",
                       "location": "path",
                       "pattern": "^projects/[^/]+/locations/[^/]+$",
                       "required": true,
@@ -1507,7 +1507,7 @@
                   ]
                 },
                 "list": {
-                  "description": "Lists audit schedules in a given project and location.",
+                  "description": "Lists audit schedules in a given location for an organization, folder, or project.",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/auditSchedules",
                   "httpMethod": "GET",
                   "id": "auditmanager.projects.locations.auditSchedules.list",
@@ -1890,7 +1890,7 @@
       }
     }
   },
-  "revision": "20261116",
+  "revision": "20261202",
   "rootUrl": "https://auditmanager.googleapis.com/",
   "schemas": {
     "AuditReport": {
@@ -2000,7 +2000,7 @@
       "type": "object"
     },
     "AuditSchedule": {
-      "description": "An audit schedule, in one of the following formats: * `projects/{project}/locations/{location}/auditSchedules/{audit_schedule}` * `folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}`",
+      "description": "An audit schedule, in one of the following formats: * `projects/{project}/locations/{location}/auditSchedules/{audit_schedule}` * `folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}` * `organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule}`",
       "id": "AuditSchedule",
       "properties": {
         "complianceFramework": {

@@ -1568,6 +1568,10 @@ export namespace artifactregistry_v1 {
      */
     mavenConfig?: Schema$MavenRepositoryConfig;
     /**
+     * Optional. The maximum allowed size of the repository in bytes. If set to a positive value, pushes and uploads to the repository will be rejected once the repository size reaches or exceeds this limit. If `0`, no size limit is enforced. Only supported for `STANDARD_REPOSITORY`.
+     */
+    maxSizeBytes?: string | null;
+    /**
      * Optional. The mode of the repository.
      */
     mode?: string | null;
@@ -3859,6 +3863,7 @@ export namespace artifactregistry_v1 {
      *       //   "kmsKeyName": "my_kmsKeyName",
      *       //   "labels": {},
      *       //   "mavenConfig": {},
+     *       //   "maxSizeBytes": "my_maxSizeBytes",
      *       //   "mode": "my_mode",
      *       //   "name": "my_name",
      *       //   "platformLogsConfig": {},
@@ -4323,6 +4328,7 @@ export namespace artifactregistry_v1 {
      *   //   "kmsKeyName": "my_kmsKeyName",
      *   //   "labels": {},
      *   //   "mavenConfig": {},
+     *   //   "maxSizeBytes": "my_maxSizeBytes",
      *   //   "mode": "my_mode",
      *   //   "name": "my_name",
      *   //   "platformLogsConfig": {},
@@ -4777,6 +4783,7 @@ export namespace artifactregistry_v1 {
      *       //   "kmsKeyName": "my_kmsKeyName",
      *       //   "labels": {},
      *       //   "mavenConfig": {},
+     *       //   "maxSizeBytes": "my_maxSizeBytes",
      *       //   "mode": "my_mode",
      *       //   "name": "my_name",
      *       //   "platformLogsConfig": {},
@@ -4805,6 +4812,7 @@ export namespace artifactregistry_v1 {
      *   //   "kmsKeyName": "my_kmsKeyName",
      *   //   "labels": {},
      *   //   "mavenConfig": {},
+     *   //   "maxSizeBytes": "my_maxSizeBytes",
      *   //   "mode": "my_mode",
      *   //   "name": "my_name",
      *   //   "platformLogsConfig": {},
@@ -4933,10 +4941,7 @@ export namespace artifactregistry_v1 {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: [
-     *       'https://www.googleapis.com/auth/cloud-platform',
-     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
-     *     ],
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -5093,10 +5098,7 @@ export namespace artifactregistry_v1 {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: [
-     *       'https://www.googleapis.com/auth/cloud-platform',
-     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
-     *     ],
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls

@@ -129,6 +129,52 @@ export namespace apihub_v1 {
    */
   export interface Schema$Empty {}
   /**
+   * A distinct capability or function that an agent can perform, as declared in an A2A Agent Card.
+   */
+  export interface Schema$GoogleCloudApihubV1A2AAgentSkill {
+    /**
+     * Required. A detailed description of what the skill does.
+     */
+    description?: string | null;
+    /**
+     * Optional. Example prompts or scenarios the skill can handle.
+     */
+    examples?: string[] | null;
+    /**
+     * Required. A unique identifier for the skill within the agent card.
+     */
+    id?: string | null;
+    /**
+     * Optional. Supported input media types for this skill.
+     */
+    inputModes?: string[] | null;
+    /**
+     * Required. A human-readable name for the skill.
+     */
+    name?: string | null;
+    /**
+     * Optional. Supported output media types for this skill.
+     */
+    outputModes?: string[] | null;
+    /**
+     * Optional. Security schemes required to invoke this skill.
+     */
+    securityRequirements?: Schema$GoogleCloudApihubV1A2ASecurityRequirement[];
+    /**
+     * Required. Keywords describing the skill's capabilities.
+     */
+    tags?: string[] | null;
+  }
+  /**
+   * A set of security schemes and their required scopes that must be satisfied to invoke a skill.
+   */
+  export interface Schema$GoogleCloudApihubV1A2ASecurityRequirement {
+    /**
+     * Optional. Map of security scheme name to the list of required scopes for that scheme.
+     */
+    schemes?: {[key: string]: Schema$GoogleCloudApihubV1StringList} | null;
+  }
+  /**
    * The details for the action to execute.
    */
   export interface Schema$GoogleCloudApihubV1ActionExecutionDetail {
@@ -221,7 +267,7 @@ export namespace apihub_v1 {
    */
   export interface Schema$GoogleCloudApihubV1AgentRegistrySyncConfig {
     /**
-     * Optional. If true, the MCP data sync to the Agent Registry will be disabled. The default value is false.
+     * Optional. If true, agents and MCP servers in the API Hub instance do not sync to the Agent Registry. The default value is false.
      */
     disabled?: boolean | null;
   }
@@ -727,7 +773,7 @@ export namespace apihub_v1 {
    */
   export interface Schema$GoogleCloudApihubV1Config {
     /**
-     * Optional. The configuration for syncing MCP data in the API Hub instance to the Agent Registry.
+     * Optional. The configuration for syncing agents and MCP servers in the API Hub instance to the Agent Registry. The update mask path `config.agent_registry_sync_config` changes `disabled` only.
      */
     agentRegistrySyncConfig?: Schema$GoogleCloudApihubV1AgentRegistrySyncConfig;
     /**
@@ -1461,7 +1507,7 @@ export namespace apihub_v1 {
      */
     apigeeXHybridConfig?: Schema$GoogleCloudApihubV1ApigeeXHybridConfig;
     /**
-     * Required. The name of the gateway plugin instance for which the config is to be specified. Format: projects/{project\}/locations/{location\}/plugins/{plugin\}/pluginInstances/{plugin_instance\}
+     * Required. The name of the gateway plugin instance for which the config is to be specified. Format: projects/{project\}/locations/{location\}/plugins/{plugin\}/instances/{instance\}
      */
     pluginInstance?: string | null;
   }
@@ -2044,6 +2090,27 @@ export namespace apihub_v1 {
     name?: string | null;
   }
   /**
+   * An icon an MCP server provides for a tool. API Hub does not fetch `uri`.
+   */
+  export interface Schema$GoogleCloudApihubV1McpIcon {
+    /**
+     * Optional. IANA media type of the icon, for example `image/png`. See https://www.iana.org/assignments/media-types/media-types.xhtml.
+     */
+    mimeType?: string | null;
+    /**
+     * Optional. Sizes the icon is available in, each `WIDTHxHEIGHT` in pixels (for example `48x48`) or `any` for scalable formats such as `image/svg+xml`.
+     */
+    sizes?: string[] | null;
+    /**
+     * Optional. Theme the icon is designed for.
+     */
+    theme?: string | null;
+    /**
+     * Required. URI of the icon. Must use the `https` (with a host) or `data` scheme, at most 50,000 bytes.
+     */
+    uri?: string | null;
+  }
+  /**
    * MCP-specific server configuration.
    */
   export interface Schema$GoogleCloudApihubV1McpServerConfig {
@@ -2069,9 +2136,17 @@ export namespace apihub_v1 {
      */
     description?: string | null;
     /**
+     * Optional. Icons for the tool. Order is preserved.
+     */
+    icons?: Schema$GoogleCloudApihubV1McpIcon[];
+    /**
      * Optional. Input schema for the operation. This can be parsed only from MCP schema type.
      */
     inputSchema?: Schema$GoogleCloudApihubV1OperationSchema;
+    /**
+     * Optional. Free-form `_meta` object from the MCP tool definition. An empty object is returned as absent.
+     */
+    meta?: {[key: string]: any} | null;
     /**
      * Required. The name of the tool, unique within its parent scope (version).
      */
@@ -2089,6 +2164,10 @@ export namespace apihub_v1 {
    * A tool exposed by the MCP server. Each tool wraps exactly one API Hub operation under a caller-supplied identifier.
    */
   export interface Schema$GoogleCloudApihubV1McpToolConfig {
+    /**
+     * Optional. The reverse-proxy base path to serve this tool from. For Apigee X, must be a base path of an Apigee deployment of the tool's spec in `target_project`, in the same environment group as the target environment. If unset, the first base path of the oldest such deployment is used.
+     */
+    basePath?: string | null;
     /**
      * Required. Description of what the tool does and how it is used. Description serves as key reference for the agent to know about the tool capabilities.
      */
@@ -2189,6 +2268,10 @@ export namespace apihub_v1 {
    * The operation details parsed from the spec.
    */
   export interface Schema$GoogleCloudApihubV1OperationDetails {
+    /**
+     * The A2A Agent Skill Operation, representing a distinct capability or function declared in an A2A Agent Card. Skill Operations can only be created by uploading an A2A Agent Card spec (spec_type=a2a-agent-card); direct creation via CreateApiOperation is rejected.
+     */
+    a2aAgentSkill?: Schema$GoogleCloudApihubV1A2AAgentSkill;
     /**
      * Optional. For OpenAPI spec, this will be set if `operation.deprecated`is marked as `true` in the spec.
      */
@@ -2758,7 +2841,7 @@ export namespace apihub_v1 {
    */
   export interface Schema$GoogleCloudApihubV1SpecContents {
     /**
-     * Required. The contents of the spec. The contents should be base64 encoded while calling the OnePlatform APIs like CreateSpec, UpdateSpec and CollectApiData.
+     * Required. The contents of the spec. The contents should be base64 encoded when calling methods such as CreateSpec, UpdateSpec and CollectApiData.
      */
     contents?: string | null;
     /**
@@ -2810,6 +2893,15 @@ export namespace apihub_v1 {
   export interface Schema$GoogleCloudApihubV1StringAttributeValues {
     /**
      * Required. The attribute values in case attribute data type is string or JSON.
+     */
+    values?: string[] | null;
+  }
+  /**
+   * A list of strings.
+   */
+  export interface Schema$GoogleCloudApihubV1StringList {
+    /**
+     * The string values.
      */
     values?: string[] | null;
   }
@@ -3859,7 +3951,7 @@ export namespace apihub_v1 {
      *   const res = await apihub.projects.locations.retrieveApiViews({
      *     // Optional. The filter expression.
      *     filter: 'placeholder-value',
-     *     // Optional. The maximum number of results to return. Default to 100.
+     *     // Optional. The maximum number of results to return. Default to 50.
      *     pageSize: 'placeholder-value',
      *     // Optional. A page token, received from a previous `RetrieveApiViews` call. Provide this to retrieve the subsequent page.
      *     pageToken: 'placeholder-value',
@@ -4197,7 +4289,7 @@ export namespace apihub_v1 {
      */
     filter?: string;
     /**
-     * Optional. The maximum number of results to return. Default to 100.
+     * Optional. The maximum number of results to return. Default to 50.
      */
     pageSize?: number;
     /**
@@ -5387,7 +5479,7 @@ export namespace apihub_v1 {
      *   const res = await apihub.projects.locations.apiHubInstances.patch({
      *     // Identifier. Format: `projects/{project\}/locations/{location\}/apiHubInstances/{apiHubInstance\}`.
      *     name: 'projects/my-project/locations/my-location/apiHubInstances/my-apiHubInstance',
-     *     // Optional. The list of fields to update.
+     *     // Required. The list of fields to update.
      *     updateMask: 'placeholder-value',
      *
      *     // Request body metadata
@@ -5552,7 +5644,7 @@ export namespace apihub_v1 {
      */
     name?: string;
     /**
-     * Optional. The list of fields to update.
+     * Required. The list of fields to update.
      */
     updateMask?: string;
 
@@ -8150,7 +8242,7 @@ export namespace apihub_v1 {
     }
 
     /**
-     * Update an operation in an API version. The following fields in the ApiOperation resource can be updated: * details.description * details.documentation * details.http_operation.path * details.http_operation.method * details.deprecated * attributes * details.mcp_tool.title * details.mcp_tool.description * details.mcp_tool.input_schema * details.mcp_tool.output_schema * details.input_schema * details.output_schema * details.mcp_tool.annotations.title * details.mcp_tool.annotations.read_only_hint * details.mcp_tool.annotations.destructive_hint * details.mcp_tool.annotations.idempotent_hint * details.mcp_tool.annotations.open_world_hint * details.mcp_tool.annotations.additional_hints The update_mask should be used to specify the fields being updated. An operation can be updated only if the operation was created via CreateApiOperation API. If the operation was created by parsing the spec, then it can be edited by updating the spec.
+     * Update an operation in an API version. The following fields in the ApiOperation resource can be updated: * details.description * details.documentation * details.http_operation.path * details.http_operation.method * details.deprecated * attributes * details.mcp_tool.title * details.mcp_tool.description * details.mcp_tool.input_schema * details.mcp_tool.output_schema * details.input_schema * details.output_schema * details.mcp_tool.annotations.title * details.mcp_tool.annotations.read_only_hint * details.mcp_tool.annotations.destructive_hint * details.mcp_tool.annotations.idempotent_hint * details.mcp_tool.annotations.open_world_hint * details.mcp_tool.annotations.additional_hints * details.mcp_tool.icons * details.mcp_tool.meta The update_mask should be used to specify the fields being updated. An operation can be updated only if the operation was created via CreateApiOperation API. If the operation was created by parsing the spec, then it can be edited by updating the spec.
      * @example
      * ```js
      * // Before running the sample:

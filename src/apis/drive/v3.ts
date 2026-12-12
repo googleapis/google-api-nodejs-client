@@ -420,7 +420,7 @@ export namespace drive_v3 {
      */
     approvalId?: string | null;
     /**
-     * The revision ID of the file when the approval completed successfully. This is only set when the approval status is APPROVED.
+     * The revision ID of the file when the approval completed successfully. This is only set when the approval status is `APPROVED`.
      */
     approvedRevisionId?: string | null;
     /**
