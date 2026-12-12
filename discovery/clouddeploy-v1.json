@@ -1152,7 +1152,7 @@
                           "type": "boolean"
                         },
                         "name": {
-                          "description": "Output only. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}/automations/{automation}`.",
+                          "description": "Identifier. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}/automations/{automation}`.",
                           "location": "path",
                           "pattern": "^projects/[^/]+/locations/[^/]+/deliveryPipelines/[^/]+/automations/[^/]+$",
                           "required": true,
@@ -2421,7 +2421,7 @@
       }
     }
   },
-  "revision": "20260722",
+  "revision": "20261207",
   "rootUrl": "https://clouddeploy.googleapis.com/",
   "schemas": {
     "AbandonReleaseRequest": {
@@ -2819,8 +2819,7 @@
           "type": "object"
         },
         "name": {
-          "description": "Output only. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}/automations/{automation}`.",
-          "readOnly": true,
+          "description": "Identifier. Name of the `Automation`. Format is `projects/{project}/locations/{location}/deliveryPipelines/{delivery_pipeline}/automations/{automation}`.",
           "type": "string"
         },
         "rules": {
