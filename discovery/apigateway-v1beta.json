@@ -2,6 +2,12 @@
   "auth": {
     "oauth2": {
       "scopes": {
+        "https://www.googleapis.com/auth/apigateway": {
+          "description": "See, edit, configure, and delete your Google Cloud API Gateway data and see the email address for your Google Account"
+        },
+        "https://www.googleapis.com/auth/apigateway.readonly": {
+          "description": "See your Google Cloud API Gateway data and the email address of your Google Account"
+        },
         "https://www.googleapis.com/auth/cloud-platform": {
           "description": "See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account."
         }
@@ -295,6 +301,8 @@
                     "$ref": "ApigatewayPolicy"
                   },
                   "scopes": [
+                    "https://www.googleapis.com/auth/apigateway",
+                    "https://www.googleapis.com/auth/apigateway.readonly",
                     "https://www.googleapis.com/auth/cloud-platform"
                   ]
                 },
@@ -403,6 +411,7 @@
                     "$ref": "ApigatewayPolicy"
                   },
                   "scopes": [
+                    "https://www.googleapis.com/auth/apigateway",
                     "https://www.googleapis.com/auth/cloud-platform"
                   ]
                 },
@@ -431,6 +440,8 @@
                     "$ref": "ApigatewayTestIamPermissionsResponse"
                   },
                   "scopes": [
+                    "https://www.googleapis.com/auth/apigateway",
+                    "https://www.googleapis.com/auth/apigateway.readonly",
                     "https://www.googleapis.com/auth/cloud-platform"
                   ]
                 }
@@ -564,6 +575,8 @@
                         "$ref": "ApigatewayPolicy"
                       },
                       "scopes": [
+                        "https://www.googleapis.com/auth/apigateway",
+                        "https://www.googleapis.com/auth/apigateway.readonly",
                         "https://www.googleapis.com/auth/cloud-platform"
                       ]
                     },
@@ -672,6 +685,7 @@
                         "$ref": "ApigatewayPolicy"
                       },
                       "scopes": [
+                        "https://www.googleapis.com/auth/apigateway",
                         "https://www.googleapis.com/auth/cloud-platform"
                       ]
                     },
@@ -700,6 +714,8 @@
                         "$ref": "ApigatewayTestIamPermissionsResponse"
                       },
                       "scopes": [
+                        "https://www.googleapis.com/auth/apigateway",
+                        "https://www.googleapis.com/auth/apigateway.readonly",
                         "https://www.googleapis.com/auth/cloud-platform"
                       ]
                     }
@@ -820,6 +836,8 @@
                     "$ref": "ApigatewayPolicy"
                   },
                   "scopes": [
+                    "https://www.googleapis.com/auth/apigateway",
+                    "https://www.googleapis.com/auth/apigateway.readonly",
                     "https://www.googleapis.com/auth/cloud-platform"
                   ]
                 },
@@ -928,6 +946,7 @@
                     "$ref": "ApigatewayPolicy"
                   },
                   "scopes": [
+                    "https://www.googleapis.com/auth/apigateway",
                     "https://www.googleapis.com/auth/cloud-platform"
                   ]
                 },
@@ -956,6 +975,8 @@
                     "$ref": "ApigatewayTestIamPermissionsResponse"
                   },
                   "scopes": [
+                    "https://www.googleapis.com/auth/apigateway",
+                    "https://www.googleapis.com/auth/apigateway.readonly",
                     "https://www.googleapis.com/auth/cloud-platform"
                   ]
                 }
@@ -1038,6 +1059,8 @@
                     "$ref": "ApigatewayOperation"
                   },
                   "scopes": [
+                    "https://www.googleapis.com/auth/apigateway",
+                    "https://www.googleapis.com/auth/apigateway.readonly",
                     "https://www.googleapis.com/auth/cloud-platform"
                   ]
                 },
@@ -1094,7 +1117,7 @@
       }
     }
   },
-  "revision": "20261028",
+  "revision": "20261207",
   "rootUrl": "https://apigateway.googleapis.com/",
   "schemas": {
     "ApigatewayApi": {
