@@ -569,7 +569,7 @@ export namespace networkmanagement_v1 {
      */
     metadata?: string | null;
     /**
-     * Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA.
+     * Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).
      */
     metadataFields?: string[] | null;
     /**
@@ -981,6 +981,27 @@ export namespace networkmanagement_v1 {
      * URI of a GKE Pod. For Pods in regional Clusters, the URI format is: `projects/{project\}/locations/{location\}/clusters/{cluster\}/k8s/namespaces/{namespace\}/pods/{pod\}` For Pods in zonal Clusters, the URI format is: `projects/{project\}/zones/{zone\}/clusters/{cluster\}/k8s/namespaces/{namespace\}/pods/{pod\}`
      */
     podUri?: string | null;
+  }
+  /**
+   * For display only. Metadata associated with ARRIVE_AT_GOOGLE_MANAGED_SERVICE state.
+   */
+  export interface Schema$GoogleManagedServiceInfo {
+    /**
+     * IP address of the Google-managed service endpoint (if relevant).
+     */
+    ipAddress?: string | null;
+    /**
+     * URI of the Google-managed service endpoint network (if relevant). Format: `projects/{project\}/global/networks/{network\}`
+     */
+    networkUri?: string | null;
+    /**
+     * Type of a Google-managed service.
+     */
+    serviceType?: string | null;
+    /**
+     * URI of the Google-managed service. For example: * `"projects/{project\}/instances/{instance\}"` (Cloud SQL) * `"projects/{project\}/locations/{location\}/instances/{instance\}"` (Redis Instance)
+     */
+    serviceUri?: string | null;
   }
   /**
    * For display only. Details of a Google Service sending packets to a VPC network. Although the source IP might be a publicly routable address, some Google Services use special routes within Google production infrastructure to reach Compute Engine Instances. https://cloud.google.com/vpc/docs/routes#special_return_paths
@@ -2346,6 +2367,10 @@ export namespace networkmanagement_v1 {
      */
     gkePod?: Schema$GkePodInfo;
     /**
+     * Display information of a Google-managed service.
+     */
+    googleManagedService?: Schema$GoogleManagedServiceInfo;
+    /**
      * Display information of a Google service
      */
     googleService?: Schema$GoogleServiceInfo;
@@ -2557,7 +2582,7 @@ export namespace networkmanagement_v1 {
      */
     metadata?: string | null;
     /**
-     * Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA.
+     * Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).
      */
     metadataFields?: string[] | null;
     /**
@@ -8202,7 +8227,7 @@ export namespace networkmanagement_v1 {
     }
 
     /**
-     * Downloads an install script for a specific Container MonitoringPoint.
+     * Downloads an install script for a specific Container MonitoringPoint. Only MonitoringPoints whose `connection_status` isn't `ONLINE` can be recreated; otherwise, the request fails with `FAILED_PRECONDITION`.
      * @example
      * ```js
      * // Before running the sample:
