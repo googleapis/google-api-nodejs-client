@@ -4,6 +4,15 @@
       "scopes": {
         "https://www.googleapis.com/auth/cloud-platform": {
           "description": "See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account."
+        },
+        "https://www.googleapis.com/auth/cloud-platform.read-only": {
+          "description": "View your data across Google Cloud services and see the email address of your Google Account"
+        },
+        "https://www.googleapis.com/auth/developer-device-platform": {
+          "description": "See, edit, configure, and delete your Google Cloud Developer Device Platform data and see the email address for your Google Account"
+        },
+        "https://www.googleapis.com/auth/developer-device-platform.readonly": {
+          "description": "See your Google Cloud Developer Device Platform data and the email address of your Google Account"
         }
       }
     }
@@ -131,7 +140,10 @@
                 "$ref": "Location"
               },
               "scopes": [
-                "https://www.googleapis.com/auth/cloud-platform"
+                "https://www.googleapis.com/auth/cloud-platform",
+                "https://www.googleapis.com/auth/cloud-platform.read-only",
+                "https://www.googleapis.com/auth/developer-device-platform",
+                "https://www.googleapis.com/auth/developer-device-platform.readonly"
               ]
             },
             "list": {
@@ -178,7 +190,10 @@
                 "$ref": "ListLocationsResponse"
               },
               "scopes": [
-                "https://www.googleapis.com/auth/cloud-platform"
+                "https://www.googleapis.com/auth/cloud-platform",
+                "https://www.googleapis.com/auth/cloud-platform.read-only",
+                "https://www.googleapis.com/auth/developer-device-platform",
+                "https://www.googleapis.com/auth/developer-device-platform.readonly"
               ]
             }
           },
@@ -207,7 +222,10 @@
                     "$ref": "CatalogDevice"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/developer-device-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform.readonly"
                   ]
                 },
                 "list": {
@@ -248,7 +266,10 @@
                     "$ref": "CatalogListDevicesResponse"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/developer-device-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform.readonly"
                   ]
                 }
               }
@@ -280,7 +301,8 @@
                     "$ref": "Empty"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform"
                   ]
                 },
                 "delete": {
@@ -305,7 +327,8 @@
                     "$ref": "Empty"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform"
                   ]
                 },
                 "get": {
@@ -330,7 +353,10 @@
                     "$ref": "GoogleLongrunningOperation"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/developer-device-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform.readonly"
                   ]
                 },
                 "list": {
@@ -376,7 +402,10 @@
                     "$ref": "GoogleLongrunningListOperationsResponse"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/developer-device-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform.readonly"
                   ]
                 }
               }
@@ -405,7 +434,10 @@
                     "$ref": "CatalogSoftwareVersion"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/developer-device-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform.readonly"
                   ]
                 },
                 "list": {
@@ -446,7 +478,10 @@
                     "$ref": "CatalogListSoftwareVersionsResponse"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/developer-device-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform.readonly"
                   ]
                 }
               }
@@ -456,7 +491,7 @@
       }
     }
   },
-  "revision": "20261028",
+  "revision": "20261211",
   "rootUrl": "https://devicerun.googleapis.com/",
   "schemas": {
     "CatalogAndroidDeviceDetails": {
