@@ -233,6 +233,133 @@
             }
           },
           "resources": {
+            "acceleratorNetworkProfiles": {
+              "methods": {
+                "create": {
+                  "description": "Creates a new AcceleratorNetworkProfile. The name of the profile must be unique within the specified location, even across different clusters.",
+                  "flatPath": "v1beta1/projects/{projectsId}/locations/{locationsId}/acceleratorNetworkProfiles",
+                  "httpMethod": "POST",
+                  "id": "container.projects.locations.acceleratorNetworkProfiles.create",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "acceleratorNetworkProfileId": {
+                      "description": "Required. The ID to use for the AcceleratorNetworkProfile, which will become the final component of the profile's resource name. This ID must be unique within the project and location across all clusters.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "parent": {
+                      "description": "Required. The parent resource in which this profile will be created. Format: projects/{project}/locations/{location}",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta1/{+parent}/acceleratorNetworkProfiles",
+                  "request": {
+                    "$ref": "AcceleratorNetworkProfile"
+                  },
+                  "response": {
+                    "$ref": "Operation"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/container"
+                  ]
+                },
+                "delete": {
+                  "description": "Deletes a specific AcceleratorNetworkProfile.",
+                  "flatPath": "v1beta1/projects/{projectsId}/locations/{locationsId}/acceleratorNetworkProfiles/{acceleratorNetworkProfilesId}",
+                  "httpMethod": "DELETE",
+                  "id": "container.projects.locations.acceleratorNetworkProfiles.delete",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. The name of the AcceleratorNetworkProfile to delete. Format: projects/{project}/locations/{location}/acceleratorNetworkProfiles/{accelerator_network_profile}",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+/acceleratorNetworkProfiles/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta1/{+name}",
+                  "response": {
+                    "$ref": "Operation"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/container"
+                  ]
+                },
+                "get": {
+                  "description": "Gets the details of a specific AcceleratorNetworkProfile.",
+                  "flatPath": "v1beta1/projects/{projectsId}/locations/{locationsId}/acceleratorNetworkProfiles/{acceleratorNetworkProfilesId}",
+                  "httpMethod": "GET",
+                  "id": "container.projects.locations.acceleratorNetworkProfiles.get",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. The name of the AcceleratorNetworkProfile to retrieve. Format: projects/{project}/locations/{location}/acceleratorNetworkProfiles/{accelerator_network_profile}",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+/acceleratorNetworkProfiles/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta1/{+name}",
+                  "response": {
+                    "$ref": "AcceleratorNetworkProfile"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/container"
+                  ]
+                },
+                "list": {
+                  "description": "Lists all AcceleratorNetworkProfiles in a given project and location.",
+                  "flatPath": "v1beta1/projects/{projectsId}/locations/{locationsId}/acceleratorNetworkProfiles",
+                  "httpMethod": "GET",
+                  "id": "container.projects.locations.acceleratorNetworkProfiles.list",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "pageSize": {
+                      "description": "Optional. The maximum number of profiles to return. The service may return fewer than this value. If unspecified, at most 50 profiles will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.",
+                      "format": "int32",
+                      "location": "query",
+                      "type": "integer"
+                    },
+                    "pageToken": {
+                      "description": "Optional. A page token, received from a previous `ListAcceleratorNetworkProfiles` call.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "parent": {
+                      "description": "Required. The parent resource in which to list the profiles. Format: projects/{project}/locations/{location}",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta1/{+parent}/acceleratorNetworkProfiles",
+                  "response": {
+                    "$ref": "ListAcceleratorNetworkProfilesResponse"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/container"
+                  ]
+                }
+              }
+            },
             "clusters": {
               "methods": {
                 "checkAutopilotCompatibility": {
@@ -2837,9 +2964,36 @@
       }
     }
   },
-  "revision": "20261027",
+  "revision": "20261206",
   "rootUrl": "https://container.googleapis.com/",
   "schemas": {
+    "AcceleratorAutoConfig": {
+      "description": "Settings for automatic network configuration based on machine type.",
+      "id": "AcceleratorAutoConfig",
+      "properties": {
+        "autoCreateLocalMrdmaNetwork": {
+          "description": "Optional. If true, automatically creates non-shareable VPCs for MRDMA. Not supported for bare-metal RDMA machine types, which require a pre-created MRDMA VPC in mrdma_network. For other MRDMA machine types, either provide mrdma_network or set auto_create_local_mrdma_network to true.",
+          "type": "boolean"
+        },
+        "hostNicSameVpc": {
+          "description": "Optional. Whether to place all Host NICs in the default network of the cluster.",
+          "type": "boolean"
+        },
+        "machineType": {
+          "description": "Optional. The target machine type (e.g., \"a3-highgpu-8g\").",
+          "type": "string"
+        },
+        "mrdmaNetwork": {
+          "description": "Optional. Existing Compute Engine VPC to be used by all MRDMA NICs. Bare-metal RDMA machine types require a pre-created MRDMA VPC configured with a roce-metal network profile. For other MRDMA machine types, either provide mrdma_network or set auto_create_local_mrdma_network to true.",
+          "type": "string"
+        },
+        "mrdmaNetworkProfile": {
+          "description": "Optional. Compute Engine Network Profile for MRDMA accelerator NICs.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "AcceleratorConfig": {
       "description": "AcceleratorConfig represents a Hardware Accelerator request.",
       "id": "AcceleratorConfig",
@@ -2869,6 +3023,103 @@
           "deprecated": true,
           "description": "The number of time-shared GPU resources to expose for each physical GPU.",
           "format": "int64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AcceleratorNetworkProfile": {
+      "description": "Represents a network configuration profile for accelerator-optimized VMs, enabling features like multi-NIC, RDMA, etc. This resource is currently associated with a single GKE cluster.",
+      "id": "AcceleratorNetworkProfile",
+      "properties": {
+        "annotations": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Optional. Annotations for client tools to store arbitrary metadata.",
+          "type": "object"
+        },
+        "autoConfig": {
+          "$ref": "AcceleratorAutoConfig",
+          "description": "Optional. Configuration for automatically generated network settings based on the machine type."
+        },
+        "cluster": {
+          "description": "Optional. Immutable. The name of the GKE cluster this profile is associated with.",
+          "type": "string"
+        },
+        "createTime": {
+          "description": "Output only. [Output Only] Timestamp when this resource was created.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        },
+        "description": {
+          "description": "Optional. A human-readable description of the profile. Maximum length is 256 characters.",
+          "type": "string"
+        },
+        "errorMessage": {
+          "description": "Output only. [Output Only] A human-readable message indicating details about the current state. This field is only used to save the reason why the resource is in a failed state.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "id": {
+          "description": "Output only. A server-assigned unique identifier for this resource.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "labels": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Optional. Labels for organizing and filtering resources.",
+          "type": "object"
+        },
+        "lifecycleState": {
+          "description": "Output only. [Output Only] The current lifecycle state of this profile.",
+          "enum": [
+            "STATE_UNSPECIFIED",
+            "CREATING",
+            "ACTIVE",
+            "DELETING",
+            "FAILED"
+          ],
+          "enumDescriptions": [
+            "Default value indicating state is not set.",
+            "The profile is being created.",
+            "The profile is active.",
+            "The profile is being deleted.",
+            "The profile creation or deletion failed."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "maxNodeCount": {
+          "description": "Optional. The maximum number of nodes that may use this profile. Guides the sizing of underlying network resources like subnets. If not specified, defaults to 65,536.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "name": {
+          "description": "Identifier. The resource name of the AcceleratorNetworkProfile. The identifier component (the final part of the name) must be unique within the specified location. Format: projects/{project}/locations/{location}/acceleratorNetworkProfiles/{accelerator_network_profile}",
+          "type": "string"
+        },
+        "nicConfigs": {
+          "description": "Optional. The list of network configurations that matches the NIC of the node VM.",
+          "items": {
+            "$ref": "NicConfig"
+          },
+          "type": "array"
+        },
+        "rdmaLocations": {
+          "description": "Optional. Immutable. Compute zones in which the profile's RDMA network fabric resources are provisioned. Required when creating a profile for an RDMA machine type in a regional `location`; rejected for machine types that do not support RDMA.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "updateTime": {
+          "description": "Output only. [Output Only] Timestamp when this resource was last updated.",
+          "format": "google-datetime",
+          "readOnly": true,
           "type": "string"
         }
       },
@@ -3975,7 +4226,7 @@
         },
         "initialNodeCount": {
           "deprecated": true,
-          "description": "The number of nodes to create in this cluster. You must ensure that your Compute Engine [resource quota](https://cloud.google.com/compute/quotas) is sufficient for this number of instances. You must also have available firewall and routes quota. For requests, this field should only be used in lieu of a \"node_pool\" object, since this configuration (along with the \"node_config\") will be used to create a \"NodePool\" object with an auto-generated name. Do not use this and a node_pool at the same time. This field is deprecated, use node_pool.initial_node_count instead.",
+          "description": "The number of nodes to create in this cluster. You must ensure that your Compute Engine [resource quota](https://cloud.google.com/compute/quotas) is sufficient for this number of instances. You must also have available firewall and routes quota. For requests, this field should only be used in lieu of a \"node_pool\" object, since this configuration (along with the \"node_config\") will be used to create a \"NodePool\" object with an auto-generated name. Do not use this and a node_pool at the same time. If this field is unset or 0 and no \"node_pool\" is specified, the cluster is created without any node pool on GKE versions that support it. On earlier versions, the request is rejected with an INVALID_ARGUMENT error. This field is deprecated, use node_pool.initial_node_count instead.",
           "format": "int32",
           "type": "integer"
         },
@@ -4081,7 +4332,7 @@
         "nodeConfig": {
           "$ref": "NodeConfig",
           "deprecated": true,
-          "description": "Parameters used in creating the cluster's nodes. For requests, this field should only be used in lieu of a \"node_pool\" object, since this configuration (along with the \"initial_node_count\") will be used to create a \"NodePool\" object with an auto-generated name. Do not use this and a node_pool at the same time. For responses, this field will be populated with the node configuration of the first node pool. (For configuration of each node pool, see `node_pool.config`) If unspecified, the defaults are used. This field is deprecated, use node_pool.config instead."
+          "description": "Parameters used in creating the cluster's nodes. For requests, this field should only be used in lieu of a \"node_pool\" object, since this configuration (along with the \"initial_node_count\") will be used to create a \"NodePool\" object with an auto-generated name. Do not use this and a node_pool at the same time. If no node pool is created (see \"initial_node_count\"), this field is ignored. For responses, this field will be populated with the node configuration of the first node pool, and is unset if the cluster has no node pools. (For configuration of each node pool, see `node_pool.config`) If unspecified, the defaults are used. This field is deprecated, use node_pool.config instead."
         },
         "nodeCreationConfig": {
           "$ref": "NodeCreationConfig",
@@ -4106,7 +4357,7 @@
           "description": "The node pool upgrade concurrency config of the cluster. This field is used for auto upgrade."
         },
         "nodePools": {
-          "description": "The node pools associated with this cluster. This field should not be set if \"node_config\" or \"initial_node_count\" are specified.",
+          "description": "The node pools associated with this cluster. This field should not be set if \"node_config\" or \"initial_node_count\" are specified. This list can be empty, for example for a cluster created without a node pool (see \"initial_node_count\").",
           "items": {
             "$ref": "NodePool"
           },
@@ -4337,12 +4588,20 @@
           "description": "Enables automatic node pool creation and deletion.",
           "type": "boolean"
         },
+        "managedAutoscalingDisabled": {
+          "description": "Optional. Disable GKE managed autoscaling in the cluster. This setting disables the CA component in the cluster. It is used to enable self-hosting of GKE CA by customer.",
+          "type": "boolean"
+        },
         "resourceLimits": {
           "description": "Contains global constraints regarding minimum and maximum amount of resources in the cluster.",
           "items": {
             "$ref": "ResourceLimit"
           },
           "type": "array"
+        },
+        "scaleToZeroConfig": {
+          "$ref": "ScaleToZeroConfig",
+          "description": "Optional. Configuration for scale-to-zero."
         }
       },
       "type": "object"
@@ -4561,6 +4820,10 @@
           "$ref": "GcfsConfig",
           "description": "The desired GCFS config for the cluster."
         },
+        "desiredGranularNatConfig": {
+          "$ref": "GranularNATConfig",
+          "description": "Optional. The desired Granular NAT configuration for the cluster."
+        },
         "desiredHostMaintenancePolicy": {
           "$ref": "HostMaintenancePolicy",
           "description": "HostMaintenancePolicy contains the desired maintenance policy for the Google Compute Engine hosts."
@@ -4658,6 +4921,22 @@
         "desiredNetworkPerformanceConfig": {
           "$ref": "ClusterNetworkPerformanceConfig",
           "description": "The desired network performance config."
+        },
+        "desiredNetworkSuite": {
+          "description": "Optional. The desired network suite tier for the cluster.",
+          "enum": [
+            "NETWORK_SUITE_UNSPECIFIED",
+            "NETWORK_SUITE_ESSENTIALS",
+            "NETWORK_SUITE_STANDARD",
+            "NETWORK_SUITE_ENTERPRISE"
+          ],
+          "enumDescriptions": [
+            "Default value.",
+            "Free tier offering basic networking capabilities.",
+            "Paid tier offering advanced networking capabilities.",
+            "Premium tier offering enterprise networking capabilities."
+          ],
+          "type": "string"
         },
         "desiredNetworkTierConfig": {
           "$ref": "NetworkTierConfig",
@@ -5478,6 +5757,10 @@
       "description": "DefaultComputeClassConfig defines default compute class configuration.",
       "id": "DefaultComputeClassConfig",
       "properties": {
+        "computeClass": {
+          "description": "Optional. Name of the default compute class.",
+          "type": "string"
+        },
         "enabled": {
           "description": "Enables default compute class.",
           "type": "boolean"
@@ -6192,6 +6475,17 @@
       },
       "type": "object"
     },
+    "GranularNATConfig": {
+      "description": "GranularNATConfig contains the configuration of Granular NAT for the cluster.",
+      "id": "GranularNATConfig",
+      "properties": {
+        "enabled": {
+          "description": "Optional. Enables Granular NAT for this cluster if true.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
     "HighScaleCheckpointingConfig": {
       "description": "Configuration for the High Scale Checkpointing.",
       "id": "HighScaleCheckpointingConfig",
@@ -6460,12 +6754,14 @@
           "enum": [
             "STACK_TYPE_UNSPECIFIED",
             "IPV4",
-            "IPV4_IPV6"
+            "IPV4_IPV6",
+            "IPV6"
           ],
           "enumDescriptions": [
             "By default, the clusters will be IPV4 only",
             "The value used if the cluster is a IPV4 only",
-            "The value used if the cluster is a dual stack cluster"
+            "The value used if the cluster is a dual stack cluster",
+            "Cluster is IPv6 only."
           ],
           "type": "string"
         },
@@ -6893,6 +7189,24 @@
             "Transparent hugepage support for anonymous memory is enabled inside MADV_HUGEPAGE regions. This is the default kernel configuration.",
             "Transparent hugepage support for anonymous memory is disabled."
           ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ListAcceleratorNetworkProfilesResponse": {
+      "description": "Response message for listing AcceleratorNetworkProfiles.",
+      "id": "ListAcceleratorNetworkProfilesResponse",
+      "properties": {
+        "acceleratorNetworkProfiles": {
+          "description": "A list of AcceleratorNetworkProfile resources in the specified parent.",
+          "items": {
+            "$ref": "AcceleratorNetworkProfile"
+          },
+          "type": "array"
+        },
+        "nextPageToken": {
+          "description": "A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages.",
           "type": "string"
         }
       },
@@ -7536,6 +7850,10 @@
           "$ref": "GatewayAPIConfig",
           "description": "GatewayAPIConfig contains the desired config of Gateway API on this cluster."
         },
+        "granularNatConfig": {
+          "$ref": "GranularNATConfig",
+          "description": "Optional. Configuration of Granular NAT for this cluster."
+        },
         "inTransitEncryptionConfig": {
           "description": "Specify the details of in-transit encryption.",
           "enum": [
@@ -7558,6 +7876,22 @@
         "networkPerformanceConfig": {
           "$ref": "ClusterNetworkPerformanceConfig",
           "description": "Network bandwidth tier configuration."
+        },
+        "networkSuite": {
+          "description": "Optional. The network suite tier for this cluster.",
+          "enum": [
+            "NETWORK_SUITE_UNSPECIFIED",
+            "NETWORK_SUITE_ESSENTIALS",
+            "NETWORK_SUITE_STANDARD",
+            "NETWORK_SUITE_ENTERPRISE"
+          ],
+          "enumDescriptions": [
+            "Default value.",
+            "Free tier offering basic networking capabilities.",
+            "Paid tier offering advanced networking capabilities.",
+            "Premium tier offering enterprise networking capabilities."
+          ],
+          "type": "string"
         },
         "privateIpv6GoogleAccess": {
           "description": "The desired state of IPv6 connectivity to Google Services. By default, no private IPv6 access to or from Google Services (all access will be via IPv4)",
@@ -7684,6 +8018,54 @@
             "Premium network tier.",
             "Standard network tier."
           ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "NicConfig": {
+      "description": "Configuration for each network interface.",
+      "id": "NicConfig",
+      "properties": {
+        "internalRange": {
+          "description": "Optional. The full resource name of the Compute Engine Internal Range for allocating the subnet's primary range. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings.",
+          "type": "string"
+        },
+        "mtu": {
+          "description": "Optional. MTU of the NIC. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "network": {
+          "description": "Optional. The full resource name of the Compute Engine VPC to attach this NIC to. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings.",
+          "type": "string"
+        },
+        "networkProfile": {
+          "description": "Optional. Compute Engine Network Profile URL/ID attached to the network. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings.",
+          "type": "string"
+        },
+        "stackType": {
+          "description": "Optional. IP stack type for the NIC. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings.",
+          "enum": [
+            "IP_STACK_TYPE_UNSPECIFIED",
+            "IPV4_ONLY",
+            "IPV4_IPV6",
+            "IPV6_ONLY"
+          ],
+          "enumDescriptions": [
+            "Default value indicating IP stack type is not set.",
+            "IP stack type is IPv4 only.",
+            "IP stack type is IPv4 and IPv6.",
+            "IP stack type is IPv6 only."
+          ],
+          "type": "string"
+        },
+        "subnetwork": {
+          "description": "Optional. The full resource name of the Compute Engine subnetwork to attach this NIC to. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Optional. The type of the NIC. Currently supports GVNIC, IRDMA, MRDMA and IDPF. This field is OUTPUT_ONLY in the current phase as the network configuration is automatically managed based on the AcceleratorAutoConfig settings.",
           "type": "string"
         }
       },
@@ -8240,7 +8622,7 @@
       "id": "NodeNetworkConfig",
       "properties": {
         "acceleratorNetworkProfile": {
-          "description": "Immutable. The accelerator network profile for the node pool. For now the only valid value is \"auto\". If specified, the network configuration of the nodes in this node pool will be managed by this profile for the supported machine types, zone, etc.",
+          "description": "Immutable. The accelerator network profile for the node pool. Set to \"auto\" to have GKE create and manage a profile for the node pool's machine type, or set to the name of an existing AcceleratorNetworkProfile that belongs to the same cluster. If specified, the network configuration of the nodes in this node pool is managed by the profile.",
           "type": "string"
         },
         "additionalNodeNetworkConfigs": {
@@ -8802,7 +9184,9 @@
             "SET_NETWORK_POLICY",
             "SET_MAINTENANCE_POLICY",
             "RESIZE_CLUSTER",
-            "FLEET_FEATURE_UPGRADE"
+            "FLEET_FEATURE_UPGRADE",
+            "CREATE_ACCELERATOR_NETWORK_PROFILE",
+            "DELETE_ACCELERATOR_NETWORK_PROFILE"
           ],
           "enumDeprecated": [
             false,
@@ -8822,6 +9206,8 @@
             false,
             true,
             true,
+            false,
+            false,
             false,
             false
           ],
@@ -8844,7 +9230,9 @@
             "Unused. Updating network policy uses UPDATE_CLUSTER.",
             "Unused. Updating maintenance policy uses UPDATE_CLUSTER.",
             "The control plane is being resized. This operation type is initiated by GKE. These operations are often performed preemptively to ensure that the control plane has sufficient resources and is not typically an indication of issues. For more details, see [documentation on resizes](https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions#repairs).",
-            "Fleet features of GKE Enterprise are being upgraded. The cluster should be assumed to be blocked for other upgrades until the operation finishes."
+            "Fleet features of GKE Enterprise are being upgraded. The cluster should be assumed to be blocked for other upgrades until the operation finishes.",
+            "An accelerator network profile is being created.",
+            "An accelerator network profile is being deleted."
           ],
           "readOnly": true,
           "type": "string"
@@ -9793,6 +10181,22 @@
             "Run sandbox using MicroVM."
           ],
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ScaleToZeroConfig": {
+      "description": "ScaleToZeroConfig contains configuration for cluster scale-to-zero.",
+      "id": "ScaleToZeroConfig",
+      "properties": {
+        "delay": {
+          "description": "Optional. Delay before cluster is scaled down to 0 nodes by Cluster Autoscaler. Must be between `0` seconds and `3` hours, inclusive. Default value is `3` hours. On Standard clusters, `delay` can only be set when `enabled` is `true`.",
+          "format": "google-duration",
+          "type": "string"
+        },
+        "enabled": {
+          "description": "Optional. Specifies whether Cluster Autoscaler should scale down the cluster to 0 nodes when there are no non-system workloads running. Defaults to `false` on Standard clusters. On Autopilot clusters, scale-to-zero is always enabled and `enabled` can't be set to `false`.",
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -11552,12 +11956,14 @@
           "enum": [
             "OS_VERSION_UNSPECIFIED",
             "OS_VERSION_LTSC2019",
-            "OS_VERSION_LTSC2022"
+            "OS_VERSION_LTSC2022",
+            "OS_VERSION_LTSC2025"
           ],
           "enumDescriptions": [
             "When OSVersion is not specified",
             "LTSC2019 specifies to use LTSC2019 as the Windows Servercore Base Image.",
-            "LTSC2022 specifies to use LTSC2022 as the Windows Servercore Base Image."
+            "LTSC2022 specifies to use LTSC2022 as the Windows Servercore Base Image.",
+            "LTSC2025 specifies to use LTSC2025 as the Windows Servercore Base Image."
           ],
           "type": "string"
         }
@@ -11605,9 +12011,18 @@
           "description": "Optional. The GCP Secret Manager URI for the Wiz API key secret. Format: \"projects/{project_id}/secrets/{secret_name}/versions/{version}\" or Format: \"projects/{project_id}/locations/{location_id}/secrets/{secret_name}/versions/{version}\"",
           "type": "string"
         },
+        "effectiveImageTag": {
+          "description": "Output only. The image tag GKE runs for the Wiz Sensor: \"v1\" when `image_tag` is unset, otherwise `image_tag`, unless a pinned version is below GKE's minimum supported sensor version, in which case it is that minimum.",
+          "readOnly": true,
+          "type": "string"
+        },
         "enabled": {
           "description": "Optional. Whether the Wiz Sensor add-on is enabled for this cluster.",
           "type": "boolean"
+        },
+        "imageTag": {
+          "description": "Optional. The Wiz Sensor image tag to run. Use \"v1\" or \"v1-prev\" to follow Wiz's auto-update tags, or a sensor version such as \"1.0.12603\" to pin the sensor to that release. If unset, the sensor runs the \"v1\" tag; GKE doesn't fill in this field. If a pinned version is below GKE's minimum supported sensor version, GKE runs the minimum instead and reports it in `effective_image_tag`.",
+          "type": "string"
         },
         "proxySecretUri": {
           "description": "Optional. The GCP Secret Manager URI for the Wiz proxy configuration. Format: \"projects/{project_id}/secrets/{secret_name}/versions/{version}\" or Format: \"projects/{project_id}/locations/{location_id}/secrets/{secret_name}/versions/{version}\"",
@@ -11616,6 +12031,10 @@
         "registrySecretUri": {
           "description": "Optional. The GCP Secret Manager URI for the Wiz registry secret. Format: \"projects/{project_id}/secrets/{secret_name}/versions/{version}\" or Format: \"projects/{project_id}/locations/{location_id}/secrets/{secret_name}/versions/{version}\"",
           "type": "string"
+        },
+        "systemCriticalPriorityEnabled": {
+          "description": "Optional. When true, the Wiz Sensor DaemonSet runs with the system-node-critical priority class, so it can preempt lower-priority pods to get scheduled and is among the last pods evicted under node pressure. Defaults to false.",
+          "type": "boolean"
         }
       },
       "type": "object"
