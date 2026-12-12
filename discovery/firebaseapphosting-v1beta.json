@@ -1138,7 +1138,7 @@
       }
     }
   },
-  "revision": "20260630",
+  "revision": "20261207",
   "rootUrl": "https://firebaseapphosting.googleapis.com/",
   "schemas": {
     "ArchiveSource": {
@@ -1254,7 +1254,7 @@
           "type": "boolean"
         },
         "requestLogsDisabled": {
-          "description": "Optional. A field that, if true, indicates that incoming request logs are disabled for this backend. Incoming request logs are enabled by default.",
+          "description": "Optional. A field that, if true, indicates that incoming request logs are disabled for this backend. Incoming request logs are enabled by default. See [Firebase documentation](https://firebase.google.com/docs/app-hosting/logging) for more details.",
           "type": "boolean"
         },
         "runtime": {
