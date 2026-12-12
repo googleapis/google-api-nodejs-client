@@ -1385,7 +1385,7 @@ export namespace developerconnect_v1 {
    */
   export interface Schema$OpenGitRepositoryLinkPullRequestRequest {
     /**
-     * Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref.
+     * Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref, source_branch_deletion_policy.
      */
     pullRequest?: Schema$PullRequest;
   }
@@ -1575,6 +1575,10 @@ export namespace developerconnect_v1 {
      * Output only. When the PR was merged.
      */
     mergeTime?: string | null;
+    /**
+     * Optional. Policy for deleting the source branch when the Pull Request is merged. Currently supported only for GitLab and GitLab Enterprise; ignored when opening a Pull Request on other providers, and left `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` in responses when not populated by the provider. If `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` when opening a Pull Request, the upstream repository's default setting is used.
+     */
+    sourceBranchDeletionPolicy?: string | null;
     /**
      * Output only. The current state of the PR.
      */
@@ -7317,6 +7321,7 @@ export namespace developerconnect_v1 {
      *   //   "id": "my_id",
      *   //   "mergeTime": "my_mergeTime",
      *   //   "mergeability": "my_mergeability",
+     *   //   "sourceBranchDeletionPolicy": "my_sourceBranchDeletionPolicy",
      *   //   "state": "my_state",
      *   //   "title": "my_title",
      *   //   "updateTime": "my_updateTime"
@@ -8271,6 +8276,7 @@ export namespace developerconnect_v1 {
      *   //   "id": "my_id",
      *   //   "mergeTime": "my_mergeTime",
      *   //   "mergeability": "my_mergeability",
+     *   //   "sourceBranchDeletionPolicy": "my_sourceBranchDeletionPolicy",
      *   //   "state": "my_state",
      *   //   "title": "my_title",
      *   //   "updateTime": "my_updateTime"
@@ -8437,6 +8443,7 @@ export namespace developerconnect_v1 {
      *   //   "id": "my_id",
      *   //   "mergeTime": "my_mergeTime",
      *   //   "mergeability": "my_mergeability",
+     *   //   "sourceBranchDeletionPolicy": "my_sourceBranchDeletionPolicy",
      *   //   "state": "my_state",
      *   //   "title": "my_title",
      *   //   "updateTime": "my_updateTime"
