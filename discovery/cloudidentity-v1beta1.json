@@ -915,6 +915,52 @@
                     "https://www.googleapis.com/auth/cloud-identity.devices.readonly"
                   ]
                 },
+                "list": {
+                  "description": "Lists the client states for the given search query.",
+                  "flatPath": "v1beta1/devices/{devicesId}/deviceUsers/{deviceUsersId}/clientStates",
+                  "httpMethod": "GET",
+                  "id": "cloudidentity.devices.deviceUsers.clientStates.list",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "customer": {
+                      "description": "Optional. [Resource name](https://cloud.google.com/apis/design/resource_names) of the customer. If you're using this API for your own organization, use `customers/my_customer` If you're using this API to manage another organization, use `customers/{customer_id}`, where customer_id is the customer to whom the device belongs.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "filter": {
+                      "description": "Optional. Additional restrictions when fetching list of client states.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "orderBy": {
+                      "description": "Optional. Order specification for client states in the response.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "pageToken": {
+                      "description": "Optional. A page token, received from a previous `ListClientStates` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListClientStates` must match the call that provided the page token.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "parent": {
+                      "description": "Required. To list all ClientStates, set this to \"devices/-/deviceUsers/-\". To list all ClientStates owned by a DeviceUser, set this to the resource name of the DeviceUser. Format: devices/{device}/deviceUsers/{deviceUser}",
+                      "location": "path",
+                      "pattern": "^devices/[^/]+/deviceUsers/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta1/{+parent}/clientStates",
+                  "response": {
+                    "$ref": "ListClientStatesResponse"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-identity.devices",
+                    "https://www.googleapis.com/auth/cloud-identity.devices.readonly"
+                  ]
+                },
                 "patch": {
                   "description": "Updates the client state for the device user **Note**: This method is available only to customers who have one of the following SKUs: Enterprise Standard, Enterprise Plus, Enterprise for Education, and Cloud Identity Premium",
                   "flatPath": "v1beta1/devices/{devicesId}/deviceUsers/{deviceUsersId}/clientStates/{clientStatesId}",
@@ -2461,7 +2507,7 @@
       }
     }
   },
-  "revision": "20261116",
+  "revision": "20261207",
   "rootUrl": "https://cloudidentity.googleapis.com/",
   "schemas": {
     "AddIdpCredentialOperationMetadata": {
@@ -4929,7 +4975,7 @@
       "type": "object"
     },
     "ListClientStatesResponse": {
-      "description": "Response message that is returned in LRO result of ListClientStates Operation.",
+      "description": "Response message that is returned in ListClientStates.",
       "id": "ListClientStatesResponse",
       "properties": {
         "clientStates": {
