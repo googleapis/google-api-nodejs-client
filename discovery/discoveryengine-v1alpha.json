@@ -7726,7 +7726,7 @@
                               ]
                             },
                             "create": {
-                              "description": "Creates a new AlphaEvolveExperiment.",
+                              "description": "Creates a new AlphaEvolveExperiment. Pass `-` as the session ID in CreateAlphaEvolveExperimentRequest.parent to have the server create a new session carrying the `alpha-evolve` label for the experiment; the returned AlphaEvolveExperiment.name carries the concrete session ID for all subsequent calls.",
                               "flatPath": "v1alpha/projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/sessions/{sessionsId}/alphaEvolveExperiments",
                               "httpMethod": "POST",
                               "id": "discoveryengine.projects.locations.collections.engines.sessions.alphaEvolveExperiments.create",
@@ -7735,7 +7735,7 @@
                               ],
                               "parameters": {
                                 "parent": {
-                                  "description": "Required. The parent resource name (Session) of the experiment. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/sessions/{session}`",
+                                  "description": "Required. The parent resource name (Session) of the experiment. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/sessions/{session}` Use `-` as `{session}` to have the server create a new session carrying the `alpha-evolve` label automatically.",
                                   "location": "path",
                                   "pattern": "^projects/[^/]+/locations/[^/]+/collections/[^/]+/engines/[^/]+/sessions/[^/]+$",
                                   "required": true,
@@ -7810,7 +7810,7 @@
                               ]
                             },
                             "list": {
-                              "description": "List all AlphaEvolveExperiments in a given session.",
+                              "description": "Lists AlphaEvolveExperiments in a given session, or across the caller's sessions carrying the `alpha-evolve` label in the engine when the session ID is `-`. When listing across an engine (`sessions/-`), ListAlphaEvolveExperimentsRequest.page_size paginates over matching sessions rather than individual experiments: a page may come back with fewer experiments (including empty) while ListAlphaEvolveExperimentsResponse.next_page_token is still set, or with more than `page_size` experiments when a session holds multiple experiments. Only an empty `next_page_token` indicates the end. Sessions without the `alpha-evolve` label are not enumerated under `-` and must be listed by concrete session ID.",
                               "flatPath": "v1alpha/projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/sessions/{sessionsId}/alphaEvolveExperiments",
                               "httpMethod": "GET",
                               "id": "discoveryengine.projects.locations.collections.engines.sessions.alphaEvolveExperiments.list",
@@ -7819,18 +7819,18 @@
                               ],
                               "parameters": {
                                 "pageSize": {
-                                  "description": "Optional. The maximum number of experiments to return. The service may return fewer than this value.",
+                                  "description": "Optional. Defaults to 100; values above 1000 are coerced to 1000. For a concrete session, the maximum number of experiments to return. When `parent` uses wildcard session `-`, `page_size` bounds the number of matching sessions queried per page; a page may return fewer experiments (including zero) while `next_page_token` is non-empty, or more than `page_size` experiments when a session contains multiple experiments.",
                                   "format": "int32",
                                   "location": "query",
                                   "type": "integer"
                                 },
                                 "pageToken": {
-                                  "description": "Optional. A page token, received from a previous `ListAlphaEvolveExperiments` call. Provide this to retrieve the subsequent page.",
+                                  "description": "Optional. A page token received from a previous `ListAlphaEvolveExperiments` call. Provide this to retrieve the subsequent page. Page tokens are valid only for the listing mode (concrete session or `-`) that returned them; a token returned for `-` is also bound to its engine.",
                                   "location": "query",
                                   "type": "string"
                                 },
                                 "parent": {
-                                  "description": "Required. The parent resource name (Session) of the Session. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/sessions/{session}`",
+                                  "description": "Required. The parent resource name (Session) of the experiments to list. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/sessions/{session}` Use `-` as `{session}` to list across the caller's sessions carrying the `alpha-evolve` label in the engine.",
                                   "location": "path",
                                   "pattern": "^projects/[^/]+/locations/[^/]+/collections/[^/]+/engines/[^/]+/sessions/[^/]+$",
                                   "required": true,
@@ -12440,6 +12440,36 @@
                     "https://www.googleapis.com/auth/discoveryengine.serving.readwrite"
                   ]
                 },
+                "interactSources": {
+                  "description": "Interacts with the sources of a notebook. Needs a side channel with the user's EUC.",
+                  "flatPath": "v1alpha/projects/{projectsId}/locations/{locationsId}/notebooks/{notebooksId}:interactSources",
+                  "httpMethod": "POST",
+                  "id": "discoveryengine.projects.locations.notebooks.interactSources",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. Full resource name of Notebook, such as `projects/{project}/locations/{location}/notebooks/{notebook_id}`.",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+/notebooks/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1alpha/{+name}:interactSources",
+                  "request": {
+                    "$ref": "GoogleCloudNotebooklmV1alphaInteractSourcesRequest"
+                  },
+                  "response": {
+                    "$ref": "GoogleCloudNotebooklmV1alphaInteractSourcesResponse"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/discoveryengine.readwrite",
+                    "https://www.googleapis.com/auth/discoveryengine.serving.readwrite"
+                  ]
+                },
                 "listRecentlyViewed": {
                   "description": "Lists the notebooks ordered by last view time.",
                   "flatPath": "v1alpha/projects/{projectsId}/locations/{locationsId}/notebooks:listRecentlyViewed",
@@ -13608,7 +13638,7 @@
                       ],
                       "parameters": {
                         "filter": {
-                          "description": "Optional. Filter for the list request. Supported fields: * `license_assignment_state` * `user_principal` * Examples: * `license_assignment_state = ASSIGNED` to list assigned user licenses. * `license_assignment_state = NO_LICENSE` to list not licensed users. * `license_assignment_state = NO_LICENSE_ATTEMPTED_LOGIN` to list users who attempted login but no license assigned. * `license_assignment_state != NO_LICENSE_ATTEMPTED_LOGIN` to filter out users who attempted login but no license assigned. * `user_principal = user1@example.com` to list user license for `user1@example.com`.",
+                          "description": "Optional. Filter for the list request. Supported fields: * `license_assignment_state` * `user_principal` * Examples: * `license_assignment_state = ASSIGNED` to list assigned user licenses. * `license_assignment_state = NO_LICENSE` to list not licensed users. * `license_assignment_state = NO_LICENSE_ATTEMPTED_LOGIN` to list users who attempted login but no license assigned. * `license_assignment_state != NO_LICENSE_ATTEMPTED_LOGIN` to filter out users who attempted login but no license assigned. * `user_principal = user1@example.com` to list user license for `user1@example.com`. * `containsCaseInsensitive(user_principal, \"ann\")` to list user licenses whose `user_principal` contains `ann`, ignoring case. The text must be a double-quoted string of 1 to 256 bytes in UTF-8. In it, a backslash escapes a double quote or a backslash, and no other character. The function is supported only for `user_principal`. Combine terms with a comma; every term must match. For example: `license_assignment_state = ASSIGNED, containsCaseInsensitive(user_principal, \"ann\")`.",
                           "location": "query",
                           "type": "string"
                         },
@@ -13734,7 +13764,7 @@
       }
     }
   },
-  "revision": "20261206",
+  "revision": "20261210",
   "rootUrl": "https://discoveryengine.googleapis.com/",
   "schemas": {
     "ApiservingMcpMcpToolVisibility": {
@@ -16741,7 +16771,7 @@
             ],
             "type": "string"
           },
-          "description": "Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins`",
+          "description": "Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-memory-inferred` * `personalization-memory-user-defined` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `skill-upload` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins` * `mcp-apps`",
           "type": "object"
         },
         "globalFeatureToggleState": {
@@ -20243,6 +20273,12 @@
           },
           "readOnly": true,
           "type": "array"
+        },
+        "sequenceNumber": {
+          "description": "Output only. Position of the program in its experiment's creation order, starting at 1 and unique within the experiment. Zero for programs created before the service assigned sequence numbers, and unset on `AcquirePrograms` responses.",
+          "format": "int64",
+          "readOnly": true,
+          "type": "string"
         },
         "state": {
           "description": "Output only. State of the program.",
@@ -26765,7 +26801,7 @@
             ],
             "type": "string"
           },
-          "description": "Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins`",
+          "description": "Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-memory-inferred` * `personalization-memory-user-defined` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `skill-upload` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins` * `mcp-apps`",
           "type": "object"
         },
         "globalFeatureToggleState": {
@@ -36636,7 +36672,7 @@
             ],
             "type": "string"
           },
-          "description": "Output only. Feature config for the engine to opt in or opt out of features. Supported keys: * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins`",
+          "description": "Output only. Feature config for the engine to opt in or opt out of features. Supported keys: * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-memory-inferred` * `personalization-memory-user-defined` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `skill-upload` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins` * `mcp-apps`",
           "readOnly": true,
           "type": "object"
         },
@@ -36842,7 +36878,7 @@
       "id": "GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfo",
       "properties": {
         "autoModelId": {
-          "description": "Output only. The `model_id` a client must send when the end-user picks the \"Auto\" entry (the empty `model_id`). Populated only for surfaces known to have no true \"Auto\" mode, where leaving the model unset would fall back to a platform default rather than a backend-chosen model. Empty on every other surface, where \"Auto\" is resolved server-side, and when none of the surface's ranked models is available. When set, it is always one of the non-empty `model_id`s present in `resolved_models`.",
+          "description": "Output only. The `model_id` a client must send when the end-user picks the \"Auto\" entry (the empty `model_id`). Populated only for surfaces known to have no true \"Auto\" mode, where leaving the model unset would fall back to a platform default rather than a backend-chosen model. Empty on every other surface, where \"Auto\" is resolved server-side, and when none of the surface's ranked models is eligible. When set, it is always one of the non-empty `model_id`s present in `resolved_models`.",
           "readOnly": true,
           "type": "string"
         },
@@ -36860,7 +36896,7 @@
           "type": "array"
         },
         "virtualModels": {
-          "description": "Output only. Virtual models available in the selector, in display order. Kept separate from `resolved_models` for backward compatibility with clients that only send concrete model ids. Populated only on Sobi surfaces when a virtual model entry is offered and resolves to a concrete `model_id` present in `resolved_models`.",
+          "description": "Output only. Virtual models available in the selector, in display order. Kept separate from `resolved_models` for backward compatibility with clients that only send concrete model ids. Populated only on Sobi surfaces when a virtual model entry is offered and resolves to an eligible concrete `model_id`.",
           "items": {
             "$ref": "GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfoVirtualModel"
           },
@@ -36886,6 +36922,11 @@
         },
         "displayName": {
           "description": "Output only. Localized display name of the model (e.g. `Gemini 3.1 Pro`). Localized server-side based on the LookupWidgetConfigRequest.language_code and LookupWidgetConfigRequest.region_code of the request.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "effortLevel": {
+          "description": "Output only. The effort level to run Sobi tasks on this model at (e.g. `high`). Empty means the backend names none. Valid values are those of `TaskSpec.ModelConfig.effort_level` in the Sobi TaskService API .",
           "readOnly": true,
           "type": "string"
         },
@@ -36963,16 +37004,16 @@
       "properties": {
         "model": {
           "$ref": "GoogleCloudDiscoveryengineV1alphaWidgetConfigUiSettingsModelConfigInfoResolvedModel",
-          "description": "Output only. Display metadata and virtual identifier of the model (e.g. `gemini-flash-next`, `gemini-pro-next`).",
+          "description": "Output only. Display metadata and virtual identifier of the model (e.g. `gemini-flash-next`, `gemini-pro-next`, or empty string for \"Auto\"). `effort_level` is the one this virtual entry names for `target_model_id`, independent of that model's own entry in `resolved_models`.",
           "readOnly": true
         },
         "sobiModelSelectionMode": {
-          "description": "Output only. The `ModelSelectionMode` enum value name to pass on Sobi Task API requests when this virtual entry is selected (e.g. `GEMINI_FLASH_NEXT`, `GEMINI_PRO_NEXT`). Valid values are the enum value names of `TaskSpec.ModelConfig.ModelSelectionMode` in the Sobi TaskService API . Clients should ignore virtual models whose `sobi_model_selection_mode` is unrecognized.",
+          "description": "Output only. The `ModelSelectionMode` enum value name to pass through on Sobi TaskService requests when this virtual entry is selected (e.g. `AUTO`, `GEMINI_FLASH_NEXT`, `GEMINI_PRO_NEXT`). May be empty when no specific selection mode applies. Valid values are the enum value names of `TaskSpec.ModelConfig.ModelSelectionMode` in the Sobi TaskService API .",
           "readOnly": true,
           "type": "string"
         },
         "targetModelId": {
-          "description": "Output only. The concrete `model_id` from `resolved_models` that the client sends as the task's model when this virtual entry is selected.",
+          "description": "Output only. The concrete `model_id` that the client sends as the task's model when this virtual entry is selected. Always matches one of the non-empty `model_id`s present in `resolved_models`.",
           "readOnly": true,
           "type": "string"
         }
@@ -38503,7 +38544,7 @@
             ],
             "type": "string"
           },
-          "description": "Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins`",
+          "description": "Optional. Feature config for the engine to opt in or opt out of features. Supported keys: * `*`: all features, if it's present, all other feature state settings are ignored. * `agent-gallery` * `no-code-agent-builder` * `prompt-gallery` * `model-selector` * `notebook-lm` * `people-search` * `people-search-org-chart` * `bi-directional-audio` * `speech-to-text` * `feedback` * `session-sharing` * `personalization-memory` * `personalization-memory-inferred` * `personalization-memory-user-defined` * `personalization-suggested-highlights` * `mobile-app-access` * `disable-agent-sharing` * `disable-image-generation` * `disable-video-generation` * `music-generation` * `speech-generation` * `disable-onedrive-upload` * `disable-talk-to-content` * `disable-google-drive-upload` * `disable-welcome-emails` * `disable-canvas` * `canvas-workspace` * `canvas-app-builder` * `skills` * `skill-sharing` * `skill-sharing-without-admin-approval` * `skill-security-scan` * `skill-upload` * `disable-projects` * `sobi` * `enable-end-user-sharing-with-groups` * `single-agent-orchestration` * `multi-agent-orchestration` * `cross-product-intelligence` * `workflow-agents` * `in-app-notifications` * `code-extraction` * `remote-vm` * `license-tier-badge` * `canvas-app-sharing` * `agent-marketplace` * `agent-scheduling` * `preview-agents` * `plugins` * `mcp-apps`",
           "type": "object"
         },
         "globalFeatureToggleState": {
@@ -41839,6 +41880,17 @@
       },
       "type": "object"
     },
+    "GoogleCloudNotebooklmV1alphaAnswerResponse": {
+      "description": "Response to a user query.",
+      "id": "GoogleCloudNotebooklmV1alphaAnswerResponse",
+      "properties": {
+        "response": {
+          "description": "Response in markdown format. When streaming, this value is the total markdown string from the beginning. It may not exactly match the tailwind doc representation during intermediate steps; it will match when the answer is complete. Citation tags are not stripped from the text.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudNotebooklmV1alphaAudioOverview": {
       "description": "An audio overview of a notebook. This is a summary of the notebook in audio format.",
       "id": "GoogleCloudNotebooklmV1alphaAudioOverview",
@@ -41973,6 +42025,41 @@
             "type": "string"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudNotebooklmV1alphaCitation": {
+      "description": "A citation is a reference to a source of information.",
+      "id": "GoogleCloudNotebooklmV1alphaCitation",
+      "properties": {
+        "objectId": {
+          "$ref": "GoogleCloudNotebooklmV1alphaObjectId",
+          "description": "A unique identifier for the citation. Note: This is not stable across requests. Citations generated with the same data in different requests will have different object ids."
+        },
+        "score": {
+          "description": "This is a measure of relevance. Higher is more relevant.",
+          "format": "double",
+          "type": "number"
+        },
+        "sourceAttribution": {
+          "$ref": "GoogleCloudNotebooklmV1alphaCitationSource",
+          "description": "The source that the citation came from."
+        },
+        "text": {
+          "description": "The markdown text of the citation.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudNotebooklmV1alphaCitationSource": {
+      "description": "Identifies the origin of a citation (i.e. a specific revision of an ingested source, a larger block of arbitrary text, etc.)",
+      "id": "GoogleCloudNotebooklmV1alphaCitationSource",
+      "properties": {
+        "ingestedSource": {
+          "$ref": "GoogleCloudNotebooklmV1alphaSourceRevision",
+          "description": "The source revision of the citation."
         }
       },
       "type": "object"
@@ -42236,6 +42323,17 @@
       "properties": {},
       "type": "object"
     },
+    "GoogleCloudNotebooklmV1alphaFreeFormAction": {
+      "description": "An action to perform a free form search.",
+      "id": "GoogleCloudNotebooklmV1alphaFreeFormAction",
+      "properties": {
+        "userQuery": {
+          "description": "The user query to perform a free form search.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudNotebooklmV1alphaGoogleDocsSourceMetadata": {
       "description": "Metadata about a google doc source.",
       "id": "GoogleCloudNotebooklmV1alphaGoogleDocsSourceMetadata",
@@ -42249,6 +42347,53 @@
           "description": "Output only. Revision id for the doc.",
           "readOnly": true,
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudNotebooklmV1alphaInputSource": {
+      "description": "The source of a citation.",
+      "id": "GoogleCloudNotebooklmV1alphaInputSource",
+      "properties": {
+        "sourceId": {
+          "$ref": "GoogleCloudNotebooklmV1alphaSourceId",
+          "description": "The source of the citation."
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudNotebooklmV1alphaInteractSourcesRequest": {
+      "description": "Request for NotebookService.InteractSources method.",
+      "id": "GoogleCloudNotebooklmV1alphaInteractSourcesRequest",
+      "properties": {
+        "freeFormAction": {
+          "$ref": "GoogleCloudNotebooklmV1alphaFreeFormAction",
+          "description": "Represents a common action to perform, e.g. query search."
+        },
+        "inputSources": {
+          "description": "Required. The sources to interact with.",
+          "items": {
+            "$ref": "GoogleCloudNotebooklmV1alphaInputSource"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudNotebooklmV1alphaInteractSourcesResponse": {
+      "description": "Response for NotebookService.InteractSources method.",
+      "id": "GoogleCloudNotebooklmV1alphaInteractSourcesResponse",
+      "properties": {
+        "citations": {
+          "description": "The citations which were used to generate the answer.",
+          "items": {
+            "$ref": "GoogleCloudNotebooklmV1alphaCitation"
+          },
+          "type": "array"
+        },
+        "response": {
+          "$ref": "GoogleCloudNotebooklmV1alphaAnswerResponse",
+          "description": "The response to the user."
         }
       },
       "type": "object"
@@ -42339,6 +42484,17 @@
         "lastViewed": {
           "description": "A timestamp indicating the time that the current in session user has last viewed the project.",
           "format": "google-datetime",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudNotebooklmV1alphaObjectId": {
+      "description": "A unique identifier for an object.",
+      "id": "GoogleCloudNotebooklmV1alphaObjectId",
+      "properties": {
+        "id": {
+          "description": "The id of the object.",
           "type": "string"
         }
       },
@@ -42439,6 +42595,21 @@
         "youtubeMetadata": {
           "$ref": "GoogleCloudNotebooklmV1alphaYoutubeMetadata",
           "description": "Metadata for a youtube video source."
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudNotebooklmV1alphaSourceRevision": {
+      "description": "A pairing of a Source ID with a Revision ID to uniquely identify a source at a particular instant in time.",
+      "id": "GoogleCloudNotebooklmV1alphaSourceRevision",
+      "properties": {
+        "revisionId": {
+          "description": "The revision ID of the referenced source.",
+          "type": "string"
+        },
+        "source": {
+          "$ref": "GoogleCloudNotebooklmV1alphaSourceId",
+          "description": "The ID of the source referenced. [(validator.rule) = { is_required: \"true\" }];"
         }
       },
       "type": "object"
