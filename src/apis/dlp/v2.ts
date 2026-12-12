@@ -252,6 +252,90 @@ export namespace dlp_v2 {
    */
   export interface Schema$GooglePrivacyDlpV2AllOtherResources {}
   /**
+   * Identifies a single database resource within AlloyDB.
+   */
+  export interface Schema$GooglePrivacyDlpV2AlloyDBDatabaseResourceReference {
+    /**
+     * Required. The cluster where this resource is located.
+     */
+    cluster?: string | null;
+    /**
+     * Required. The location of the cluster, for example, "us-central1".
+     */
+    clusterLocation?: string | null;
+    /**
+     * Required. Name of a database within the cluster.
+     */
+    database?: string | null;
+    /**
+     * Required. Name of a database resource, for example, a table within the database, in the format `.`.
+     */
+    databaseResource?: string | null;
+    /**
+     * Required. If within a project-level config, then this must match the config's project ID.
+     */
+    projectId?: string | null;
+  }
+  /**
+   * Target used to match against for discovery with AlloyDB tables.
+   */
+  export interface Schema$GooglePrivacyDlpV2AlloyDBDiscoveryTarget {
+    /**
+     * In addition to matching the filter, these conditions must be true before a profile is generated.
+     */
+    conditions?: Schema$GooglePrivacyDlpV2DiscoveryAlloyDBConditions;
+    /**
+     * Disable profiling for database resources that match this filter.
+     */
+    disabled?: Schema$GooglePrivacyDlpV2Disabled;
+    /**
+     * Required. The tables the discovery cadence applies to. The first target with a matching filter will be the one to apply to a table.
+     */
+    filter?: Schema$GooglePrivacyDlpV2DiscoveryAlloyDBFilter;
+    /**
+     * How often and when to update profiles. New tables that match both the filter and conditions are scanned as quickly as possible depending on system capacity.
+     */
+    generationCadence?: Schema$GooglePrivacyDlpV2DiscoveryAlloyDBGenerationCadence;
+  }
+  /**
+   * Use IAM authentication to connect. This requires the AlloyDB IAM feature to be enabled on the instance, which is not the default for AlloyDB. See https://docs.cloud.google.com/alloydb/docs/database-users/about and https://docs.cloud.google.com/alloydb/docs/manage-iam-authn.
+   */
+  export interface Schema$GooglePrivacyDlpV2AlloyDBIamCredential {}
+  /**
+   * AlloyDB connection properties.
+   */
+  export interface Schema$GooglePrivacyDlpV2AlloyDBProperties {
+    /**
+     * Built-in IAM authentication (must be configured in AlloyDB).
+     */
+    alloydbIam?: Schema$GooglePrivacyDlpV2AlloyDBIamCredential;
+    /**
+     * Optional. Immutable. The AlloyDB cluster for which the connection is defined. Only one connection per cluster is allowed. This can only be set at creation time, and cannot be updated. The primary instance of the cluster will be connected to unless a preferred instance is specified. It is an error to use a cluster_name from a different project or region than the one that holds the connection. For example, a Connection resource for AlloyDB cluster_name `projects/project-id/locations/us-central1/clusters/cluster-id` must be created under the parent `projects/project-id/locations/us-central1`
+     */
+    clusterName?: string | null;
+    /**
+     * Optional. The preferred instance to connect to. If not specified, the primary instance of the cluster is used. For an instance "projects/project-id/locations/us-central1/clusters/cluster-id/instances/instance-id", this field is "instance-id".
+     */
+    preferredInstance?: string | null;
+    /**
+     * A username and password stored in Secret Manager.
+     */
+    usernamePassword?: Schema$GooglePrivacyDlpV2SecretManagerCredential;
+  }
+  /**
+   * How frequently to modify the profile when the table's schema is modified.
+   */
+  export interface Schema$GooglePrivacyDlpV2AlloyDBSchemaModifiedCadence {
+    /**
+     * Frequency to regenerate data profiles when the schema is modified. Defaults to monthly.
+     */
+    frequency?: string | null;
+    /**
+     * The types of schema modifications to consider. Defaults to NEW_COLUMNS.
+     */
+    types?: string[] | null;
+  }
+  /**
    * Apply to all text.
    */
   export interface Schema$GooglePrivacyDlpV2AllText {}
@@ -977,6 +1061,10 @@ export namespace dlp_v2 {
    */
   export interface Schema$GooglePrivacyDlpV2Connection {
     /**
+     * Connect to an AlloyDB cluster.
+     */
+    alloydb?: Schema$GooglePrivacyDlpV2AlloyDBProperties;
+    /**
      * Connect to a Cloud SQL instance.
      */
     cloudSql?: Schema$GooglePrivacyDlpV2CloudSqlProperties;
@@ -1485,6 +1573,10 @@ export namespace dlp_v2 {
    */
   export interface Schema$GooglePrivacyDlpV2DatabaseResourceRegex {
     /**
+     * Regular expression to test the cluster name against. If empty, all clusters match.
+     */
+    clusterRegex?: string | null;
+    /**
      * Regex to test the database name against. If empty, all databases match.
      */
     databaseRegex?: string | null;
@@ -1726,7 +1818,7 @@ export namespace dlp_v2 {
    */
   export interface Schema$GooglePrivacyDlpV2DataSourceType {
     /**
-     * A string that identifies the type of resource being profiled. Current values: * google/bigquery/table * google/project * google/sql/table * google/gcs/bucket
+     * A string that identifies the type of resource being profiled. Current values: * google/bigquery/table * google/project * google/sql/table * google/alloydb/table * google/gcs/bucket
      */
     dataSource?: string | null;
   }
@@ -2028,6 +2120,49 @@ export namespace dlp_v2 {
    */
   export interface Schema$GooglePrivacyDlpV2Disabled {}
   /**
+   * Requirements that must be true before a table is profiled for the first time.
+   */
+  export interface Schema$GooglePrivacyDlpV2DiscoveryAlloyDBConditions {
+    /**
+     * Data profiles will only be generated for the database resource types specified in this field. If not specified, defaults to [DATABASE_RESOURCE_TYPE_ALL_SUPPORTED_TYPES].
+     */
+    types?: string[] | null;
+  }
+  /**
+   * Determines what tables will have profiles generated within an organization or project. Includes the ability to filter by regular expression patterns on project ID, cluster, database, and database resource name.
+   */
+  export interface Schema$GooglePrivacyDlpV2DiscoveryAlloyDBFilter {
+    /**
+     * A specific set of database resources for this filter to apply to.
+     */
+    collection?: Schema$GooglePrivacyDlpV2DatabaseResourceCollection;
+    /**
+     * The database resource to scan. Targets including this can only include one target (the target with this database resource reference).
+     */
+    databaseResourceReference?: Schema$GooglePrivacyDlpV2AlloyDBDatabaseResourceReference;
+    /**
+     * Catch-all. This should always be the last target in the list because anything above it will apply first. Should only appear once in a configuration. If none is specified, a default one will be added automatically.
+     */
+    others?: Schema$GooglePrivacyDlpV2AllOtherDatabaseResources;
+  }
+  /**
+   * How often existing tables should have their profiles refreshed. New tables are scanned as quickly as possible depending on system capacity.
+   */
+  export interface Schema$GooglePrivacyDlpV2DiscoveryAlloyDBGenerationCadence {
+    /**
+     * Governs when to update data profiles when the inspection rules defined by the `InspectTemplate` change. If not set, changing the template will not cause a data profile to update.
+     */
+    inspectTemplateModifiedCadence?: Schema$GooglePrivacyDlpV2DiscoveryInspectTemplateModifiedCadence;
+    /**
+     * Data changes (non-schema changes) in AlloyDB tables can't trigger reprofiling. If you set this field, profiles are refreshed at this frequency regardless of whether the underlying tables have changed. Defaults to never.
+     */
+    refreshFrequency?: string | null;
+    /**
+     * When to reprofile if the schema has changed.
+     */
+    schemaModifiedCadence?: Schema$GooglePrivacyDlpV2AlloyDBSchemaModifiedCadence;
+  }
+  /**
    * Requirements that must be true before a table is scanned in discovery for the first time. There is an AND relationship between the top-level attributes. Additionally, minimum conditions with an OR relationship that must be met before Cloud DLP scans a table can be set (like a minimum row count or a minimum table age).
    */
   export interface Schema$GooglePrivacyDlpV2DiscoveryBigQueryConditions {
@@ -2196,7 +2331,7 @@ export namespace dlp_v2 {
      */
     otherCloudStartingLocation?: Schema$GooglePrivacyDlpV2OtherCloudDiscoveryStartingLocation;
     /**
-     * Optional. Processing location configuration. Vertex AI dataset scanning will set processing_location.image_fallback_type to MultiRegionProcessing by default.
+     * Optional. Processing location configuration. Scanning managed datasets in Gemini will set processing_location.image_fallback_type to MultiRegionProcessing by default.
      */
     processingLocation?: Schema$GooglePrivacyDlpV2ProcessingLocation;
     /**
@@ -2346,6 +2481,10 @@ export namespace dlp_v2 {
    */
   export interface Schema$GooglePrivacyDlpV2DiscoveryTarget {
     /**
+     * AlloyDB target for Discovery. The first target to match a table will be the one applied.
+     */
+    alloydbTarget?: Schema$GooglePrivacyDlpV2AlloyDBDiscoveryTarget;
+    /**
      * BigQuery target for Discovery. The first target to match a table will be the one applied.
      */
     bigQueryTarget?: Schema$GooglePrivacyDlpV2BigQueryDiscoveryTarget;
@@ -2366,7 +2505,7 @@ export namespace dlp_v2 {
      */
     secretsTarget?: Schema$GooglePrivacyDlpV2SecretsDiscoveryTarget;
     /**
-     * Vertex AI dataset target for Discovery. The first target to match a dataset will be the one applied. Note that discovery for Vertex AI can incur Cloud Storage Class B operation charges for storage.objects.get operations and retrieval fees. For more information, see [Cloud Storage pricing](https://cloud.google.com/storage/pricing#price-tables). Note that discovery for Vertex AI dataset will not be able to scan images unless DiscoveryConfig.processing_location.image_fallback_location has multi_region_processing or global_processing configured.
+     * Discovery target for [managed datasets in Gemini](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/datasets/overview) (also called _managed datasets_). The first target to match a dataset is the one applied. Discovery for managed datasets can incur Cloud Storage Class B operation charges for storage.objects.get operations and retrieval fees. For more information, see [Cloud Storage pricing](https://cloud.google.com/storage/pricing#price-tables). Discovery for managed datasets can't scan images unless DiscoveryConfig.processing_location.image_fallback_location has multi_region_processing or global_processing configured.
      */
     vertexDatasetTarget?: Schema$GooglePrivacyDlpV2VertexDatasetDiscoveryTarget;
   }
@@ -2375,11 +2514,11 @@ export namespace dlp_v2 {
    */
   export interface Schema$GooglePrivacyDlpV2DiscoveryVertexDatasetConditions {
     /**
-     * Vertex AI dataset must have been created after this date. Used to avoid backfilling.
+     * The managed dataset must have been created after this date. Used to avoid backfilling.
      */
     createdAfter?: string | null;
     /**
-     * Minimum age a Vertex AI dataset must have. If set, the value must be 1 hour or greater.
+     * Minimum age a managed dataset must have. If set, the value must be 1 hour or greater.
      */
     minAge?: string | null;
   }
@@ -2388,7 +2527,7 @@ export namespace dlp_v2 {
    */
   export interface Schema$GooglePrivacyDlpV2DiscoveryVertexDatasetFilter {
     /**
-     * A specific set of Vertex AI datasets for this filter to apply to.
+     * A specific set of managed datasets for this filter to apply to.
      */
     collection?: Schema$GooglePrivacyDlpV2VertexDatasetCollection;
     /**
@@ -2803,7 +2942,7 @@ export namespace dlp_v2 {
      */
     fileStoreLocation?: string | null;
     /**
-     * The file store path. * Cloud Storage: `gs://{bucket\}` * Amazon S3: `s3://{bucket\}` * Vertex AI dataset: `projects/{project_number\}/locations/{location\}/datasets/{dataset_id\}`
+     * The file store path. * Cloud Storage: `gs://{bucket\}` * Amazon S3: `s3://{bucket\}` * Managed dataset in Gemini: `projects/{project_number\}/locations/{location\}/datasets/{dataset_id\}`
      */
     fileStorePath?: string | null;
     /**
@@ -4964,7 +5103,7 @@ export namespace dlp_v2 {
     overview?: Schema$GooglePrivacyDlpV2TransformationOverview;
   }
   /**
-   * A related resource. Examples: * The source BigQuery table for a Vertex AI dataset. * The source Cloud Storage bucket for a Vertex AI dataset.
+   * A related resource. Examples: * The source BigQuery table for a managed dataset. * The source Cloud Storage bucket for a managed dataset.
    */
   export interface Schema$GooglePrivacyDlpV2RelatedResource {
     /**
@@ -5378,6 +5517,10 @@ export namespace dlp_v2 {
    */
   export interface Schema$GooglePrivacyDlpV2TableDataProfile {
     /**
+     * The name of the cluster containing the table, if the resource profiled is contained within a cluster. For example, if an AlloyDB table was profiled, the value of this field is the name of the [AlloyDB cluster](https://docs.cloud.google.com/alloydb/docs/overview#clusters) that contains the table.
+     */
+    cluster?: string | null;
+    /**
      * The snapshot of the configurations used to generate the profile.
      */
     configSnapshot?: Schema$GooglePrivacyDlpV2DataProfileConfigSnapshot;
@@ -5385,6 +5528,10 @@ export namespace dlp_v2 {
      * The time at which the table was created.
      */
     createTime?: string | null;
+    /**
+     * The name of the database containing the table, if the resource profiled is contained within a database.
+     */
+    databaseId?: string | null;
     /**
      * The data risk level of this table.
      */
@@ -5405,6 +5552,10 @@ export namespace dlp_v2 {
      * The resource type that was profiled.
      */
     dataSourceType?: Schema$GooglePrivacyDlpV2DataSourceType;
+    /**
+     * For resources that have multiple storage locations, these are those regions. This will always include the processing location.
+     */
+    dataStorageLocations?: string[] | null;
     /**
      * Domains associated with the profile.
      */
@@ -5478,6 +5629,10 @@ export namespace dlp_v2 {
      */
     scannedColumnCount?: string | null;
     /**
+     * The name of the schema containing the table, if the resource profiled is contained within a schema, as, for example, with Cloud SQL.
+     */
+    schemaId?: string | null;
+    /**
      * The sensitivity score of this table.
      */
     sensitivityScore?: Schema$GooglePrivacyDlpV2SensitivityScore;
@@ -5494,7 +5649,7 @@ export namespace dlp_v2 {
      */
     tableSizeBytes?: string | null;
     /**
-     * The tags attached to the table, including any tags attached during profiling. Because tags are attached to Cloud SQL instances rather than Cloud SQL tables, this field is empty for Cloud SQL table profiles.
+     * The tags attached to the table, including any tags attached during profiling. Because tags are attached to Cloud SQL instances and AlloyDB clusters rather than individual tables, this field is empty for Cloud SQL and AlloyDB table profiles.
      */
     tags?: Schema$GooglePrivacyDlpV2Tag[];
   }
@@ -6035,7 +6190,7 @@ export namespace dlp_v2 {
     vertexDatasetRegexes?: Schema$GooglePrivacyDlpV2VertexDatasetRegexes;
   }
   /**
-   * Target used to match against for discovery with Vertex AI datasets.
+   * Target used to match against for discovery for managed datasets in Gemini.
    */
   export interface Schema$GooglePrivacyDlpV2VertexDatasetDiscoveryTarget {
     /**
@@ -6074,11 +6229,11 @@ export namespace dlp_v2 {
     patterns?: Schema$GooglePrivacyDlpV2VertexDatasetRegex[];
   }
   /**
-   * Identifies a single Vertex AI resource. Only datasets are supported.
+   * Identifies a single Gemini platform resource. Only datasets are supported.
    */
   export interface Schema$GooglePrivacyDlpV2VertexDatasetResourceReference {
     /**
-     * Required. The name of the Vertex AI resource. If set within a project-level configuration, the specified resource must be within the project. Examples: * `projects/{project\}/locations/{location\}/datasets/{dataset\}`
+     * Required. The name of the Gemini platform resource. If set within a project-level configuration, the specified resource must be within the project. Examples: * `projects/{project\}/locations/{location\}/datasets/{dataset\}`
      */
     datasetResourceName?: string | null;
   }
@@ -8665,6 +8820,7 @@ export namespace dlp_v2 {
      *
      *   // Example response
      *   // {
+     *   //   "alloydb": {},
      *   //   "cloudSql": {},
      *   //   "errors": [],
      *   //   "name": "my_name",
@@ -8945,6 +9101,7 @@ export namespace dlp_v2 {
      *
      *   // Example response
      *   // {
+     *   //   "alloydb": {},
      *   //   "cloudSql": {},
      *   //   "errors": [],
      *   //   "name": "my_name",
@@ -9251,6 +9408,7 @@ export namespace dlp_v2 {
      *
      *   // Example response
      *   // {
+     *   //   "alloydb": {},
      *   //   "cloudSql": {},
      *   //   "errors": [],
      *   //   "name": "my_name",
@@ -15134,10 +15292,13 @@ export namespace dlp_v2 {
      *
      *   // Example response
      *   // {
+     *   //   "cluster": "my_cluster",
      *   //   "configSnapshot": {},
      *   //   "createTime": "my_createTime",
      *   //   "dataRiskLevel": {},
      *   //   "dataSourceType": {},
+     *   //   "dataStorageLocations": [],
+     *   //   "databaseId": "my_databaseId",
      *   //   "datasetId": "my_datasetId",
      *   //   "datasetLocation": "my_datasetLocation",
      *   //   "datasetProjectId": "my_datasetProjectId",
@@ -15159,6 +15320,7 @@ export namespace dlp_v2 {
      *   //   "rowCount": "my_rowCount",
      *   //   "sampleFindingsTable": {},
      *   //   "scannedColumnCount": "my_scannedColumnCount",
+     *   //   "schemaId": "my_schemaId",
      *   //   "sensitivityScore": {},
      *   //   "state": "my_state",
      *   //   "tableId": "my_tableId",
@@ -20926,6 +21088,7 @@ export namespace dlp_v2 {
      *
      *   // Example response
      *   // {
+     *   //   "alloydb": {},
      *   //   "cloudSql": {},
      *   //   "errors": [],
      *   //   "name": "my_name",
@@ -21204,6 +21367,7 @@ export namespace dlp_v2 {
      *
      *   // Example response
      *   // {
+     *   //   "alloydb": {},
      *   //   "cloudSql": {},
      *   //   "errors": [],
      *   //   "name": "my_name",
@@ -21510,6 +21674,7 @@ export namespace dlp_v2 {
      *
      *   // Example response
      *   // {
+     *   //   "alloydb": {},
      *   //   "cloudSql": {},
      *   //   "errors": [],
      *   //   "name": "my_name",
@@ -30158,10 +30323,13 @@ export namespace dlp_v2 {
      *
      *   // Example response
      *   // {
+     *   //   "cluster": "my_cluster",
      *   //   "configSnapshot": {},
      *   //   "createTime": "my_createTime",
      *   //   "dataRiskLevel": {},
      *   //   "dataSourceType": {},
+     *   //   "dataStorageLocations": [],
+     *   //   "databaseId": "my_databaseId",
      *   //   "datasetId": "my_datasetId",
      *   //   "datasetLocation": "my_datasetLocation",
      *   //   "datasetProjectId": "my_datasetProjectId",
@@ -30183,6 +30351,7 @@ export namespace dlp_v2 {
      *   //   "rowCount": "my_rowCount",
      *   //   "sampleFindingsTable": {},
      *   //   "scannedColumnCount": "my_scannedColumnCount",
+     *   //   "schemaId": "my_schemaId",
      *   //   "sensitivityScore": {},
      *   //   "state": "my_state",
      *   //   "tableId": "my_tableId",
