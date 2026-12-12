@@ -1459,7 +1459,7 @@
             "reactions": {
               "methods": {
                 "create": {
-                  "description": "Creates a reaction and adds it to a message. For an example, see [Add a reaction to a message](https://developers.google.com/workspace/chat/create-reactions). Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): - `https://www.googleapis.com/auth/chat.messages.reactions.create` - `https://www.googleapis.com/auth/chat.messages.reactions` - `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import` (import mode spaces only)",
+                  "description": "Creates a reaction and adds it to a message. For an example, see [Add a reaction to a message](https://developers.google.com/workspace/chat/create-reactions). Supports the following types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) in [Developer Preview](https://developers.google.com/workspace/preview) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`. With this authorization scope, the Chat app can react to messages that it has access to, such as direct messages with the Chat app, messages that @mention the Chat app, and messages sent by the Chat app. To react to any public message in a space that the Chat app is a member of, also include the `https://www.googleapis.com/auth/chat.app.messages.readonly` authorization scope, which requires [administrator approval](https://support.google.com/a?p=chat-app-auth). - [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following authorization scopes: - `https://www.googleapis.com/auth/chat.messages.reactions.create` - `https://www.googleapis.com/auth/chat.messages.reactions` - `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import` (import mode spaces only) When using app authentication, reactions support only Unicode emoji.",
                   "flatPath": "v1/spaces/{spacesId}/messages/{messagesId}/reactions",
                   "httpMethod": "POST",
                   "id": "chat.spaces.messages.reactions.create",
@@ -1491,7 +1491,7 @@
                   ]
                 },
                 "delete": {
-                  "description": "Deletes a reaction to a message. For an example, see [Delete a reaction](https://developers.google.com/workspace/chat/delete-reactions). Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): - `https://www.googleapis.com/auth/chat.messages.reactions` - `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import` (import mode spaces only)",
+                  "description": "Deletes a reaction to a message. For an example, see [Delete a reaction](https://developers.google.com/workspace/chat/delete-reactions). Supports the following types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) in [Developer Preview](https://developers.google.com/workspace/preview) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`. With this authorization scope, the Chat app can delete reactions from messages that it has access to, such as direct messages with the Chat app, messages that @mention the Chat app, and messages sent by the Chat app. To delete a reaction from any public message in a space that the Chat app is a member of, also include the `https://www.googleapis.com/auth/chat.app.messages.readonly` authorization scope, which requires [administrator approval](https://support.google.com/a?p=chat-app-auth). - [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following authorization scopes: - `https://www.googleapis.com/auth/chat.messages.reactions` - `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import` (import mode spaces only) When using app authentication, requests can only delete reactions created by the calling Chat app.",
                   "flatPath": "v1/spaces/{spacesId}/messages/{messagesId}/reactions/{reactionsId}",
                   "httpMethod": "DELETE",
                   "id": "chat.spaces.messages.reactions.delete",
@@ -1519,7 +1519,7 @@
                   ]
                 },
                 "list": {
-                  "description": "Lists reactions to a message. For an example, see [List reactions for a message](https://developers.google.com/workspace/chat/list-reactions). Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): - `https://www.googleapis.com/auth/chat.messages.reactions.readonly` - `https://www.googleapis.com/auth/chat.messages.reactions` - `https://www.googleapis.com/auth/chat.messages.readonly` - `https://www.googleapis.com/auth/chat.messages`",
+                  "description": "Lists reactions to a message. For an example, see [List reactions for a message](https://developers.google.com/workspace/chat/list-reactions). Supports the following types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) in [Developer Preview](https://developers.google.com/workspace/preview) with one of the following authorization scopes: - `https://www.googleapis.com/auth/chat.bot`. With this authorization scope, this method lists reactions to messages that the Chat app has access to, such as direct messages with the Chat app, messages that @mention the Chat app, and messages sent by the Chat app. - `https://www.googleapis.com/auth/chat.app.messages.readonly` with [administrator approval](https://support.google.com/a?p=chat-app-auth). With this authorization scope, this method lists reactions to any public message in a space that the Chat app is a member of. - [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following authorization scopes: - `https://www.googleapis.com/auth/chat.messages.reactions.readonly` - `https://www.googleapis.com/auth/chat.messages.reactions` - `https://www.googleapis.com/auth/chat.messages.readonly` - `https://www.googleapis.com/auth/chat.messages`",
                   "flatPath": "v1/spaces/{spacesId}/messages/{messagesId}/reactions",
                   "httpMethod": "GET",
                   "id": "chat.spaces.messages.reactions.list",
@@ -1544,7 +1544,7 @@
                       "type": "string"
                     },
                     "parent": {
-                      "description": "Required. The message users reacted to. Format: `spaces/{space}/messages/{message}`",
+                      "description": "Required. The message to list reactions for. Format: `spaces/{space}/messages/{message}`",
                       "location": "path",
                       "pattern": "^spaces/[^/]+/messages/[^/]+$",
                       "required": true,
@@ -1664,6 +1664,159 @@
                 "https://www.googleapis.com/auth/chat.messages.readonly",
                 "https://www.googleapis.com/auth/chat.spaces",
                 "https://www.googleapis.com/auth/chat.spaces.readonly"
+              ]
+            }
+          }
+        },
+        "streamMessages": {
+          "methods": {
+            "appendStreamMessageContent": {
+              "description": "Appends content chunks to an existing stream message in a Google Chat space. Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`",
+              "flatPath": "v1/spaces/{spacesId}/streamMessages/{streamMessagesId}:appendStreamMessageContent",
+              "httpMethod": "POST",
+              "id": "chat.spaces.streamMessages.appendStreamMessageContent",
+              "parameterOrder": [
+                "name"
+              ],
+              "parameters": {
+                "name": {
+                  "description": "Required. The resource name of the stream message to append content to. Format: `spaces/{space}/streamMessages/{stream_message}`",
+                  "location": "path",
+                  "pattern": "^spaces/[^/]+/streamMessages/[^/]+$",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "path": "v1/{+name}:appendStreamMessageContent",
+              "request": {
+                "$ref": "AppendStreamMessageContentRequest"
+              },
+              "response": {
+                "$ref": "StreamMessage"
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/chat.bot",
+                "https://www.googleapis.com/auth/chat.messages"
+              ]
+            },
+            "commit": {
+              "description": "Commits an active stream message into a finalized message in a Google Chat space. Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`",
+              "flatPath": "v1/spaces/{spacesId}/streamMessages/{streamMessagesId}:commit",
+              "httpMethod": "POST",
+              "id": "chat.spaces.streamMessages.commit",
+              "parameterOrder": [
+                "name"
+              ],
+              "parameters": {
+                "name": {
+                  "description": "Required. The resource name of the stream message to commit. Format: `spaces/{space}/streamMessages/{stream_message}`",
+                  "location": "path",
+                  "pattern": "^spaces/[^/]+/streamMessages/[^/]+$",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "path": "v1/{+name}:commit",
+              "request": {
+                "$ref": "CommitStreamMessageRequest"
+              },
+              "response": {
+                "$ref": "CommitStreamMessageResponse"
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/chat.bot",
+                "https://www.googleapis.com/auth/chat.messages"
+              ]
+            },
+            "create": {
+              "description": "Initiates a new stream message in a Google Chat space. Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`",
+              "flatPath": "v1/spaces/{spacesId}/streamMessages",
+              "httpMethod": "POST",
+              "id": "chat.spaces.streamMessages.create",
+              "parameterOrder": [
+                "parent"
+              ],
+              "parameters": {
+                "parent": {
+                  "description": "Required. The resource name of the space where the stream message will be created. Format: `spaces/{space}`",
+                  "location": "path",
+                  "pattern": "^spaces/[^/]+$",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "path": "v1/{+parent}/streamMessages",
+              "request": {
+                "$ref": "StreamMessage"
+              },
+              "response": {
+                "$ref": "StreamMessage"
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/chat.bot",
+                "https://www.googleapis.com/auth/chat.messages",
+                "https://www.googleapis.com/auth/chat.messages.create"
+              ]
+            },
+            "delete": {
+              "description": "Deletes an active stream message in a Google Chat space. Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`",
+              "flatPath": "v1/spaces/{spacesId}/streamMessages/{streamMessagesId}",
+              "httpMethod": "DELETE",
+              "id": "chat.spaces.streamMessages.delete",
+              "parameterOrder": [
+                "name"
+              ],
+              "parameters": {
+                "name": {
+                  "description": "Required. The resource name of the stream message to delete. Format: `spaces/{space}/streamMessages/{stream_message}`",
+                  "location": "path",
+                  "pattern": "^spaces/[^/]+/streamMessages/[^/]+$",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "path": "v1/{+name}",
+              "response": {
+                "$ref": "Empty"
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/chat.bot",
+                "https://www.googleapis.com/auth/chat.messages"
+              ]
+            },
+            "patch": {
+              "description": "Updates fields in an active stream message in a Google Chat space. Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`",
+              "flatPath": "v1/spaces/{spacesId}/streamMessages/{streamMessagesId}",
+              "httpMethod": "PATCH",
+              "id": "chat.spaces.streamMessages.patch",
+              "parameterOrder": [
+                "name"
+              ],
+              "parameters": {
+                "name": {
+                  "description": "Identifier. Resource name of the stream message. Format: `spaces/{space}/streamMessages/{stream_message}`",
+                  "location": "path",
+                  "pattern": "^spaces/[^/]+/streamMessages/[^/]+$",
+                  "required": true,
+                  "type": "string"
+                },
+                "updateMask": {
+                  "description": "Required. The field paths to update. Separate multiple values with commas. Currently supported field paths: - `progress_text` - `stream_content_chunks`",
+                  "format": "google-fieldmask",
+                  "location": "query",
+                  "type": "string"
+                }
+              },
+              "path": "v1/{+name}",
+              "request": {
+                "$ref": "StreamMessage"
+              },
+              "response": {
+                "$ref": "StreamMessage"
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/chat.bot",
+                "https://www.googleapis.com/auth/chat.messages"
               ]
             }
           }
@@ -2347,7 +2500,7 @@
       }
     }
   },
-  "revision": "20261203",
+  "revision": "20261208",
   "rootUrl": "https://chat.googleapis.com/",
   "schemas": {
     "AccessPermissionSetting": {
@@ -2612,6 +2765,28 @@
       },
       "type": "object"
     },
+    "AppendStreamMessageContentRequest": {
+      "description": "Request message for appending content to a stream message.",
+      "id": "AppendStreamMessageContentRequest",
+      "properties": {
+        "chunkToken": {
+          "description": "Required. Token for appending the next chunk of content, obtained from the `next_chunk_token` field of the previous stream response.",
+          "type": "string"
+        },
+        "progressText": {
+          "description": "Optional. Updated plain-text progress status for the stream message. Maximum length is 250 characters. If omitted or empty, the existing `progress_text` is preserved.",
+          "type": "string"
+        },
+        "streamContentChunks": {
+          "description": "Required. A list of chunks to append to the message.",
+          "items": {
+            "$ref": "StreamContentChunk"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "AttachedGif": {
       "description": "A GIF image that's specified by a URL.",
       "id": "AttachedGif",
@@ -2769,6 +2944,17 @@
         },
         "eventId": {
           "description": "The [Event identifier](https://developers.google.com/workspace/calendar/api/v3/reference/events) of the linked Calendar event.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CancelStream": {
+      "description": "Command for cancelling an active stream message.",
+      "id": "CancelStream",
+      "properties": {
+        "streamMessage": {
+          "description": "Required. The resource name of the stream message on which the cancel command was performed. Format: `spaces/{space}/streamMessages/{stream_message}`",
           "type": "string"
         }
       },
@@ -2983,6 +3169,35 @@
           "description": "The amount of red in the color as a value in the interval [0, 1].",
           "format": "float",
           "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "CommitStreamMessageRequest": {
+      "description": "Request message for committing a stream message.",
+      "id": "CommitStreamMessageRequest",
+      "properties": {
+        "chunkToken": {
+          "description": "Required. Token for committing the stream message, obtained from the `next_chunk_token` field of the previous stream response.",
+          "type": "string"
+        },
+        "streamContentChunks": {
+          "description": "Optional. Any final chunks to append before finalizing the message.",
+          "items": {
+            "$ref": "StreamContentChunk"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "CommitStreamMessageResponse": {
+      "description": "Response message for committing a stream message.",
+      "id": "CommitStreamMessageResponse",
+      "properties": {
+        "message": {
+          "$ref": "Message",
+          "description": "The finalized message."
         }
       },
       "type": "object"
@@ -3280,6 +3495,10 @@
           "$ref": "Space",
           "description": "The space in which the user interacted with the Chat app."
         },
+        "systemCommandMetadata": {
+          "$ref": "SystemCommandMetadata",
+          "description": "Metadata about a system command triggered by a user, such as cancelling an active stream message."
+        },
         "thread": {
           "$ref": "Thread",
           "description": "The thread in which the user interacted with the Chat app. This could be in a new thread created by a newly sent message. This field is populated if the interaction event is associated with a specific message or thread."
@@ -3301,7 +3520,8 @@
             "REMOVED_FROM_SPACE",
             "CARD_CLICKED",
             "WIDGET_UPDATED",
-            "APP_COMMAND"
+            "APP_COMMAND",
+            "SYSTEM_COMMAND"
           ],
           "enumDescriptions": [
             "Default value for the enum. DO NOT USE.",
@@ -3310,7 +3530,8 @@
             "A user removes the Chat app from a space, or a Google Workspace administrator uninstalls the Chat app for a user in their organization. Chat apps can't respond with messages to this event, because they have already been removed. When administrators uninstall Chat apps, the `space.adminInstalled` field is set to `false`. If a user installed the Chat app before the administrator, the Chat app remains installed for the user and the Chat app doesn't receive a `REMOVED_FROM_SPACE` interaction event.",
             "A user clicks an interactive element of a card or dialog from a Chat app, such as a button. To receive an interaction event, the button must trigger another interaction with the Chat app. For example, a Chat app doesn't receive a `CARD_CLICKED` interaction event if a user clicks a button that opens a link to a website, but receives interaction events in the following examples: * The user clicks a `Send feedback` button on a card, which opens a dialog for the user to input information. * The user clicks a `Submit` button after inputting information into a card or dialog. If a user clicks a button to open, submit, or cancel a dialog, the `CARD_CLICKED` interaction event's `isDialogEvent` field is set to `true` and includes a [`DialogEventType`](https://developers.google.com/workspace/chat/api/reference/rest/v1/DialogEventType).",
             "A user updates a widget in a card message or dialog. This event is triggered when a user interacts with a widget that has an associated action.",
-            "A user uses a Chat app [command](https://developers.google.com/workspace/chat/commands#types), including slash commands and quick commands."
+            "A user uses a Chat app [command](https://developers.google.com/workspace/chat/commands#types), including slash commands and quick commands.",
+            "A user invokes a system command, such as cancelling an active stream message."
           ],
           "type": "string"
         },
@@ -3403,6 +3624,10 @@
             "$ref": "CitedSource"
           },
           "type": "array"
+        },
+        "steps": {
+          "$ref": "Steps",
+          "description": "Optional. A component that displays the steps taken by a Chat app to generate the message."
         }
       },
       "type": "object"
@@ -3434,7 +3659,7 @@
       "type": "object"
     },
     "EmojiReactionSummary": {
-      "description": "The number of people who reacted to a message with a specific emoji.",
+      "description": "The number of users and Chat apps that reacted to a message with a specific emoji.",
       "id": "EmojiReactionSummary",
       "properties": {
         "emoji": {
@@ -6382,7 +6607,7 @@
         },
         "user": {
           "$ref": "User",
-          "description": "Output only. The user who created the reaction.",
+          "description": "Output only. The user who created the reaction. When a Chat app creates a reaction with [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app), the user `type` is `BOT`.",
           "readOnly": true
         }
       },
@@ -7190,6 +7415,110 @@
       },
       "type": "object"
     },
+    "Step": {
+      "description": "An individual step entry performed by a Chat app while generating a message.",
+      "id": "Step",
+      "properties": {
+        "description": {
+          "description": "Optional. Plain-text description of the step.",
+          "type": "string"
+        },
+        "title": {
+          "description": "Required. Plain-text title of the step.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Steps": {
+      "description": "The set of items associated with a Chat message that identify how the message was generated. A Chat app can use steps to display reasoning, tool calls, or progress associated with generating a message.",
+      "id": "Steps",
+      "properties": {
+        "steps": {
+          "description": "Required. The list of steps. A message can contain up to 1,000 steps. The combined length of the `title` and `description` of all steps can't exceed 16,000 characters. If the steps exceed this limit, Chat keeps only the most recent steps that fit within the limit and drops the older steps.",
+          "items": {
+            "$ref": "Step"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "StreamContentChunk": {
+      "description": "A chunk of content within a stream message.",
+      "id": "StreamContentChunk",
+      "properties": {
+        "accessoryWidget": {
+          "$ref": "AccessoryWidget",
+          "description": "Optional. An interactive widget that appears at the bottom of a message. Only supported when committing a stream message. For details, see [Add interactive widgets at the bottom of a message](https://developers.google.com/workspace/chat/create-messages#add-accessory-widgets)."
+        },
+        "card": {
+          "$ref": "CardWithId",
+          "description": "Optional. A [card](https://developers.google.com/workspace/chat/api/reference/rest/v1/cards). Only supported when committing a stream message. To learn how to create a message that contains cards, see [Send a message](https://developers.google.com/workspace/chat/create-messages). [Card builder](https://addons.gsuite.google.com/uikit/builder)"
+        },
+        "citation": {
+          "$ref": "Citation",
+          "description": "Optional. An inline citation referenced within the message text (via `` tags) that renders as an interactive hover card. Only supported when the stream message's `markup_syntax` is set to `MARKUP_SYNTAX_MARKDOWN`. If a citation with a duplicate `id` is provided, it overwrites the existing citation with the same `id`."
+        },
+        "citedSource": {
+          "$ref": "CitedSource",
+          "description": "Optional. A source to be displayed under the message as a footer link. Only supported when committing a stream message."
+        },
+        "step": {
+          "$ref": "Step",
+          "description": "Optional. A step that the Chat app performed while generating the response, such as a reasoning step or tool call."
+        },
+        "text": {
+          "description": "Optional. Text content of the stream message. Concatenated across append requests and replaced when `stream_content_chunks` is included in an update request. Supports Markdown formatting when `markup_syntax` is set to `MARKUP_SYNTAX_MARKDOWN`.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "StreamMessage": {
+      "description": "A streaming message in a Google Chat space. Stream messages let Chat apps display incremental progress updates, steps, citations, and text chunks before committing a finalized message.",
+      "id": "StreamMessage",
+      "properties": {
+        "markupSyntax": {
+          "description": "Optional. Specifies how the server interprets the stream content chunks.",
+          "enum": [
+            "MARKUP_SYNTAX_UNSPECIFIED",
+            "MARKUP_SYNTAX_CHAT",
+            "MARKUP_SYNTAX_MARKDOWN"
+          ],
+          "enumDescriptions": [
+            "Represents the unspecified value.",
+            "Uses Google Chat's markup syntax. See https://developers.google.com/workspace/chat/format-messages#format-texts for more information.",
+            "Uses Markdown syntax. This syntax is based on the [CommonMark](https://commonmark.org/help/) specification, with additional extensions. See https://developers.google.com/workspace/chat/format-messages#format-texts for more information."
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "Identifier. Resource name of the stream message. Format: `spaces/{space}/streamMessages/{stream_message}`",
+          "type": "string"
+        },
+        "nextChunkToken": {
+          "description": "Optional. Token returned by the server for sequencing subsequent stream requests. Pass this token as `chunk_token` when appending or committing content, or populate `next_chunk_token` when updating the stream message.",
+          "type": "string"
+        },
+        "progressText": {
+          "description": "Required. Plain-text progress status displayed for the active stream message. Maximum length is 250 characters. Must be non-empty when creating a stream message or when included in `update_mask` during an update.",
+          "type": "string"
+        },
+        "referencedMessage": {
+          "description": "Resource name of the message that the stream message is referencing, such as the user message that invoked the Chat app. Must belong to the same space and be accessible to the Chat app. The space must have threading enabled. Format: `spaces/{space}/messages/{message}`",
+          "type": "string"
+        },
+        "streamContentChunks": {
+          "description": "Optional. Input only. A list of chunks that define the content of the stream message.",
+          "items": {
+            "$ref": "StreamContentChunk"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "StringInputs": {
       "description": "Input parameter for regular widgets. For single-valued widgets, it is a single value list. For multi-valued widgets, such as checkbox, all the values are presented.",
       "id": "StringInputs",
@@ -7200,6 +7529,17 @@
             "type": "string"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "SystemCommandMetadata": {
+      "description": "Metadata about a system command that is triggered by the user.",
+      "id": "SystemCommandMetadata",
+      "properties": {
+        "cancelStream": {
+          "$ref": "CancelStream",
+          "description": "Command for cancelling an active stream message."
         }
       },
       "type": "object"

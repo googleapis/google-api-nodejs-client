@@ -276,6 +276,23 @@ export namespace chat_v1 {
     appCommandType?: string | null;
   }
   /**
+   * Request message for appending content to a stream message.
+   */
+  export interface Schema$AppendStreamMessageContentRequest {
+    /**
+     * Required. Token for appending the next chunk of content, obtained from the `next_chunk_token` field of the previous stream response.
+     */
+    chunkToken?: string | null;
+    /**
+     * Optional. Updated plain-text progress status for the stream message. Maximum length is 250 characters. If omitted or empty, the existing `progress_text` is preserved.
+     */
+    progressText?: string | null;
+    /**
+     * Required. A list of chunks to append to the message.
+     */
+    streamContentChunks?: Schema$StreamContentChunk[];
+  }
+  /**
    * A GIF image that's specified by a URL.
    */
   export interface Schema$AttachedGif {
@@ -389,6 +406,15 @@ export namespace chat_v1 {
      * The [Event identifier](https://developers.google.com/workspace/calendar/api/v3/reference/events) of the linked Calendar event.
      */
     eventId?: string | null;
+  }
+  /**
+   * Command for cancelling an active stream message.
+   */
+  export interface Schema$CancelStream {
+    /**
+     * Required. The resource name of the stream message on which the cancel command was performed. Format: `spaces/{space\}/streamMessages/{stream_message\}`
+     */
+    streamMessage?: string | null;
   }
   /**
    * A card is a UI element that can contain UI widgets such as text and images.
@@ -556,6 +582,28 @@ export namespace chat_v1 {
      * The amount of red in the color as a value in the interval [0, 1].
      */
     red?: number | null;
+  }
+  /**
+   * Request message for committing a stream message.
+   */
+  export interface Schema$CommitStreamMessageRequest {
+    /**
+     * Required. Token for committing the stream message, obtained from the `next_chunk_token` field of the previous stream response.
+     */
+    chunkToken?: string | null;
+    /**
+     * Optional. Any final chunks to append before finalizing the message.
+     */
+    streamContentChunks?: Schema$StreamContentChunk[];
+  }
+  /**
+   * Response message for committing a stream message.
+   */
+  export interface Schema$CommitStreamMessageResponse {
+    /**
+     * The finalized message.
+     */
+    message?: Schema$Message;
   }
   /**
    * The common event object is the portion of the overall event object that carries general, host-independent information to the add-on from the user's client. This information includes details such as the user's locale, host app, and platform. In addition to homepage and contextual triggers, add-ons construct and pass event objects to [action callback functions](https://developers.google.com/workspace/add-ons/concepts/actions#callback_functions) when the user interacts with widgets. Your add-on's callback function can query the common event object to determine the contents of open widgets in the user's client. For example, your add-on can locate the text a user has entered into a [TextInput](https://developers.google.com/apps-script/reference/card-service/text-input) widget in the `eventObject.commentEventObject.formInputs` object. For Chat apps, the name of the function that the user invoked when interacting with a widget.
@@ -747,6 +795,10 @@ export namespace chat_v1 {
      */
     space?: Schema$Space;
     /**
+     * Metadata about a system command triggered by a user, such as cancelling an active stream message.
+     */
+    systemCommandMetadata?: Schema$SystemCommandMetadata;
+    /**
      * The thread in which the user interacted with the Chat app. This could be in a new thread created by a newly sent message. This field is populated if the interaction event is associated with a specific message or thread.
      */
     thread?: Schema$Thread;
@@ -832,6 +884,10 @@ export namespace chat_v1 {
      * Optional. A list of sources to be displayed under the message as footer links. These are not referenced inline. For inline references, use `citations`.
      */
     citedSources?: Schema$CitedSource[];
+    /**
+     * Optional. A component that displays the steps taken by a Chat app to generate the message.
+     */
+    steps?: Schema$Steps;
   }
   /**
    * An object encapsulating different ways of representing an image. Currently supported representations: * An image fetched from a URI. Additional representations might be supported in the future.
@@ -856,7 +912,7 @@ export namespace chat_v1 {
     unicode?: string | null;
   }
   /**
-   * The number of people who reacted to a message with a specific emoji.
+   * The number of users and Chat apps that reacted to a message with a specific emoji.
    */
   export interface Schema$EmojiReactionSummary {
     /**
@@ -2838,7 +2894,7 @@ export namespace chat_v1 {
      */
     name?: string | null;
     /**
-     * Output only. The user who created the reaction.
+     * Output only. The user who created the reaction. When a Chat app creates a reaction with [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app), the user `type` is `BOT`.
      */
     user?: Schema$User;
   }
@@ -3382,6 +3438,86 @@ export namespace chat_v1 {
     message?: string | null;
   }
   /**
+   * An individual step entry performed by a Chat app while generating a message.
+   */
+  export interface Schema$Step {
+    /**
+     * Optional. Plain-text description of the step.
+     */
+    description?: string | null;
+    /**
+     * Required. Plain-text title of the step.
+     */
+    title?: string | null;
+  }
+  /**
+   * The set of items associated with a Chat message that identify how the message was generated. A Chat app can use steps to display reasoning, tool calls, or progress associated with generating a message.
+   */
+  export interface Schema$Steps {
+    /**
+     * Required. The list of steps. A message can contain up to 1,000 steps. The combined length of the `title` and `description` of all steps can't exceed 16,000 characters. If the steps exceed this limit, Chat keeps only the most recent steps that fit within the limit and drops the older steps.
+     */
+    steps?: Schema$Step[];
+  }
+  /**
+   * A chunk of content within a stream message.
+   */
+  export interface Schema$StreamContentChunk {
+    /**
+     * Optional. An interactive widget that appears at the bottom of a message. Only supported when committing a stream message. For details, see [Add interactive widgets at the bottom of a message](https://developers.google.com/workspace/chat/create-messages#add-accessory-widgets).
+     */
+    accessoryWidget?: Schema$AccessoryWidget;
+    /**
+     * Optional. A [card](https://developers.google.com/workspace/chat/api/reference/rest/v1/cards). Only supported when committing a stream message. To learn how to create a message that contains cards, see [Send a message](https://developers.google.com/workspace/chat/create-messages). [Card builder](https://addons.gsuite.google.com/uikit/builder)
+     */
+    card?: Schema$CardWithId;
+    /**
+     * Optional. An inline citation referenced within the message text (via `` tags) that renders as an interactive hover card. Only supported when the stream message's `markup_syntax` is set to `MARKUP_SYNTAX_MARKDOWN`. If a citation with a duplicate `id` is provided, it overwrites the existing citation with the same `id`.
+     */
+    citation?: Schema$Citation;
+    /**
+     * Optional. A source to be displayed under the message as a footer link. Only supported when committing a stream message.
+     */
+    citedSource?: Schema$CitedSource;
+    /**
+     * Optional. A step that the Chat app performed while generating the response, such as a reasoning step or tool call.
+     */
+    step?: Schema$Step;
+    /**
+     * Optional. Text content of the stream message. Concatenated across append requests and replaced when `stream_content_chunks` is included in an update request. Supports Markdown formatting when `markup_syntax` is set to `MARKUP_SYNTAX_MARKDOWN`.
+     */
+    text?: string | null;
+  }
+  /**
+   * A streaming message in a Google Chat space. Stream messages let Chat apps display incremental progress updates, steps, citations, and text chunks before committing a finalized message.
+   */
+  export interface Schema$StreamMessage {
+    /**
+     * Optional. Specifies how the server interprets the stream content chunks.
+     */
+    markupSyntax?: string | null;
+    /**
+     * Identifier. Resource name of the stream message. Format: `spaces/{space\}/streamMessages/{stream_message\}`
+     */
+    name?: string | null;
+    /**
+     * Optional. Token returned by the server for sequencing subsequent stream requests. Pass this token as `chunk_token` when appending or committing content, or populate `next_chunk_token` when updating the stream message.
+     */
+    nextChunkToken?: string | null;
+    /**
+     * Required. Plain-text progress status displayed for the active stream message. Maximum length is 250 characters. Must be non-empty when creating a stream message or when included in `update_mask` during an update.
+     */
+    progressText?: string | null;
+    /**
+     * Resource name of the message that the stream message is referencing, such as the user message that invoked the Chat app. Must belong to the same space and be accessible to the Chat app. The space must have threading enabled. Format: `spaces/{space\}/messages/{message\}`
+     */
+    referencedMessage?: string | null;
+    /**
+     * Optional. Input only. A list of chunks that define the content of the stream message.
+     */
+    streamContentChunks?: Schema$StreamContentChunk[];
+  }
+  /**
    * Input parameter for regular widgets. For single-valued widgets, it is a single value list. For multi-valued widgets, such as checkbox, all the values are presented.
    */
   export interface Schema$StringInputs {
@@ -3389,6 +3525,15 @@ export namespace chat_v1 {
      * An list of strings entered by the user.
      */
     value?: string[] | null;
+  }
+  /**
+   * Metadata about a system command that is triggered by the user.
+   */
+  export interface Schema$SystemCommandMetadata {
+    /**
+     * Command for cancelling an active stream message.
+     */
+    cancelStream?: Schema$CancelStream;
   }
   /**
    * A button with text and `onclick` action.
@@ -4536,6 +4681,7 @@ export namespace chat_v1 {
     messagePins: Resource$Spaces$Messagepins;
     messages: Resource$Spaces$Messages;
     spaceEvents: Resource$Spaces$Spaceevents;
+    streamMessages: Resource$Spaces$Streammessages;
     threads: Resource$Spaces$Threads;
     constructor(context: APIRequestContext) {
       this.context = context;
@@ -4543,6 +4689,7 @@ export namespace chat_v1 {
       this.messagePins = new Resource$Spaces$Messagepins(this.context);
       this.messages = new Resource$Spaces$Messages(this.context);
       this.spaceEvents = new Resource$Spaces$Spaceevents(this.context);
+      this.streamMessages = new Resource$Spaces$Streammessages(this.context);
       this.threads = new Resource$Spaces$Threads(this.context);
     }
 
@@ -9323,7 +9470,7 @@ export namespace chat_v1 {
     }
 
     /**
-     * Creates a reaction and adds it to a message. For an example, see [Add a reaction to a message](https://developers.google.com/workspace/chat/create-reactions). Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): - `https://www.googleapis.com/auth/chat.messages.reactions.create` - `https://www.googleapis.com/auth/chat.messages.reactions` - `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import` (import mode spaces only)
+     * Creates a reaction and adds it to a message. For an example, see [Add a reaction to a message](https://developers.google.com/workspace/chat/create-reactions). Supports the following types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) in [Developer Preview](https://developers.google.com/workspace/preview) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`. With this authorization scope, the Chat app can react to messages that it has access to, such as direct messages with the Chat app, messages that @mention the Chat app, and messages sent by the Chat app. To react to any public message in a space that the Chat app is a member of, also include the `https://www.googleapis.com/auth/chat.app.messages.readonly` authorization scope, which requires [administrator approval](https://support.google.com/a?p=chat-app-auth). - [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following authorization scopes: - `https://www.googleapis.com/auth/chat.messages.reactions.create` - `https://www.googleapis.com/auth/chat.messages.reactions` - `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import` (import mode spaces only) When using app authentication, reactions support only Unicode emoji.
      * @example
      * ```js
      * // Before running the sample:
@@ -9477,7 +9624,7 @@ export namespace chat_v1 {
     }
 
     /**
-     * Deletes a reaction to a message. For an example, see [Delete a reaction](https://developers.google.com/workspace/chat/delete-reactions). Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): - `https://www.googleapis.com/auth/chat.messages.reactions` - `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import` (import mode spaces only)
+     * Deletes a reaction to a message. For an example, see [Delete a reaction](https://developers.google.com/workspace/chat/delete-reactions). Supports the following types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) in [Developer Preview](https://developers.google.com/workspace/preview) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`. With this authorization scope, the Chat app can delete reactions from messages that it has access to, such as direct messages with the Chat app, messages that @mention the Chat app, and messages sent by the Chat app. To delete a reaction from any public message in a space that the Chat app is a member of, also include the `https://www.googleapis.com/auth/chat.app.messages.readonly` authorization scope, which requires [administrator approval](https://support.google.com/a?p=chat-app-auth). - [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following authorization scopes: - `https://www.googleapis.com/auth/chat.messages.reactions` - `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import` (import mode spaces only) When using app authentication, requests can only delete reactions created by the calling Chat app.
      * @example
      * ```js
      * // Before running the sample:
@@ -9613,7 +9760,7 @@ export namespace chat_v1 {
     }
 
     /**
-     * Lists reactions to a message. For an example, see [List reactions for a message](https://developers.google.com/workspace/chat/list-reactions). Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): - `https://www.googleapis.com/auth/chat.messages.reactions.readonly` - `https://www.googleapis.com/auth/chat.messages.reactions` - `https://www.googleapis.com/auth/chat.messages.readonly` - `https://www.googleapis.com/auth/chat.messages`
+     * Lists reactions to a message. For an example, see [List reactions for a message](https://developers.google.com/workspace/chat/list-reactions). Supports the following types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize): - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) in [Developer Preview](https://developers.google.com/workspace/preview) with one of the following authorization scopes: - `https://www.googleapis.com/auth/chat.bot`. With this authorization scope, this method lists reactions to messages that the Chat app has access to, such as direct messages with the Chat app, messages that @mention the Chat app, and messages sent by the Chat app. - `https://www.googleapis.com/auth/chat.app.messages.readonly` with [administrator approval](https://support.google.com/a?p=chat-app-auth). With this authorization scope, this method lists reactions to any public message in a space that the Chat app is a member of. - [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following authorization scopes: - `https://www.googleapis.com/auth/chat.messages.reactions.readonly` - `https://www.googleapis.com/auth/chat.messages.reactions` - `https://www.googleapis.com/auth/chat.messages.readonly` - `https://www.googleapis.com/auth/chat.messages`
      * @example
      * ```js
      * // Before running the sample:
@@ -9656,7 +9803,7 @@ export namespace chat_v1 {
      *     pageSize: 'placeholder-value',
      *     // Optional. (If resuming from a previous query.) A page token received from a previous list reactions call. Provide this to retrieve the subsequent page. When paginating, the filter value should match the call that provided the page token. Passing a different value might lead to unexpected results.
      *     pageToken: 'placeholder-value',
-     *     // Required. The message users reacted to. Format: `spaces/{space\}/messages/{message\}`
+     *     // Required. The message to list reactions for. Format: `spaces/{space\}/messages/{message\}`
      *     parent: 'spaces/my-space/messages/my-message',
      *   });
      *   console.log(res.data);
@@ -9796,7 +9943,7 @@ export namespace chat_v1 {
      */
     pageToken?: string;
     /**
-     * Required. The message users reacted to. Format: `spaces/{space\}/messages/{message\}`
+     * Required. The message to list reactions for. Format: `spaces/{space\}/messages/{message\}`
      */
     parent?: string;
   }
@@ -10163,6 +10310,826 @@ export namespace chat_v1 {
      * Required. Resource name of the [Google Chat space](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces) where the events occurred. Format: `spaces/{space\}`.
      */
     parent?: string;
+  }
+
+  export class Resource$Spaces$Streammessages {
+    context: APIRequestContext;
+    constructor(context: APIRequestContext) {
+      this.context = context;
+    }
+
+    /**
+     * Appends content chunks to an existing stream message in a Google Chat space. Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/chat.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const chat = google.chat('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/chat.bot',
+     *       'https://www.googleapis.com/auth/chat.messages',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await chat.spaces.streamMessages.appendStreamMessageContent({
+     *     // Required. The resource name of the stream message to append content to. Format: `spaces/{space\}/streamMessages/{stream_message\}`
+     *     name: 'spaces/my-space/streamMessages/my-streamMessage',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "chunkToken": "my_chunkToken",
+     *       //   "progressText": "my_progressText",
+     *       //   "streamContentChunks": []
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "markupSyntax": "my_markupSyntax",
+     *   //   "name": "my_name",
+     *   //   "nextChunkToken": "my_nextChunkToken",
+     *   //   "progressText": "my_progressText",
+     *   //   "referencedMessage": "my_referencedMessage",
+     *   //   "streamContentChunks": []
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    appendStreamMessageContent(
+      params: Params$Resource$Spaces$Streammessages$Appendstreammessagecontent,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    appendStreamMessageContent(
+      params?: Params$Resource$Spaces$Streammessages$Appendstreammessagecontent,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$StreamMessage>>;
+    appendStreamMessageContent(
+      params: Params$Resource$Spaces$Streammessages$Appendstreammessagecontent,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    appendStreamMessageContent(
+      params: Params$Resource$Spaces$Streammessages$Appendstreammessagecontent,
+      options: MethodOptions | BodyResponseCallback<Schema$StreamMessage>,
+      callback: BodyResponseCallback<Schema$StreamMessage>
+    ): void;
+    appendStreamMessageContent(
+      params: Params$Resource$Spaces$Streammessages$Appendstreammessagecontent,
+      callback: BodyResponseCallback<Schema$StreamMessage>
+    ): void;
+    appendStreamMessageContent(
+      callback: BodyResponseCallback<Schema$StreamMessage>
+    ): void;
+    appendStreamMessageContent(
+      paramsOrCallback?:
+        | Params$Resource$Spaces$Streammessages$Appendstreammessagecontent
+        | BodyResponseCallback<Schema$StreamMessage>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$StreamMessage>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$StreamMessage>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$StreamMessage>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Spaces$Streammessages$Appendstreammessagecontent;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Spaces$Streammessages$Appendstreammessagecontent;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://chat.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}:appendStreamMessageContent').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$StreamMessage>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$StreamMessage>(parameters);
+      }
+    }
+
+    /**
+     * Commits an active stream message into a finalized message in a Google Chat space. Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/chat.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const chat = google.chat('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/chat.bot',
+     *       'https://www.googleapis.com/auth/chat.messages',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await chat.spaces.streamMessages.commit({
+     *     // Required. The resource name of the stream message to commit. Format: `spaces/{space\}/streamMessages/{stream_message\}`
+     *     name: 'spaces/my-space/streamMessages/my-streamMessage',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "chunkToken": "my_chunkToken",
+     *       //   "streamContentChunks": []
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "message": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    commit(
+      params: Params$Resource$Spaces$Streammessages$Commit,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    commit(
+      params?: Params$Resource$Spaces$Streammessages$Commit,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$CommitStreamMessageResponse>>;
+    commit(
+      params: Params$Resource$Spaces$Streammessages$Commit,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    commit(
+      params: Params$Resource$Spaces$Streammessages$Commit,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$CommitStreamMessageResponse>,
+      callback: BodyResponseCallback<Schema$CommitStreamMessageResponse>
+    ): void;
+    commit(
+      params: Params$Resource$Spaces$Streammessages$Commit,
+      callback: BodyResponseCallback<Schema$CommitStreamMessageResponse>
+    ): void;
+    commit(
+      callback: BodyResponseCallback<Schema$CommitStreamMessageResponse>
+    ): void;
+    commit(
+      paramsOrCallback?:
+        | Params$Resource$Spaces$Streammessages$Commit
+        | BodyResponseCallback<Schema$CommitStreamMessageResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$CommitStreamMessageResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$CommitStreamMessageResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$CommitStreamMessageResponse>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Spaces$Streammessages$Commit;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Spaces$Streammessages$Commit;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://chat.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}:commit').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$CommitStreamMessageResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$CommitStreamMessageResponse>(parameters);
+      }
+    }
+
+    /**
+     * Initiates a new stream message in a Google Chat space. Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/chat.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const chat = google.chat('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/chat.bot',
+     *       'https://www.googleapis.com/auth/chat.messages',
+     *       'https://www.googleapis.com/auth/chat.messages.create',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await chat.spaces.streamMessages.create({
+     *     // Required. The resource name of the space where the stream message will be created. Format: `spaces/{space\}`
+     *     parent: 'spaces/my-space',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "markupSyntax": "my_markupSyntax",
+     *       //   "name": "my_name",
+     *       //   "nextChunkToken": "my_nextChunkToken",
+     *       //   "progressText": "my_progressText",
+     *       //   "referencedMessage": "my_referencedMessage",
+     *       //   "streamContentChunks": []
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "markupSyntax": "my_markupSyntax",
+     *   //   "name": "my_name",
+     *   //   "nextChunkToken": "my_nextChunkToken",
+     *   //   "progressText": "my_progressText",
+     *   //   "referencedMessage": "my_referencedMessage",
+     *   //   "streamContentChunks": []
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    create(
+      params: Params$Resource$Spaces$Streammessages$Create,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    create(
+      params?: Params$Resource$Spaces$Streammessages$Create,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$StreamMessage>>;
+    create(
+      params: Params$Resource$Spaces$Streammessages$Create,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    create(
+      params: Params$Resource$Spaces$Streammessages$Create,
+      options: MethodOptions | BodyResponseCallback<Schema$StreamMessage>,
+      callback: BodyResponseCallback<Schema$StreamMessage>
+    ): void;
+    create(
+      params: Params$Resource$Spaces$Streammessages$Create,
+      callback: BodyResponseCallback<Schema$StreamMessage>
+    ): void;
+    create(callback: BodyResponseCallback<Schema$StreamMessage>): void;
+    create(
+      paramsOrCallback?:
+        | Params$Resource$Spaces$Streammessages$Create
+        | BodyResponseCallback<Schema$StreamMessage>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$StreamMessage>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$StreamMessage>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$StreamMessage>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Spaces$Streammessages$Create;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Spaces$Streammessages$Create;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://chat.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+parent}/streamMessages').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$StreamMessage>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$StreamMessage>(parameters);
+      }
+    }
+
+    /**
+     * Deletes an active stream message in a Google Chat space. Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/chat.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const chat = google.chat('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/chat.bot',
+     *       'https://www.googleapis.com/auth/chat.messages',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await chat.spaces.streamMessages.delete({
+     *     // Required. The resource name of the stream message to delete. Format: `spaces/{space\}/streamMessages/{stream_message\}`
+     *     name: 'spaces/my-space/streamMessages/my-streamMessage',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {}
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    delete(
+      params: Params$Resource$Spaces$Streammessages$Delete,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    delete(
+      params?: Params$Resource$Spaces$Streammessages$Delete,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Empty>>;
+    delete(
+      params: Params$Resource$Spaces$Streammessages$Delete,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    delete(
+      params: Params$Resource$Spaces$Streammessages$Delete,
+      options: MethodOptions | BodyResponseCallback<Schema$Empty>,
+      callback: BodyResponseCallback<Schema$Empty>
+    ): void;
+    delete(
+      params: Params$Resource$Spaces$Streammessages$Delete,
+      callback: BodyResponseCallback<Schema$Empty>
+    ): void;
+    delete(callback: BodyResponseCallback<Schema$Empty>): void;
+    delete(
+      paramsOrCallback?:
+        | Params$Resource$Spaces$Streammessages$Delete
+        | BodyResponseCallback<Schema$Empty>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Empty>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Empty> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Empty>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Spaces$Streammessages$Delete;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Spaces$Streammessages$Delete;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://chat.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'DELETE',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Empty>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Empty>(parameters);
+      }
+    }
+
+    /**
+     * Updates fields in an active stream message in a Google Chat space. Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/chat.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const chat = google.chat('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/chat.bot',
+     *       'https://www.googleapis.com/auth/chat.messages',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await chat.spaces.streamMessages.patch({
+     *     // Identifier. Resource name of the stream message. Format: `spaces/{space\}/streamMessages/{stream_message\}`
+     *     name: 'spaces/my-space/streamMessages/my-streamMessage',
+     *     // Required. The field paths to update. Separate multiple values with commas. Currently supported field paths: - `progress_text` - `stream_content_chunks`
+     *     updateMask: 'placeholder-value',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "markupSyntax": "my_markupSyntax",
+     *       //   "name": "my_name",
+     *       //   "nextChunkToken": "my_nextChunkToken",
+     *       //   "progressText": "my_progressText",
+     *       //   "referencedMessage": "my_referencedMessage",
+     *       //   "streamContentChunks": []
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "markupSyntax": "my_markupSyntax",
+     *   //   "name": "my_name",
+     *   //   "nextChunkToken": "my_nextChunkToken",
+     *   //   "progressText": "my_progressText",
+     *   //   "referencedMessage": "my_referencedMessage",
+     *   //   "streamContentChunks": []
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    patch(
+      params: Params$Resource$Spaces$Streammessages$Patch,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    patch(
+      params?: Params$Resource$Spaces$Streammessages$Patch,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$StreamMessage>>;
+    patch(
+      params: Params$Resource$Spaces$Streammessages$Patch,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    patch(
+      params: Params$Resource$Spaces$Streammessages$Patch,
+      options: MethodOptions | BodyResponseCallback<Schema$StreamMessage>,
+      callback: BodyResponseCallback<Schema$StreamMessage>
+    ): void;
+    patch(
+      params: Params$Resource$Spaces$Streammessages$Patch,
+      callback: BodyResponseCallback<Schema$StreamMessage>
+    ): void;
+    patch(callback: BodyResponseCallback<Schema$StreamMessage>): void;
+    patch(
+      paramsOrCallback?:
+        | Params$Resource$Spaces$Streammessages$Patch
+        | BodyResponseCallback<Schema$StreamMessage>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$StreamMessage>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$StreamMessage>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$StreamMessage>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Spaces$Streammessages$Patch;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Spaces$Streammessages$Patch;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://chat.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'PATCH',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$StreamMessage>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$StreamMessage>(parameters);
+      }
+    }
+  }
+
+  export interface Params$Resource$Spaces$Streammessages$Appendstreammessagecontent extends StandardParameters {
+    /**
+     * Required. The resource name of the stream message to append content to. Format: `spaces/{space\}/streamMessages/{stream_message\}`
+     */
+    name?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$AppendStreamMessageContentRequest;
+  }
+  export interface Params$Resource$Spaces$Streammessages$Commit extends StandardParameters {
+    /**
+     * Required. The resource name of the stream message to commit. Format: `spaces/{space\}/streamMessages/{stream_message\}`
+     */
+    name?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$CommitStreamMessageRequest;
+  }
+  export interface Params$Resource$Spaces$Streammessages$Create extends StandardParameters {
+    /**
+     * Required. The resource name of the space where the stream message will be created. Format: `spaces/{space\}`
+     */
+    parent?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$StreamMessage;
+  }
+  export interface Params$Resource$Spaces$Streammessages$Delete extends StandardParameters {
+    /**
+     * Required. The resource name of the stream message to delete. Format: `spaces/{space\}/streamMessages/{stream_message\}`
+     */
+    name?: string;
+  }
+  export interface Params$Resource$Spaces$Streammessages$Patch extends StandardParameters {
+    /**
+     * Identifier. Resource name of the stream message. Format: `spaces/{space\}/streamMessages/{stream_message\}`
+     */
+    name?: string;
+    /**
+     * Required. The field paths to update. Separate multiple values with commas. Currently supported field paths: - `progress_text` - `stream_content_chunks`
+     */
+    updateMask?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$StreamMessage;
   }
 
   export class Resource$Spaces$Threads {
