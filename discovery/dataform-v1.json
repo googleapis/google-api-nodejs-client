@@ -3283,7 +3283,7 @@
       }
     }
   },
-  "revision": "20261108",
+  "revision": "20261206",
   "rootUrl": "https://dataform.googleapis.com/",
   "schemas": {
     "ActionErrorTable": {
@@ -3865,6 +3865,10 @@
           "$ref": "Operations",
           "description": "The database operations executed by this action."
         },
+        "propertyGraph": {
+          "$ref": "PropertyGraph",
+          "description": "The property graph created by this action."
+        },
         "relation": {
           "$ref": "Relation",
           "description": "The database relation created/updated by this action."
@@ -4396,6 +4400,167 @@
       },
       "type": "object"
     },
+    "GraphEdgeTable": {
+      "description": "An edge table entry in the property graph schema.",
+      "id": "GraphEdgeTable",
+      "properties": {
+        "dataSource": {
+          "$ref": "Target",
+          "description": "Backing table."
+        },
+        "destination": {
+          "$ref": "GraphEndpoint",
+          "description": "Destination endpoint."
+        },
+        "edgeName": {
+          "description": "Edge table name.",
+          "type": "string"
+        },
+        "keys": {
+          "description": "Key columns.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "labels": {
+          "description": "Attached labels.",
+          "items": {
+            "$ref": "GraphLabel"
+          },
+          "type": "array"
+        },
+        "source": {
+          "$ref": "GraphEndpoint",
+          "description": "Source endpoint."
+        }
+      },
+      "type": "object"
+    },
+    "GraphEndpoint": {
+      "description": "Join specification linking an edge table to a node table.",
+      "id": "GraphEndpoint",
+      "properties": {
+        "edgeColumns": {
+          "description": "Join columns on the edge table.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "node": {
+          "description": "Referenced node table name.",
+          "type": "string"
+        },
+        "nodeColumns": {
+          "description": "Join columns on the node table.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "GraphField": {
+      "description": "A field exposed by a label.",
+      "id": "GraphField",
+      "properties": {
+        "description": {
+          "description": "Human-readable description of the field.",
+          "type": "string"
+        },
+        "expression": {
+          "description": "Optional SQL expression. If empty, maps to a source column.",
+          "type": "string"
+        },
+        "fieldName": {
+          "description": "Field name.",
+          "type": "string"
+        },
+        "synonyms": {
+          "description": "Alternative names for the field.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "GraphLabel": {
+      "description": "A label attached to a node table or edge table.",
+      "id": "GraphLabel",
+      "properties": {
+        "allColumns": {
+          "description": "If true, expose all source columns as fields.",
+          "type": "boolean"
+        },
+        "description": {
+          "description": "Human-readable description of the label.",
+          "type": "string"
+        },
+        "excludedColumns": {
+          "description": "Columns to exclude when all_columns is true.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "fields": {
+          "description": "Fields exposed by this label.",
+          "items": {
+            "$ref": "GraphField"
+          },
+          "type": "array"
+        },
+        "isDefault": {
+          "description": "Whether this is the default label for its container.",
+          "type": "boolean"
+        },
+        "labelName": {
+          "description": "Label name.",
+          "type": "string"
+        },
+        "synonyms": {
+          "description": "Alternative names for the label.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "GraphNodeTable": {
+      "description": "A node table entry in the property graph schema.",
+      "id": "GraphNodeTable",
+      "properties": {
+        "dataSource": {
+          "$ref": "Target",
+          "description": "Backing table."
+        },
+        "keys": {
+          "description": "Key columns.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "labels": {
+          "description": "Attached labels.",
+          "items": {
+            "$ref": "GraphLabel"
+          },
+          "type": "array"
+        },
+        "nodeName": {
+          "description": "Node table name.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "IamPolicyOverrideView": {
       "description": "Contains metadata about the IAM policy override for a given Dataform resource. If is_active is true, this the policy encoded in iam_policy_name is the source of truth for this resource. Will be provided in internal ESV2 views for: Workspaces, Repositories, Folders, TeamFolders.",
       "id": "IamPolicyOverrideView",
@@ -4505,6 +4670,21 @@
           "format": "int32",
           "type": "integer"
         },
+        "effectiveLineageEmissionMode": {
+          "description": "Output only. Indicates whether OpenLineage events are emitted for actions in this workflow invocation. Reflects the resolved emission state (from `workflow_settings.yaml` and `lineage_emission_mode`).",
+          "enum": [
+            "LINEAGE_EMISSION_MODE_UNSPECIFIED",
+            "ENABLED",
+            "DISABLED"
+          ],
+          "enumDescriptions": [
+            "Default. Yaml value from `workflow_settings.yaml` is used.",
+            "Emit OpenLineage events for this invocation.",
+            "Suppress OpenLineage events for this invocation."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
         "endUserAuthConfig": {
           "$ref": "EndUserAuthenticationConfig",
           "description": "Optional. Configuration for end user authentication. Do not set if `service_account` is used."
@@ -4542,6 +4722,20 @@
             "$ref": "Target"
           },
           "type": "array"
+        },
+        "lineageEmissionMode": {
+          "description": "Optional. Override for OpenLineage emission (set on an invocation or a WorkflowConfig).",
+          "enum": [
+            "LINEAGE_EMISSION_MODE_UNSPECIFIED",
+            "ENABLED",
+            "DISABLED"
+          ],
+          "enumDescriptions": [
+            "Default. Yaml value from `workflow_settings.yaml` is used.",
+            "Emit OpenLineage events for this invocation.",
+            "Suppress OpenLineage events for this invocation."
+          ],
+          "type": "string"
         },
         "queryPriority": {
           "description": "Optional. Specifies the priority for query execution in BigQuery. More information can be found at https://cloud.google.com/bigquery/docs/running-queries#queries.",
@@ -5184,6 +5378,46 @@
           "description": "Output only. If true, this resource is user-scoped, meaning it is either a workspace or sourced from a workspace.",
           "readOnly": true,
           "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "PropertyGraph": {
+      "description": "Represents a BigQuery property graph action. Defines a graph schema over one or more source tables (node tables) joined by relationship tables (edge tables), rendered as a CREATE PROPERTY GRAPH DDL statement.",
+      "id": "PropertyGraph",
+      "properties": {
+        "dependencyTargets": {
+          "description": "A list of actions that this action depends on.",
+          "items": {
+            "$ref": "Target"
+          },
+          "type": "array"
+        },
+        "description": {
+          "description": "Human-readable description of the property graph.",
+          "type": "string"
+        },
+        "disabled": {
+          "description": "Whether this action is disabled (i.e. should not be run).",
+          "type": "boolean"
+        },
+        "edges": {
+          "description": "Edge tables in the property graph.",
+          "items": {
+            "$ref": "GraphEdgeTable"
+          },
+          "type": "array"
+        },
+        "graphBody": {
+          "description": "Rendered CREATE PROPERTY GRAPH DDL body.",
+          "type": "string"
+        },
+        "nodes": {
+          "description": "Node tables in the property graph.",
+          "items": {
+            "$ref": "GraphNodeTable"
+          },
+          "type": "array"
         }
       },
       "type": "object"
