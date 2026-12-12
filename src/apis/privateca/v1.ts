@@ -875,6 +875,10 @@ export namespace privateca_v1 {
      * The resource name for an existing Cloud KMS CryptoKeyVersion in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x/cryptoKeyVersions/x`. This option enables full flexibility in the key's capabilities and properties.
      */
     cloudKmsKeyVersion?: string | null;
+    /**
+     * Output only. The protection level of the CA's KMS key.
+     */
+    protectionLevel?: string | null;
   }
   /**
    * Response message for CertificateAuthorityService.ListCaPools.
