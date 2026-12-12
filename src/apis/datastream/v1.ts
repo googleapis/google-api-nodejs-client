@@ -1216,6 +1216,10 @@ export namespace datastream_v1 {
      * Optional. Input only. A reference to a Secret Manager resource name storing the PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' and the 'ca_certificate' fields are mandatory. Mutually exclusive with the `client_key` field.
      */
     secretManagerStoredClientKey?: string | null;
+    /**
+     * Optional. The hostname mentioned in the Subject or SAN extension of the server certificate. If not provided, the server certificate is verified against the configured host address. For multi-host or SRV clusters, this single value applies to all discovered members, which must present a shared or wildcard SAN.
+     */
+    serverCertificateHostname?: string | null;
   }
   /**
    * CDC strategy to start replicating from the most recent position in the source.
