@@ -158,20 +158,20 @@ describe('Options', () => {
     await drive.files.get({auth: 'apikey3', fileId: 'woot'});
   });
 
-  it('should NOT respect global options for root url', async () => {
+  it('should respect global options for root url', async () => {
     const google = new GoogleApis();
-    google.options({
-      rootUrl: 'http.example.com',
-    });
+    const rootUrl = 'https://global.example.com';
+    google.options({rootUrl});
     const drive = google.drive({version: 'v2', auth: 'apikey2'});
-    createNockRequestHeaders(
-      '/drive/v2/files/woot?key=apikey3',
-      'rootUrl',
-      'http.example.com',
+    const scope = nock(rootUrl)
+      .get('/drive/v2/files/woot?key=apikey3')
+      .reply(200);
+    const res = await drive.files.get({auth: 'apikey3', fileId: 'woot'});
+    scope.done();
+    assert.strictEqual(
+      res.config.url.href,
+      'https://global.example.com/drive/v2/files/woot?key=apikey3',
     );
-    await assert.rejects(async () => {
-      await drive.files.get({auth: 'apikey3', fileId: 'woot'});
-    }, /reason: Nock: No match for request/);
   });
 
   it('should apply endpoint options to request object like timeout', async () => {
