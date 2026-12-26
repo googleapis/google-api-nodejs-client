@@ -148,6 +148,32 @@ export namespace tasks_v1 {
     surfaceType?: string | null;
   }
   /**
+   * Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+   */
+  export interface Schema$Date {
+    /**
+     * Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
+     */
+    day?: number | null;
+    /**
+     * Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+     */
+    month?: number | null;
+    /**
+     * Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+     */
+    year?: number | null;
+  }
+  /**
+   * Deadline information for a task.
+   */
+  export interface Schema$Deadline {
+    /**
+     * Optional. The deadline date: a calendar date without a time zone.
+     */
+    date?: Schema$Date;
+  }
+  /**
    * Information about the Drive resource where a task was assigned from (the document, sheet, etc.).
    */
   export interface Schema$DriveResourceInfo {
@@ -178,15 +204,19 @@ export namespace tasks_v1 {
      */
     assignmentInfo?: Schema$AssignmentInfo;
     /**
-     * Completion date of the task (as a RFC 3339 timestamp). This field is omitted if the task has not been completed.
+     * Optional. Completion date of the task (as a RFC 3339 timestamp). This field is omitted if the task has not been completed.
      */
     completed?: string | null;
     /**
-     * Flag indicating whether the task has been deleted. For assigned tasks this field is read-only. They can only be deleted by calling tasks.delete, in which case both the assigned task and the original task (in Docs or Chat Spaces) are deleted. To delete the assigned task only, navigate to the assignment surface and unassign the task from there. The default is False.
+     * Optional. The date by which the task should be completed. Not permitted to be set on recurring tasks. In `tasks.update`, omitting `deadline` leaves an existing deadline unchanged; to clear it, pass an empty `deadline` object (`{\}`). Clearing or omitting it never fails.
+     */
+    deadline?: Schema$Deadline;
+    /**
+     * Optional. Flag indicating whether the task has been deleted. For assigned tasks this field is read-only. They can only be deleted by calling tasks.delete, in which case both the assigned task and the original task (in Docs or Chat Spaces) are deleted. To delete the assigned task only, navigate to the assignment surface and unassign the task from there. The default is False.
      */
     deleted?: boolean | null;
     /**
-     * Scheduled date for the task (as an RFC 3339 timestamp). Optional. This represents the day that the task should be done, or that the task is visible on the calendar grid. It doesn't represent the deadline of the task. Only date information is recorded; the time portion of the timestamp is discarded when setting this field. It isn't possible to read or write the time that a task is scheduled for using the API.
+     * Optional. Scheduled date for the task (as an RFC 3339 timestamp). This represents the day that the task should be done, or that the task is visible on the calendar grid. It doesn't represent the deadline of the task; use `deadline` for that. Only date information is recorded; the time portion of the timestamp is discarded when setting this field. It isn't possible to read or write the time that a task is scheduled for using the API.
      */
     due?: string | null;
     /**
@@ -210,7 +240,7 @@ export namespace tasks_v1 {
      */
     links?: Array<{description?: string; link?: string; type?: string}> | null;
     /**
-     * Notes describing the task. Tasks assigned from Google Docs cannot have notes. Optional. Maximum length allowed: 8192 characters.
+     * Optional. Notes describing the task. Tasks assigned from Google Docs cannot have notes. Maximum length allowed: 8192 characters.
      */
     notes?: string | null;
     /**
@@ -226,11 +256,11 @@ export namespace tasks_v1 {
      */
     selfLink?: string | null;
     /**
-     * Status of the task. This is either "needsAction" or "completed".
+     * Optional. Status of the task. This is either "needsAction" or "completed".
      */
     status?: string | null;
     /**
-     * Title of the task. Maximum length allowed: 1024 characters.
+     * Optional. Title of the task. Maximum length allowed: 1024 characters.
      */
     title?: string | null;
     /**
@@ -263,7 +293,7 @@ export namespace tasks_v1 {
      */
     selfLink?: string | null;
     /**
-     * Title of the task list. Maximum length allowed: 1024 characters.
+     * Optional. Title of the task list. Maximum length allowed: 1024 characters.
      */
     title?: string | null;
     /**
@@ -1554,6 +1584,7 @@ export namespace tasks_v1 {
      *   // {
      *   //   "assignmentInfo": {},
      *   //   "completed": "my_completed",
+     *   //   "deadline": {},
      *   //   "deleted": false,
      *   //   "due": "my_due",
      *   //   "etag": "my_etag",
@@ -1709,6 +1740,7 @@ export namespace tasks_v1 {
      *       // {
      *       //   "assignmentInfo": {},
      *       //   "completed": "my_completed",
+     *       //   "deadline": {},
      *       //   "deleted": false,
      *       //   "due": "my_due",
      *       //   "etag": "my_etag",
@@ -1733,6 +1765,7 @@ export namespace tasks_v1 {
      *   // {
      *   //   "assignmentInfo": {},
      *   //   "completed": "my_completed",
+     *   //   "deadline": {},
      *   //   "deleted": false,
      *   //   "due": "my_due",
      *   //   "etag": "my_etag",
@@ -2055,6 +2088,7 @@ export namespace tasks_v1 {
      *   // {
      *   //   "assignmentInfo": {},
      *   //   "completed": "my_completed",
+     *   //   "deadline": {},
      *   //   "deleted": false,
      *   //   "due": "my_due",
      *   //   "etag": "my_etag",
@@ -2207,6 +2241,7 @@ export namespace tasks_v1 {
      *       // {
      *       //   "assignmentInfo": {},
      *       //   "completed": "my_completed",
+     *       //   "deadline": {},
      *       //   "deleted": false,
      *       //   "due": "my_due",
      *       //   "etag": "my_etag",
@@ -2231,6 +2266,7 @@ export namespace tasks_v1 {
      *   // {
      *   //   "assignmentInfo": {},
      *   //   "completed": "my_completed",
+     *   //   "deadline": {},
      *   //   "deleted": false,
      *   //   "due": "my_due",
      *   //   "etag": "my_etag",
@@ -2384,6 +2420,7 @@ export namespace tasks_v1 {
      *       // {
      *       //   "assignmentInfo": {},
      *       //   "completed": "my_completed",
+     *       //   "deadline": {},
      *       //   "deleted": false,
      *       //   "due": "my_due",
      *       //   "etag": "my_etag",
@@ -2408,6 +2445,7 @@ export namespace tasks_v1 {
      *   // {
      *   //   "assignmentInfo": {},
      *   //   "completed": "my_completed",
+     *   //   "deadline": {},
      *   //   "deleted": false,
      *   //   "due": "my_due",
      *   //   "etag": "my_etag",
