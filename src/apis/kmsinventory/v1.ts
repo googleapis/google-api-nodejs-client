@@ -272,7 +272,7 @@ export namespace kmsinventory_v1 {
      */
     labels?: {[key: string]: string} | null;
     /**
-     * Output only. The resource name for this CryptoKey in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x`.
+     * Identifier. The resource name for this CryptoKey in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x`.
      */
     name?: string | null;
     /**
@@ -353,7 +353,7 @@ export namespace kmsinventory_v1 {
      */
     importTime?: string | null;
     /**
-     * Output only. The resource name for this CryptoKeyVersion in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x/cryptoKeyVersions/x`.
+     * Identifier. The resource name for this CryptoKeyVersion in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x/cryptoKeyVersions/x`.
      */
     name?: string | null;
     /**
