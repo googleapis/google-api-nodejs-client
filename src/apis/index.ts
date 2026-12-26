@@ -184,6 +184,10 @@ import {
   VERSIONS as businessprofileperformanceVersions,
   businessprofileperformance,
 } from './businessprofileperformance';
+import {
+  VERSIONS as businessprofilereviewsVersions,
+  businessprofilereviews,
+} from './businessprofilereviews';
 import {VERSIONS as calendarVersions, calendar} from './calendar';
 import {
   VERSIONS as certificatemanagerVersions,
@@ -793,6 +797,7 @@ import {
   VERSIONS as walletobjectsVersions,
   walletobjects,
 } from './walletobjects';
+import {VERSIONS as weatherVersions, weather} from './weather';
 import {
   VERSIONS as webcontentpublisherVersions,
   webcontentpublisher,
@@ -898,6 +903,7 @@ export const APIS: APIList = {
   blogger: bloggerVersions,
   books: booksVersions,
   businessprofileperformance: businessprofileperformanceVersions,
+  businessprofilereviews: businessprofilereviewsVersions,
   calendar: calendarVersions,
   certificatemanager: certificatemanagerVersions,
   ces: cesVersions,
@@ -1159,6 +1165,7 @@ export const APIS: APIList = {
   vmwareengine: vmwareengineVersions,
   vpcaccess: vpcaccessVersions,
   walletobjects: walletobjectsVersions,
+  weather: weatherVersions,
   webcontentpublisher: webcontentpublisherVersions,
   webfonts: webfontsVersions,
   webmasters: webmastersVersions,
@@ -1239,6 +1246,7 @@ export class GeneratedAPIs {
   blogger = blogger;
   books = books;
   businessprofileperformance = businessprofileperformance;
+  businessprofilereviews = businessprofilereviews;
   calendar = calendar;
   certificatemanager = certificatemanager;
   ces = ces;
@@ -1500,6 +1508,7 @@ export class GeneratedAPIs {
   vmwareengine = vmwareengine;
   vpcaccess = vpcaccess;
   walletobjects = walletobjects;
+  weather = weather;
   webcontentpublisher = webcontentpublisher;
   webfonts = webfonts;
   webmasters = webmasters;
