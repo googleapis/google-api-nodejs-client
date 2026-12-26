@@ -858,7 +858,7 @@
               ]
             },
             "lookupContext": {
-              "description": "Looks up LLM Context for the specified resources.Note: For each resource, LookupContext retrieves up to 5 linked Business Glossary terms (definition entry links) and includes up to 25 top-level schema fields by default (when all_schema_fields is false, subject to context_budget). On wide tables with many column-level glossary terms, some linked terms may not be returned.",
+              "description": "Looks up LLM Context for the specified resources.Note: For each resource, LookupContext retrieves up to 10 linked Business Glossary terms (definition entry links) and includes up to 25 top-level schema fields by default (when all_schema_fields is false, subject to context_budget). On wide tables with many column-level glossary terms, some linked terms may not be returned.",
               "flatPath": "v1/projects/{projectsId}/locations/{locationsId}:lookupContext",
               "httpMethod": "POST",
               "id": "dataplex.projects.locations.lookupContext",
@@ -3173,7 +3173,7 @@
                 "jobs": {
                   "methods": {
                     "cancel": {
-                      "description": "Cancels a running/pending DataScan job.",
+                      "description": "Cancels a running or pending DataScanJob resource.Canceling a job for a DataScan resource of type DATA_DOCUMENTATION is not supported. You can cancel jobs only for DataScan resources of type DATA_QUALITY, DATA_PROFILE, DATA_DISCOVERY, or DATA_QUALITY_ROLLUP.",
                       "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/dataScans/{dataScansId}/jobs/{jobsId}:cancel",
                       "httpMethod": "POST",
                       "id": "dataplex.projects.locations.dataScans.jobs.cancel",
@@ -3856,6 +3856,82 @@
                 }
               },
               "resources": {
+                "changeEvents": {
+                  "methods": {
+                    "get": {
+                      "description": "Gets details of a single ChangeEvent.",
+                      "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/entryGroups/{entryGroupsId}/changeEvents/{changeEventsId}",
+                      "httpMethod": "GET",
+                      "id": "dataplex.projects.locations.entryGroups.changeEvents.get",
+                      "parameterOrder": [
+                        "name"
+                      ],
+                      "parameters": {
+                        "name": {
+                          "description": "Required. The resource name of the ChangeEvent, in the format: projects/{project_id_or_number}/locations/{location_id}/entryGroups/{entry_group_id}/changeEvents/{change_event_id}.",
+                          "location": "path",
+                          "pattern": "^projects/[^/]+/locations/[^/]+/entryGroups/[^/]+/changeEvents/[^/]+$",
+                          "required": true,
+                          "type": "string"
+                        }
+                      },
+                      "path": "v1/{+name}",
+                      "response": {
+                        "$ref": "GoogleCloudDataplexV1ChangeEvent"
+                      },
+                      "scopes": [
+                        "https://www.googleapis.com/auth/cloud-platform",
+                        "https://www.googleapis.com/auth/cloud-platform.read-only",
+                        "https://www.googleapis.com/auth/dataplex.read-write",
+                        "https://www.googleapis.com/auth/dataplex.readonly"
+                      ]
+                    },
+                    "list": {
+                      "description": "Lists ChangeEvents under an entry group, or across all entry groups in a project and location (using wildcard -). Results are returned in reverse chronological order (event_time descending). The new_state and old_state fields in the returned ChangeEvent objects are omitted. Use GetChangeEvent to retrieve them.",
+                      "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/entryGroups/{entryGroupsId}/changeEvents",
+                      "httpMethod": "GET",
+                      "id": "dataplex.projects.locations.entryGroups.changeEvents.list",
+                      "parameterOrder": [
+                        "parent"
+                      ],
+                      "parameters": {
+                        "filter": {
+                          "description": "Optional. Filter expression to restrict the returned change events. Supported filter fields and operators: - resource: Exact match (=) or prefix match (:). - resource_type: Exact match (=). - action_type: Exact match (=). - author: Exact match (=). - event_time: Relational operators (>, >=, <, <=). - aspect_keys: Has element operator (:). Filters by modified aspect keys.String equality (=) and aspect_keys (:) support * wildcards. * cannot be escaped to match a literal asterisk in these operators (\\* is still treated as a wildcard), whereas resource: performs a literal prefix match.",
+                          "location": "query",
+                          "type": "string"
+                        },
+                        "pageSize": {
+                          "description": "Optional. Maximum number of ChangeEvents to return. The service may return fewer than this value. If unspecified, at most 10 events will be returned. The maximum value is 100; values above 100 will be coerced to 100.",
+                          "format": "int32",
+                          "location": "query",
+                          "type": "integer"
+                        },
+                        "pageToken": {
+                          "description": "Optional. A page token, received from a previous ListChangeEvents call. Provide this to retrieve the subsequent page.",
+                          "location": "query",
+                          "type": "string"
+                        },
+                        "parent": {
+                          "description": "Required. The parent entry group name, in the format: projects/{project_id_or_number}/locations/{location_id}/entryGroups/{entry_group_id}. Use - as the entry_group_id to list change events across all entry groups.",
+                          "location": "path",
+                          "pattern": "^projects/[^/]+/locations/[^/]+/entryGroups/[^/]+$",
+                          "required": true,
+                          "type": "string"
+                        }
+                      },
+                      "path": "v1/{+parent}/changeEvents",
+                      "response": {
+                        "$ref": "GoogleCloudDataplexV1ListChangeEventsResponse"
+                      },
+                      "scopes": [
+                        "https://www.googleapis.com/auth/cloud-platform",
+                        "https://www.googleapis.com/auth/cloud-platform.read-only",
+                        "https://www.googleapis.com/auth/dataplex.read-write",
+                        "https://www.googleapis.com/auth/dataplex.readonly"
+                      ]
+                    }
+                  }
+                },
                 "entries": {
                   "methods": {
                     "create": {
@@ -7920,7 +7996,7 @@
       }
     }
   },
-  "revision": "20261202",
+  "revision": "20261214",
   "rootUrl": "https://dataplex.googleapis.com/",
   "schemas": {
     "Empty": {
@@ -8388,6 +8464,10 @@
           "format": "int32",
           "type": "integer"
         },
+        "search": {
+          "$ref": "GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch",
+          "description": "Optional. The Search annotation defines how a field is indexed and retrieved in search."
+        },
         "stringType": {
           "description": "Optional. You can use String Type annotations to specify special meaning to string fields. The following values are supported: richText: The field must be interpreted as a rich text field. markdown: The field must be interpreted as a markdown field. url: A fully qualified URL link. resource: A service qualified resource reference.",
           "type": "string"
@@ -8398,6 +8478,17 @@
             "type": "string"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch": {
+      "description": "The Search annotation defines how a field is indexed and retrieved in search.",
+      "id": "GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch",
+      "properties": {
+        "retrievable": {
+          "description": "Optional. Marks a field as retrievable so that its value is returned in SearchEntriesResult.aspect_field_values of semantic search results (SearchEntriesRequest.semantic_search set to true). Can only be set on primitive and enum fields, including the items of arrays and maps. Ignored for aspect types whose data_classification is METADATA_AND_DATA.",
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -9015,6 +9106,91 @@
       "properties": {},
       "type": "object"
     },
+    "GoogleCloudDataplexV1ChangeEvent": {
+      "description": "A change event represents a single change to a resource in the Knowledge Catalog.The old_state and new_state fields (of type ResourceState) represent the state of the resource before and after the change, respectively. For CREATE events, old_state is not set. For DELETE events, new_state is not set.These states are not full copies of the resource, but are stripped down to contain only: The fields that were actually modified in this change, as specified in the change_mask. Resource identifiers and required fields necessary to identify and interpret the resource: For EntryGroup: name is omitted as it is already present in ChangeEvent.resource. For Entry: entry_type (Required). name is omitted as it is already present in ChangeEvent.resource. For EntryLink: entry_link_type (Required). entry_references is included for CREATE and DELETE events. name is omitted as it is already present in ChangeEvent.resource. Modified aspects (contained within Entry or EntryLink), whose keys are listed in aspect_keys. The populated fields of each Aspect depend on how the aspect changed: For created aspects (present only in new_state): only data and, if set, aspect_source are populated. Other fields such as aspect_type and path are omitted (they can be derived from the aspect map key). For updated aspects (present in old_state and new_state): only the modified fields among data and aspect_source are populated. For example, an aspect_source-only update populates only aspect_source and omits data (omitting data does not indicate that data was cleared). Other fields such as aspect_type and path are omitted. For deleted aspects (present only in old_state): the full Aspect before deletion is populated, including aspect_type, path (for Entry), data, aspect_source (if set), and output-only metadata fields (create_time and update_time).Output-only metadata fields of the resource, create_time and update_time, are excluded from old_state and new_state as they are redundant with the ChangeEvent's own event_time.",
+      "id": "GoogleCloudDataplexV1ChangeEvent",
+      "properties": {
+        "actionType": {
+          "description": "Output only. The type of action that triggered this change event.",
+          "enum": [
+            "ACTION_TYPE_UNSPECIFIED",
+            "CREATE",
+            "UPDATE",
+            "DELETE"
+          ],
+          "enumDescriptions": [
+            "Action type is unspecified.",
+            "The resource was created.",
+            "The resource was updated.",
+            "The resource was deleted."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "aspectKeys": {
+          "description": "Output only. The keys of the Aspects that were modified in this change. Only populated if the changed resource is an Entry or EntryLink. Uses the same key format as Entry.aspects and EntryLink.aspects: {project_number}.{location_id}.{aspect_type_id} for top-level aspects, or {project_number}.{location_id}.{aspect_type_id}@{path} for path-level Entry aspects.",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "author": {
+          "description": "Output only. The email address of the user or service account that initiated the change.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "changeMask": {
+          "description": "Output only. The field mask containing the paths of the fields modified in this change. For CREATE and DELETE actions, this mask contains a single path '*' representing a full change of all fields in the resource.",
+          "format": "google-fieldmask",
+          "readOnly": true,
+          "type": "string"
+        },
+        "eventTime": {
+          "description": "Output only. The time when the change was applied to the catalog.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        },
+        "name": {
+          "description": "Output only. Identifier. The relative resource name of the change event, in the format: projects/{project_id_or_number}/locations/{location_id}/entryGroups/{entry_group_id}/changeEvents/{change_event_id}.",
+          "type": "string"
+        },
+        "newState": {
+          "$ref": "GoogleCloudDataplexV1ResourceState",
+          "description": "Output only. The state of the resource after this change was applied. In case of DELETE, this field is not set. This sub-message is populated ONLY with the fields specified in the change_mask and ONLY with the aspects specified in aspect_keys. This field is omitted in ListChangeEvents and only returned in GetChangeEvent.",
+          "readOnly": true
+        },
+        "oldState": {
+          "$ref": "GoogleCloudDataplexV1ResourceState",
+          "description": "Output only. The state of the resource before this change was applied. In case of CREATE, this field is not set. This sub-message is populated ONLY with the fields specified in the change_mask and ONLY with the aspects specified in aspect_keys. This field is omitted in ListChangeEvents and only returned in GetChangeEvent.",
+          "readOnly": true
+        },
+        "resource": {
+          "description": "Output only. The relative resource name of the resource that was changed, e.g.: projects/{project_id}/locations/{location_id}/entryGroups/{entry_group_id}/entries/{entry_id}.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "resourceType": {
+          "description": "Output only. The type of resource that was changed.",
+          "enum": [
+            "RESOURCE_TYPE_UNSPECIFIED",
+            "ENTRY_GROUP",
+            "ENTRY",
+            "ENTRY_LINK"
+          ],
+          "enumDescriptions": [
+            "Resource type is unspecified.",
+            "The resource is an EntryGroup.",
+            "The resource is an Entry.",
+            "The resource is an EntryLink."
+          ],
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudDataplexV1ChangeRequest": {
       "description": "Represents a proposed change to a metadata resource.",
       "id": "GoogleCloudDataplexV1ChangeRequest",
@@ -9225,15 +9401,15 @@
       "id": "GoogleCloudDataplexV1ContactIdentity",
       "properties": {
         "contactId": {
-          "description": "Optional. Email ID or freeform ID of the Contact person.",
+          "description": "Optional. Email ID or freeform ID of the Contact person. If provided, must not be blank and cannot have leading or trailing whitespace.",
           "type": "string"
         },
         "contactName": {
-          "description": "Required. Name of the contact person for the Data Domain; unvalidated freeform text.",
+          "description": "Required. Name of the contact person for the Data Domain; freeform text. Must not be blank and cannot have leading or trailing whitespace.",
           "type": "string"
         },
         "contactRole": {
-          "description": "Required. Designation of the person i.e. Data Steward or Data Analyst. Example values: owner, steward, producer, admin.",
+          "description": "Required. Designation of the person i.e. Data Steward or Data Analyst. Example values: owner, steward, producer, admin. Must not be blank and cannot have leading or trailing whitespace.",
           "type": "string"
         }
       },
@@ -9244,7 +9420,7 @@
       "id": "GoogleCloudDataplexV1Contacts",
       "properties": {
         "identities": {
-          "description": "Required. Identities of the business contacts.",
+          "description": "Required. Identities of the business contacts. Must not be empty, and at least one contact must have the role owner.",
           "items": {
             "$ref": "GoogleCloudDataplexV1ContactIdentity"
           },
@@ -9362,6 +9538,21 @@
           },
           "description": "Optional. Access groups configurations for this data asset.The key is DataProduct.AccessGroup.id and the value is AccessGroupConfig.Example: { \"analyst\": { \"iamRoles\": [\"roles/bigquery.dataViewer\"] } } Currently, at most one IAM role is allowed per access group. For providing multiple predefined IAM roles, wrap them in a custom IAM role as per https://cloud.google.com/iam/docs/creating-custom-roles.",
           "type": "object"
+        },
+        "assetType": {
+          "description": "Output only. Type of the data asset.",
+          "enum": [
+            "ASSET_TYPE_UNSPECIFIED",
+            "DATA",
+            "CONTEXT"
+          ],
+          "enumDescriptions": [
+            "Asset type is unspecified.",
+            "Represents a data resource (e.g. BigQuery table or dataset, Cloud Storage bucket).",
+            "Represents a context resource (e.g. Catalog Entry Group or Context Set)."
+          ],
+          "readOnly": true,
+          "type": "string"
         },
         "createTime": {
           "description": "Output only. The time at which the data asset was created.",
@@ -10775,6 +10966,105 @@
       },
       "type": "object"
     },
+    "GoogleCloudDataplexV1DataQualityRollupDimensionResult": {
+      "description": "DataQualityRollupDimensionResult provides a per-dimension view of the rollup results.",
+      "id": "GoogleCloudDataplexV1DataQualityRollupDimensionResult",
+      "properties": {
+        "dimension": {
+          "$ref": "GoogleCloudDataplexV1DataQualityRollupDimensionThreshold",
+          "description": "Output only. The dimension config specified in the DataQualityRollupSpec, as is.",
+          "readOnly": true
+        },
+        "evaluatedAssetCount": {
+          "description": "Output only. Number of member assets evaluated for this dimension in a Data Product scan.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "passed": {
+          "description": "Output only. Whether the dimension passed or failed.",
+          "readOnly": true,
+          "type": "boolean"
+        },
+        "score": {
+          "description": "Output only. The dimension-level data quality score for this data scan job.The score ranges between 0.0, 100.0.",
+          "format": "float",
+          "readOnly": true,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDataplexV1DataQualityRollupDimensionThreshold": {
+      "description": "DataQualityRollupDimensionThreshold provides a threshold for a dimension.",
+      "id": "GoogleCloudDataplexV1DataQualityRollupDimensionThreshold",
+      "properties": {
+        "name": {
+          "description": "Required. The name of the dimension. Only predefined dimensions are supported. Allowed values are: COMPLETENESS, ACCURACY, CONSISTENCY, VALIDITY, UNIQUENESS, FRESHNESS, and VOLUME.",
+          "type": "string"
+        },
+        "threshold": {
+          "description": "Required. The minimum passing quality score threshold in 0.0, 100.0.",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDataplexV1DataQualityRollupResult": {
+      "description": "The output of a data quality rollup scan.",
+      "id": "GoogleCloudDataplexV1DataQualityRollupResult",
+      "properties": {
+        "catalogPublishingStatus": {
+          "$ref": "GoogleCloudDataplexV1DataScanCatalogPublishingStatus",
+          "description": "Output only. The status of publishing the data scan as Dataplex Universal Catalog metadata.",
+          "readOnly": true
+        },
+        "dimensionResults": {
+          "description": "Output only. A list of results at the dimension level.",
+          "items": {
+            "$ref": "GoogleCloudDataplexV1DataQualityRollupDimensionResult"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "passed": {
+          "description": "Output only. Overall data quality result -- true if all thresholds passed.",
+          "readOnly": true,
+          "type": "boolean"
+        },
+        "score": {
+          "description": "Output only. The overall data quality score in 0.0, 100.0.",
+          "format": "float",
+          "readOnly": true,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDataplexV1DataQualityRollupSpec": {
+      "description": "Settings for a data quality rollup scan.",
+      "id": "GoogleCloudDataplexV1DataQualityRollupSpec",
+      "properties": {
+        "catalogPublishingEnabled": {
+          "description": "Optional. If set, the latest DataScan job result will be published as Dataplex Universal Catalog metadata.",
+          "type": "boolean"
+        },
+        "dimensionThresholds": {
+          "description": "Optional. The dimension thresholds for the data quality rollup scan.",
+          "items": {
+            "$ref": "GoogleCloudDataplexV1DataQualityRollupDimensionThreshold"
+          },
+          "type": "array"
+        },
+        "overallScoreThreshold": {
+          "description": "Optional. The minimum passing quality score threshold in 0.0, 100.0.",
+          "format": "float",
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudDataplexV1DataQualityRule": {
       "description": "A rule captures data quality intent about a data source.",
       "id": "GoogleCloudDataplexV1DataQualityRule",
@@ -11528,7 +11818,7 @@
       "type": "object"
     },
     "GoogleCloudDataplexV1DataScan": {
-      "description": "Represents a user-visible job which provides the insights for the related data source.For example: Data quality: generates queries based on the rules and runs against the data to get data quality check results. For more information, see Auto data quality overview (https://cloud.google.com/dataplex/docs/auto-data-quality-overview). Data profile: analyzes the data in tables and generates insights about the structure, content and relationships (such as null percent, cardinality, min/max/mean, etc). For more information, see About data profiling (https://cloud.google.com/dataplex/docs/data-profiling-overview). Data discovery: scans data in Cloud Storage buckets to extract and then catalog metadata. For more information, see Discover and catalog Cloud Storage data (https://cloud.google.com/bigquery/docs/automatic-discovery). Data documentation: analyzes the table or dataset metadata and generates insights. For tables, insights include descriptions and sample SQL queries. For datasets, insights include descriptions, schema relationships and sample SQL queries. For more information, see Generate data insights in BigQuery (https://cloud.google.com/bigquery/docs/data-insights).",
+      "description": "Represents a user-visible job which provides the insights for the related data source.For example: Data quality: generates queries based on the rules and runs against the data to get data quality check results. For more information, see Auto data quality overview (https://cloud.google.com/dataplex/docs/auto-data-quality-overview). Data profile: analyzes the data in tables and generates insights about the structure, content and relationships (such as null percent, cardinality, min/max/mean, etc). For more information, see About data profiling (https://cloud.google.com/dataplex/docs/data-profiling-overview). Data discovery: scans data in Cloud Storage buckets to extract and then catalog metadata. For more information, see Discover and catalog Cloud Storage data (https://cloud.google.com/bigquery/docs/automatic-discovery). Data documentation: analyzes the table or dataset metadata and generates insights. For tables, insights include descriptions and sample SQL queries. For datasets, insights include descriptions, schema relationships and sample SQL queries. For more information, see Generate data insights in BigQuery (https://cloud.google.com/bigquery/docs/data-insights). Data quality rollup: computes overall and per-dimension data quality scores for a data product and evaluates them against the configured thresholds.",
       "id": "GoogleCloudDataplexV1DataScan",
       "properties": {
         "createTime": {
@@ -11572,6 +11862,15 @@
           "$ref": "GoogleCloudDataplexV1DataQualityResult",
           "description": "Output only. The result of a data quality scan.",
           "readOnly": true
+        },
+        "dataQualityRollupResult": {
+          "$ref": "GoogleCloudDataplexV1DataQualityRollupResult",
+          "description": "Output only. The result of a data quality rollup scan.",
+          "readOnly": true
+        },
+        "dataQualityRollupSpec": {
+          "$ref": "GoogleCloudDataplexV1DataQualityRollupSpec",
+          "description": "Optional. Settings for a data quality rollup scan."
         },
         "dataQualitySpec": {
           "$ref": "GoogleCloudDataplexV1DataQualitySpec",
@@ -11636,14 +11935,16 @@
             "DATA_QUALITY",
             "DATA_PROFILE",
             "DATA_DISCOVERY",
-            "DATA_DOCUMENTATION"
+            "DATA_DOCUMENTATION",
+            "DATA_QUALITY_ROLLUP"
           ],
           "enumDescriptions": [
             "The data scan type is unspecified.",
             "Data quality scan.",
             "Data profile scan.",
             "Data discovery scan.",
-            "Data documentation scan."
+            "Data documentation scan.",
+            "Data quality rollup scan."
           ],
           "readOnly": true,
           "type": "string"
@@ -11805,13 +12106,15 @@
             "SCAN_TYPE_UNSPECIFIED",
             "DATA_PROFILE",
             "DATA_QUALITY",
-            "DATA_DISCOVERY"
+            "DATA_DISCOVERY",
+            "DATA_QUALITY_ROLLUP"
           ],
           "enumDescriptions": [
             "An unspecified data scan type.",
             "Data scan for data profile.",
             "Data scan for data quality.",
-            "Data scan for data discovery."
+            "Data scan for data discovery.",
+            "Data scan for data quality rollup."
           ],
           "type": "string"
         }
@@ -12093,6 +12396,16 @@
           "description": "Output only. The result of a data quality scan.",
           "readOnly": true
         },
+        "dataQualityRollupResult": {
+          "$ref": "GoogleCloudDataplexV1DataQualityRollupResult",
+          "description": "Output only. The result of a data quality rollup scan.",
+          "readOnly": true
+        },
+        "dataQualityRollupSpec": {
+          "$ref": "GoogleCloudDataplexV1DataQualityRollupSpec",
+          "description": "Output only. Settings for a data quality rollup scan.",
+          "readOnly": true
+        },
         "dataQualitySpec": {
           "$ref": "GoogleCloudDataplexV1DataQualitySpec",
           "description": "Output only. Settings for a data quality scan.",
@@ -12157,14 +12470,16 @@
             "DATA_QUALITY",
             "DATA_PROFILE",
             "DATA_DISCOVERY",
-            "DATA_DOCUMENTATION"
+            "DATA_DOCUMENTATION",
+            "DATA_QUALITY_ROLLUP"
           ],
           "enumDescriptions": [
             "The data scan type is unspecified.",
             "Data quality scan.",
             "Data profile scan.",
             "Data discovery scan.",
-            "Data documentation scan."
+            "Data documentation scan.",
+            "Data quality rollup scan."
           ],
           "readOnly": true,
           "type": "string"
@@ -12186,7 +12501,7 @@
           "type": "string"
         },
         "resource": {
-          "description": "Immutable. The service-qualified full resource name of the cloud resource for a DataScan job to scan against. The field could either be: Cloud Storage bucket for DataDiscoveryScan Format: //storage.googleapis.com/projects/PROJECT_ID/buckets/BUCKET_ID or BigQuery table of type \"TABLE\" for DataProfileScan/DataQualityScan/DataDocumentationScan Format: //bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID/tables/TABLE_ID or BigQuery dataset for DataDocumentationScan only Format: //bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID",
+          "description": "Immutable. The service-qualified full resource name of the cloud resource for a DataScan job to scan against. The field could either be: Cloud Storage bucket for DataDiscoveryScan Format: //storage.googleapis.com/projects/PROJECT_ID/buckets/BUCKET_ID or BigQuery table of type \"TABLE\" for DataProfileScan/DataQualityScan/DataDocumentationScan Format: //bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID/tables/TABLE_ID or BigQuery dataset for DataDocumentationScan only Format: //bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID or Data product for DataQualityRollupScan only Format: //dataplex.googleapis.com/projects/PROJECT_ID/locations/LOCATION_ID/dataProducts/DATA_PRODUCT_ID",
           "type": "string"
         }
       },
@@ -13982,6 +14297,24 @@
       },
       "type": "object"
     },
+    "GoogleCloudDataplexV1ListChangeEventsResponse": {
+      "description": "Response message for ListChangeEvents.",
+      "id": "GoogleCloudDataplexV1ListChangeEventsResponse",
+      "properties": {
+        "changeEvents": {
+          "description": "The list of ChangeEvents.",
+          "items": {
+            "$ref": "GoogleCloudDataplexV1ChangeEvent"
+          },
+          "type": "array"
+        },
+        "nextPageToken": {
+          "description": "A token, which can be sent as page_token to retrieve the next page. If this field is omitted, there are no subsequent pages.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudDataplexV1ListChangeRequestsResponse": {
       "description": "Response message for ListChangeRequests.",
       "id": "GoogleCloudDataplexV1ListChangeRequestsResponse",
@@ -15221,6 +15554,28 @@
       },
       "type": "object"
     },
+    "GoogleCloudDataplexV1ResourceState": {
+      "description": "Wrapper for polymorphic resource payloads. Represents a partial state of a resource in a ChangeEvent. See the ChangeEvent documentation for details on which fields are populated in this message.",
+      "id": "GoogleCloudDataplexV1ResourceState",
+      "properties": {
+        "entry": {
+          "$ref": "GoogleCloudDataplexV1Entry",
+          "description": "Output only. The state of the Entry.",
+          "readOnly": true
+        },
+        "entryGroup": {
+          "$ref": "GoogleCloudDataplexV1EntryGroup",
+          "description": "Output only. The state of the EntryGroup.",
+          "readOnly": true
+        },
+        "entryLink": {
+          "$ref": "GoogleCloudDataplexV1EntryLink",
+          "description": "Output only. The state of the EntryLink.",
+          "readOnly": true
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudDataplexV1RunDataScanRequest": {
       "description": "Run DataScan Request",
       "id": "GoogleCloudDataplexV1RunDataScanRequest",
@@ -15500,6 +15855,13 @@
       "description": "A single result of a SearchEntries request.",
       "id": "GoogleCloudDataplexV1SearchEntriesResult",
       "properties": {
+        "aspectFieldValues": {
+          "description": "Values of the retrievable fields of the aspects of the entry, populated for semantic search (SearchEntriesRequest.semantic_search set to true).",
+          "items": {
+            "$ref": "GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue"
+          },
+          "type": "array"
+        },
         "dataplexEntry": {
           "$ref": "GoogleCloudDataplexV1Entry"
         },
@@ -15512,6 +15874,25 @@
           "$ref": "GoogleCloudDataplexV1SearchEntriesResultSnippets",
           "deprecated": true,
           "description": "Snippets."
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue": {
+      "description": "Represents a single value from an aspect.",
+      "id": "GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue",
+      "properties": {
+        "path": {
+          "description": "Canonical path of the aspect field. For struct_value, the aspect key: {project_id}.{location}.{aspect_type_id}, followed by @{path} for an aspect on a path of the entry, such as a column.",
+          "type": "string"
+        },
+        "structValue": {
+          "additionalProperties": {
+            "description": "Properties of the object.",
+            "type": "any"
+          },
+          "description": "The retrievable fields of an aspect, keyed by field name, with nested records as structs and arrays as lists.",
+          "type": "object"
         }
       },
       "type": "object"
