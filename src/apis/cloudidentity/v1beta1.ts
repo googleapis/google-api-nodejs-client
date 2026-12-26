@@ -232,6 +232,10 @@ export namespace cloudidentity_v1beta1 {
     productState?: string | null;
   }
   /**
+   * Metadata for ApproveDeviceUser LRO.
+   */
+  export interface Schema$ApproveDeviceUserMetadata {}
+  /**
    * Request message for approving the device to access user data.
    */
   export interface Schema$ApproveDeviceUserRequest {
@@ -249,6 +253,10 @@ export namespace cloudidentity_v1beta1 {
      */
     deviceUser?: Schema$DeviceUser;
   }
+  /**
+   * Metadata for BlockDeviceUser LRO.
+   */
+  export interface Schema$BlockDeviceUserMetadata {}
   /**
    * Request message for blocking account on device.
    */
@@ -354,6 +362,10 @@ export namespace cloudidentity_v1beta1 {
    */
   export interface Schema$CancelUserInvitationRequest {}
   /**
+   * Metadata for CancelWipeDevice LRO.
+   */
+  export interface Schema$CancelWipeDeviceMetadata {}
+  /**
    * Request message for cancelling an unfinished device wipe.
    */
   export interface Schema$CancelWipeDeviceRequest {
@@ -371,6 +383,10 @@ export namespace cloudidentity_v1beta1 {
      */
     device?: Schema$Device;
   }
+  /**
+   * Metadata for CancelWipeDeviceUser LRO.
+   */
+  export interface Schema$CancelWipeDeviceUserMetadata {}
   /**
    * Request message for cancelling an unfinished user account wipe.
    */
@@ -535,6 +551,10 @@ export namespace cloudidentity_v1beta1 {
     scoreReason?: string | null;
   }
   /**
+   * Metadata for CreateDevice LRO.
+   */
+  export interface Schema$CreateDeviceMetadata {}
+  /**
    * Request message for creating a Company Owned device.
    */
   export interface Schema$CreateDeviceRequest {
@@ -586,6 +606,14 @@ export namespace cloudidentity_v1beta1 {
      */
     stringValue?: string | null;
   }
+  /**
+   * Metadata for DeleteDevice LRO.
+   */
+  export interface Schema$DeleteDeviceMetadata {}
+  /**
+   * Metadata for DeleteDeviceUser LRO.
+   */
+  export interface Schema$DeleteDeviceUserMetadata {}
   /**
    * LRO response metadata for InboundSamlSsoProfilesService.DeleteIdpCredential.
    */
@@ -1425,6 +1453,10 @@ export namespace cloudidentity_v1beta1 {
    */
   export interface Schema$GoogleAppsCloudidentityDevicesV1SignoutDeviceUserMetadata {}
   /**
+   * Response message for signing out of the device.
+   */
+  export interface Schema$GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse {}
+  /**
    * Metadata for UpdateClientState LRO.
    */
   export interface Schema$GoogleAppsCloudidentityDevicesV1UpdateClientStateMetadata {}
@@ -1675,7 +1707,7 @@ export namespace cloudidentity_v1beta1 {
     nextPageToken?: string | null;
   }
   /**
-   * Response message that is returned in LRO result of ListClientStates Operation.
+   * Response message that is returned in ListClientStates.
    */
   export interface Schema$ListClientStatesResponse {
     /**
@@ -1713,6 +1745,10 @@ export namespace cloudidentity_v1beta1 {
      */
     nextPageToken?: string | null;
   }
+  /**
+   * Metadata for ListEndpointApps LRO.
+   */
+  export interface Schema$ListEndpointAppsMetadata {}
   /**
    * The response message for GroupsService.ListGroups.
    */
@@ -2374,6 +2410,14 @@ export namespace cloudidentity_v1beta1 {
     redirectCondition?: string | null;
   }
   /**
+   * Metadata for SignoutDeviceUser LRO.
+   */
+  export interface Schema$SignoutDeviceUserMetadata {}
+  /**
+   * Response message for signing out of the device.
+   */
+  export interface Schema$SignoutDeviceUserResponse {}
+  /**
    * The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors).
    */
   export interface Schema$Status {
@@ -2399,6 +2443,14 @@ export namespace cloudidentity_v1beta1 {
      */
     role?: string | null;
   }
+  /**
+   * Metadata for UpdateClientState LRO.
+   */
+  export interface Schema$UpdateClientStateMetadata {}
+  /**
+   * Metadata for UpdateDevice LRO.
+   */
+  export interface Schema$UpdateDeviceMetadata {}
   /**
    * LRO response metadata for InboundOidcSsoProfilesService.UpdateInboundOidcSsoProfile.
    */
@@ -2477,6 +2529,10 @@ export namespace cloudidentity_v1beta1 {
     windowsUserDomain?: string | null;
   }
   /**
+   * Metadata for WipeDevice LRO.
+   */
+  export interface Schema$WipeDeviceMetadata {}
+  /**
    * Request message for wiping all data on the device.
    */
   export interface Schema$WipeDeviceRequest {
@@ -2498,6 +2554,10 @@ export namespace cloudidentity_v1beta1 {
      */
     device?: Schema$Device;
   }
+  /**
+   * Metadata for WipeDeviceUser LRO.
+   */
+  export interface Schema$WipeDeviceUserMetadata {}
   /**
    * Request message for starting an account wipe on device.
    */
@@ -6414,6 +6474,157 @@ export namespace cloudidentity_v1beta1 {
     }
 
     /**
+     * Lists the client states for the given search query.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/cloudidentity.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const cloudidentity = google.cloudidentity('v1beta1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-identity.devices',
+     *       'https://www.googleapis.com/auth/cloud-identity.devices.readonly',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await cloudidentity.devices.deviceUsers.clientStates.list({
+     *     // Optional. [Resource name](https://cloud.google.com/apis/design/resource_names) of the customer. If you're using this API for your own organization, use `customers/my_customer` If you're using this API to manage another organization, use `customers/{customer_id\}`, where customer_id is the customer to whom the device belongs.
+     *     customer: 'placeholder-value',
+     *     // Optional. Additional restrictions when fetching list of client states.
+     *     filter: 'placeholder-value',
+     *     // Optional. Order specification for client states in the response.
+     *     orderBy: 'placeholder-value',
+     *     // Optional. A page token, received from a previous `ListClientStates` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListClientStates` must match the call that provided the page token.
+     *     pageToken: 'placeholder-value',
+     *     // Required. To list all ClientStates, set this to "devices/-/deviceUsers/-". To list all ClientStates owned by a DeviceUser, set this to the resource name of the DeviceUser. Format: devices/{device\}/deviceUsers/{deviceUser\}
+     *     parent: 'devices/my-device/deviceUsers/my-deviceUser',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "clientStates": [],
+     *   //   "nextPageToken": "my_nextPageToken"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    list(
+      params: Params$Resource$Devices$Deviceusers$Clientstates$List,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    list(
+      params?: Params$Resource$Devices$Deviceusers$Clientstates$List,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$ListClientStatesResponse>>;
+    list(
+      params: Params$Resource$Devices$Deviceusers$Clientstates$List,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    list(
+      params: Params$Resource$Devices$Deviceusers$Clientstates$List,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$ListClientStatesResponse>,
+      callback: BodyResponseCallback<Schema$ListClientStatesResponse>
+    ): void;
+    list(
+      params: Params$Resource$Devices$Deviceusers$Clientstates$List,
+      callback: BodyResponseCallback<Schema$ListClientStatesResponse>
+    ): void;
+    list(callback: BodyResponseCallback<Schema$ListClientStatesResponse>): void;
+    list(
+      paramsOrCallback?:
+        | Params$Resource$Devices$Deviceusers$Clientstates$List
+        | BodyResponseCallback<Schema$ListClientStatesResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ListClientStatesResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ListClientStatesResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$ListClientStatesResponse>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Devices$Deviceusers$Clientstates$List;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Devices$Deviceusers$Clientstates$List;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl =
+        options.rootUrl || 'https://cloudidentity.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta1/{+parent}/clientStates').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ListClientStatesResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ListClientStatesResponse>(parameters);
+      }
+    }
+
+    /**
      * Updates the client state for the device user **Note**: This method is available only to customers who have one of the following SKUs: Enterprise Standard, Enterprise Plus, Enterprise for Education, and Cloud Identity Premium
      * @example
      * ```js
@@ -6584,6 +6795,28 @@ export namespace cloudidentity_v1beta1 {
      * Required. [Resource name](https://cloud.google.com/apis/design/resource_names) of the ClientState in format: `devices/{device_id\}/deviceUsers/{device_user_id\}/clientStates/{partner_id\}`, where `device_id` is the unique ID assigned to the Device, `device_user_id` is the unique ID assigned to the User and `partner_id` identifies the partner storing the data. To get the client state for devices belonging to your own organization, the `partnerId` is in the format: `customerId-*anystring*`. Where the `customerId` is your organization's customer ID and `anystring` is any suffix. This suffix is used in setting up Custom Access Levels in Context-Aware Access. You may use `my_customer` instead of the customer ID for devices managed by your own organization. You may specify `-` in place of the `{device_id\}`, so the ClientState resource name can be: `devices/-/deviceUsers/{device_user_resource_id\}/clientStates/{partner_id\}`.
      */
     name?: string;
+  }
+  export interface Params$Resource$Devices$Deviceusers$Clientstates$List extends StandardParameters {
+    /**
+     * Optional. [Resource name](https://cloud.google.com/apis/design/resource_names) of the customer. If you're using this API for your own organization, use `customers/my_customer` If you're using this API to manage another organization, use `customers/{customer_id\}`, where customer_id is the customer to whom the device belongs.
+     */
+    customer?: string;
+    /**
+     * Optional. Additional restrictions when fetching list of client states.
+     */
+    filter?: string;
+    /**
+     * Optional. Order specification for client states in the response.
+     */
+    orderBy?: string;
+    /**
+     * Optional. A page token, received from a previous `ListClientStates` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListClientStates` must match the call that provided the page token.
+     */
+    pageToken?: string;
+    /**
+     * Required. To list all ClientStates, set this to "devices/-/deviceUsers/-". To list all ClientStates owned by a DeviceUser, set this to the resource name of the DeviceUser. Format: devices/{device\}/deviceUsers/{deviceUser\}
+     */
+    parent?: string;
   }
   export interface Params$Resource$Devices$Deviceusers$Clientstates$Patch extends StandardParameters {
     /**
@@ -13783,6 +14016,8 @@ export namespace cloudidentity_v1beta1 {
      *     pageSize: 'placeholder-value',
      *     // Optional. The pagination token received from a prior call to PoliciesService.ListPolicies to retrieve the next page of results. When paginating, all other parameters provided to `ListPoliciesRequest` must match the call that provided the page token.
      *     pageToken: 'placeholder-value',
+     *     // Optional. Whether to return only the policies that the caller has access to. If `true`, the response contains only those policies, which can be all or a subset of the customer's policies. If `false`, the request fails with a `PERMISSION_DENIED` error when the caller doesn't have access to all of the requested policies. Default: `false`.
+     *     returnAccessibleResources: 'placeholder-value',
      *   });
      *   console.log(res.data);
      *
@@ -14067,6 +14302,10 @@ export namespace cloudidentity_v1beta1 {
      * Optional. The pagination token received from a prior call to PoliciesService.ListPolicies to retrieve the next page of results. When paginating, all other parameters provided to `ListPoliciesRequest` must match the call that provided the page token.
      */
     pageToken?: string;
+    /**
+     * Optional. Whether to return only the policies that the caller has access to. If `true`, the response contains only those policies, which can be all or a subset of the customer's policies. If `false`, the request fails with a `PERMISSION_DENIED` error when the caller doesn't have access to all of the requested policies. Default: `false`.
+     */
+    returnAccessibleResources?: boolean;
   }
   export interface Params$Resource$Policies$Patch extends StandardParameters {
     /**

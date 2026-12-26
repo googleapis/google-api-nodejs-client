@@ -915,6 +915,52 @@
                     "https://www.googleapis.com/auth/cloud-identity.devices.readonly"
                   ]
                 },
+                "list": {
+                  "description": "Lists the client states for the given search query.",
+                  "flatPath": "v1beta1/devices/{devicesId}/deviceUsers/{deviceUsersId}/clientStates",
+                  "httpMethod": "GET",
+                  "id": "cloudidentity.devices.deviceUsers.clientStates.list",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "customer": {
+                      "description": "Optional. [Resource name](https://cloud.google.com/apis/design/resource_names) of the customer. If you're using this API for your own organization, use `customers/my_customer` If you're using this API to manage another organization, use `customers/{customer_id}`, where customer_id is the customer to whom the device belongs.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "filter": {
+                      "description": "Optional. Additional restrictions when fetching list of client states.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "orderBy": {
+                      "description": "Optional. Order specification for client states in the response.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "pageToken": {
+                      "description": "Optional. A page token, received from a previous `ListClientStates` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListClientStates` must match the call that provided the page token.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "parent": {
+                      "description": "Required. To list all ClientStates, set this to \"devices/-/deviceUsers/-\". To list all ClientStates owned by a DeviceUser, set this to the resource name of the DeviceUser. Format: devices/{device}/deviceUsers/{deviceUser}",
+                      "location": "path",
+                      "pattern": "^devices/[^/]+/deviceUsers/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta1/{+parent}/clientStates",
+                  "response": {
+                    "$ref": "ListClientStatesResponse"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-identity.devices",
+                    "https://www.googleapis.com/auth/cloud-identity.devices.readonly"
+                  ]
+                },
                 "patch": {
                   "description": "Updates the client state for the device user **Note**: This method is available only to customers who have one of the following SKUs: Enterprise Standard, Enterprise Plus, Enterprise for Education, and Cloud Identity Premium",
                   "flatPath": "v1beta1/devices/{devicesId}/deviceUsers/{deviceUsersId}/clientStates/{clientStatesId}",
@@ -2419,6 +2465,11 @@
               "description": "Optional. The pagination token received from a prior call to PoliciesService.ListPolicies to retrieve the next page of results. When paginating, all other parameters provided to `ListPoliciesRequest` must match the call that provided the page token.",
               "location": "query",
               "type": "string"
+            },
+            "returnAccessibleResources": {
+              "description": "Optional. Whether to return only the policies that the caller has access to. If `true`, the response contains only those policies, which can be all or a subset of the customer's policies. If `false`, the request fails with a `PERMISSION_DENIED` error when the caller doesn't have access to all of the requested policies. Default: `false`.",
+              "location": "query",
+              "type": "boolean"
             }
           },
           "path": "v1beta1/policies",
@@ -2461,7 +2512,7 @@
       }
     }
   },
-  "revision": "20261116",
+  "revision": "20261216",
   "rootUrl": "https://cloudidentity.googleapis.com/",
   "schemas": {
     "AddIdpCredentialOperationMetadata": {
@@ -2589,6 +2640,12 @@
       },
       "type": "object"
     },
+    "ApproveDeviceUserMetadata": {
+      "description": "Metadata for ApproveDeviceUser LRO.",
+      "id": "ApproveDeviceUserMetadata",
+      "properties": {},
+      "type": "object"
+    },
     "ApproveDeviceUserRequest": {
       "description": "Request message for approving the device to access user data.",
       "id": "ApproveDeviceUserRequest",
@@ -2609,6 +2666,12 @@
           "description": "Resultant DeviceUser object for the action."
         }
       },
+      "type": "object"
+    },
+    "BlockDeviceUserMetadata": {
+      "description": "Metadata for BlockDeviceUser LRO.",
+      "id": "BlockDeviceUserMetadata",
+      "properties": {},
       "type": "object"
     },
     "BlockDeviceUserRequest": {
@@ -2770,6 +2833,12 @@
       "properties": {},
       "type": "object"
     },
+    "CancelWipeDeviceMetadata": {
+      "description": "Metadata for CancelWipeDevice LRO.",
+      "id": "CancelWipeDeviceMetadata",
+      "properties": {},
+      "type": "object"
+    },
     "CancelWipeDeviceRequest": {
       "description": "Request message for cancelling an unfinished device wipe.",
       "id": "CancelWipeDeviceRequest",
@@ -2790,6 +2859,12 @@
           "description": "Resultant Device object for the action. Note that asset tags will not be returned in the device object."
         }
       },
+      "type": "object"
+    },
+    "CancelWipeDeviceUserMetadata": {
+      "description": "Metadata for CancelWipeDeviceUser LRO.",
+      "id": "CancelWipeDeviceUserMetadata",
+      "properties": {},
       "type": "object"
     },
     "CancelWipeDeviceUserRequest": {
@@ -3085,6 +3160,12 @@
       },
       "type": "object"
     },
+    "CreateDeviceMetadata": {
+      "description": "Metadata for CreateDevice LRO.",
+      "id": "CreateDeviceMetadata",
+      "properties": {},
+      "type": "object"
+    },
     "CreateDeviceRequest": {
       "description": "Request message for creating a Company Owned device.",
       "id": "CreateDeviceRequest",
@@ -3146,6 +3227,18 @@
           "type": "string"
         }
       },
+      "type": "object"
+    },
+    "DeleteDeviceMetadata": {
+      "description": "Metadata for DeleteDevice LRO.",
+      "id": "DeleteDeviceMetadata",
+      "properties": {},
+      "type": "object"
+    },
+    "DeleteDeviceUserMetadata": {
+      "description": "Metadata for DeleteDeviceUser LRO.",
+      "id": "DeleteDeviceUserMetadata",
+      "properties": {},
       "type": "object"
     },
     "DeleteIdpCredentialOperationMetadata": {
@@ -4588,6 +4681,12 @@
       "properties": {},
       "type": "object"
     },
+    "GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse": {
+      "description": "Response message for signing out of the device.",
+      "id": "GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse",
+      "properties": {},
+      "type": "object"
+    },
     "GoogleAppsCloudidentityDevicesV1UpdateClientStateMetadata": {
       "description": "Metadata for UpdateClientState LRO.",
       "id": "GoogleAppsCloudidentityDevicesV1UpdateClientStateMetadata",
@@ -4929,7 +5028,7 @@
       "type": "object"
     },
     "ListClientStatesResponse": {
-      "description": "Response message that is returned in LRO result of ListClientStates Operation.",
+      "description": "Response message that is returned in ListClientStates.",
       "id": "ListClientStatesResponse",
       "properties": {
         "clientStates": {
@@ -4980,6 +5079,12 @@
           "type": "string"
         }
       },
+      "type": "object"
+    },
+    "ListEndpointAppsMetadata": {
+      "description": "Metadata for ListEndpointApps LRO.",
+      "id": "ListEndpointAppsMetadata",
+      "properties": {},
       "type": "object"
     },
     "ListGroupsResponse": {
@@ -5981,6 +6086,18 @@
       },
       "type": "object"
     },
+    "SignoutDeviceUserMetadata": {
+      "description": "Metadata for SignoutDeviceUser LRO.",
+      "id": "SignoutDeviceUserMetadata",
+      "properties": {},
+      "type": "object"
+    },
+    "SignoutDeviceUserResponse": {
+      "description": "Response message for signing out of the device.",
+      "id": "SignoutDeviceUserResponse",
+      "properties": {},
+      "type": "object"
+    },
     "Status": {
       "description": "The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by [gRPC](https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the [API Design Guide](https://cloud.google.com/apis/design/errors).",
       "id": "Status",
@@ -6017,6 +6134,18 @@
           "type": "string"
         }
       },
+      "type": "object"
+    },
+    "UpdateClientStateMetadata": {
+      "description": "Metadata for UpdateClientState LRO.",
+      "id": "UpdateClientStateMetadata",
+      "properties": {},
+      "type": "object"
+    },
+    "UpdateDeviceMetadata": {
+      "description": "Metadata for UpdateDevice LRO.",
+      "id": "UpdateDeviceMetadata",
+      "properties": {},
       "type": "object"
     },
     "UpdateInboundOidcSsoProfileOperationMetadata": {
@@ -6144,6 +6273,12 @@
       },
       "type": "object"
     },
+    "WipeDeviceMetadata": {
+      "description": "Metadata for WipeDevice LRO.",
+      "id": "WipeDeviceMetadata",
+      "properties": {},
+      "type": "object"
+    },
     "WipeDeviceRequest": {
       "description": "Request message for wiping all data on the device.",
       "id": "WipeDeviceRequest",
@@ -6168,6 +6303,12 @@
           "description": "Resultant Device object for the action. Note that asset tags will not be returned in the device object."
         }
       },
+      "type": "object"
+    },
+    "WipeDeviceUserMetadata": {
+      "description": "Metadata for WipeDeviceUser LRO.",
+      "id": "WipeDeviceUserMetadata",
+      "properties": {},
       "type": "object"
     },
     "WipeDeviceUserRequest": {
