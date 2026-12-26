@@ -2324,7 +2324,7 @@
       }
     }
   },
-  "revision": "20261109",
+  "revision": "20261208",
   "rootUrl": "https://cloudbuild.googleapis.com/",
   "schemas": {
     "ApprovalConfig": {
@@ -3081,6 +3081,10 @@
             "E2 machine with 2 CPUs."
           ],
           "type": "string"
+        },
+        "metrics": {
+          "$ref": "Metrics",
+          "description": "Optional. Custom build metrics configuration."
         },
         "pool": {
           "$ref": "PoolOption",
@@ -4479,6 +4483,18 @@
         },
         "version": {
           "description": "Maven `version` value used when uploading the artifact to Artifact Registry.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Metrics": {
+      "description": "Configuration for custom build metrics.",
+      "id": "Metrics",
+      "properties": {
+        "samplingInterval": {
+          "description": "Optional. Configures the rate at which metrics are sampled during a build. Valid values are between 5s to 60s.",
+          "format": "google-duration",
           "type": "string"
         }
       },
