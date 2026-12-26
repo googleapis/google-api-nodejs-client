@@ -417,6 +417,10 @@ export namespace servicecontrol_v1 {
    */
   export interface Schema$CheckInfo {
     /**
+     * The unique id of the API key string in the format of "keystring:". Introduced for API Keys V3, where an API key is a combination of a key (identified by `api_key_uid`) and one or more key strings (each with its own UID). This field will be populated when the consumer passed to Chemist is an API key and all the API key related validations are successful.
+     */
+    apiKeyStringUid?: string | null;
+    /**
      * The unique id of the api key in the format of "apikey:". This field will be populated when the consumer passed to Chemist is an API key and all the API key related validations are successful.
      */
     apiKeyUid?: string | null;
