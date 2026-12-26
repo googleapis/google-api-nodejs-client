@@ -5305,7 +5305,7 @@ export namespace calendar_v3 {
      *     //
      *     // Whether to send notifications about the deletion of the event. Note that some emails might still be sent even if you set the value to false. The default is false.
      *     sendNotifications: 'placeholder-value',
-     *     // Guests who should receive notifications about the deletion of the event.
+     *     // Guests who should receive notifications about the deletion of the event. The default is externalOnly.
      *     sendUpdates: 'placeholder-value',
      *   });
      *   console.log(res.data);
@@ -5885,7 +5885,7 @@ export namespace calendar_v3 {
      *     //
      *     // Whether to send notifications about the creation of the new event. Note that some emails might still be sent even if you set the value to false. The default is false.
      *     sendNotifications: 'placeholder-value',
-     *     // Whether to send notifications about the creation of the new event. Note that some emails might still be sent. The default is false.
+     *     // Guests who should receive notifications about the creation of the new event. The default is externalOnly.
      *     sendUpdates: 'placeholder-value',
      *     // Whether API client performing operation supports event attachments. Optional. The default is False.
      *     supportsAttachments: 'placeholder-value',
@@ -6520,7 +6520,7 @@ export namespace calendar_v3 {
      *     //
      *     // Whether to send notifications about the change of the event's organizer. Note that some emails might still be sent even if you set the value to false. The default is false.
      *     sendNotifications: 'placeholder-value',
-     *     // Guests who should receive notifications about the change of the event's organizer.
+     *     // Guests who should receive notifications about the change of the event's organizer. The default is externalOnly.
      *     sendUpdates: 'placeholder-value',
      *   });
      *   console.log(res.data);
@@ -6719,7 +6719,7 @@ export namespace calendar_v3 {
      *     //
      *     // Whether to send notifications about the event update (for example, description changes, etc.). Note that some emails might still be sent even if you set the value to false. The default is false.
      *     sendNotifications: 'placeholder-value',
-     *     // Guests who should receive notifications about the event update (for example, title changes, etc.).
+     *     // Guests who should receive notifications about the event update (for example, title changes, etc.). The default is externalOnly.
      *     sendUpdates: 'placeholder-value',
      *     // Whether API client performing operation supports event attachments. Optional. The default is False.
      *     supportsAttachments: 'placeholder-value',
@@ -6960,7 +6960,7 @@ export namespace calendar_v3 {
      *     //
      *     // Whether to send notifications about the creation of the event. Note that some emails might still be sent even if you set the value to false. The default is false.
      *     sendNotifications: 'placeholder-value',
-     *     // Guests who should receive notifications about the creation of the new event.
+     *     // Guests who should receive notifications about the creation of the new event. The default is externalOnly.
      *     sendUpdates: 'placeholder-value',
      *     // The text describing the event to be created.
      *     text: 'placeholder-value',
@@ -7160,7 +7160,7 @@ export namespace calendar_v3 {
      *     //
      *     // Whether to send notifications about the event update (for example, description changes, etc.). Note that some emails might still be sent even if you set the value to false. The default is false.
      *     sendNotifications: 'placeholder-value',
-     *     // Guests who should receive notifications about the event update (for example, title changes, etc.).
+     *     // Guests who should receive notifications about the event update (for example, title changes, etc.). The default is externalOnly.
      *     sendUpdates: 'placeholder-value',
      *     // Whether API client performing operation supports event attachments. Optional. The default is False.
      *     supportsAttachments: 'placeholder-value',
@@ -7608,7 +7608,7 @@ export namespace calendar_v3 {
      */
     sendNotifications?: boolean;
     /**
-     * Guests who should receive notifications about the deletion of the event.
+     * Guests who should receive notifications about the deletion of the event. The default is externalOnly.
      */
     sendUpdates?: string;
   }
@@ -7681,7 +7681,7 @@ export namespace calendar_v3 {
      */
     sendNotifications?: boolean;
     /**
-     * Whether to send notifications about the creation of the new event. Note that some emails might still be sent. The default is false.
+     * Guests who should receive notifications about the creation of the new event. The default is externalOnly.
      */
     sendUpdates?: string;
     /**
@@ -7864,7 +7864,7 @@ export namespace calendar_v3 {
      */
     sendNotifications?: boolean;
     /**
-     * Guests who should receive notifications about the change of the event's organizer.
+     * Guests who should receive notifications about the change of the event's organizer. The default is externalOnly.
      */
     sendUpdates?: string;
   }
@@ -7900,7 +7900,7 @@ export namespace calendar_v3 {
      */
     sendNotifications?: boolean;
     /**
-     * Guests who should receive notifications about the event update (for example, title changes, etc.).
+     * Guests who should receive notifications about the event update (for example, title changes, etc.). The default is externalOnly.
      */
     sendUpdates?: string;
     /**
@@ -7925,7 +7925,7 @@ export namespace calendar_v3 {
      */
     sendNotifications?: boolean;
     /**
-     * Guests who should receive notifications about the creation of the new event.
+     * Guests who should receive notifications about the creation of the new event. The default is externalOnly.
      */
     sendUpdates?: string;
     /**
@@ -7965,7 +7965,7 @@ export namespace calendar_v3 {
      */
     sendNotifications?: boolean;
     /**
-     * Guests who should receive notifications about the event update (for example, title changes, etc.).
+     * Guests who should receive notifications about the event update (for example, title changes, etc.). The default is externalOnly.
      */
     sendUpdates?: string;
     /**
