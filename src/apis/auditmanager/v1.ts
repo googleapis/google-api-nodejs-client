@@ -129,6 +129,221 @@ export namespace auditmanager_v1 {
   }
 
   /**
+   * A cloud control in a framework.
+   */
+  export interface Schema$AuditCloudControlDetail {
+    /**
+     * Output only. The description of the cloud control.
+     */
+    description?: string | null;
+    /**
+     * Output only. The friendly name of the cloud control.
+     */
+    displayName?: string | null;
+    /**
+     * Output only. The major version of the cloud control.
+     */
+    majorRevisionId?: string | null;
+    /**
+     * Output only. The name of the cloud control, in one of the following formats: * `organizations/{organization\}/locations/{location\}/cloudControls/{cloud_control\}` * `projects/{project\}/locations/{location\}/cloudControls/{cloud_control\}` When available, this value matches the `cloud_control_resource_name` field of the `AuditObservationDetail` messages that were evaluated for this cloud control.
+     */
+    name?: string | null;
+    /**
+     * Output only. The effective parameter values, including your overrides and default values, that were used to evaluate the cloud control.
+     */
+    parameters?: Schema$AuditParameter[];
+  }
+  /**
+   * A cloud control group in a framework. A cloud control group associates a set of cloud controls with a control of the framework.
+   */
+  export interface Schema$AuditCloudControlGroupDetail {
+    /**
+     * Output only. The cloud controls that are included in the cloud control group.
+     */
+    cloudControls?: Schema$AuditCloudControlDetail[];
+    /**
+     * Output only. The name of the industry-defined control that's associated with the cloud controls in this group, in one of the following formats: * `organizations/{organization\}/locations/{location\}/controls/{control\}` * `projects/{project\}/locations/{location\}/controls/{control\}` Empty if the cloud control group isn't associated with a control.
+     */
+    control?: string | null;
+    /**
+     * Output only. The identifier of the control that's associated with the cloud control group. The identifier is the same as the control report name. It isn't necessarily the same as the `{control\}` segment of the `control` resource name. Empty if the cloud control group isn't associated with a control.
+     */
+    controlId?: string | null;
+    /**
+     * Output only. The description of the cloud control group.
+     */
+    description?: string | null;
+    /**
+     * Output only. The major version of the cloud control group.
+     */
+    majorRevisionId?: string | null;
+    /**
+     * Output only. The name of the cloud control group, in one of the following formats: * `organizations/{organization\}/locations/{location\}/cloudControlGroups/{cloud_control_group\}` * `projects/{project\}/locations/{location\}/cloudControlGroups/{cloud_control_group\}`
+     */
+    name?: string | null;
+    /**
+     * Output only. The type of cloud control group.
+     */
+    type?: string | null;
+  }
+  /**
+   * The compliance framework that an audit report was generated for, exported to your Cloud Storage bucket as part of the audit report. Use it to map each observation to the cloud controls, cloud control groups, and controls of the framework.
+   */
+  export interface Schema$AuditFrameworkDetail {
+    /**
+     * Output only. The cloud control groups that are included in the framework.
+     */
+    cloudControlGroups?: Schema$AuditCloudControlGroupDetail[];
+    /**
+     * Output only. The cloud controls that are directly included in the framework without a cloud control group.
+     */
+    cloudControls?: Schema$AuditCloudControlDetail[];
+    /**
+     * Output only. The description of the framework.
+     */
+    description?: string | null;
+    /**
+     * Output only. The friendly name of the framework.
+     */
+    displayName?: string | null;
+    /**
+     * Output only. The major version of the framework that was used for the audit report.
+     */
+    majorRevisionId?: string | null;
+    /**
+     * Output only. The name of the framework, in one of the following formats: * `organizations/{organization\}/locations/{location\}/frameworks/{framework\}` * `projects/{project\}/locations/{location\}/frameworks/{framework\}`
+     */
+    name?: string | null;
+    /**
+     * Output only. The type of framework.
+     */
+    type?: string | null;
+  }
+  /**
+   * The detailed information for a single observation that's exported to your Cloud Storage bucket as part of an audit report.
+   */
+  export interface Schema$AuditObservationDetail {
+    /**
+     * Output only. The actual value of the measured field on the resource.
+     */
+    actualValue?: string | null;
+    /**
+     * Output only. The display name of the cloud control.
+     */
+    cloudControlDisplayName?: string | null;
+    /**
+     * Output only. The resource name of the cloud control.
+     */
+    cloudControlResourceName?: string | null;
+    /**
+     * Output only. Instructions to resolve the observation.
+     */
+    customerRemediationInstructions?: string | null;
+    /**
+     * Output only. The evaluated asset types and their instances.
+     */
+    evaluatedAssetTypeDetails?: Schema$EvaluatedAssetTypeDetail[];
+    /**
+     * Output only. The evaluation state of the observation.
+     */
+    evaluationState?: string | null;
+    /**
+     * Output only. The path to the evidence in your Cloud Storage bucket.
+     */
+    evidencePath?: string | null;
+    /**
+     * Output only. A human-readable description of the expectation. This field is set only for manual measurements and data extraction constraints.
+     */
+    expectationDescription?: string | null;
+    /**
+     * Output only. The expected value of the measured field.
+     */
+    expectedValue?: string | null;
+    /**
+     * Output only. A human-readable description of the expression that was evaluated for the observation.
+     */
+    expressionDescription?: string | null;
+    /**
+     * Output only. The hierarchy of the attribute that's measured. For example, `attribute1 -\> attribute2 -\> attribute3`.
+     */
+    measuredField?: string | null;
+    /**
+     * Output only. The unique identifier of the measurement.
+     */
+    measurementId?: string | null;
+    /**
+     * Output only. The source type of the measurement.
+     */
+    measurementType?: string | null;
+    /**
+     * Output only. The unique identifier of the observation.
+     */
+    observationId?: string | null;
+    /**
+     * Output only. The name of the audited resource.
+     */
+    resourceName?: string | null;
+    /**
+     * Output only. The type of the audited resource.
+     */
+    resourceType?: string | null;
+    /**
+     * Output only. The review state of the observation.
+     */
+    reviewState?: string | null;
+    /**
+     * Output only. The name of the Google Cloud service that the audited resource belongs to.
+     */
+    serviceName?: string | null;
+  }
+  /**
+   * A list of observation details that's exported to your Cloud Storage bucket as part of an audit report.
+   */
+  export interface Schema$AuditObservationDetailList {
+    /**
+     * Output only. The observation details.
+     */
+    observationDetails?: Schema$AuditObservationDetail[];
+  }
+  /**
+   * A parameter of a cloud control, as a key-value pair. For example, `{"name": "location", "parameter_value": {"string_value": "us-west1"\}\}`.
+   */
+  export interface Schema$AuditParameter {
+    /**
+     * Output only. The name or key of the parameter.
+     */
+    name?: string | null;
+    /**
+     * Output only. The value of the parameter.
+     */
+    parameterValue?: Schema$AuditParameterValue;
+  }
+  /**
+   * The value of a cloud control parameter.
+   */
+  export interface Schema$AuditParameterValue {
+    /**
+     * Output only. A boolean value.
+     */
+    boolValue?: boolean | null;
+    /**
+     * Output only. A numeric value.
+     */
+    numberValue?: number | null;
+    /**
+     * Output only. A nested parameter, used when the value is one of several named options.
+     */
+    oneofValue?: Schema$AuditParameter;
+    /**
+     * Output only. A list of string values.
+     */
+    stringListValue?: Schema$AuditStringList;
+    /**
+     * Output only. A string value.
+     */
+    stringValue?: string | null;
+  }
+  /**
    * An audit report.
    */
   export interface Schema$AuditReport {
@@ -188,7 +403,7 @@ export namespace auditmanager_v1 {
     scopeId?: string | null;
   }
   /**
-   * An audit schedule, in one of the following formats: * `projects/{project\}/locations/{location\}/auditSchedules/{audit_schedule\}` * `folders/{folder\}/locations/{location\}/auditSchedules/{audit_schedule\}`
+   * An audit schedule, in one of the following formats: * `projects/{project\}/locations/{location\}/auditSchedules/{audit_schedule\}` * `folders/{folder\}/locations/{location\}/auditSchedules/{audit_schedule\}` * `organizations/{organization\}/locations/{location\}/auditSchedules/{audit_schedule\}`
    */
   export interface Schema$AuditSchedule {
     /**
@@ -260,6 +475,15 @@ export namespace auditmanager_v1 {
      * Audit scope report content in byte format.
      */
     scopeReportContents?: string | null;
+  }
+  /**
+   * A list of string values of a cloud control parameter.
+   */
+  export interface Schema$AuditStringList {
+    /**
+     * Output only. The string values.
+     */
+    values?: string[] | null;
   }
   /**
    * The request message for Operations.CancelOperation.
@@ -359,6 +583,24 @@ export namespace auditmanager_v1 {
     gcsBucketUri?: string | null;
   }
   /**
+   * The request message for DownloadCertifications.
+   */
+  export interface Schema$DownloadCertificationsRequest {
+    /**
+     * Required. The certification framework to download. Supported values: * `fedramp-20x-class-b` * `fedramp-cr26-google-services-certification-data` * `fedramp-cr26-workspace-certification-data` * `fedramp-cr26-emergency-test-files` Values are case-insensitive. Unsupported values return an `INVALID_ARGUMENT` error.
+     */
+    certificationFramework?: string | null;
+  }
+  /**
+   * The response message for DownloadCertifications. The message includes the signed URI for the Cloud Storage bucket that the compliance documents are stored in.
+   */
+  export interface Schema$DownloadCertificationsResponse {
+    /**
+     * The URL for the ZIP file that includes the compliance documents of the selected frameworks.
+     */
+    signedUrl?: string | null;
+  }
+  /**
    * Details about the bucket where you want to upload the audit report.
    */
   export interface Schema$EligibleDestination {
@@ -396,6 +638,48 @@ export namespace auditmanager_v1 {
      * Optional. If `true`, only validates the request and does not enroll the resource. This executes standard request validation (such as schema, IAM, and destination checks) and skips the apply phase. Use this field for the following purposes: * **Infrastructure as Code (IaC)**: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. * **User Interface Validation**: Enable real-time form and permission validation in custom UIs before submitting requests. * **CI/CD & Automation**: Test your scripts, permissions, and parameters safely without consuming resource quotas.
      */
     validateOnly?: boolean | null;
+  }
+  /**
+   * Evaluated asset details grouped by type.
+   */
+  export interface Schema$EvaluatedAssetTypeDetail {
+    /**
+     * Output only. Unique identifier of the asset.
+     */
+    assetId?: string | null;
+    /**
+     * Output only. Type of the asset (primary or secondary).
+     */
+    assetType?: string | null;
+    /**
+     * Output only. Details of the evaluated attributes of the resource.
+     */
+    evaluatedAttributeDetails?: Schema$EvaluatedAttributeDetail[];
+    /**
+     * Output only. Filter expression applied to the asset.
+     */
+    filterExpression?: string | null;
+    /**
+     * Output only. Names of the resources.
+     */
+    resourceNames?: string[] | null;
+    /**
+     * Output only. Type of the resource.
+     */
+    resourceType?: string | null;
+  }
+  /**
+   * Details of an evaluated attribute of a resource.
+   */
+  export interface Schema$EvaluatedAttributeDetail {
+    /**
+     * Output only. Unique identifier of the attribute.
+     */
+    attributeId?: string | null;
+    /**
+     * Output only. Name or hierarchy of the field that was audited.
+     */
+    auditedField?: string | null;
   }
   /**
    * Request message for GenerateAuditReport.
@@ -856,6 +1140,160 @@ export namespace auditmanager_v1 {
     }
 
     /**
+     * Download multiple compliance documents in a single zip file.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/auditmanager.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const auditmanager = google.auditmanager('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-auditmanager',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await auditmanager.folders.locations.downloadCertifications({
+     *     // Required. The name of the organization, folder, or project that you want to download compliance documents for. Supported formats include: `organizations/{organization\}/locations/global` `folders/{folder\}/locations/global` `projects/{project\}/locations/global`
+     *     name: 'folders/my-folder/locations/my-location',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "certificationFramework": "my_certificationFramework"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "signedUrl": "my_signedUrl"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    downloadCertifications(
+      params: Params$Resource$Folders$Locations$Downloadcertifications,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    downloadCertifications(
+      params?: Params$Resource$Folders$Locations$Downloadcertifications,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$DownloadCertificationsResponse>>;
+    downloadCertifications(
+      params: Params$Resource$Folders$Locations$Downloadcertifications,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    downloadCertifications(
+      params: Params$Resource$Folders$Locations$Downloadcertifications,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$DownloadCertificationsResponse>,
+      callback: BodyResponseCallback<Schema$DownloadCertificationsResponse>
+    ): void;
+    downloadCertifications(
+      params: Params$Resource$Folders$Locations$Downloadcertifications,
+      callback: BodyResponseCallback<Schema$DownloadCertificationsResponse>
+    ): void;
+    downloadCertifications(
+      callback: BodyResponseCallback<Schema$DownloadCertificationsResponse>
+    ): void;
+    downloadCertifications(
+      paramsOrCallback?:
+        | Params$Resource$Folders$Locations$Downloadcertifications
+        | BodyResponseCallback<Schema$DownloadCertificationsResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$DownloadCertificationsResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$DownloadCertificationsResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$DownloadCertificationsResponse>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Folders$Locations$Downloadcertifications;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Folders$Locations$Downloadcertifications;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://auditmanager.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}:downloadCertifications').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$DownloadCertificationsResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$DownloadCertificationsResponse>(
+          parameters
+        );
+      }
+    }
+
+    /**
      * Adds your project, folder, or organization to Audit Manager. This method creates the Audit Manager service agent in your workload and grants required permissions to the service agent. If you make this request on a workload that's already enrolled, then this method overrides the existing set of destinations.
      * @example
      * ```js
@@ -1005,6 +1443,17 @@ export namespace auditmanager_v1 {
     }
   }
 
+  export interface Params$Resource$Folders$Locations$Downloadcertifications extends StandardParameters {
+    /**
+     * Required. The name of the organization, folder, or project that you want to download compliance documents for. Supported formats include: `organizations/{organization\}/locations/global` `folders/{folder\}/locations/global` `projects/{project\}/locations/global`
+     */
+    name?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$DownloadCertificationsRequest;
+  }
   export interface Params$Resource$Folders$Locations$Enrollresource extends StandardParameters {
     /**
      * Required. Organization, folder, or project to enroll in Audit Manager, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}` * `organizations/{organization\}/locations/{location\}`
@@ -1515,7 +1964,7 @@ export namespace auditmanager_v1 {
     }
 
     /**
-     * Creates a new audit schedule in a given project and location.
+     * Creates a new audit schedule in a given location for an organization, folder, or project.
      * @example
      * ```js
      * // Before running the sample:
@@ -1550,7 +1999,7 @@ export namespace auditmanager_v1 {
      *   const res = await auditmanager.folders.locations.auditSchedules.create({
      *     // Required. ID to use for the audit schedule, which becomes the final component of the audit schedule's resource name.
      *     auditScheduleId: 'placeholder-value',
-     *     // Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}`
+     *     // Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}` * `organizations/{organization\}/locations/{location\}`
      *     parent: 'folders/my-folder/locations/my-location',
      *     // Optional. If `true`, only validates the request and does not create the audit schedule. This executes standard request validation (such as schema, framework existence, scope, and IAM checks) and skips the apply phase. Use this field for the following purposes: * **Infrastructure as Code (IaC)**: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. * **User Interface Validation**: Enable real-time form and permission validation in custom UIs before submitting requests. * **CI/CD & Automation**: Test your scripts, permissions, and parameters safely without consuming resource quotas.
      *     validateOnly: 'placeholder-value',
@@ -1843,7 +2292,7 @@ export namespace auditmanager_v1 {
     }
 
     /**
-     * Lists audit schedules in a given project and location.
+     * Lists audit schedules in a given location for an organization, folder, or project.
      * @example
      * ```js
      * // Before running the sample:
@@ -2173,7 +2622,7 @@ export namespace auditmanager_v1 {
      */
     auditScheduleId?: string;
     /**
-     * Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}`
+     * Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}` * `organizations/{organization\}/locations/{location\}`
      */
     parent?: string;
     /**
@@ -3263,6 +3712,163 @@ export namespace auditmanager_v1 {
     }
 
     /**
+     * Download multiple compliance documents in a single zip file.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/auditmanager.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const auditmanager = google.auditmanager('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-auditmanager',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await auditmanager.organizations.locations.downloadCertifications(
+     *     {
+     *       // Required. The name of the organization, folder, or project that you want to download compliance documents for. Supported formats include: `organizations/{organization\}/locations/global` `folders/{folder\}/locations/global` `projects/{project\}/locations/global`
+     *       name: 'organizations/my-organization/locations/my-location',
+     *
+     *       // Request body metadata
+     *       requestBody: {
+     *         // request body parameters
+     *         // {
+     *         //   "certificationFramework": "my_certificationFramework"
+     *         // }
+     *       },
+     *     },
+     *   );
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "signedUrl": "my_signedUrl"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    downloadCertifications(
+      params: Params$Resource$Organizations$Locations$Downloadcertifications,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    downloadCertifications(
+      params?: Params$Resource$Organizations$Locations$Downloadcertifications,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$DownloadCertificationsResponse>>;
+    downloadCertifications(
+      params: Params$Resource$Organizations$Locations$Downloadcertifications,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    downloadCertifications(
+      params: Params$Resource$Organizations$Locations$Downloadcertifications,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$DownloadCertificationsResponse>,
+      callback: BodyResponseCallback<Schema$DownloadCertificationsResponse>
+    ): void;
+    downloadCertifications(
+      params: Params$Resource$Organizations$Locations$Downloadcertifications,
+      callback: BodyResponseCallback<Schema$DownloadCertificationsResponse>
+    ): void;
+    downloadCertifications(
+      callback: BodyResponseCallback<Schema$DownloadCertificationsResponse>
+    ): void;
+    downloadCertifications(
+      paramsOrCallback?:
+        | Params$Resource$Organizations$Locations$Downloadcertifications
+        | BodyResponseCallback<Schema$DownloadCertificationsResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$DownloadCertificationsResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$DownloadCertificationsResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$DownloadCertificationsResponse>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Organizations$Locations$Downloadcertifications;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Organizations$Locations$Downloadcertifications;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://auditmanager.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}:downloadCertifications').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$DownloadCertificationsResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$DownloadCertificationsResponse>(
+          parameters
+        );
+      }
+    }
+
+    /**
      * Adds your project, folder, or organization to Audit Manager. This method creates the Audit Manager service agent in your workload and grants required permissions to the service agent. If you make this request on a workload that's already enrolled, then this method overrides the existing set of destinations.
      * @example
      * ```js
@@ -3412,6 +4018,17 @@ export namespace auditmanager_v1 {
     }
   }
 
+  export interface Params$Resource$Organizations$Locations$Downloadcertifications extends StandardParameters {
+    /**
+     * Required. The name of the organization, folder, or project that you want to download compliance documents for. Supported formats include: `organizations/{organization\}/locations/global` `folders/{folder\}/locations/global` `projects/{project\}/locations/global`
+     */
+    name?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$DownloadCertificationsRequest;
+  }
   export interface Params$Resource$Organizations$Locations$Enrollresource extends StandardParameters {
     /**
      * Required. Organization, folder, or project to enroll in Audit Manager, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}` * `organizations/{organization\}/locations/{location\}`
@@ -3924,7 +4541,7 @@ export namespace auditmanager_v1 {
     }
 
     /**
-     * Creates a new audit schedule in a given project and location.
+     * Creates a new audit schedule in a given location for an organization, folder, or project.
      * @example
      * ```js
      * // Before running the sample:
@@ -3959,7 +4576,7 @@ export namespace auditmanager_v1 {
      *   const res = await auditmanager.organizations.locations.auditSchedules.create({
      *     // Required. ID to use for the audit schedule, which becomes the final component of the audit schedule's resource name.
      *     auditScheduleId: 'placeholder-value',
-     *     // Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}`
+     *     // Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}` * `organizations/{organization\}/locations/{location\}`
      *     parent: 'organizations/my-organization/locations/my-location',
      *     // Optional. If `true`, only validates the request and does not create the audit schedule. This executes standard request validation (such as schema, framework existence, scope, and IAM checks) and skips the apply phase. Use this field for the following purposes: * **Infrastructure as Code (IaC)**: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. * **User Interface Validation**: Enable real-time form and permission validation in custom UIs before submitting requests. * **CI/CD & Automation**: Test your scripts, permissions, and parameters safely without consuming resource quotas.
      *     validateOnly: 'placeholder-value',
@@ -4254,7 +4871,7 @@ export namespace auditmanager_v1 {
     }
 
     /**
-     * Lists audit schedules in a given project and location.
+     * Lists audit schedules in a given location for an organization, folder, or project.
      * @example
      * ```js
      * // Before running the sample:
@@ -4586,7 +5203,7 @@ export namespace auditmanager_v1 {
      */
     auditScheduleId?: string;
     /**
-     * Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}`
+     * Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}` * `organizations/{organization\}/locations/{location\}`
      */
     parent?: string;
     /**
@@ -6299,6 +6916,161 @@ export namespace auditmanager_v1 {
     }
 
     /**
+     * Download multiple compliance documents in a single zip file.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/auditmanager.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const auditmanager = google.auditmanager('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-auditmanager',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await auditmanager.projects.locations.downloadCertifications({
+     *     // Required. The name of the organization, folder, or project that you want to download compliance documents for. Supported formats include: `organizations/{organization\}/locations/global` `folders/{folder\}/locations/global` `projects/{project\}/locations/global`
+     *     name: 'projects/my-project/locations/my-location',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "certificationFramework": "my_certificationFramework"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "signedUrl": "my_signedUrl"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    downloadCertifications(
+      params: Params$Resource$Projects$Locations$Downloadcertifications,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    downloadCertifications(
+      params?: Params$Resource$Projects$Locations$Downloadcertifications,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$DownloadCertificationsResponse>>;
+    downloadCertifications(
+      params: Params$Resource$Projects$Locations$Downloadcertifications,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    downloadCertifications(
+      params: Params$Resource$Projects$Locations$Downloadcertifications,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$DownloadCertificationsResponse>,
+      callback: BodyResponseCallback<Schema$DownloadCertificationsResponse>
+    ): void;
+    downloadCertifications(
+      params: Params$Resource$Projects$Locations$Downloadcertifications,
+      callback: BodyResponseCallback<Schema$DownloadCertificationsResponse>
+    ): void;
+    downloadCertifications(
+      callback: BodyResponseCallback<Schema$DownloadCertificationsResponse>
+    ): void;
+    downloadCertifications(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Downloadcertifications
+        | BodyResponseCallback<Schema$DownloadCertificationsResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$DownloadCertificationsResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$DownloadCertificationsResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$DownloadCertificationsResponse>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Downloadcertifications;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Downloadcertifications;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://auditmanager.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}:downloadCertifications').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$DownloadCertificationsResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$DownloadCertificationsResponse>(
+          parameters
+        );
+      }
+    }
+
+    /**
      * Adds your project, folder, or organization to Audit Manager. This method creates the Audit Manager service agent in your workload and grants required permissions to the service agent. If you make this request on a workload that's already enrolled, then this method overrides the existing set of destinations.
      * @example
      * ```js
@@ -6738,6 +7510,17 @@ export namespace auditmanager_v1 {
     }
   }
 
+  export interface Params$Resource$Projects$Locations$Downloadcertifications extends StandardParameters {
+    /**
+     * Required. The name of the organization, folder, or project that you want to download compliance documents for. Supported formats include: `organizations/{organization\}/locations/global` `folders/{folder\}/locations/global` `projects/{project\}/locations/global`
+     */
+    name?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$DownloadCertificationsRequest;
+  }
   export interface Params$Resource$Projects$Locations$Enrollresource extends StandardParameters {
     /**
      * Required. Organization, folder, or project to enroll in Audit Manager, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}` * `organizations/{organization\}/locations/{location\}`
@@ -7276,7 +8059,7 @@ export namespace auditmanager_v1 {
     }
 
     /**
-     * Creates a new audit schedule in a given project and location.
+     * Creates a new audit schedule in a given location for an organization, folder, or project.
      * @example
      * ```js
      * // Before running the sample:
@@ -7311,7 +8094,7 @@ export namespace auditmanager_v1 {
      *   const res = await auditmanager.projects.locations.auditSchedules.create({
      *     // Required. ID to use for the audit schedule, which becomes the final component of the audit schedule's resource name.
      *     auditScheduleId: 'placeholder-value',
-     *     // Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}`
+     *     // Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}` * `organizations/{organization\}/locations/{location\}`
      *     parent: 'projects/my-project/locations/my-location',
      *     // Optional. If `true`, only validates the request and does not create the audit schedule. This executes standard request validation (such as schema, framework existence, scope, and IAM checks) and skips the apply phase. Use this field for the following purposes: * **Infrastructure as Code (IaC)**: Allow tools like Terraform to run dry-run mutations (e.g., `terraform plan`) without creating real resources or incurring costs. * **User Interface Validation**: Enable real-time form and permission validation in custom UIs before submitting requests. * **CI/CD & Automation**: Test your scripts, permissions, and parameters safely without consuming resource quotas.
      *     validateOnly: 'placeholder-value',
@@ -7604,7 +8387,7 @@ export namespace auditmanager_v1 {
     }
 
     /**
-     * Lists audit schedules in a given project and location.
+     * Lists audit schedules in a given location for an organization, folder, or project.
      * @example
      * ```js
      * // Before running the sample:
@@ -7934,7 +8717,7 @@ export namespace auditmanager_v1 {
      */
     auditScheduleId?: string;
     /**
-     * Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}`
+     * Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project\}/locations/{location\}` * `folders/{folder\}/locations/{location\}` * `organizations/{organization\}/locations/{location\}`
      */
     parent?: string;
     /**
