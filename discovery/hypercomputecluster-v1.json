@@ -555,7 +555,7 @@
       }
     }
   },
-  "revision": "20261130",
+  "revision": "20261209",
   "rootUrl": "https://hypercomputecluster.googleapis.com/",
   "schemas": {
     "BootDisk": {
@@ -563,7 +563,7 @@
       "id": "BootDisk",
       "properties": {
         "sizeGb": {
-          "description": "Optional. The size of the disk in gigabytes (GB), which must be at least 40 GB.",
+          "description": "Optional. The size of the disk in gigabytes (GB).",
           "format": "int64",
           "type": "string"
         },
@@ -975,7 +975,7 @@
           "type": "string"
         },
         "subnetwork": {
-          "description": "Required. Immutable. Particular subnetwork to use, in the format `projects/{project}/regions/{region}/subnetworks/{subnetwork}`.",
+          "description": "Optional. Immutable. Particular subnetwork to use, in the format `projects/{project}/regions/{region}/subnetworks/{subnetwork}`. Required unless `subnetworks` is set; `subnetwork` and `subnetworks` are mutually exclusive.",
           "type": "string"
         }
       },
@@ -1169,7 +1169,7 @@
           "type": "string"
         },
         "subnetwork": {
-          "description": "Output only. Name of the particular subnetwork being used by the cluster, in the format `projects/{project}/regions/{region}/subnetworks/{subnetwork}`.",
+          "description": "Output only. Name of the particular subnetwork being used by the cluster, in the format `projects/{project}/regions/{region}/subnetworks/{subnetwork}`. If the cluster uses multiple subnetworks of this network, this is the primary subnetwork.",
           "readOnly": true,
           "type": "string"
         }
