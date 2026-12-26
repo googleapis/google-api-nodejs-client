@@ -3923,7 +3923,7 @@
       }
     }
   },
-  "revision": "20261123",
+  "revision": "20261211",
   "rootUrl": "https://www.googleapis.com/",
   "schemas": {
     "About": {
@@ -5738,18 +5738,23 @@
           "description": "Output only. User that shared the item with the current user, if available."
         },
         "shortcutDetails": {
-          "description": "Shortcut file details. Only populated for shortcut files, which have the mimeType field set to `application/vnd.google-apps.shortcut`. Can only be set on `files.insert` requests.",
+          "description": "Shortcut file details. Only populated for shortcut files, which have the mimeType field set to `application/vnd.google-apps.shortcut` or `application/vnd.google-apps.external-shortcut`. Can only be set on `files.insert` requests for `application/vnd.google-apps.shortcut`.",
           "properties": {
             "targetId": {
               "description": "The ID of the file that this shortcut points to. Can only be set on `files.insert` requests.",
               "type": "string"
             },
             "targetMimeType": {
-              "description": "Output only. The MIME type of the file that this shortcut points to. The value of this field is a snapshot of the target's MIME type, captured when the shortcut is created.",
+              "description": "Output only. The MIME type of the file that this shortcut points to. The value of this field is a snapshot of the target's MIME type, captured when the shortcut is created. For external shortcuts, the MIME type of the linked resource, such as `text/x-url`. You can't search for external shortcuts by `targetMimeType`.",
               "type": "string"
             },
             "targetResourceKey": {
               "description": "Output only. The ResourceKey for the target file.",
+              "type": "string"
+            },
+            "targetUrl": {
+              "description": "Output only. The URL that this shortcut points to. Only populated for shortcuts with the MIME type `application/vnd.google-apps.external-shortcut`. Never set together with `targetId`.",
+              "readOnly": true,
               "type": "string"
             }
           },
