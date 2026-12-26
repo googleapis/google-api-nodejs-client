@@ -754,6 +754,10 @@ export namespace networksecurity_v1 {
      */
     endpointSettings?: Schema$FirewallEndpointEndpointSettings;
     /**
+     * Optional. Immutable. The resource name of the KMS key used for CMEK encryption. If no key is specified, Google-managed encryption keys are used. The key must be in the same region as the endpoint. Format: `projects/{project\}/locations/{location\}/keyRings/{key_ring\}/cryptoKeys/{key\}`.
+     */
+    kmsKey?: string | null;
+    /**
      * Optional. Labels as key-value pairs.
      */
     labels?: {[key: string]: string} | null;
@@ -1424,6 +1428,10 @@ export namespace networksecurity_v1 {
      * If there might be more results than those appearing in this response, then `next_page_token` is included. To get the next set of results, call this method again using the value of `next_page_token` as `page_token`.
      */
     nextPageToken?: string | null;
+    /**
+     * Unordered list. Unreachable resources. Populated when the request opts into `return_partial_success` and reading across collections e.g. when attempting to list all resources across all supported locations.
+     */
+    unreachable?: string[] | null;
   }
   /**
    * Message for response to listing `AuthzPolicy` resources.
@@ -2555,7 +2563,7 @@ export namespace networksecurity_v1 {
      */
     minTlsVersion?: string | null;
     /**
-     * Required. Name of the resource. Name is of the form projects/{project\}/locations/{location\}/tlsInspectionPolicies/{tls_inspection_policy\} tls_inspection_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61\}[a-z0-9])?$).
+     * Required. Name of the resource. Name is of the form projects/{project\}/locations/{location\}/tlsInspectionPolicies/{tls_inspection_policy\} tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]{0,61\}[a-z0-9])?$)`.
      */
     name?: string | null;
     /**
@@ -4957,6 +4965,7 @@ export namespace networksecurity_v1 {
      *         //   "createTime": "my_createTime",
      *         //   "description": "my_description",
      *         //   "endpointSettings": {},
+     *         //   "kmsKey": "my_kmsKey",
      *         //   "labels": {},
      *         //   "name": "my_name",
      *         //   "reconciling": false,
@@ -5263,6 +5272,7 @@ export namespace networksecurity_v1 {
      *   //   "createTime": "my_createTime",
      *   //   "description": "my_description",
      *   //   "endpointSettings": {},
+     *   //   "kmsKey": "my_kmsKey",
      *   //   "labels": {},
      *   //   "name": "my_name",
      *   //   "reconciling": false,
@@ -5573,6 +5583,7 @@ export namespace networksecurity_v1 {
      *         //   "createTime": "my_createTime",
      *         //   "description": "my_description",
      *         //   "endpointSettings": {},
+     *         //   "kmsKey": "my_kmsKey",
      *         //   "labels": {},
      *         //   "name": "my_name",
      *         //   "reconciling": false,
@@ -11642,13 +11653,16 @@ export namespace networksecurity_v1 {
      *       pageToken: 'placeholder-value',
      *       // Required. The project and location from which the AuthorizationPolicies should be listed, specified in the format `projects/{project\}/locations/{location\}`.
      *       parent: 'projects/my-project/locations/my-location',
+     *       // Optional. Setting this field to `true` will opt the request into returning the resources that are reachable, and into including the names of those that were unreachable in the [ListAuthorizationPoliciesResponse.unreachable] field. This can only be `true` when reading across collections e.g. when `parent` is set to `"projects/example/locations/-"`.
+     *       returnPartialSuccess: 'placeholder-value',
      *     });
      *   console.log(res.data);
      *
      *   // Example response
      *   // {
      *   //   "authorizationPolicies": [],
-     *   //   "nextPageToken": "my_nextPageToken"
+     *   //   "nextPageToken": "my_nextPageToken",
+     *   //   "unreachable": []
      *   // }
      * }
      *
@@ -12284,6 +12298,10 @@ export namespace networksecurity_v1 {
      * Required. The project and location from which the AuthorizationPolicies should be listed, specified in the format `projects/{project\}/locations/{location\}`.
      */
     parent?: string;
+    /**
+     * Optional. Setting this field to `true` will opt the request into returning the resources that are reachable, and into including the names of those that were unreachable in the [ListAuthorizationPoliciesResponse.unreachable] field. This can only be `true` when reading across collections e.g. when `parent` is set to `"projects/example/locations/-"`.
+     */
+    returnPartialSuccess?: boolean;
   }
   export interface Params$Resource$Projects$Locations$Authorizationpolicies$Patch extends StandardParameters {
     /**
@@ -17543,6 +17561,7 @@ export namespace networksecurity_v1 {
      *         //   "createTime": "my_createTime",
      *         //   "description": "my_description",
      *         //   "endpointSettings": {},
+     *         //   "kmsKey": "my_kmsKey",
      *         //   "labels": {},
      *         //   "name": "my_name",
      *         //   "reconciling": false,
@@ -17850,6 +17869,7 @@ export namespace networksecurity_v1 {
      *   //   "createTime": "my_createTime",
      *   //   "description": "my_description",
      *   //   "endpointSettings": {},
+     *   //   "kmsKey": "my_kmsKey",
      *   //   "labels": {},
      *   //   "name": "my_name",
      *   //   "reconciling": false,
@@ -18157,6 +18177,7 @@ export namespace networksecurity_v1 {
      *       //   "createTime": "my_createTime",
      *       //   "description": "my_description",
      *       //   "endpointSettings": {},
+     *       //   "kmsKey": "my_kmsKey",
      *       //   "labels": {},
      *       //   "name": "my_name",
      *       //   "reconciling": false,
@@ -33003,7 +33024,7 @@ export namespace networksecurity_v1 {
      *   // Do the magic
      *   const res =
      *     await networksecurity.projects.locations.tlsInspectionPolicies.patch({
-     *       // Required. Name of the resource. Name is of the form projects/{project\}/locations/{location\}/tlsInspectionPolicies/{tls_inspection_policy\} tls_inspection_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61\}[a-z0-9])?$).
+     *       // Required. Name of the resource. Name is of the form projects/{project\}/locations/{location\}/tlsInspectionPolicies/{tls_inspection_policy\} tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]{0,61\}[a-z0-9])?$)`.
      *       name: 'projects/my-project/locations/my-location/tlsInspectionPolicies/my-tlsInspectionPolicie',
      *       // Optional. Field mask is used to specify the fields to be overwritten in the TlsInspectionPolicy resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten.
      *       updateMask: 'placeholder-value',
@@ -33179,7 +33200,7 @@ export namespace networksecurity_v1 {
   }
   export interface Params$Resource$Projects$Locations$Tlsinspectionpolicies$Patch extends StandardParameters {
     /**
-     * Required. Name of the resource. Name is of the form projects/{project\}/locations/{location\}/tlsInspectionPolicies/{tls_inspection_policy\} tls_inspection_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61\}[a-z0-9])?$).
+     * Required. Name of the resource. Name is of the form projects/{project\}/locations/{location\}/tlsInspectionPolicies/{tls_inspection_policy\} tls_inspection_policy should match the pattern: `(^[a-z]([a-z0-9-]{0,61\}[a-z0-9])?$)`.
      */
     name?: string;
     /**
