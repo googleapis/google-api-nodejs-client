@@ -426,6 +426,196 @@
             }
           },
           "resources": {
+            "installedApps": {
+              "methods": {
+                "create": {
+                  "description": "Creates a new WorkforcePoolInstalledApp in a WorkforcePool. You cannot reuse the name of a deleted workforce pool installed app until 30 days after deletion.",
+                  "flatPath": "v1/locations/{locationsId}/workforcePools/{workforcePoolsId}/installedApps",
+                  "httpMethod": "POST",
+                  "id": "iam.locations.workforcePools.installedApps.create",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "parent": {
+                      "description": "Required. The pool to create this workforce pool installed app in. Format: `locations/{location}/workforcePools/{workforce_pool}`",
+                      "location": "path",
+                      "pattern": "^locations/[^/]+/workforcePools/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    },
+                    "workforcePoolInstalledAppId": {
+                      "description": "Required. The ID to use for the workforce pool installed app, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters `[a-z0-9-]`. The prefix `gcp-` is reserved for use by Google, and may not be specified.",
+                      "location": "query",
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1/{+parent}/installedApps",
+                  "request": {
+                    "$ref": "WorkforcePoolInstalledApp"
+                  },
+                  "response": {
+                    "$ref": "WorkforcePoolInstalledApp"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
+                "delete": {
+                  "description": "Deletes a WorkforcePoolInstalledApp. You can undelete a workforce pool installed app for 30 days. After 30 days, deletion is permanent. You cannot update deleted workforce pool installed apps. However, you can view and list them.",
+                  "flatPath": "v1/locations/{locationsId}/workforcePools/{workforcePoolsId}/installedApps/{installedAppsId}",
+                  "httpMethod": "DELETE",
+                  "id": "iam.locations.workforcePools.installedApps.delete",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. The name of the workforce pool installed app to delete. Format: `locations/{location}/workforcePools/{workforce_pool}/installedApps/{installed_app}`",
+                      "location": "path",
+                      "pattern": "^locations/[^/]+/workforcePools/[^/]+/installedApps/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1/{+name}",
+                  "response": {
+                    "$ref": "WorkforcePoolInstalledApp"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
+                "get": {
+                  "description": "Gets an individual WorkforcePoolInstalledApp.",
+                  "flatPath": "v1/locations/{locationsId}/workforcePools/{workforcePoolsId}/installedApps/{installedAppsId}",
+                  "httpMethod": "GET",
+                  "id": "iam.locations.workforcePools.installedApps.get",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. The name of the workforce pool installed app to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool}/installedApps/{installed_app}`",
+                      "location": "path",
+                      "pattern": "^locations/[^/]+/workforcePools/[^/]+/installedApps/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1/{+name}",
+                  "response": {
+                    "$ref": "WorkforcePoolInstalledApp"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
+                "list": {
+                  "description": "Lists all non-deleted WorkforcePoolInstalledApps in a WorkforcePool. If `show_deleted` is set to `true`, then deleted installed apps are also listed.",
+                  "flatPath": "v1/locations/{locationsId}/workforcePools/{workforcePoolsId}/installedApps",
+                  "httpMethod": "GET",
+                  "id": "iam.locations.workforcePools.installedApps.list",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "pageSize": {
+                      "description": "Optional. The maximum number of workforce pool installed apps to return. If unspecified, at most 50 workforce pool installed apps will be returned. The maximum value is 100; values above 100 are truncated to 100.",
+                      "format": "int32",
+                      "location": "query",
+                      "type": "integer"
+                    },
+                    "pageToken": {
+                      "description": "Optional. A page token, received from a previous `ListWorkforcePoolInstalledApps` call. Provide this to retrieve the subsequent page.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "parent": {
+                      "description": "Required. The parent to list installed apps, format: 'locations/{location}/workforcePools/{workforce_pool}'",
+                      "location": "path",
+                      "pattern": "^locations/[^/]+/workforcePools/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    },
+                    "showDeleted": {
+                      "description": "Optional. Whether to return soft-deleted workforce pool installed apps.",
+                      "location": "query",
+                      "type": "boolean"
+                    }
+                  },
+                  "path": "v1/{+parent}/installedApps",
+                  "response": {
+                    "$ref": "ListWorkforcePoolInstalledAppsResponse"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
+                "patch": {
+                  "description": "Updates an existing WorkforcePoolInstalledApp.",
+                  "flatPath": "v1/locations/{locationsId}/workforcePools/{workforcePoolsId}/installedApps/{installedAppsId}",
+                  "httpMethod": "PATCH",
+                  "id": "iam.locations.workforcePools.installedApps.patch",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Identifier. The resource name of the workforce pool installed app. Format: `locations/{location}/workforcePools/{workforce_pool}/installedApps/{installed_app}`",
+                      "location": "path",
+                      "pattern": "^locations/[^/]+/workforcePools/[^/]+/installedApps/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    },
+                    "updateMask": {
+                      "description": "Required. The list of fields to update.",
+                      "format": "google-fieldmask",
+                      "location": "query",
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1/{+name}",
+                  "request": {
+                    "$ref": "WorkforcePoolInstalledApp"
+                  },
+                  "response": {
+                    "$ref": "WorkforcePoolInstalledApp"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
+                "undelete": {
+                  "description": "Undeletes a WorkforcePoolInstalledApp, as long as it was deleted fewer than 30 days ago.",
+                  "flatPath": "v1/locations/{locationsId}/workforcePools/{workforcePoolsId}/installedApps/{installedAppsId}:undelete",
+                  "httpMethod": "POST",
+                  "id": "iam.locations.workforcePools.installedApps.undelete",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. The name of the workforce pool installed app to undelete. Format: `locations/{location}/workforcePools/{workforce_pool}/installedApps/{installed_app}`",
+                      "location": "path",
+                      "pattern": "^locations/[^/]+/workforcePools/[^/]+/installedApps/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1/{+name}:undelete",
+                  "request": {
+                    "$ref": "UndeleteWorkforcePoolInstalledAppRequest"
+                  },
+                  "response": {
+                    "$ref": "WorkforcePoolInstalledApp"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                }
+              }
+            },
             "operations": {
               "methods": {
                 "get": {
@@ -1428,6 +1618,114 @@
     },
     "organizations": {
       "resources": {
+        "locations": {
+          "resources": {
+            "workloadIdentityPools": {
+              "methods": {
+                "get": {
+                  "description": "Gets an individual WorkloadIdentityPool.",
+                  "flatPath": "v1/organizations/{organizationsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}",
+                  "httpMethod": "GET",
+                  "id": "iam.organizations.locations.workloadIdentityPools.get",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. The name of the pool to retrieve.",
+                      "location": "path",
+                      "pattern": "^organizations/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1/{+name}",
+                  "response": {
+                    "$ref": "WorkloadIdentityPool"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
+                "list": {
+                  "description": "Lists all non-deleted WorkloadIdentityPools in a project. If `show_deleted` is set to `true`, then deleted pools are also listed.",
+                  "flatPath": "v1/organizations/{organizationsId}/locations/{locationsId}/workloadIdentityPools",
+                  "httpMethod": "GET",
+                  "id": "iam.organizations.locations.workloadIdentityPools.list",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "pageSize": {
+                      "description": "The maximum number of pools to return. If unspecified, at most 50 pools are returned. The maximum value is 1000; values above are 1000 truncated to 1000.",
+                      "format": "int32",
+                      "location": "query",
+                      "type": "integer"
+                    },
+                    "pageToken": {
+                      "description": "A page token, received from a previous `ListWorkloadIdentityPools` call. Provide this to retrieve the subsequent page.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "parent": {
+                      "description": "Required. The parent resource to list pools for.",
+                      "location": "path",
+                      "pattern": "^organizations/[^/]+/locations/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    },
+                    "showDeleted": {
+                      "description": "Whether to return soft-deleted pools.",
+                      "location": "query",
+                      "type": "boolean"
+                    }
+                  },
+                  "path": "v1/{+parent}/workloadIdentityPools",
+                  "response": {
+                    "$ref": "ListWorkloadIdentityPoolsResponse"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
+                "patch": {
+                  "description": "Updates an existing WorkloadIdentityPool.",
+                  "flatPath": "v1/organizations/{organizationsId}/locations/{locationsId}/workloadIdentityPools/{workloadIdentityPoolsId}",
+                  "httpMethod": "PATCH",
+                  "id": "iam.organizations.locations.workloadIdentityPools.patch",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Identifier. The resource name of the pool.",
+                      "location": "path",
+                      "pattern": "^organizations/[^/]+/locations/[^/]+/workloadIdentityPools/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    },
+                    "updateMask": {
+                      "description": "Required. The list of fields to update.",
+                      "format": "google-fieldmask",
+                      "location": "query",
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1/{+name}",
+                  "request": {
+                    "$ref": "WorkloadIdentityPool"
+                  },
+                  "response": {
+                    "$ref": "Operation"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                }
+              }
+            }
+          }
+        },
         "roles": {
           "methods": {
             "create": {
@@ -4369,7 +4667,7 @@
       }
     }
   },
-  "revision": "20261125",
+  "revision": "20261210",
   "rootUrl": "https://iam.googleapis.com/",
   "schemas": {
     "AccessRestrictions": {
@@ -4408,6 +4706,17 @@
         "permissionDelta": {
           "$ref": "PermissionDelta",
           "description": "The permission_delta when when creating or updating a Role."
+        }
+      },
+      "type": "object"
+    },
+    "AppMetadata": {
+      "description": "Represents the metadata for an installed app.",
+      "id": "AppMetadata",
+      "properties": {
+        "clientId": {
+          "description": "Required. Immutable. The OAuth client ID of the app to be installed.",
+          "type": "string"
         }
       },
       "type": "object"
@@ -5189,6 +5498,25 @@
         "nextPageToken": {
           "description": "To retrieve the next page of results, set ListServiceAccountsRequest.page_token to this value.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ListWorkforcePoolInstalledAppsResponse": {
+      "description": "Response message for ListWorkforcePoolInstalledApps.",
+      "id": "ListWorkforcePoolInstalledAppsResponse",
+      "properties": {
+        "nextPageToken": {
+          "description": "Optional. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages.",
+          "type": "string"
+        },
+        "workforcePoolInstalledApps": {
+          "description": "Output only. A list of workforce pool installed apps.",
+          "items": {
+            "$ref": "WorkforcePoolInstalledApp"
+          },
+          "readOnly": true,
+          "type": "array"
         }
       },
       "type": "object"
@@ -6368,6 +6696,12 @@
       },
       "type": "object"
     },
+    "UndeleteWorkforcePoolInstalledAppRequest": {
+      "description": "Request message for UndeleteWorkforcePoolInstalledApp.",
+      "id": "UndeleteWorkforcePoolInstalledAppRequest",
+      "properties": {},
+      "type": "object"
+    },
     "UndeleteWorkforcePoolProviderKeyRequest": {
       "description": "Request message for UndeleteWorkforcePoolProviderKey.",
       "id": "UndeleteWorkforcePoolProviderKeyRequest",
@@ -6490,6 +6824,54 @@
             "State unspecified.",
             "The pool is active and may be used in Google Cloud policies.",
             "The pool is soft-deleted. Soft-deleted pools are permanently deleted after approximately 30 days. You can restore a soft-deleted pool using UndeleteWorkforcePool. You cannot reuse the ID of a soft-deleted pool until it is permanently deleted. While a pool is deleted, you cannot use it to exchange tokens, or use existing tokens to access resources. If the pool is undeleted, existing tokens grant access again."
+          ],
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "WorkforcePoolInstalledApp": {
+      "description": "Represents a workforce pool installed app. Used to indicate that a workforce pool administrator has completed the installation process, thereby giving consent for the installed app, that is, OAuth Client, to access workforce pool users' information and resources.",
+      "id": "WorkforcePoolInstalledApp",
+      "properties": {
+        "allScopesGranted": {
+          "description": "All scopes supported by Workforce Identity Federation are granted for the installed application.",
+          "type": "boolean"
+        },
+        "appMetadata": {
+          "$ref": "AppMetadata",
+          "description": "Immutable. Metadata for the app."
+        },
+        "description": {
+          "description": "Optional. A description of the workforce pool installed app. Cannot exceed 256 characters.",
+          "type": "string"
+        },
+        "displayName": {
+          "description": "Optional. A display name of the workforce pool installed app Cannot exceed 32 characters.",
+          "type": "string"
+        },
+        "expireTime": {
+          "description": "Output only. Time after which the workforce pool installed app will be permanently purged and cannot be recovered.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        },
+        "name": {
+          "description": "Identifier. The resource name of the workforce pool installed app. Format: `locations/{location}/workforcePools/{workforce_pool}/installedApps/{installed_app}`",
+          "type": "string"
+        },
+        "state": {
+          "description": "Output only. The state of the workforce pool installed app.",
+          "enum": [
+            "STATE_UNSPECIFIED",
+            "ACTIVE",
+            "DELETED"
+          ],
+          "enumDescriptions": [
+            "Default value. This value is unused.",
+            "The workforce pool installed app is active.",
+            "The workforce pool installed app is soft-deleted. Soft-deleted workforce pool installed apps are permanently deleted after approximately 30 days unless restored via UndeleteWorkforcePoolInstalledApp."
           ],
           "readOnly": true,
           "type": "string"
