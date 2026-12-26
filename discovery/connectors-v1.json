@@ -288,7 +288,7 @@
               ],
               "parameters": {
                 "name": {
-                  "description": "Output only. Resource name of the Connection. Format: projects/{project}/locations/{location}/regionalSettings",
+                  "description": "Identifier. Resource name of the Connection. Format: projects/{project}/locations/{location}/regionalSettings",
                   "location": "path",
                   "pattern": "^projects/[^/]+/locations/[^/]+/regionalSettings$",
                   "required": true,
@@ -658,7 +658,7 @@
                   ],
                   "parameters": {
                     "name": {
-                      "description": "Output only. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection}",
+                      "description": "Identifier. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection}",
                       "location": "path",
                       "pattern": "^projects/[^/]+/locations/[^/]+/connections/[^/]+$",
                       "required": true,
@@ -1829,7 +1829,7 @@
                   ],
                   "parameters": {
                     "name": {
-                      "description": "Output only. Resource name of the Endpoint Attachment. Format: projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment}",
+                      "description": "Identifier. Resource name of the Endpoint Attachment. Format: projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment}",
                       "location": "path",
                       "pattern": "^projects/[^/]+/locations/[^/]+/endpointAttachments/[^/]+$",
                       "required": true,
@@ -2009,7 +2009,7 @@
                       ]
                     },
                     "list": {
-                      "description": "List CustomConnectorVersions in a given project",
+                      "description": "List CustomConnectors in a given project",
                       "flatPath": "v1/projects/{projectsId}/locations/global/customConnectors",
                       "httpMethod": "GET",
                       "id": "connectors.projects.locations.global.customConnectors.list",
@@ -2331,7 +2331,7 @@
                       ],
                       "parameters": {
                         "name": {
-                          "description": "Output only. Resource name of the Managed Zone. Format: projects/{project}/locations/global/managedZones/{managed_zone}",
+                          "description": "Identifier. Resource name of the Managed Zone. Format: projects/{project}/locations/global/managedZones/{managed_zone}",
                           "location": "path",
                           "pattern": "^projects/[^/]+/locations/global/managedZones/[^/]+$",
                           "required": true,
@@ -2921,7 +2921,7 @@
       }
     }
   },
-  "revision": "20260617",
+  "revision": "20261208",
   "rootUrl": "https://connectors.googleapis.com/",
   "schemas": {
     "AdminFilters": {
@@ -3652,8 +3652,7 @@
           "description": "Optional. Log configuration for the connection."
         },
         "name": {
-          "description": "Output only. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection}",
-          "readOnly": true,
+          "description": "Identifier. Resource name of the Connection. Format: projects/{project}/locations/{location}/connections/{connection}",
           "type": "string"
         },
         "nodeConfig": {
@@ -5322,8 +5321,7 @@
           "type": "object"
         },
         "name": {
-          "description": "Output only. Resource name of the Endpoint Attachment. Format: projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment}",
-          "readOnly": true,
+          "description": "Identifier. Resource name of the Endpoint Attachment. Format: projects/{project}/locations/{location}/endpointAttachments/{endpoint_attachment}",
           "type": "string"
         },
         "serviceAttachment": {
@@ -7638,8 +7636,7 @@
           "type": "object"
         },
         "name": {
-          "description": "Output only. Resource name of the Managed Zone. Format: projects/{project}/locations/global/managedZones/{managed_zone}",
-          "readOnly": true,
+          "description": "Identifier. Resource name of the Managed Zone. Format: projects/{project}/locations/global/managedZones/{managed_zone}",
           "type": "string"
         },
         "targetProject": {
@@ -8371,8 +8368,7 @@
           "description": "Optional. Regional encryption config to hold CMEK details."
         },
         "name": {
-          "description": "Output only. Resource name of the Connection. Format: projects/{project}/locations/{location}/regionalSettings",
-          "readOnly": true,
+          "description": "Identifier. Resource name of the Connection. Format: projects/{project}/locations/{location}/regionalSettings",
           "type": "string"
         },
         "networkConfig": {
