@@ -129,6 +129,52 @@ export namespace apihub_v1 {
    */
   export interface Schema$Empty {}
   /**
+   * A distinct capability or function that an agent can perform, as declared in an A2A Agent Card.
+   */
+  export interface Schema$GoogleCloudApihubV1A2AAgentSkill {
+    /**
+     * Required. A detailed description of what the skill does.
+     */
+    description?: string | null;
+    /**
+     * Optional. Example prompts or scenarios the skill can handle.
+     */
+    examples?: string[] | null;
+    /**
+     * Required. A unique identifier for the skill within the agent card.
+     */
+    id?: string | null;
+    /**
+     * Optional. Supported input media types for this skill.
+     */
+    inputModes?: string[] | null;
+    /**
+     * Required. A human-readable name for the skill.
+     */
+    name?: string | null;
+    /**
+     * Optional. Supported output media types for this skill.
+     */
+    outputModes?: string[] | null;
+    /**
+     * Optional. Security schemes required to invoke this skill.
+     */
+    securityRequirements?: Schema$GoogleCloudApihubV1A2ASecurityRequirement[];
+    /**
+     * Required. Keywords describing the skill's capabilities.
+     */
+    tags?: string[] | null;
+  }
+  /**
+   * A set of security schemes and their required scopes that must be satisfied to invoke a skill.
+   */
+  export interface Schema$GoogleCloudApihubV1A2ASecurityRequirement {
+    /**
+     * Optional. Map of security scheme name to the list of required scopes for that scheme.
+     */
+    schemes?: {[key: string]: Schema$GoogleCloudApihubV1StringList} | null;
+  }
+  /**
    * The details for the action to execute.
    */
   export interface Schema$GoogleCloudApihubV1ActionExecutionDetail {
@@ -221,7 +267,7 @@ export namespace apihub_v1 {
    */
   export interface Schema$GoogleCloudApihubV1AgentRegistrySyncConfig {
     /**
-     * Optional. If true, the MCP data sync to the Agent Registry will be disabled. The default value is false.
+     * Optional. If true, agents and MCP servers in the API Hub instance do not sync to the Agent Registry. The default value is false.
      */
     disabled?: boolean | null;
   }
@@ -402,6 +448,10 @@ export namespace apihub_v1 {
      * Required. This name identifies the proxy resource in Apigee. It typically follows a standard alphanumeric format (e.g., "mcp-discovery-server").
      */
     proxy?: string | null;
+    /**
+     * Optional. The base path at which the MCP server is served, for example `/payments/mcp`. The base path must: * Start with `/`. * Contain only ASCII letters, digits, `-`, `.`, `_` and `~` in each segment. * Not contain empty, `.` or `..` segments. * Not have `.well-known` (case-insensitive) as its first segment. * Be at most 255 characters long. If empty, a new proxy is served at `/mcp` and an existing MCP proxy keeps its current base path. The OAuth protected resource metadata endpoint is served at `/.well-known/oauth-protected-resource` followed by the base path.
+     */
+    proxyBasePath?: string | null;
     /**
      * Required. The runtime project that hosts the Apigee X organization. This must be one of the runtime projects attached to the API Hub host project.
      */
@@ -727,7 +777,7 @@ export namespace apihub_v1 {
    */
   export interface Schema$GoogleCloudApihubV1Config {
     /**
-     * Optional. The configuration for syncing MCP data in the API Hub instance to the Agent Registry.
+     * Optional. The configuration for syncing agents and MCP servers in the API Hub instance to the Agent Registry. The update mask path `config.agent_registry_sync_config` changes `disabled` only.
      */
     agentRegistrySyncConfig?: Schema$GoogleCloudApihubV1AgentRegistrySyncConfig;
     /**
@@ -1461,7 +1511,7 @@ export namespace apihub_v1 {
      */
     apigeeXHybridConfig?: Schema$GoogleCloudApihubV1ApigeeXHybridConfig;
     /**
-     * Required. The name of the gateway plugin instance for which the config is to be specified. Format: projects/{project\}/locations/{location\}/plugins/{plugin\}/pluginInstances/{plugin_instance\}
+     * Required. The name of the gateway plugin instance for which the config is to be specified. Format: projects/{project\}/locations/{location\}/plugins/{plugin\}/instances/{instance\}
      */
     pluginInstance?: string | null;
   }
@@ -2044,6 +2094,27 @@ export namespace apihub_v1 {
     name?: string | null;
   }
   /**
+   * An icon an MCP server provides for a tool. API Hub does not fetch `uri`.
+   */
+  export interface Schema$GoogleCloudApihubV1McpIcon {
+    /**
+     * Optional. IANA media type of the icon, for example `image/png`. See https://www.iana.org/assignments/media-types/media-types.xhtml.
+     */
+    mimeType?: string | null;
+    /**
+     * Optional. Sizes the icon is available in, each `WIDTHxHEIGHT` in pixels (for example `48x48`) or `any` for scalable formats such as `image/svg+xml`.
+     */
+    sizes?: string[] | null;
+    /**
+     * Optional. Theme the icon is designed for.
+     */
+    theme?: string | null;
+    /**
+     * Required. URI of the icon. Must use the `https` (with a host) or `data` scheme, at most 50,000 bytes.
+     */
+    uri?: string | null;
+  }
+  /**
    * MCP-specific server configuration.
    */
   export interface Schema$GoogleCloudApihubV1McpServerConfig {
@@ -2069,9 +2140,17 @@ export namespace apihub_v1 {
      */
     description?: string | null;
     /**
+     * Optional. Icons for the tool. Order is preserved.
+     */
+    icons?: Schema$GoogleCloudApihubV1McpIcon[];
+    /**
      * Optional. Input schema for the operation. This can be parsed only from MCP schema type.
      */
     inputSchema?: Schema$GoogleCloudApihubV1OperationSchema;
+    /**
+     * Optional. Free-form `_meta` object from the MCP tool definition. An empty object is returned as absent.
+     */
+    meta?: {[key: string]: any} | null;
     /**
      * Required. The name of the tool, unique within its parent scope (version).
      */
@@ -2089,6 +2168,10 @@ export namespace apihub_v1 {
    * A tool exposed by the MCP server. Each tool wraps exactly one API Hub operation under a caller-supplied identifier.
    */
   export interface Schema$GoogleCloudApihubV1McpToolConfig {
+    /**
+     * Optional. The reverse-proxy base path to serve this tool from. For Apigee X, must be a base path of an Apigee deployment of the tool's spec in `target_project`, in the same environment group as the target environment. If unset, the first base path of the oldest such deployment is used.
+     */
+    basePath?: string | null;
     /**
      * Required. Description of what the tool does and how it is used. Description serves as key reference for the agent to know about the tool capabilities.
      */
@@ -2189,6 +2272,10 @@ export namespace apihub_v1 {
    * The operation details parsed from the spec.
    */
   export interface Schema$GoogleCloudApihubV1OperationDetails {
+    /**
+     * The A2A Agent Skill Operation, representing a distinct capability or function declared in an A2A Agent Card. Skill Operations can only be created by uploading an A2A Agent Card spec (spec_type=a2a-agent-card); direct creation via CreateApiOperation is rejected.
+     */
+    a2aAgentSkill?: Schema$GoogleCloudApihubV1A2AAgentSkill;
     /**
      * Optional. For OpenAPI spec, this will be set if `operation.deprecated`is marked as `true` in the spec.
      */
@@ -2758,7 +2845,7 @@ export namespace apihub_v1 {
    */
   export interface Schema$GoogleCloudApihubV1SpecContents {
     /**
-     * Required. The contents of the spec. The contents should be base64 encoded while calling the OnePlatform APIs like CreateSpec, UpdateSpec and CollectApiData.
+     * Required. The contents of the spec. The contents should be base64 encoded when calling methods such as CreateSpec, UpdateSpec and CollectApiData.
      */
     contents?: string | null;
     /**
@@ -2810,6 +2897,15 @@ export namespace apihub_v1 {
   export interface Schema$GoogleCloudApihubV1StringAttributeValues {
     /**
      * Required. The attribute values in case attribute data type is string or JSON.
+     */
+    values?: string[] | null;
+  }
+  /**
+   * A list of strings.
+   */
+  export interface Schema$GoogleCloudApihubV1StringList {
+    /**
+     * The string values.
      */
     values?: string[] | null;
   }
@@ -3859,7 +3955,7 @@ export namespace apihub_v1 {
      *   const res = await apihub.projects.locations.retrieveApiViews({
      *     // Optional. The filter expression.
      *     filter: 'placeholder-value',
-     *     // Optional. The maximum number of results to return. Default to 100.
+     *     // Optional. The maximum number of results to return. Default to 50.
      *     pageSize: 'placeholder-value',
      *     // Optional. A page token, received from a previous `RetrieveApiViews` call. Provide this to retrieve the subsequent page.
      *     pageToken: 'placeholder-value',
@@ -4197,7 +4293,7 @@ export namespace apihub_v1 {
      */
     filter?: string;
     /**
-     * Optional. The maximum number of results to return. Default to 100.
+     * Optional. The maximum number of results to return. Default to 50.
      */
     pageSize?: number;
     /**
@@ -5387,7 +5483,7 @@ export namespace apihub_v1 {
      *   const res = await apihub.projects.locations.apiHubInstances.patch({
      *     // Identifier. Format: `projects/{project\}/locations/{location\}/apiHubInstances/{apiHubInstance\}`.
      *     name: 'projects/my-project/locations/my-location/apiHubInstances/my-apiHubInstance',
-     *     // Optional. The list of fields to update.
+     *     // Required. The list of fields to update.
      *     updateMask: 'placeholder-value',
      *
      *     // Request body metadata
@@ -5552,7 +5648,7 @@ export namespace apihub_v1 {
      */
     name?: string;
     /**
-     * Optional. The list of fields to update.
+     * Required. The list of fields to update.
      */
     updateMask?: string;
 
@@ -8150,7 +8246,7 @@ export namespace apihub_v1 {
     }
 
     /**
-     * Update an operation in an API version. The following fields in the ApiOperation resource can be updated: * details.description * details.documentation * details.http_operation.path * details.http_operation.method * details.deprecated * attributes * details.mcp_tool.title * details.mcp_tool.description * details.mcp_tool.input_schema * details.mcp_tool.output_schema * details.input_schema * details.output_schema * details.mcp_tool.annotations.title * details.mcp_tool.annotations.read_only_hint * details.mcp_tool.annotations.destructive_hint * details.mcp_tool.annotations.idempotent_hint * details.mcp_tool.annotations.open_world_hint * details.mcp_tool.annotations.additional_hints The update_mask should be used to specify the fields being updated. An operation can be updated only if the operation was created via CreateApiOperation API. If the operation was created by parsing the spec, then it can be edited by updating the spec.
+     * Update an operation in an API version. The following fields in the ApiOperation resource can be updated: * details.description * details.documentation * details.http_operation.path * details.http_operation.method * details.deprecated * attributes * details.mcp_tool.title * details.mcp_tool.description * details.mcp_tool.input_schema * details.mcp_tool.output_schema * details.input_schema * details.output_schema * details.mcp_tool.annotations.title * details.mcp_tool.annotations.read_only_hint * details.mcp_tool.annotations.destructive_hint * details.mcp_tool.annotations.idempotent_hint * details.mcp_tool.annotations.open_world_hint * details.mcp_tool.annotations.additional_hints * details.mcp_tool.icons * details.mcp_tool.meta The update_mask should be used to specify the fields being updated. An operation can be updated only if the operation was created via CreateApiOperation API. If the operation was created by parsing the spec, then it can be edited by updating the spec.
      * @example
      * ```js
      * // Before running the sample:
@@ -12838,7 +12934,7 @@ export namespace apihub_v1 {
      *
      *   // Do the magic
      *   const res = await apihub.projects.locations.deployments.list({
-     *     // Optional. An expression that filters the list of Deployments. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string. The comparison operator must be one of: `<`, `\>` or `=`. Filters are not case sensitive. The following fields in the `Deployments` are eligible for filtering: * `display_name` - The display name of the Deployment. Allowed comparison operators: `=`. * `create_time` - The time at which the Deployment was created. The value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format. Allowed comparison operators: `\>` and `<`. * `resource_uri` - A URI to the deployment resource. Allowed comparison operators: `=`. * `api_versions` - The API versions linked to this deployment. Allowed comparison operators: `:`. * `source_project` - The project/organization at source for the deployment. Allowed comparison operators: `=`. * `source_environment` - The environment at source for the deployment. Allowed comparison operators: `=`. * `deployment_type.enum_values.values.id` - The allowed value id of the deployment_type attribute associated with the Deployment. Allowed comparison operators: `:`. * `deployment_type.enum_values.values.display_name` - The allowed value display name of the deployment_type attribute associated with the Deployment. Allowed comparison operators: `:`. * `slo.string_values.values` -The allowed string value of the slo attribute associated with the deployment. Allowed comparison operators: `:`. * `environment.enum_values.values.id` - The allowed value id of the environment attribute associated with the deployment. Allowed comparison operators: `:`. * `environment.enum_values.values.display_name` - The allowed value display name of the environment attribute associated with the deployment. Allowed comparison operators: `:`. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.id` - The allowed value id of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-id is a placeholder that can be replaced with any user defined enum attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.display_name` - The allowed value display name of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-display-name is a placeholder that can be replaced with any user defined enum attribute enum name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.string_values.values` - The allowed value of the user defined string attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-string is a placeholder that can be replaced with any user defined string attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.json_values.values` - The allowed value of the user defined JSON attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-json is a placeholder that can be replaced with any user defined JSON attribute name. A filter function is also supported in the filter string. The filter function is `id(name)`. The `id(name)` function returns the id of the resource name. For example, `id(name) = \"deployment-1\"` is equivalent to `name = \"projects/test-project-id/locations/test-location-id/deployments/deployment-1\"` provided the parent is `projects/test-project-id/locations/test-location-id`. Expressions are combined with either `AND` logic operator or `OR` logical operator but not both of them together i.e. only one of the `AND` or `OR` operator can be used throughout the filter string and both the operators cannot be used together. No other logical operators are supported. At most three filter fields are allowed in the filter string and if provided more than that then `INVALID_ARGUMENT` error is returned by the API. Here are a few examples: * `environment.enum_values.values.id: staging-id` - The allowed value id of the environment attribute associated with the Deployment is _staging-id_. * `environment.enum_values.values.display_name: \"Staging Deployment\"` - The allowed value display name of the environment attribute associated with the Deployment is `Staging Deployment`. * `environment.enum_values.values.id: production-id AND create_time < \"2021-08-15T14:50:00Z\" AND create_time \> \"2021-08-10T12:00:00Z\"` - The allowed value id of the environment attribute associated with the Deployment is _production-id_ and Deployment was created before _2021-08-15 14:50:00 UTC_ and after _2021-08-10 12:00:00 UTC_. * `environment.enum_values.values.id: production-id OR slo.string_values.values: \"99.99%\"` - The allowed value id of the environment attribute Deployment is _production-id_ or string value of the slo attribute is _99.99%_. * `environment.enum_values.values.id: staging-id AND attributes.projects/test-project-id/locations/test-location-id/ attributes/17650f90-4a29-4971-b3c0-d5532da3764b.string_values.values: test` - The filter string specifies that the allowed value id of the environment attribute associated with the Deployment is _staging-id_ and the value of the user defined attribute of type string is _test_.
+     *     // Optional. An expression that filters the list of Deployments. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string. The comparison operator must be one of: `<`, `\>` or `=`. Filters are not case sensitive. The following fields in the `Deployments` are eligible for filtering: * `display_name` - The display name of the Deployment. Allowed comparison operators: `=`. * `create_time` - The time at which the Deployment was created. The value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format. Allowed comparison operators: `\>` and `<`. * `resource_uri` - A URI to the deployment resource. Allowed comparison operators: `=`. * `api_versions` - The API versions linked to this deployment. Allowed comparison operators: `:`. * `specs` - The specs linked to this deployment. Supports exact spec resource names (`projects/{project\}/locations/{location\}/apis/{api\}/versions/{version\}/specs/{spec\}`) and version-scoped prefix wildcards (`projects/{project\}/locations/{location\}/apis/{api\}/versions/{version\}/specs/x`). Allowed comparison operators: `:`. * `api_operations` - The API operations linked to this deployment. Supports exact operation resource names (`projects/{project\}/locations/{location\}/apis/{api\}/versions/{version\}/operations/{operation\}`) and version-scoped prefix wildcards (`projects/{project\}/locations/{location\}/apis/{api\}/versions/{version\}/operations/x`). Allowed comparison operators: `:`. * `source_project` - The project/organization at source for the deployment. Allowed comparison operators: `=`. * `source_environment` - The environment at source for the deployment. Allowed comparison operators: `=`. * `deployment_type.enum_values.values.id` - The allowed value id of the deployment_type attribute associated with the Deployment. Allowed comparison operators: `:`. * `deployment_type.enum_values.values.display_name` - The allowed value display name of the deployment_type attribute associated with the Deployment. Allowed comparison operators: `:`. * `slo.string_values.values` -The allowed string value of the slo attribute associated with the deployment. Allowed comparison operators: `:`. * `environment.enum_values.values.id` - The allowed value id of the environment attribute associated with the deployment. Allowed comparison operators: `:`. * `environment.enum_values.values.display_name` - The allowed value display name of the environment attribute associated with the deployment. Allowed comparison operators: `:`. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.id` - The allowed value id of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-id is a placeholder that can be replaced with any user defined enum attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.display_name` - The allowed value display name of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-display-name is a placeholder that can be replaced with any user defined enum attribute enum name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.string_values.values` - The allowed value of the user defined string attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-string is a placeholder that can be replaced with any user defined string attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.json_values.values` - The allowed value of the user defined JSON attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-json is a placeholder that can be replaced with any user defined JSON attribute name. A filter function is also supported in the filter string. The filter function is `id(name)`. The `id(name)` function returns the id of the resource name. For example, `id(name) = \"deployment-1\"` is equivalent to `name = \"projects/test-project-id/locations/test-location-id/deployments/deployment-1\"` provided the parent is `projects/test-project-id/locations/test-location-id`. Expressions are combined with either `AND` logic operator or `OR` logical operator but not both of them together i.e. only one of the `AND` or `OR` operator can be used throughout the filter string and both the operators cannot be used together. No other logical operators are supported. At most three filter fields are allowed in the filter string and if provided more than that then `INVALID_ARGUMENT` error is returned by the API. Here are a few examples: * `environment.enum_values.values.id: staging-id` - The allowed value id of the environment attribute associated with the Deployment is _staging-id_. * `environment.enum_values.values.display_name: \"Staging Deployment\"` - The allowed value display name of the environment attribute associated with the Deployment is `Staging Deployment`. * `environment.enum_values.values.id: production-id AND create_time < \"2021-08-15T14:50:00Z\" AND create_time \> \"2021-08-10T12:00:00Z\"` - The allowed value id of the environment attribute associated with the Deployment is _production-id_ and Deployment was created before _2021-08-15 14:50:00 UTC_ and after _2021-08-10 12:00:00 UTC_. * `environment.enum_values.values.id: production-id OR slo.string_values.values: \"99.99%\"` - The allowed value id of the environment attribute Deployment is _production-id_ or string value of the slo attribute is _99.99%_. * `environment.enum_values.values.id: staging-id AND attributes.projects/test-project-id/locations/test-location-id/ attributes/17650f90-4a29-4971-b3c0-d5532da3764b.string_values.values: test` - The filter string specifies that the allowed value id of the environment attribute associated with the Deployment is _staging-id_ and the value of the user defined attribute of type string is _test_.
      *     filter: 'placeholder-value',
      *     // Optional. The maximum number of deployment resources to return. The service may return fewer than this value. If unspecified, at most 50 deployments will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.
      *     pageSize: 'placeholder-value',
@@ -13184,7 +13280,7 @@ export namespace apihub_v1 {
   }
   export interface Params$Resource$Projects$Locations$Deployments$List extends StandardParameters {
     /**
-     * Optional. An expression that filters the list of Deployments. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string. The comparison operator must be one of: `<`, `\>` or `=`. Filters are not case sensitive. The following fields in the `Deployments` are eligible for filtering: * `display_name` - The display name of the Deployment. Allowed comparison operators: `=`. * `create_time` - The time at which the Deployment was created. The value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format. Allowed comparison operators: `\>` and `<`. * `resource_uri` - A URI to the deployment resource. Allowed comparison operators: `=`. * `api_versions` - The API versions linked to this deployment. Allowed comparison operators: `:`. * `source_project` - The project/organization at source for the deployment. Allowed comparison operators: `=`. * `source_environment` - The environment at source for the deployment. Allowed comparison operators: `=`. * `deployment_type.enum_values.values.id` - The allowed value id of the deployment_type attribute associated with the Deployment. Allowed comparison operators: `:`. * `deployment_type.enum_values.values.display_name` - The allowed value display name of the deployment_type attribute associated with the Deployment. Allowed comparison operators: `:`. * `slo.string_values.values` -The allowed string value of the slo attribute associated with the deployment. Allowed comparison operators: `:`. * `environment.enum_values.values.id` - The allowed value id of the environment attribute associated with the deployment. Allowed comparison operators: `:`. * `environment.enum_values.values.display_name` - The allowed value display name of the environment attribute associated with the deployment. Allowed comparison operators: `:`. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.id` - The allowed value id of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-id is a placeholder that can be replaced with any user defined enum attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.display_name` - The allowed value display name of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-display-name is a placeholder that can be replaced with any user defined enum attribute enum name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.string_values.values` - The allowed value of the user defined string attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-string is a placeholder that can be replaced with any user defined string attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.json_values.values` - The allowed value of the user defined JSON attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-json is a placeholder that can be replaced with any user defined JSON attribute name. A filter function is also supported in the filter string. The filter function is `id(name)`. The `id(name)` function returns the id of the resource name. For example, `id(name) = \"deployment-1\"` is equivalent to `name = \"projects/test-project-id/locations/test-location-id/deployments/deployment-1\"` provided the parent is `projects/test-project-id/locations/test-location-id`. Expressions are combined with either `AND` logic operator or `OR` logical operator but not both of them together i.e. only one of the `AND` or `OR` operator can be used throughout the filter string and both the operators cannot be used together. No other logical operators are supported. At most three filter fields are allowed in the filter string and if provided more than that then `INVALID_ARGUMENT` error is returned by the API. Here are a few examples: * `environment.enum_values.values.id: staging-id` - The allowed value id of the environment attribute associated with the Deployment is _staging-id_. * `environment.enum_values.values.display_name: \"Staging Deployment\"` - The allowed value display name of the environment attribute associated with the Deployment is `Staging Deployment`. * `environment.enum_values.values.id: production-id AND create_time < \"2021-08-15T14:50:00Z\" AND create_time \> \"2021-08-10T12:00:00Z\"` - The allowed value id of the environment attribute associated with the Deployment is _production-id_ and Deployment was created before _2021-08-15 14:50:00 UTC_ and after _2021-08-10 12:00:00 UTC_. * `environment.enum_values.values.id: production-id OR slo.string_values.values: \"99.99%\"` - The allowed value id of the environment attribute Deployment is _production-id_ or string value of the slo attribute is _99.99%_. * `environment.enum_values.values.id: staging-id AND attributes.projects/test-project-id/locations/test-location-id/ attributes/17650f90-4a29-4971-b3c0-d5532da3764b.string_values.values: test` - The filter string specifies that the allowed value id of the environment attribute associated with the Deployment is _staging-id_ and the value of the user defined attribute of type string is _test_.
+     * Optional. An expression that filters the list of Deployments. A filter expression consists of a field name, a comparison operator, and a value for filtering. The value must be a string. The comparison operator must be one of: `<`, `\>` or `=`. Filters are not case sensitive. The following fields in the `Deployments` are eligible for filtering: * `display_name` - The display name of the Deployment. Allowed comparison operators: `=`. * `create_time` - The time at which the Deployment was created. The value should be in the (RFC3339)[https://tools.ietf.org/html/rfc3339] format. Allowed comparison operators: `\>` and `<`. * `resource_uri` - A URI to the deployment resource. Allowed comparison operators: `=`. * `api_versions` - The API versions linked to this deployment. Allowed comparison operators: `:`. * `specs` - The specs linked to this deployment. Supports exact spec resource names (`projects/{project\}/locations/{location\}/apis/{api\}/versions/{version\}/specs/{spec\}`) and version-scoped prefix wildcards (`projects/{project\}/locations/{location\}/apis/{api\}/versions/{version\}/specs/x`). Allowed comparison operators: `:`. * `api_operations` - The API operations linked to this deployment. Supports exact operation resource names (`projects/{project\}/locations/{location\}/apis/{api\}/versions/{version\}/operations/{operation\}`) and version-scoped prefix wildcards (`projects/{project\}/locations/{location\}/apis/{api\}/versions/{version\}/operations/x`). Allowed comparison operators: `:`. * `source_project` - The project/organization at source for the deployment. Allowed comparison operators: `=`. * `source_environment` - The environment at source for the deployment. Allowed comparison operators: `=`. * `deployment_type.enum_values.values.id` - The allowed value id of the deployment_type attribute associated with the Deployment. Allowed comparison operators: `:`. * `deployment_type.enum_values.values.display_name` - The allowed value display name of the deployment_type attribute associated with the Deployment. Allowed comparison operators: `:`. * `slo.string_values.values` -The allowed string value of the slo attribute associated with the deployment. Allowed comparison operators: `:`. * `environment.enum_values.values.id` - The allowed value id of the environment attribute associated with the deployment. Allowed comparison operators: `:`. * `environment.enum_values.values.display_name` - The allowed value display name of the environment attribute associated with the deployment. Allowed comparison operators: `:`. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.id` - The allowed value id of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-id is a placeholder that can be replaced with any user defined enum attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.enum_values.values.display_name` - The allowed value display name of the user defined enum attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-enum-display-name is a placeholder that can be replaced with any user defined enum attribute enum name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.string_values.values` - The allowed value of the user defined string attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-string is a placeholder that can be replaced with any user defined string attribute name. * `attributes.projects/test-project-id/locations/test-location-id/ attributes/user-defined-attribute-id.json_values.values` - The allowed value of the user defined JSON attribute associated with the Resource. Allowed comparison operator is `:`. Here user-defined-attribute-json is a placeholder that can be replaced with any user defined JSON attribute name. A filter function is also supported in the filter string. The filter function is `id(name)`. The `id(name)` function returns the id of the resource name. For example, `id(name) = \"deployment-1\"` is equivalent to `name = \"projects/test-project-id/locations/test-location-id/deployments/deployment-1\"` provided the parent is `projects/test-project-id/locations/test-location-id`. Expressions are combined with either `AND` logic operator or `OR` logical operator but not both of them together i.e. only one of the `AND` or `OR` operator can be used throughout the filter string and both the operators cannot be used together. No other logical operators are supported. At most three filter fields are allowed in the filter string and if provided more than that then `INVALID_ARGUMENT` error is returned by the API. Here are a few examples: * `environment.enum_values.values.id: staging-id` - The allowed value id of the environment attribute associated with the Deployment is _staging-id_. * `environment.enum_values.values.display_name: \"Staging Deployment\"` - The allowed value display name of the environment attribute associated with the Deployment is `Staging Deployment`. * `environment.enum_values.values.id: production-id AND create_time < \"2021-08-15T14:50:00Z\" AND create_time \> \"2021-08-10T12:00:00Z\"` - The allowed value id of the environment attribute associated with the Deployment is _production-id_ and Deployment was created before _2021-08-15 14:50:00 UTC_ and after _2021-08-10 12:00:00 UTC_. * `environment.enum_values.values.id: production-id OR slo.string_values.values: \"99.99%\"` - The allowed value id of the environment attribute Deployment is _production-id_ or string value of the slo attribute is _99.99%_. * `environment.enum_values.values.id: staging-id AND attributes.projects/test-project-id/locations/test-location-id/ attributes/17650f90-4a29-4971-b3c0-d5532da3764b.string_values.values: test` - The filter string specifies that the allowed value id of the environment attribute associated with the Deployment is _staging-id_ and the value of the user defined attribute of type string is _test_.
      */
     filter?: string;
     /**
@@ -15457,6 +15553,141 @@ export namespace apihub_v1 {
     }
 
     /**
+     * Deletes a host project registration. The registration can be deleted only if no runtime projects are attached to the host project and the host project has no API hub instance.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/apihub.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const apihub = google.apihub('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/apihub.readwrite',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await apihub.projects.locations.hostProjectRegistrations.delete({
+     *     // Required. The name of the Host Project Registration to delete. Format: `projects/{project\}/locations/{location\}/hostProjectRegistrations/{host_project_registration\}`
+     *     name: 'projects/my-project/locations/my-location/hostProjectRegistrations/my-hostProjectRegistration',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {}
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    delete(
+      params: Params$Resource$Projects$Locations$Hostprojectregistrations$Delete,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    delete(
+      params?: Params$Resource$Projects$Locations$Hostprojectregistrations$Delete,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Empty>>;
+    delete(
+      params: Params$Resource$Projects$Locations$Hostprojectregistrations$Delete,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    delete(
+      params: Params$Resource$Projects$Locations$Hostprojectregistrations$Delete,
+      options: MethodOptions | BodyResponseCallback<Schema$Empty>,
+      callback: BodyResponseCallback<Schema$Empty>
+    ): void;
+    delete(
+      params: Params$Resource$Projects$Locations$Hostprojectregistrations$Delete,
+      callback: BodyResponseCallback<Schema$Empty>
+    ): void;
+    delete(callback: BodyResponseCallback<Schema$Empty>): void;
+    delete(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Hostprojectregistrations$Delete
+        | BodyResponseCallback<Schema$Empty>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Empty>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Empty> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Empty>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Hostprojectregistrations$Delete;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Hostprojectregistrations$Delete;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://apihub.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'DELETE',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Empty>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Empty>(parameters);
+      }
+    }
+
+    /**
      * Get a host project registration.
      * @example
      * ```js
@@ -15783,6 +16014,12 @@ export namespace apihub_v1 {
      * Request body metadata
      */
     requestBody?: Schema$GoogleCloudApihubV1HostProjectRegistration;
+  }
+  export interface Params$Resource$Projects$Locations$Hostprojectregistrations$Delete extends StandardParameters {
+    /**
+     * Required. The name of the Host Project Registration to delete. Format: `projects/{project\}/locations/{location\}/hostProjectRegistrations/{host_project_registration\}`
+     */
+    name?: string;
   }
   export interface Params$Resource$Projects$Locations$Hostprojectregistrations$Get extends StandardParameters {
     /**
