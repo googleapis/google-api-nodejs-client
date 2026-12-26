@@ -3413,6 +3413,11 @@
               "required": true,
               "type": "string"
             },
+            "returnPartialSuccess": {
+              "description": "Optional. If true, allow partial responses for requests that span multiple locations. Otherwise, if one of the locations is unavailable, the request fails.",
+              "location": "query",
+              "type": "boolean"
+            },
             "view": {
               "description": "Specifies which parts of the Scan should be returned in the response. Note, only the SUMMARY view (the default) is currently supported for ListScans.",
               "enum": [
@@ -3441,7 +3446,7 @@
       }
     }
   },
-  "revision": "20261203",
+  "revision": "20261212",
   "rootUrl": "https://spanner.googleapis.com/",
   "schemas": {
     "Ack": {
@@ -6290,6 +6295,13 @@
           "description": "Available scans based on the list query parameters.",
           "items": {
             "$ref": "Scan"
+          },
+          "type": "array"
+        },
+        "unreachable": {
+          "description": "Unordered list. Locations that could not be reached. Populated when the request sets `return_partial_success` to true.",
+          "items": {
+            "type": "string"
           },
           "type": "array"
         }
