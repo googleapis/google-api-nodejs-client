@@ -146,7 +146,7 @@ export namespace managedidentities_v1 {
      */
     labels?: {[key: string]: string} | null;
     /**
-     * Output only. The unique name of the Backup in the form of `projects/{project_id\}/locations/global/domains/{domain_name\}/backups/{name\}`
+     * Identifier. The unique name of the Backup in the form of `projects/{project_id\}/locations/global/domains/{domain_name\}/backups/{name\}`
      */
     name?: string | null;
     /**
@@ -1022,7 +1022,7 @@ export namespace managedidentities_v1 {
      */
     labels?: {[key: string]: string} | null;
     /**
-     * Output only. Unique name of the peering in this scope including projects and location using the form: `projects/{project_id\}/locations/global/peerings/{peering_id\}`.
+     * Identifier. Unique name of the peering in this scope including projects and location using the form: `projects/{project_id\}/locations/global/peerings/{peering_id\}`.
      */
     name?: string | null;
     /**
@@ -5846,7 +5846,7 @@ export namespace managedidentities_v1 {
      *   // Do the magic
      *   const res =
      *     await managedidentities.projects.locations.global.domains.backups.patch({
-     *       // Output only. The unique name of the Backup in the form of `projects/{project_id\}/locations/global/domains/{domain_name\}/backups/{name\}`
+     *       // Identifier. The unique name of the Backup in the form of `projects/{project_id\}/locations/global/domains/{domain_name\}/backups/{name\}`
      *       name: 'projects/my-project/locations/global/domains/my-domain/backups/my-backup',
      *       // Required. Mask of fields to update. At least one path must be supplied in this field. The elements of the repeated paths field may only include these fields from Backup: * `labels`
      *       updateMask: 'placeholder-value',
@@ -6338,7 +6338,7 @@ export namespace managedidentities_v1 {
   }
   export interface Params$Resource$Projects$Locations$Global$Domains$Backups$Patch extends StandardParameters {
     /**
-     * Output only. The unique name of the Backup in the form of `projects/{project_id\}/locations/global/domains/{domain_name\}/backups/{name\}`
+     * Identifier. The unique name of the Backup in the form of `projects/{project_id\}/locations/global/domains/{domain_name\}/backups/{name\}`
      */
     name?: string;
     /**
@@ -8095,7 +8095,7 @@ export namespace managedidentities_v1 {
      *
      *   // Do the magic
      *   const res = await managedidentities.projects.locations.global.peerings.patch({
-     *     // Output only. Unique name of the peering in this scope including projects and location using the form: `projects/{project_id\}/locations/global/peerings/{peering_id\}`.
+     *     // Identifier. Unique name of the peering in this scope including projects and location using the form: `projects/{project_id\}/locations/global/peerings/{peering_id\}`.
      *     name: 'projects/my-project/locations/global/peerings/my-peering',
      *     // Required. Mask of fields to update. At least one path must be supplied in this field. The elements of the repeated paths field may only include these fields from Peering: * `labels`
      *     updateMask: 'placeholder-value',
@@ -8583,7 +8583,7 @@ export namespace managedidentities_v1 {
   }
   export interface Params$Resource$Projects$Locations$Global$Peerings$Patch extends StandardParameters {
     /**
-     * Output only. Unique name of the peering in this scope including projects and location using the form: `projects/{project_id\}/locations/global/peerings/{peering_id\}`.
+     * Identifier. Unique name of the peering in this scope including projects and location using the form: `projects/{project_id\}/locations/global/peerings/{peering_id\}`.
      */
     name?: string;
     /**
