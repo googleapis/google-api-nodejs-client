@@ -593,7 +593,7 @@
       }
     }
   },
-  "revision": "20261104",
+  "revision": "20261222",
   "rootUrl": "https://contactcenteraiplatform.googleapis.com/",
   "schemas": {
     "AdminUser": {
@@ -1661,7 +1661,7 @@
         },
         "userEmail": {
           "deprecated": true,
-          "description": "Email address of the first admin users.",
+          "description": "Deprecated: Use `ContactCenter.user_email` instead. Email address of the first admin users.",
           "type": "string"
         }
       },
