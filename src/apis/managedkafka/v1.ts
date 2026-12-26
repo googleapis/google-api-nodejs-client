@@ -142,7 +142,7 @@ export namespace managedkafka_v1 {
    */
   export interface Schema$Acl {
     /**
-     * Required. The ACL entries that apply to the resource pattern. The maximum number of allowed entries 100.
+     * Required. The ACL entries that apply to the resource pattern. The maximum number of allowed entries is 1000.
      */
     aclEntries?: Schema$AclEntry[];
     /**
@@ -291,7 +291,7 @@ export namespace managedkafka_v1 {
    */
   export interface Schema$Cluster {
     /**
-     * Output only. The bootstrap address of the Kafka cluster. The returned address format is: `bootstrap-...managedkafka.s.cloud.goog` or `bootstrap...managedkafka..cloud.goog` (legacy format). ## Examples: `bootstrap-nol2mecj8p94jhx2ge2rg54579a.c0aad26f.europe-west1.managedkafka.s.cloud.goog` - `bootstrap.my-cluster.us-central1.managedkafka.my-project.cloud.goog` The port number is omitted so clients can connect to their target listener (for example, `:9092` for TLS or `:9094` for mTLS).
+     * Output only. The bootstrap address of the Kafka cluster. The returned address format is: `bootstrap-...managedkafka.s.cloud.goog` or `bootstrap...managedkafka..cloud.goog` (legacy format). ## Examples: `bootstrap-nol2mecj8p94jhx2ge2rg54579a.c0aad26f.europe-west1.managedkafka.s.cloud.goog` - `bootstrap.my-cluster.us-central1.managedkafka.my-project.cloud.goog` The port number is omitted so clients can connect to their target listener (for example, `:9092` for TLS or `:9192` for mTLS).
      */
     bootstrapAddress?: string | null;
     /**

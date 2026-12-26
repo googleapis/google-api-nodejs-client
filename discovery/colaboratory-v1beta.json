@@ -108,6 +108,93 @@
   },
   "protocol": "rest",
   "resources": {
+    "operations": {
+      "methods": {
+        "get": {
+          "description": "Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.",
+          "flatPath": "v1beta/operations/{operationsId}",
+          "httpMethod": "GET",
+          "id": "colaboratory.operations.get",
+          "parameterOrder": [
+            "name"
+          ],
+          "parameters": {
+            "name": {
+              "description": "The name of the operation resource.",
+              "location": "path",
+              "pattern": "^operations/.*$",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "path": "v1beta/{+name}",
+          "response": {
+            "$ref": "Operation"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/colaboratory"
+          ]
+        },
+        "list": {
+          "description": "Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.",
+          "flatPath": "v1beta/operations",
+          "httpMethod": "GET",
+          "id": "colaboratory.operations.list",
+          "parameterOrder": [],
+          "parameters": {
+            "pageSize": {
+              "description": "The standard list page size.",
+              "format": "int32",
+              "location": "query",
+              "type": "integer"
+            },
+            "pageToken": {
+              "description": "The standard list page token.",
+              "location": "query",
+              "type": "string"
+            }
+          },
+          "path": "v1beta/operations",
+          "response": {
+            "$ref": "ListOperationsResponse"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/colaboratory"
+          ]
+        },
+        "wait": {
+          "description": "Waits until the specified long-running operation is done or reaches at most a specified timeout, returning the latest state. If the operation is already done, the latest state is immediately returned. If the timeout specified is greater than the default HTTP/RPC timeout, the HTTP/RPC timeout is used. If the server does not support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Note that this method is on a best-effort basis. It may return the latest state before the specified timeout (including immediately), meaning even an immediate response is no guarantee that the operation is done.",
+          "flatPath": "v1beta/operations/{operationsId}:wait",
+          "httpMethod": "GET",
+          "id": "colaboratory.operations.wait",
+          "parameterOrder": [
+            "name"
+          ],
+          "parameters": {
+            "name": {
+              "description": "The name of the operation resource to wait on.",
+              "location": "path",
+              "pattern": "^operations/[^/]+$",
+              "required": true,
+              "type": "string"
+            },
+            "timeout": {
+              "description": "The maximum duration to wait before timing out. If left blank, the wait will be at most the time permitted by the underlying HTTP/RPC protocol. If RPC context deadline is also specified, the shorter one will be used.",
+              "format": "google-duration",
+              "location": "query",
+              "type": "string"
+            }
+          },
+          "path": "v1beta/{+name}:wait",
+          "response": {
+            "$ref": "Operation"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/colaboratory"
+          ]
+        }
+      }
+    },
     "runtimes": {
       "methods": {
         "create": {
@@ -191,8 +278,7 @@
             "$ref": "Runtime"
           },
           "scopes": [
-            "https://www.googleapis.com/auth/colaboratory",
-            "https://www.googleapis.com/auth/colaboratory.readonly"
+            "https://www.googleapis.com/auth/colaboratory"
           ]
         },
         "list": {
@@ -207,8 +293,7 @@
             "$ref": "ListRuntimesResponse"
           },
           "scopes": [
-            "https://www.googleapis.com/auth/colaboratory",
-            "https://www.googleapis.com/auth/colaboratory.readonly"
+            "https://www.googleapis.com/auth/colaboratory"
           ]
         }
       }
@@ -264,7 +349,7 @@
       }
     }
   },
-  "revision": "20261104",
+  "revision": "20261216",
   "rootUrl": "https://colaboratory.googleapis.com/",
   "schemas": {
     "ConnectionInfo": {
@@ -355,6 +440,24 @@
             "TPU variant."
           ],
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ListOperationsResponse": {
+      "description": "The response message for Operations.ListOperations.",
+      "id": "ListOperationsResponse",
+      "properties": {
+        "nextPageToken": {
+          "description": "The standard List next-page token.",
+          "type": "string"
+        },
+        "operations": {
+          "description": "A list of operations that matches the specified filter in the request.",
+          "items": {
+            "$ref": "Operation"
+          },
+          "type": "array"
         }
       },
       "type": "object"

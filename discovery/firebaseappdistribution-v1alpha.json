@@ -496,6 +496,11 @@
                           "description": "Optional. The ID to use for the test, which will become the final component of the test's resource name. This value should be 4-63 characters, and valid characters are /a-z-/. If it is not provided one will be automatically generated.",
                           "location": "query",
                           "type": "string"
+                        },
+                        "useTestConfigLoginCredentials": {
+                          "description": "Optional. If true, uses the login credentials from the app's stored TestConfig verbatim. Must not be set if `release_test.login_credential` is set. Fails with `FAILED_PRECONDITION` if no credentials are saved in the TestConfig.",
+                          "location": "query",
+                          "type": "boolean"
                         }
                       },
                       "path": "v1alpha/{+parent}/tests",
@@ -868,7 +873,7 @@
       }
     }
   },
-  "revision": "20260803",
+  "revision": "20261217",
   "rootUrl": "https://firebaseappdistribution.googleapis.com/",
   "schemas": {
     "AndroidxCrawlerOutputPoint": {
@@ -1997,6 +2002,11 @@
         "password": {
           "description": "Optional. Password for automated tests",
           "type": "string"
+        },
+        "passwordSet": {
+          "description": "Output only. Whether a password is saved for this credential.",
+          "readOnly": true,
+          "type": "boolean"
         },
         "username": {
           "description": "Optional. Username for automated tests",

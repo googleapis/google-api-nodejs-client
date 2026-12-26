@@ -28,6 +28,71 @@
     },
     {
       "description": "Regional Endpoint",
+      "endpointUrl": "https://gkehub.europe-central2.rep.googleapis.com/",
+      "location": "europe-central2"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://gkehub.europe-north1.rep.googleapis.com/",
+      "location": "europe-north1"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://gkehub.europe-north2.rep.googleapis.com/",
+      "location": "europe-north2"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://gkehub.europe-southwest1.rep.googleapis.com/",
+      "location": "europe-southwest1"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://gkehub.europe-west1.rep.googleapis.com/",
+      "location": "europe-west1"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://gkehub.europe-west12.rep.googleapis.com/",
+      "location": "europe-west12"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://gkehub.europe-west15.rep.googleapis.com/",
+      "location": "europe-west15"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://gkehub.europe-west2.rep.googleapis.com/",
+      "location": "europe-west2"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://gkehub.europe-west3.rep.googleapis.com/",
+      "location": "europe-west3"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://gkehub.europe-west4.rep.googleapis.com/",
+      "location": "europe-west4"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://gkehub.europe-west8.rep.googleapis.com/",
+      "location": "europe-west8"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://gkehub.europe-west9.rep.googleapis.com/",
+      "location": "europe-west9"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://gkehub.me-central2.rep.googleapis.com/",
+      "location": "me-central2"
+    },
+    {
+      "description": "Regional Endpoint",
       "endpointUrl": "https://gkehub.us-central1.rep.googleapis.com/",
       "location": "us-central1"
     },
@@ -2596,7 +2661,7 @@
       }
     }
   },
-  "revision": "20261031",
+  "revision": "20261201",
   "rootUrl": "https://gkehub.googleapis.com/",
   "schemas": {
     "AppDevExperienceFeatureSpec": {
@@ -3143,7 +3208,8 @@
         },
         "policycontroller": {
           "$ref": "PolicyControllerMembershipSpec",
-          "description": "Policy Controller spec."
+          "deprecated": true,
+          "description": "Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. Policy Controller spec."
         }
       },
       "type": "object"
@@ -5792,7 +5858,8 @@
         },
         "policycontroller": {
           "$ref": "PolicyControllerMembershipSpec",
-          "description": "Policy Controller spec."
+          "deprecated": true,
+          "description": "Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. Policy Controller spec."
         }
       },
       "type": "object"
@@ -5823,7 +5890,8 @@
         },
         "policycontroller": {
           "$ref": "PolicyControllerMembershipState",
-          "description": "Policycontroller-specific state."
+          "deprecated": true,
+          "description": "Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. Policycontroller-specific state."
         },
         "servicemesh": {
           "$ref": "ServiceMeshMembershipState",
@@ -6350,7 +6418,8 @@
       "type": "object"
     },
     "PolicyControllerMembershipSpec": {
-      "description": "**Policy Controller**: Configuration for a single cluster. Intended to parallel the PolicyController CR.",
+      "deprecated": true,
+      "description": "Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller**: Configuration for a single cluster. Intended to parallel the PolicyController CR.",
       "id": "PolicyControllerMembershipSpec",
       "properties": {
         "policyControllerHubConfig": {
@@ -6365,7 +6434,8 @@
       "type": "object"
     },
     "PolicyControllerMembershipState": {
-      "description": "**Policy Controller**: State for a single cluster.",
+      "deprecated": true,
+      "description": "Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller**: State for a single cluster.",
       "id": "PolicyControllerMembershipState",
       "properties": {
         "componentStates": {
@@ -7059,7 +7129,7 @@
       "type": "object"
     },
     "RolloutSequence": {
-      "description": "RolloutSequence defines the desired order of upgrades. Next ID: 22",
+      "description": "RolloutSequence defines the desired order of upgrades.",
       "id": "RolloutSequence",
       "properties": {
         "autoUpgradeConfig": {
@@ -7515,7 +7585,8 @@
             "MODERNIZATION_COMPATIBLE",
             "MODERNIZATION_INCOMPATIBLE",
             "MODERNIZATION_INCOMPATIBLE_FLEET_SCALE",
-            "MODERNIZATION_INCOMPATIBLE_FLEET_QUOTA"
+            "MODERNIZATION_INCOMPATIBLE_FLEET_QUOTA",
+            "MODERNIZATION_ACCESS_APPROVAL_ENABLED"
           ],
           "enumDescriptions": [
             "Default Unspecified code",
@@ -7586,7 +7657,8 @@
             "Fleet is compatible for modernization.",
             "Fleet is not yet compatible for modernization.",
             "Fleet exceeds service mesh fleet-level scalability limits.",
-            "Fleet exceeds service mesh fleet-level quota limits."
+            "Fleet exceeds service mesh fleet-level quota limits.",
+            "Access Approval is enabled on the fleet, preventing Google-driven modernization."
           ],
           "type": "string"
         },
@@ -7789,7 +7861,8 @@
             "MODERNIZATION_COMPATIBLE",
             "MODERNIZATION_INCOMPATIBLE",
             "MODERNIZATION_INCOMPATIBLE_FLEET_SCALE",
-            "MODERNIZATION_INCOMPATIBLE_FLEET_QUOTA"
+            "MODERNIZATION_INCOMPATIBLE_FLEET_QUOTA",
+            "MODERNIZATION_ACCESS_APPROVAL_ENABLED"
           ],
           "enumDescriptions": [
             "Default Unspecified code",
@@ -7860,7 +7933,8 @@
             "Fleet is compatible for modernization.",
             "Fleet is not yet compatible for modernization.",
             "Fleet exceeds service mesh fleet-level scalability limits.",
-            "Fleet exceeds service mesh fleet-level quota limits."
+            "Fleet exceeds service mesh fleet-level quota limits.",
+            "Access Approval is enabled on the fleet, preventing Google-driven modernization."
           ],
           "type": "string"
         },

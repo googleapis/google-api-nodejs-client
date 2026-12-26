@@ -576,7 +576,7 @@
       }
     }
   },
-  "revision": "20261201",
+  "revision": "20261215",
   "rootUrl": "https://tasks.googleapis.com/",
   "schemas": {
     "AssignmentInfo": {
@@ -614,6 +614,39 @@
           ],
           "readOnly": true,
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Date": {
+      "description": "Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp",
+      "id": "Date",
+      "properties": {
+        "day": {
+          "description": "Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "month": {
+          "description": "Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "year": {
+          "description": "Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Deadline": {
+      "description": "Deadline information for a task.",
+      "id": "Deadline",
+      "properties": {
+        "date": {
+          "$ref": "Date",
+          "description": "Optional. The deadline date: a calendar date without a time zone."
         }
       },
       "type": "object"
@@ -657,15 +690,19 @@
           "readOnly": true
         },
         "completed": {
-          "description": "Completion date of the task (as a RFC 3339 timestamp). This field is omitted if the task has not been completed.",
+          "description": "Optional. Completion date of the task (as a RFC 3339 timestamp). This field is omitted if the task has not been completed.",
           "type": "string"
         },
+        "deadline": {
+          "$ref": "Deadline",
+          "description": "Optional. The date by which the task should be completed. Not permitted to be set on recurring tasks. In `tasks.update`, omitting `deadline` leaves an existing deadline unchanged; to clear it, pass an empty `deadline` object (`{}`). Clearing or omitting it never fails."
+        },
         "deleted": {
-          "description": "Flag indicating whether the task has been deleted. For assigned tasks this field is read-only. They can only be deleted by calling tasks.delete, in which case both the assigned task and the original task (in Docs or Chat Spaces) are deleted. To delete the assigned task only, navigate to the assignment surface and unassign the task from there. The default is False.",
+          "description": "Optional. Flag indicating whether the task has been deleted. For assigned tasks this field is read-only. They can only be deleted by calling tasks.delete, in which case both the assigned task and the original task (in Docs or Chat Spaces) are deleted. To delete the assigned task only, navigate to the assignment surface and unassign the task from there. The default is False.",
           "type": "boolean"
         },
         "due": {
-          "description": "Scheduled date for the task (as an RFC 3339 timestamp). Optional. This represents the day that the task should be done, or that the task is visible on the calendar grid. It doesn't represent the deadline of the task. Only date information is recorded; the time portion of the timestamp is discarded when setting this field. It isn't possible to read or write the time that a task is scheduled for using the API.",
+          "description": "Optional. Scheduled date for the task (as an RFC 3339 timestamp). This represents the day that the task should be done, or that the task is visible on the calendar grid. It doesn't represent the deadline of the task; use `deadline` for that. Only date information is recorded; the time portion of the timestamp is discarded when setting this field. It isn't possible to read or write the time that a task is scheduled for using the API.",
           "type": "string"
         },
         "etag": {
@@ -708,7 +745,7 @@
           "type": "array"
         },
         "notes": {
-          "description": "Notes describing the task. Tasks assigned from Google Docs cannot have notes. Optional. Maximum length allowed: 8192 characters.",
+          "description": "Optional. Notes describing the task. Tasks assigned from Google Docs cannot have notes. Maximum length allowed: 8192 characters.",
           "type": "string"
         },
         "parent": {
@@ -727,11 +764,11 @@
           "type": "string"
         },
         "status": {
-          "description": "Status of the task. This is either \"needsAction\" or \"completed\".",
+          "description": "Optional. Status of the task. This is either \"needsAction\" or \"completed\".",
           "type": "string"
         },
         "title": {
-          "description": "Title of the task. Maximum length allowed: 1024 characters.",
+          "description": "Optional. Title of the task. Maximum length allowed: 1024 characters.",
           "type": "string"
         },
         "updated": {
@@ -770,7 +807,7 @@
           "type": "string"
         },
         "title": {
-          "description": "Title of the task list. Maximum length allowed: 1024 characters.",
+          "description": "Optional. Title of the task list. Maximum length allowed: 1024 characters.",
           "type": "string"
         },
         "updated": {

@@ -661,6 +661,234 @@
         }
       }
     },
+    "acceleratorPodControllers": {
+      "methods": {
+        "delete": {
+          "apiVersion": "2026-10-01-preview",
+          "description": "Deletes the specified AcceleratorPodController resource.",
+          "flatPath": "projects/{project}/zones/{zone}/acceleratorPodControllers/{resourceId}",
+          "httpMethod": "DELETE",
+          "id": "compute.acceleratorPodControllers.delete",
+          "parameterOrder": [
+            "project",
+            "zone",
+            "resourceId"
+          ],
+          "parameters": {
+            "project": {
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "requestId": {
+              "location": "query",
+              "type": "string"
+            },
+            "resourceId": {
+              "location": "path",
+              "pattern": "[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}",
+              "required": true,
+              "type": "string"
+            },
+            "zone": {
+              "location": "path",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "path": "projects/{project}/zones/{zone}/acceleratorPodControllers/{resourceId}",
+          "response": {
+            "$ref": "Operation"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/compute"
+          ]
+        },
+        "get": {
+          "apiVersion": "2026-10-01-preview",
+          "description": "Gets the specified AcceleratorPodController resource.",
+          "flatPath": "projects/{project}/zones/{zone}/acceleratorPodControllers/{resourceId}",
+          "httpMethod": "GET",
+          "id": "compute.acceleratorPodControllers.get",
+          "parameterOrder": [
+            "project",
+            "zone",
+            "resourceId"
+          ],
+          "parameters": {
+            "project": {
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "resourceId": {
+              "location": "path",
+              "pattern": "[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}",
+              "required": true,
+              "type": "string"
+            },
+            "zone": {
+              "location": "path",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "path": "projects/{project}/zones/{zone}/acceleratorPodControllers/{resourceId}",
+          "response": {
+            "$ref": "AcceleratorPodController"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/compute",
+            "https://www.googleapis.com/auth/compute.readonly"
+          ]
+        },
+        "insert": {
+          "apiVersion": "2026-10-01-preview",
+          "description": "Inserts a new AcceleratorPodController resource.",
+          "flatPath": "projects/{project}/zones/{zone}/acceleratorPodControllers",
+          "httpMethod": "POST",
+          "id": "compute.acceleratorPodControllers.insert",
+          "parameterOrder": [
+            "project",
+            "zone"
+          ],
+          "parameters": {
+            "project": {
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "requestId": {
+              "location": "query",
+              "type": "string"
+            },
+            "zone": {
+              "location": "path",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "path": "projects/{project}/zones/{zone}/acceleratorPodControllers",
+          "request": {
+            "$ref": "AcceleratorPodController"
+          },
+          "response": {
+            "$ref": "Operation"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/compute"
+          ]
+        },
+        "list": {
+          "apiVersion": "2026-10-01-preview",
+          "description": "Lists the AcceleratorPodController resources in the specified zone.",
+          "flatPath": "projects/{project}/zones/{zone}/acceleratorPodControllers",
+          "httpMethod": "GET",
+          "id": "compute.acceleratorPodControllers.list",
+          "parameterOrder": [
+            "project",
+            "zone"
+          ],
+          "parameters": {
+            "filter": {
+              "description": "A filter expression that filters resources listed in the response. Most\nCompute resources support two types of filter expressions:\nexpressions that support regular expressions and expressions that follow\nAPI improvement proposal AIP-160.\nThese two types of filter expressions cannot be mixed in one request.\n\nIf you want to use AIP-160, your expression must specify the field name, an\noperator, and the value that you want to use for filtering. The value\nmust be a string, a number, or a boolean. The operator\nmust be either `=`, `!=`, `>`, `<`, `<=`, `>=` or `:`.\n\nFor example, if you are filtering Compute Engine instances, you can\nexclude instances named `example-instance` by specifying\n`name != example-instance`.\n\nThe `:*` comparison can be used to test whether a key has been defined.\nFor example, to find all objects with `owner` label use:\n```\nlabels.owner:*\n```\n\nYou can also filter nested fields. For example, you could specify\n`scheduling.automaticRestart = false` to include instances only\nif they are not scheduled for automatic restarts. You can use filtering\non nested fields to filter based onresource labels.\n\nTo filter on multiple expressions, provide each separate expression within\nparentheses. For example:\n```\n(scheduling.automaticRestart = true)\n(cpuPlatform = \"Intel Skylake\")\n```\nBy default, each expression is an `AND` expression. However, you\ncan include `AND` and `OR` expressions explicitly.\nFor example:\n```\n(cpuPlatform = \"Intel Skylake\") OR\n(cpuPlatform = \"Intel Broadwell\") AND\n(scheduling.automaticRestart = true)\n```\n\nIf you want to use a regular expression, use the `eq` (equal) or `ne`\n(not equal) operator against a single un-parenthesized expression with or\nwithout quotes or against multiple parenthesized expressions. Examples:\n\n`fieldname eq unquoted literal`\n`fieldname eq 'single quoted literal'`\n`fieldname eq \"double quoted literal\"`\n`(fieldname1 eq literal) (fieldname2 ne \"literal\")`\n\nThe literal value is interpreted as a regular expression using GoogleRE2 library syntax.\nThe literal value must match the entire field.\n\nFor example, to filter for instances that do not end with name \"instance\",\nyou would use `name ne .*instance`.\n\nYou cannot combine constraints on multiple fields using regular\nexpressions.\n\nNote: For non-aggregated `list` requests, `filter` and `orderBy` cannot be\ncombined in the same request.",
+              "location": "query",
+              "type": "string"
+            },
+            "maxResults": {
+              "default": "500",
+              "description": "The maximum number of results per page that should be returned.\nIf the number of available results is larger than `maxResults`,\nCompute Engine returns a `nextPageToken` that can be used to get\nthe next page of results in subsequent list requests. Acceptable values are\n`0` to `500`, inclusive. (Default: `500`)",
+              "format": "uint32",
+              "location": "query",
+              "minimum": "0",
+              "type": "integer"
+            },
+            "orderBy": {
+              "description": "Sorts list results by a certain order. By default, results\nare returned in alphanumerical order based on the resource name.\n\nYou can also sort results in descending order based on the creation\ntimestamp using `orderBy=\"creationTimestamp desc\"`. This sorts\nresults based on the `creationTimestamp` field in\nreverse chronological order (newest result first). Use this to sort\nresources like operations so that the newest operation is returned first.\n\nCurrently, only sorting by `name` (or `name asc`) and\n`creationTimestamp desc` is supported. Sorting by `name desc` or\n`creationTimestamp` (which defaults to ascending order) is not supported.\n\nFor `aggregatedList` requests, `orderBy` sorts resources within each\nindividual location (`zones/*`, `regions/*`, or `global`) rather than\nacross all locations. For non-aggregated `list` requests, `orderBy` cannot\nbe combined with `filter` in the same request.",
+              "location": "query",
+              "type": "string"
+            },
+            "pageToken": {
+              "description": "Specifies a page token to use. Set `pageToken` to the\n`nextPageToken` returned by a previous list request to get\nthe next page of results.",
+              "location": "query",
+              "type": "string"
+            },
+            "project": {
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "zone": {
+              "location": "path",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "path": "projects/{project}/zones/{zone}/acceleratorPodControllers",
+          "response": {
+            "$ref": "AcceleratorPodControllersListResponse"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/compute",
+            "https://www.googleapis.com/auth/compute.readonly"
+          ]
+        },
+        "patch": {
+          "apiVersion": "2026-10-01-preview",
+          "description": "Patches the specified AcceleratorPodController resource.",
+          "flatPath": "projects/{project}/zones/{zone}/acceleratorPodControllers/{resourceId}",
+          "httpMethod": "PATCH",
+          "id": "compute.acceleratorPodControllers.patch",
+          "parameterOrder": [
+            "project",
+            "zone",
+            "resourceId"
+          ],
+          "parameters": {
+            "project": {
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "requestId": {
+              "location": "query",
+              "type": "string"
+            },
+            "resourceId": {
+              "location": "path",
+              "pattern": "[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}",
+              "required": true,
+              "type": "string"
+            },
+            "updateMask": {
+              "format": "google-fieldmask",
+              "location": "query",
+              "type": "string"
+            },
+            "zone": {
+              "location": "path",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "path": "projects/{project}/zones/{zone}/acceleratorPodControllers/{resourceId}",
+          "request": {
+            "$ref": "AcceleratorPodController"
+          },
+          "response": {
+            "$ref": "Operation"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/compute"
+          ]
+        }
+      }
+    },
     "acceleratorTypes": {
       "methods": {
         "aggregatedList": {
@@ -52830,7 +53058,7 @@
       }
     }
   },
-  "revision": "20261130",
+  "revision": "20261210",
   "rootUrl": "https://compute.googleapis.com/",
   "schemas": {
     "AWSV4Signature": {
@@ -53131,6 +53359,206 @@
         "nextPageToken": {
           "description": "This token allows you to get the next page of results for\nlist requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for\nthe query parameter pageToken in the next list request.\nSubsequent list requests will have their own nextPageToken to\ncontinue paging through the results.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AcceleratorPodController": {
+      "description": "Represents a controller for managing out-of-band access to an accelerator\ndomain (e.g., NVLink Domain).",
+      "id": "AcceleratorPodController",
+      "properties": {
+        "creationTimestamp": {
+          "description": "Output only. [Output Only] Creation timestamp inRFC3339 text format.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "description": {
+          "description": "An optional description of this resource.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Output only. [Output Only] The unique identifier for the resource. This identifier is\ndefined by the server.",
+          "format": "uint64",
+          "readOnly": true,
+          "type": "string"
+        },
+        "kind": {
+          "readOnly": true,
+          "type": "string"
+        },
+        "managementInterfaces": {
+          "additionalProperties": {
+            "$ref": "ManagementInterface"
+          },
+          "description": "Map of management interfaces. Keys must be valid RFC1035 names and at most\n63 characters long.\nFor TYPE_NVLINK_SWITCH_MONITORING interfaces, keys must match the pattern\n\"gnmi-nvswitch-[0-8]\" (e.g., \"gnmi-nvswitch-0\" through \"gnmi-nvswitch-8\").\nFor TYPE_NVLINK_SWITCH_DEBUG interfaces, keys must match the pattern\n\"gnoi-nvswitch-[0-8]\" (e.g., \"gnoi-nvswitch-0\" through \"gnoi-nvswitch-8\").",
+          "type": "object"
+        },
+        "name": {
+          "description": "Required. The name of the resource, provided by the client when initially creating\nthe resource. The resource name must be 1-63 characters long, and comply\nwithRFC1035.\nSpecifically, the name must match the regular expression\n`[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a\nlowercase letter, and all following characters must be a dash, lowercase\nletter, or digit, except the last character, which cannot be a dash.",
+          "type": "string"
+        },
+        "selfLink": {
+          "description": "Output only. [Output Only] Server-defined URL for the resource.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "selfLinkWithId": {
+          "description": "Output only. [Output Only] Server-defined URL for the resource with the resource ID.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "target": {
+          "description": "Required. The target accelerator domain this controller manages.\nThis must be a resolvable identifier for the specific NVLink Domain or\nTPU system (e.g., a Reservation Sub-block URI).\nExample:\n\"projects/my-project/reservations/my-reservation/subBlocks/subblock-1\".",
+          "type": "string"
+        },
+        "zone": {
+          "description": "Output only. [Output Only] URL of the zone where the accelerator pod controller resides.",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AcceleratorPodControllersListResponse": {
+      "id": "AcceleratorPodControllersListResponse",
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "AcceleratorPodController"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "nextPageToken": {
+          "type": "string"
+        },
+        "selfLink": {
+          "type": "string"
+        },
+        "warning": {
+          "properties": {
+            "code": {
+              "description": "[Output Only] A warning code, if applicable. For example, Compute\nEngine returns NO_RESULTS_ON_PAGE if there\nare no results in the response.",
+              "enum": [
+                "CLEANUP_FAILED",
+                "DEPRECATED_RESOURCE_USED",
+                "DEPRECATED_TYPE_USED",
+                "DISK_SIZE_LARGER_THAN_IMAGE_SIZE",
+                "EXPERIMENTAL_TYPE_USED",
+                "EXTERNAL_API_WARNING",
+                "FIELD_VALUE_OVERRIDEN",
+                "INJECTED_KERNELS_DEPRECATED",
+                "INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB",
+                "LARGE_DEPLOYMENT_WARNING",
+                "LIST_OVERHEAD_QUOTA_EXCEED",
+                "MISSING_TYPE_DEPENDENCY",
+                "NEXT_HOP_ADDRESS_NOT_ASSIGNED",
+                "NEXT_HOP_CANNOT_IP_FORWARD",
+                "NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE",
+                "NEXT_HOP_INSTANCE_NOT_FOUND",
+                "NEXT_HOP_INSTANCE_NOT_ON_NETWORK",
+                "NEXT_HOP_NOT_RUNNING",
+                "NOT_CRITICAL_ERROR",
+                "NO_RESULTS_ON_PAGE",
+                "PARTIAL_SUCCESS",
+                "QUOTA_INFO_UNAVAILABLE",
+                "REQUIRED_TOS_AGREEMENT",
+                "RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING",
+                "RESOURCE_NOT_DELETED",
+                "SCHEMA_VALIDATION_IGNORED",
+                "SINGLE_INSTANCE_PROPERTY_TEMPLATE",
+                "UNDECLARED_PROPERTIES",
+                "UNREACHABLE"
+              ],
+              "enumDeprecated": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                true,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ],
+              "enumDescriptions": [
+                "Warning about failed cleanup of transient changes made by a failed\noperation.",
+                "A link to a deprecated resource was created.",
+                "When deploying and at least one of the resources has a type marked as\ndeprecated",
+                "The user created a boot disk that is larger than image size.",
+                "When deploying and at least one of the resources has a type marked as\nexperimental",
+                "Warning that is present in an external api call",
+                "Warning that value of a field has been overridden.\nDeprecated unused field.",
+                "The operation involved use of an injected kernel, which is deprecated.",
+                "A WEIGHTED_MAGLEV backend service is associated with a health check that is\nnot of type HTTP/HTTPS/HTTP2.",
+                "When deploying a deployment with a exceedingly large number of resources",
+                "Resource can't be retrieved due to list overhead quota exceed\nwhich captures the amount of resources filtered out by\nuser-defined list filter.",
+                "A resource depends on a missing type",
+                "The route's nextHopIp address is not assigned to an instance on the\nnetwork.",
+                "The route's next hop instance cannot ip forward.",
+                "The route's nextHopInstance URL refers to an instance that does not have an\nipv6 interface on the same network as the route.",
+                "The route's nextHopInstance URL refers to an instance that does not exist.",
+                "The route's nextHopInstance URL refers to an instance that is not on the\nsame network as the route.",
+                "The route's next hop instance does not have a status of RUNNING.",
+                "Error which is not critical. We decided to continue the process despite\nthe mentioned error.",
+                "No results are present on a particular list page.",
+                "Success is reported, but some results may be missing due to errors",
+                "Quota information is not available to client requests (e.g:\nregions.list).",
+                "The user attempted to use a resource that requires a TOS they have not\naccepted.",
+                "Warning that a resource is in use.",
+                "One or more of the resources set to auto-delete could not be deleted\nbecause they were in use.",
+                "When a resource schema validation is ignored.",
+                "Instance template used in instance group manager is valid as such, but\nits application does not make a lot of sense, because it allows only\nsingle instance in instance group.",
+                "When undeclared properties in the schema are present",
+                "A given scope cannot be reached."
+              ],
+              "type": "string"
+            },
+            "data": {
+              "description": "[Output Only] Metadata about this warning in key:\nvalue format. For example:\n\n\"data\": [\n  {\n   \"key\": \"scope\",\n   \"value\": \"zones/us-east1-d\"\n  }]",
+              "items": {
+                "properties": {
+                  "key": {
+                    "description": "[Output Only] A key that provides more detail on the warning being\nreturned. For example, for warnings where there are no results in a list\nrequest for a particular zone, this key might be scope and\nthe key value might be the zone name. Other examples might be a key\nindicating a deprecated resource and a suggested replacement, or a\nwarning about invalid network settings (for example, if an instance\nattempts to perform IP forwarding but is not enabled for IP forwarding).",
+                    "type": "string"
+                  },
+                  "value": {
+                    "description": "[Output Only] A warning data value corresponding to the key.",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "message": {
+              "description": "[Output Only] A human-readable description of the warning code.",
+              "type": "string"
+            }
+          },
+          "type": "object"
         }
       },
       "type": "object"
@@ -55406,6 +55834,17 @@
             "Data writes. Example: CloudSQL Users create",
             "Default case. Should never be this."
           ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AuthenticationConfig": {
+      "description": "Authentication configuration for the management interface, typically using\nmTLS.",
+      "id": "AuthenticationConfig",
+      "properties": {
+        "trustConfig": {
+          "description": "Required. Resource name of the Cloud Certificate Manager TrustConfig used to validate\nclient certificates for mTLS.\nFormat: projects/{project}/locations/{location}/trustConfigs/{trust_config}",
           "type": "string"
         }
       },
@@ -74306,6 +74745,13 @@
           "description": "Full or partial URL of the machine type resource to use for this instance,\nin the format:zones/zone/machineTypes/machine-type. This is provided by the client\nwhen the instance is created. For example, the following is a valid partial\nurl to a predefined\nmachine type:\n\nzones/us-central1-f/machineTypes/n1-standard-1\n\n\nTo create acustom\nmachine type, provide a URL to a machine type in the following format,\nwhere CPUS is 1 or an even number up to 32 (2,\n4, 6, ... 24, etc), and MEMORY is the total\nmemory for this instance. Memory must be a multiple of 256 MB and must\nbe supplied in MB (e.g. 5 GB of memory is 5120 MB):\n\nzones/zone/machineTypes/custom-CPUS-MEMORY\n\n\nFor example: zones/us-central1-f/machineTypes/custom-4-5120\n\nFor a full list of restrictions, read theSpecifications\nfor custom machine types.",
           "type": "string"
         },
+        "managementInterfaces": {
+          "additionalProperties": {
+            "$ref": "InstanceManagementInterface"
+          },
+          "description": "Map of management interfaces. Keys must be valid RFC1035 names and at most\n63 characters long.",
+          "type": "object"
+        },
         "metadata": {
           "$ref": "Metadata",
           "description": "The metadata key/value pairs assigned\nto this instance. This includes metadata keys that were explicitly defined\nfor the instance."
@@ -78179,6 +78625,73 @@
         "message": {
           "description": "Output only. Error message.",
           "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "InstanceManagementInterface": {
+      "description": "Represents Out-of-Band (OOB) Host Management Interface configuration\ndetails for direct host control.",
+      "id": "InstanceManagementInterface",
+      "properties": {
+        "authenticationConfig": {
+          "$ref": "InstanceManagementInterfaceAuthenticationConfig",
+          "description": "The authentication configuration for secure connection."
+        },
+        "ipv4Address": {
+          "description": "The IPv4 internal IP address assigned to this management interface\nendpoint. This address will be used by the customer to route traffic to\nthe management interface.",
+          "type": "string"
+        },
+        "ipv6Address": {
+          "description": "The IPv6 internal IP address assigned to this management interface\nendpoint. This address will be used by the customer to route traffic to\nthe management interface if IPv6 is supported and configured.",
+          "type": "string"
+        },
+        "network": {
+          "description": "The URL of the VPC network to which the management interface endpoint is\nattached. The customer must ensure that this network is correctly\nconfigured for routing to the instance.",
+          "type": "string"
+        },
+        "state": {
+          "description": "Output only. [Output Only] The current state of the management interface endpoint.",
+          "enum": [
+            "ACTIVE",
+            "INACTIVE",
+            "PENDING",
+            "STATE_UNSPECIFIED"
+          ],
+          "enumDescriptions": [
+            "Endpoint is active and ready.",
+            "Endpoint is inactive or failed.",
+            "Endpoint is pending creation.",
+            "State unspecified."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "subnetwork": {
+          "description": "The URL of the subnetwork from which to assign the IP address for the\nendpoint. The subnetwork must belong to the specified network and have\navailable IP addresses.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Required. The type of management service this interface provides.\nSupported types include HOST_MANAGEMENT for direct host control.",
+          "enum": [
+            "HOST_MANAGEMENT",
+            "TYPE_UNSPECIFIED"
+          ],
+          "enumDescriptions": [
+            "Host management type.",
+            "Type unspecified."
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "InstanceManagementInterfaceAuthenticationConfig": {
+      "description": "Authentication configuration for the management interface, typically\nusing mTLS.",
+      "id": "InstanceManagementInterfaceAuthenticationConfig",
+      "properties": {
+        "trustConfig": {
+          "description": "Required. Resource name of the Cloud Certificate Manager TrustConfig used to\nvalidate client certificates for mTLS. Format:\nprojects/{project}/locations/{location}/trustConfigs/{trust_config}",
           "type": "string"
         }
       },
@@ -86439,6 +86952,64 @@
             }
           },
           "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "ManagementInterface": {
+      "description": "Represents a managed interface for an accelerator domain.\nIt defines the network endpoint and authentication configuration needed to\naccess specific management services like NMX-C or gNMI.",
+      "id": "ManagementInterface",
+      "properties": {
+        "authenticationConfig": {
+          "$ref": "AuthenticationConfig"
+        },
+        "ipv4Address": {
+          "description": "The IPv4 internal IP address assigned to this management interface\nendpoint. This address will be used by the customer to route traffic to the\nmanagement interface.",
+          "type": "string"
+        },
+        "ipv6Address": {
+          "description": "The IPv6 internal IP address assigned to this management interface\nendpoint. This address will be used by the customer to route traffic to the\nmanagement interface if IPv6 is supported and configured.",
+          "type": "string"
+        },
+        "network": {
+          "description": "The URL of the VPC network to which the management interface endpoint is\nattached. The customer must ensure that this network is correctly\nconfigured for routing to the accelerator domain.",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "ACTIVE",
+            "INACTIVE",
+            "PENDING",
+            "STATE_UNSPECIFIED"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "subnetwork": {
+          "description": "The URL of the subnetwork from which to assign the IP address for the\nendpoint. The subnetwork must belong to the specified network and have\navailable IP addresses.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Required. The type of management service this interface provides.\nSupported types include NMX-C for partition management and gNMI for switch\nmonitoring.",
+          "enum": [
+            "TYPE_NVLINK_PARTITION_MANAGEMENT",
+            "TYPE_NVLINK_SWITCH_DEBUG",
+            "TYPE_NVLINK_SWITCH_MONITORING",
+            "TYPE_UNSPECIFIED"
+          ],
+          "enumDescriptions": [
+            "",
+            "Management interface for NVLink switch debugging via gNOI.",
+            "",
+            ""
+          ],
+          "type": "string"
         }
       },
       "type": "object"
@@ -113598,7 +114169,7 @@
       "id": "SubnetworksScopedList",
       "properties": {
         "subnetworks": {
-          "description": "A list of subnetworks contained in this scope.",
+          "description": "A list of subnetworks contained in this scope. If there are no subnetworks\ncreated within the specified scope, then this field is not included in\nthe results.",
           "items": {
             "$ref": "Subnetwork"
           },
@@ -121938,15 +122509,16 @@
           "type": "boolean"
         },
         "identityType": {
+          "description": "The type of identity used by the instance. Supported values:\n\n* `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to\n  `SERVICE_ACCOUNT`.\n* `SERVICE_ACCOUNT`: The instance uses a service account as its default\n  identity.\n* `AGENT_IDENTITY`: The instance uses an agent identity as its default\n  identity.",
           "enum": [
             "AGENT_IDENTITY",
             "IDENTITY_TYPE_UNSPECIFIED",
             "SERVICE_ACCOUNT"
           ],
           "enumDescriptions": [
-            "",
-            "",
-            ""
+            "The instance uses an agent identity as its default identity.",
+            "Default value. Equivalent to `SERVICE_ACCOUNT`.",
+            "The instance uses a service account as its default identity."
           ],
           "type": "string"
         }

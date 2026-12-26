@@ -2381,6 +2381,11 @@
               "description": "Optional. The pagination token received from a prior call to PoliciesService.ListPolicies to retrieve the next page of results. When paginating, all other parameters provided to `ListPoliciesRequest` must match the call that provided the page token.",
               "location": "query",
               "type": "string"
+            },
+            "returnAccessibleResources": {
+              "description": "Optional. Whether to return only the policies that the caller has access to. If `true`, the response contains only those policies, which can be all or a subset of the customer's policies. If `false`, the request fails with a `PERMISSION_DENIED` error when the caller doesn't have access to all of the requested policies. Default: `false`.",
+              "location": "query",
+              "type": "boolean"
             }
           },
           "path": "v1/policies",
@@ -2423,7 +2428,7 @@
       }
     }
   },
-  "revision": "20261116",
+  "revision": "20261216",
   "rootUrl": "https://cloudidentity.googleapis.com/",
   "schemas": {
     "AddIdpCredentialOperationMetadata": {
@@ -3672,6 +3677,12 @@
     "GoogleAppsCloudidentityDevicesV1SignoutDeviceUserMetadata": {
       "description": "Metadata for SignoutDeviceUser LRO.",
       "id": "GoogleAppsCloudidentityDevicesV1SignoutDeviceUserMetadata",
+      "properties": {},
+      "type": "object"
+    },
+    "GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse": {
+      "description": "Response message for signing out of the device.",
+      "id": "GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse",
       "properties": {},
       "type": "object"
     },

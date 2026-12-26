@@ -1191,10 +1191,10 @@
                             "BICEP"
                           ],
                           "enumDescriptions": [
-                            "Default value. If unspecified, defaults to `TERRAFORM` for `GCE_VM`, `BICEP` for `AZURE_VM`, and `CLOUD_FORMATION` for `AWS_EC2`.",
-                            "Deploys using Terraform. Supported only for `GCE_VM`, `AZURE_VM`, and `AWS_EC2` deployments.",
-                            "Deploys using AWS CloudFormation. Supported only for `AWS_EC2` deployments.",
-                            "Deploys using Azure Bicep. Supported only for `AZURE_VM` deployments."
+                            "Default value. If unspecified, defaults to `TERRAFORM` for Compute Engine VMs, `BICEP` for Azure VMs, and `CLOUD_FORMATION` for AWS EC2 instances.",
+                            "Deploys using Terraform. Supported only for Compute Engine VMs, Azure VMs, and AWS EC2 instances.",
+                            "Deploys using AWS CloudFormation. Supported only for AWS EC2 instances.",
+                            "Deploys using Azure Bicep. Supported only for Azure VMs."
                           ],
                           "location": "query",
                           "type": "string"
@@ -1247,7 +1247,7 @@
                           "type": "string"
                         },
                         "privateConnectivityEnabled": {
-                          "description": "Optional. For Google Cloud MPs, this field indicates whether the Monitoring Point is deployed in a Private Service Connect deployment. Not used for non-Google Cloud MPs.",
+                          "description": "Optional. Whether the MonitoringPoint connects to the provider through private connectivity, such as Private Service Connect. If `true`, the package for a `GCE_VM`, `AZURE_VM`, or `AWS_EC2` MonitoringPoint uses the private endpoints of the provider; otherwise, it uses the public endpoints. Not used for other types.",
                           "location": "query",
                           "type": "boolean"
                         },
@@ -1306,7 +1306,7 @@
                       ]
                     },
                     "downloadRecreateInstallScript": {
-                      "description": "Downloads an install script for a specific Container MonitoringPoint.",
+                      "description": "Downloads an install script for recreating a specific MonitoringPoint with the same GUID. The returned file depends on how the MonitoringPoint is deployed: * Docker or Podman container: a tar.gz file with Docker Compose files. * Helm: a tar.gz file with Helm chart values files. * Compute Engine VM: a zip file with a Terraform package. * Azure VM: a zip file with an Azure Bicep package (default) or a Terraform package. * AWS EC2 instance: a zip file with an AWS CloudFormation package (default) or a Terraform package. A MonitoringPoint whose `deployment_type` is `DOCKER`, `PODMAN`, or `HELM` gets a container or Helm package, even if it runs in a cloud. Otherwise, `host.cloud_provider` (`GCP`, `Azure`, or `AWS`) determines whether it is a Compute Engine VM, Azure VM, or AWS EC2 instance. Other MonitoringPoints can't be recreated. Only MonitoringPoints whose `connection_status` isn't `ONLINE` can be recreated; otherwise, the request fails with `FAILED_PRECONDITION`. Before you deploy the recreated package, delete or stop the original container or Helm release, or delete the original VM, so that only one deployment connects with the GUID. The package of a Compute Engine VM, Azure VM, or AWS EC2 instance names its cloud resources after the hostname, which can't change.",
                       "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/networkMonitoringProviders/{networkMonitoringProvidersId}/monitoringPoints/{monitoringPointsId}:downloadRecreateInstallScript",
                       "httpMethod": "GET",
                       "id": "networkmanagement.projects.locations.networkMonitoringProviders.monitoringPoints.downloadRecreateInstallScript",
@@ -1314,8 +1314,25 @@
                         "name"
                       ],
                       "parameters": {
+                        "cloudDeploymentType": {
+                          "description": "Optional. Specifies the deployment type for recreating a Compute Engine VM, Azure VM, or AWS EC2 instance. Supported values: `TERRAFORM` for Compute Engine VMs; `BICEP` or `TERRAFORM` for Azure VMs; and `CLOUD_FORMATION` or `TERRAFORM` for AWS EC2 instances. If unspecified, defaults to `TERRAFORM`, `BICEP`, and `CLOUD_FORMATION`, respectively. Must be unspecified for container and Helm MonitoringPoints.",
+                          "enum": [
+                            "CLOUD_DEPLOYMENT_TYPE_UNSPECIFIED",
+                            "TERRAFORM",
+                            "CLOUD_FORMATION",
+                            "BICEP"
+                          ],
+                          "enumDescriptions": [
+                            "Default value. If unspecified, defaults to `TERRAFORM` for Compute Engine VMs, `BICEP` for Azure VMs, and `CLOUD_FORMATION` for AWS EC2 instances.",
+                            "Deploys using Terraform. Supported only for Compute Engine VMs, Azure VMs, and AWS EC2 instances.",
+                            "Deploys using AWS CloudFormation. Supported only for AWS EC2 instances.",
+                            "Deploys using Azure Bicep. Supported only for Azure VMs."
+                          ],
+                          "location": "query",
+                          "type": "string"
+                        },
                         "hostname": {
-                          "description": "Optional. The hostname of the MonitoringPoint, e.g. \"test-vm\"",
+                          "description": "Optional. The hostname for the recreated MonitoringPoint, for example `test-vm`. * Container or Helm MonitoringPoint: it keeps the existing hostname unless you set a new one. A new hostname must contain only ASCII letters, digits, and hyphens, and start with a letter or digit. It's required if the existing hostname can't be used in the package. * Compute Engine VM, Azure VM, or AWS EC2 instance: it always keeps the existing hostname, like its GUID. A different hostname fails with `INVALID_ARGUMENT`.",
                           "location": "query",
                           "type": "string"
                         },
@@ -1325,6 +1342,11 @@
                           "pattern": "^projects/[^/]+/locations/[^/]+/networkMonitoringProviders/[^/]+/monitoringPoints/[^/]+$",
                           "required": true,
                           "type": "string"
+                        },
+                        "privateConnectivityEnabled": {
+                          "description": "Optional. Whether the MonitoringPoint connects to the provider through private connectivity, such as Private Service Connect. If `true`, the package for a Compute Engine VM, Azure VM, or AWS EC2 instance uses the private endpoints of the provider; otherwise, it uses the public endpoints. It isn't taken from the existing MonitoringPoint, so set it again if that MonitoringPoint uses private connectivity. Ignored for container and Helm MonitoringPoints, whose packages have files for both the public and the private endpoints.",
+                          "location": "query",
+                          "type": "boolean"
                         }
                       },
                       "path": "v1/{+name}:downloadRecreateInstallScript",
@@ -1814,7 +1836,7 @@
       }
     }
   },
-  "revision": "20261130",
+  "revision": "20261213",
   "rootUrl": "https://networkmanagement.googleapis.com/",
   "schemas": {
     "AbortInfo": {
@@ -2333,7 +2355,8 @@
             "GFE_PROXY_OR_HEALTH_CHECK_PROBER",
             "CLOUD_DNS",
             "PRIVATE_GOOGLE_ACCESS",
-            "SERVERLESS_VPC_ACCESS"
+            "SERVERLESS_VPC_ACCESS",
+            "CHROME_ENTERPRISE_PREMIUM"
           ],
           "enumDescriptions": [
             "Unspecified Google Service.",
@@ -2341,7 +2364,8 @@
             "One of two services sharing IP ranges: * Load Balancer proxy * Centralized Health Check prober https://cloud.google.com/load-balancing/docs/firewall-rules",
             "Connectivity from Cloud DNS to forwarding targets or alternate name servers that use private routing. https://cloud.google.com/dns/docs/zones/forwarding-zones#firewall-rules https://cloud.google.com/dns/docs/policies#firewall-rules",
             "private.googleapis.com and restricted.googleapis.com",
-            "Google API via Private Service Connect. https://cloud.google.com/vpc/docs/configure-private-service-connect-apis Google API via Serverless VPC Access. https://cloud.google.com/vpc/docs/serverless-vpc-access"
+            "Google API via Private Service Connect. https://cloud.google.com/vpc/docs/configure-private-service-connect-apis Google API via Serverless VPC Access. https://cloud.google.com/vpc/docs/serverless-vpc-access",
+            "Chrome Enterprise Premium secure gateway. https://cloud.google.com/vpc/docs/routes#cep-secure-gateway"
           ],
           "type": "string"
         },
@@ -2517,6 +2541,7 @@
             "REDIS_INSTANCE_NOT_RUNNING",
             "REDIS_CLUSTER_NOT_RUNNING",
             "TRAFFIC_TYPE_BLOCKED",
+            "SMTP_EGRESS_BLOCKED",
             "GKE_MASTER_UNAUTHORIZED_ACCESS",
             "CLOUD_SQL_INSTANCE_UNAUTHORIZED_ACCESS",
             "DROPPED_INSIDE_GKE_SERVICE",
@@ -2623,7 +2648,7 @@
             "Forwarding rule does not have backends configured.",
             "Firewalls block the health check probes to the backends and cause the backends to be unavailable for traffic from the load balancer. For more details, see [Health check firewall rules](https://cloud.google.com/load-balancing/docs/health-checks#firewall_rules).",
             "Firewalls block health check probes to the Envoy proxies that power this load balancer.",
-            "Matching ingress firewall rules by network tags for packets sent via serverless VPC direct egress is unsupported. Behavior is undefined. https://cloud.google.com/run/docs/configuring/vpc-direct-vpc#limitations",
+            "Matching ingress firewall rules by network tags or service accounts for packets sent via serverless VPC direct egress is unsupported. Behavior is undefined. https://cloud.google.com/run/docs/configuring/vpc-direct-vpc#limitations",
             "Packet is sent from or to a Compute Engine instance that is not in a running state.",
             "Packet sent from or to a GKE cluster that is not in running state.",
             "Packet sent from or to a GKE Pod that is not in running state.",
@@ -2631,6 +2656,7 @@
             "Packet sent from or to a Redis Instance that is not in running state.",
             "Packet sent from or to a Redis Cluster that is not in running state.",
             "The type of traffic is blocked and the user cannot configure a firewall rule to enable it. See [Always blocked traffic](https://cloud.google.com/vpc/docs/firewalls#blockedtraffic) for more details.",
+            "Egress SMTP traffic (TCP port 25) to external IP addresses via the default internet gateway is blocked. See [Blocked and limited traffic](https://cloud.google.com/firewall/docs/firewalls#blockedtraffic) for more details.",
             "Access to Google Kubernetes Engine cluster master's endpoint is not authorized. See [Access to the cluster endpoints](https://cloud.google.com/kubernetes-engine/docs/how-to/private-clusters#access_to_the_cluster_endpoints) for more details.",
             "Access to the Cloud SQL instance endpoint is not authorized. See [Authorizing with authorized networks](https://cloud.google.com/sql/docs/mysql/authorize-networks) for more details.",
             "Packet was dropped inside Google Kubernetes Engine Service.",
@@ -2827,12 +2853,12 @@
             "If not specified, will default to INCLUDE_ALL_METADATA.",
             "Include all metadata fields.",
             "Exclude all metadata fields.",
-            "Include only custom fields (specified in metadata_fields)."
+            "Include only custom fields (specified in metadata_fields). If metadata_fields is empty, only base fields are exported (matching EXCLUDE_ALL_METADATA)."
           ],
           "type": "string"
         },
         "metadataFields": {
-          "description": "Custom metadata fields to include in the reported VPC flow logs. Can only be specified if \"metadata\" was set to CUSTOM_METADATA.",
+          "description": "Custom metadata fields to include in the reported VPC flow logs. Can only be specified if \"metadata\" was set to CUSTOM_METADATA. If empty when \"metadata\" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).",
           "items": {
             "type": "string"
           },
@@ -3484,6 +3510,47 @@
       },
       "type": "object"
     },
+    "GoogleManagedServiceInfo": {
+      "description": "For display only. Metadata associated with ARRIVE_AT_GOOGLE_MANAGED_SERVICE state.",
+      "id": "GoogleManagedServiceInfo",
+      "properties": {
+        "ipAddress": {
+          "description": "IP address of the Google-managed service endpoint (if relevant).",
+          "type": "string"
+        },
+        "networkUri": {
+          "description": "URI of the Google-managed service endpoint network (if relevant). Format: `projects/{project}/global/networks/{network}`",
+          "type": "string"
+        },
+        "serviceType": {
+          "description": "Type of a Google-managed service.",
+          "enum": [
+            "SERVICE_TYPE_UNSPECIFIED",
+            "CLOUD_SQL",
+            "GKE_CLUSTER_CONTROL_PLANE",
+            "REDIS_CLUSTER",
+            "REDIS_INSTANCE",
+            "DMS_PRIVATE_CONNECTION",
+            "DATASTREAM_PRIVATE_CONNECTION"
+          ],
+          "enumDescriptions": [
+            "Service type is unspecified.",
+            "Cloud SQL Instance.",
+            "GKE Cluster control plane.",
+            "Redis Cluster.",
+            "Redis Instance.",
+            "DMS Private Connection.",
+            "Datastream Private Connection."
+          ],
+          "type": "string"
+        },
+        "serviceUri": {
+          "description": "URI of the Google-managed service. For example: * `\"projects/{project}/instances/{instance}\"` (Cloud SQL) * `\"projects/{project}/locations/{location}/instances/{instance}\"` (Redis Instance)",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "GoogleServiceInfo": {
       "description": "For display only. Details of a Google Service sending packets to a VPC network. Although the source IP might be a publicly routable address, some Google Services use special routes within Google production infrastructure to reach Compute Engine Instances. https://cloud.google.com/vpc/docs/routes#special_return_paths",
       "id": "GoogleServiceInfo",
@@ -3498,7 +3565,8 @@
             "GOOGLE_API",
             "GOOGLE_API_PSC",
             "GOOGLE_API_VPC_SC",
-            "SERVERLESS_VPC_ACCESS"
+            "SERVERLESS_VPC_ACCESS",
+            "CHROME_ENTERPRISE_PREMIUM"
           ],
           "enumDescriptions": [
             "Unspecified Google Service.",
@@ -3508,7 +3576,8 @@
             "private.googleapis.com and restricted.googleapis.com",
             "Google API via Private Service Connect. https://cloud.google.com/vpc/docs/configure-private-service-connect-apis",
             "Google API via VPC Service Controls. https://cloud.google.com/vpc/docs/configure-private-service-connect-apis",
-            "Google API via Serverless VPC Access. https://cloud.google.com/vpc/docs/serverless-vpc-access"
+            "Google API via Serverless VPC Access. https://cloud.google.com/vpc/docs/serverless-vpc-access",
+            "Chrome Enterprise Premium secure gateway. https://cloud.google.com/vpc/docs/routes#cep-secure-gateway"
           ],
           "type": "string"
         },
@@ -5562,6 +5631,10 @@
           "$ref": "GkePodInfo",
           "description": "Display information of a Google Kubernetes Engine Pod."
         },
+        "googleManagedService": {
+          "$ref": "GoogleManagedServiceInfo",
+          "description": "Display information of a Google-managed service."
+        },
         "googleService": {
           "$ref": "GoogleServiceInfo",
           "description": "Display information of a Google service"
@@ -5676,6 +5749,7 @@
             "DIRECT_VPC_EGRESS_CONNECTION",
             "RESOLVE_DIRECT_VPC_INGRESS_DESTINATION_IP_ADDRESS",
             "SERVERLESS_EXTERNAL_CONNECTION",
+            "ARRIVE_AT_GOOGLE_MANAGED_SERVICE",
             "NGFW_PACKET_INSPECTION",
             "NAT",
             "SKIP_GKE_POD_IP_MASQUERADING",
@@ -5741,6 +5815,7 @@
             false,
             false,
             false,
+            false,
             false
           ],
           "enumDescriptions": [
@@ -5782,6 +5857,7 @@
             "Forwarding state: for packets originating from a serverless endpoint forwarded through Direct VPC egress.",
             "Forwarding state: resolving the destination IP address for a Cloud Run endpoint using Direct VPC ingress.",
             "Forwarding state: for packets originating from a serverless endpoint forwarded through public (external) connectivity.",
+            "Forwarding state: arriving at a Google-managed service endpoint.",
             "Forwarding state: Layer 7 packet inspection by the firewall endpoint based on the configured security profile group.",
             "Transition state: packet header translated. The `nat` field is populated with the translation information.",
             "Transition state: GKE Pod IP masquerading is skipped. The `ip_masquerading_skipped` field is populated with the reason.",
@@ -6024,12 +6100,12 @@
             "If not specified, will default to INCLUDE_ALL_METADATA.",
             "Include all metadata fields.",
             "Exclude all metadata fields.",
-            "Include only custom fields (specified in metadata_fields)."
+            "Include only custom fields (specified in metadata_fields). If metadata_fields is empty, only base fields are exported (matching EXCLUDE_ALL_METADATA)."
           ],
           "type": "string"
         },
         "metadataFields": {
-          "description": "Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if \"metadata\" was set to CUSTOM_METADATA.",
+          "description": "Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if \"metadata\" was set to CUSTOM_METADATA. If empty when \"metadata\" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).",
           "items": {
             "type": "string"
           },

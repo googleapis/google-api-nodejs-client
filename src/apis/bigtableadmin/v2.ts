@@ -1903,9 +1903,17 @@ export namespace bigtableadmin_v2 {
      */
     backup?: string | null;
     /**
+     * Optional. Properties of the table to be restored. Only the fields specified in update_mask will be used to set the restored table's properties.
+     */
+    table?: Schema$Table;
+    /**
      * Required. The id of the table to create and restore to. This table must not already exist. The `table_id` appended to `parent` forms the full table name of the form `projects//instances//tables/`.
      */
     tableId?: string | null;
+    /**
+     * Optional. The list of fields to set on the new table. A mask specifying which fields (e.g. `deletion_protection`) in the `table` field should be set. This mask is relative to the `table` field, not to the request message. The wildcard (*) path is currently not supported. Currently RestoreTable only supports the following fields for modification: * `deletion_protection`: Defaults to `false` if not set. * `automated_backup_policy`: Defaults to no automated backup policy if not set. Output-only fields in the mask will be ignored. If any other field not listed above is included in `update_mask`, it will result in an INVALID_ARGUMENT error.
+     */
+    updateMask?: string | null;
   }
   /**
    * If enabled, Bigtable will route the request based on the row key of the request, rather than randomly. Instead, each row key will be assigned to a cluster, and will stick to that cluster. If clusters are added or removed, then this may affect which row keys stick to which clusters. To avoid this, users can use a cluster group to specify which clusters are to be used. In this case, new clusters that are not a part of the cluster group will not be routed to, and routing will be unaffected by the new cluster. Moreover, clusters specified in the cluster group cannot be deleted unless removed from the cluster group.
@@ -2010,7 +2018,7 @@ export namespace bigtableadmin_v2 {
      */
     automatedBackupPolicy?: Schema$AutomatedBackupPolicy;
     /**
-     * If specified, enable the change stream on this table. Otherwise, the change stream is disabled and the change stream is not retained.
+     * If specified, enables the change stream on every cluster of this table with the given retention. If unset, no table-level change stream is configured.
      */
     changeStreamConfig?: Schema$ChangeStreamConfig;
     /**
@@ -2026,7 +2034,7 @@ export namespace bigtableadmin_v2 {
      */
     deletionProtection?: boolean | null;
     /**
-     * Output only. The effective automated backup policy applied to the table. This represents the policy actually in effect, which may be a system-default policy if the user has not explicitly configured one. Views: `SCHEMA_VIEW`, `FULL`.
+     * Output only. The effective automated backup policy applied to the table. This represents the policy actually in effect, which may be a system-default policy if the user has not explicitly configured one. If automated backups are disabled, only `disabled` is set to `true`. Views: `SCHEMA_VIEW`, `FULL`.
      */
     effectiveAutomatedBackupPolicy?: Schema$AutomatedBackupPolicy;
     /**
@@ -2371,6 +2379,36 @@ export namespace bigtableadmin_v2 {
      * Optional. The list of fields to update.
      */
     updateMask?: string | null;
+  }
+  /**
+   * The metadata for the LRO returned by UpdateNodeScalingFactor.
+   */
+  export interface Schema$UpdateNodeScalingFactorMetadata {
+    /**
+     * The time at which the operation failed or was completed successfully.
+     */
+    finishTime?: string | null;
+    /**
+     * The original request for UpdateNodeScalingFactor.
+     */
+    originalRequest?: Schema$UpdateNodeScalingFactorRequest;
+    /**
+     * The time at which the original request was received.
+     */
+    requestTime?: string | null;
+  }
+  /**
+   * Request message for BigtableInstanceAdmin.UpdateNodeScalingFactor.
+   */
+  export interface Schema$UpdateNodeScalingFactorRequest {
+    /**
+     * Required. The unique name of the cluster to update. Values are of the form `projects/{project\}/instances/{instance\}/clusters/{cluster\}`.
+     */
+    name?: string | null;
+    /**
+     * Required. The node scaling factor to set for the cluster.
+     */
+    nodeScalingFactor?: string | null;
   }
   /**
    * The metadata for the Operation returned by UpdateSchemaBundle.
@@ -6411,6 +6449,167 @@ export namespace bigtableadmin_v2 {
         return createAPIRequest<Schema$Operation>(parameters);
       }
     }
+
+    /**
+     * Update a cluster's node scaling factor. This updates the cluster's `node_scaling_factor` to the requested value. Changing the node scaling factor adjusts the node count granularity requirements (e.g. node counts must be multiples of the target node scaling factor) when manually scaling or configuring autoscaling. See https://docs.cloud.google.com/bigtable/docs/scaling#node-scaling To qualify for a node scaling factor update: * For manually scaled clusters, `serve_nodes` must be a multiple of the target node scaling factor (e.g., an even node count when updating to `NODE_SCALING_FACTOR_2X`). * For autoscaled clusters, `min_serve_nodes` and `max_serve_nodes` in `cluster_config.cluster_autoscaling_config.autoscaling_limits` must be multiples of the target node scaling factor. If the current `serve_nodes` is not a multiple of the target node scaling factor, it is rounded up to the nearest multiple during the update. Note that node scaling factor updates are only supported for SSD clusters, and downgrading the node scaling factor is not supported.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/bigtableadmin.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const bigtableadmin = google.bigtableadmin('v2');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/bigtable.admin',
+     *       'https://www.googleapis.com/auth/bigtable.admin.cluster',
+     *       'https://www.googleapis.com/auth/bigtable.admin.instance',
+     *       'https://www.googleapis.com/auth/cloud-bigtable.admin',
+     *       'https://www.googleapis.com/auth/cloud-bigtable.admin.cluster',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res =
+     *     await bigtableadmin.projects.instances.clusters.updateNodeScalingFactor({
+     *       // Required. The unique name of the cluster to update. Values are of the form `projects/{project\}/instances/{instance\}/clusters/{cluster\}`.
+     *       name: 'projects/my-project/instances/my-instance/clusters/my-cluster',
+     *
+     *       // Request body metadata
+     *       requestBody: {
+     *         // request body parameters
+     *         // {
+     *         //   "name": "my_name",
+     *         //   "nodeScalingFactor": "my_nodeScalingFactor"
+     *         // }
+     *       },
+     *     });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "done": false,
+     *   //   "error": {},
+     *   //   "metadata": {},
+     *   //   "name": "my_name",
+     *   //   "response": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    updateNodeScalingFactor(
+      params: Params$Resource$Projects$Instances$Clusters$Updatenodescalingfactor,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    updateNodeScalingFactor(
+      params?: Params$Resource$Projects$Instances$Clusters$Updatenodescalingfactor,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    updateNodeScalingFactor(
+      params: Params$Resource$Projects$Instances$Clusters$Updatenodescalingfactor,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    updateNodeScalingFactor(
+      params: Params$Resource$Projects$Instances$Clusters$Updatenodescalingfactor,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    updateNodeScalingFactor(
+      params: Params$Resource$Projects$Instances$Clusters$Updatenodescalingfactor,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    updateNodeScalingFactor(
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    updateNodeScalingFactor(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Instances$Clusters$Updatenodescalingfactor
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Instances$Clusters$Updatenodescalingfactor;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Instances$Clusters$Updatenodescalingfactor;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl =
+        options.rootUrl || 'https://bigtableadmin.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v2/{+name}:updateNodeScalingFactor').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
   }
 
   export interface Params$Resource$Projects$Instances$Clusters$Create extends StandardParameters {
@@ -6496,6 +6695,17 @@ export namespace bigtableadmin_v2 {
      * Request body metadata
      */
     requestBody?: Schema$MemoryLayer;
+  }
+  export interface Params$Resource$Projects$Instances$Clusters$Updatenodescalingfactor extends StandardParameters {
+    /**
+     * Required. The unique name of the cluster to update. Values are of the form `projects/{project\}/instances/{instance\}/clusters/{cluster\}`.
+     */
+    name?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$UpdateNodeScalingFactorRequest;
   }
 
   export class Resource$Projects$Instances$Clusters$Backups {
@@ -12706,7 +12916,9 @@ export namespace bigtableadmin_v2 {
      *       // request body parameters
      *       // {
      *       //   "backup": "my_backup",
-     *       //   "tableId": "my_tableId"
+     *       //   "table": {},
+     *       //   "tableId": "my_tableId",
+     *       //   "updateMask": "my_updateMask"
      *       // }
      *     },
      *   });

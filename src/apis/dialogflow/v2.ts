@@ -1572,6 +1572,7 @@ export namespace dialogflow_v2 {
     freeFormSuggestion?: Schema$GoogleCloudDialogflowV2beta1FreeFormSuggestion;
     summarySuggestion?: Schema$GoogleCloudDialogflowV2beta1SummarySuggestion;
     toolCallInfo?: Schema$GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo[];
+    translationSuggestion?: Schema$GoogleCloudDialogflowV2beta1TranslationSuggestion;
   }
   export interface Schema$GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo {
     toolCall?: Schema$GoogleCloudDialogflowV2beta1ToolCall;
@@ -2001,6 +2002,12 @@ export namespace dialogflow_v2 {
     containEntities?: boolean | null;
     parts?: Schema$GoogleCloudDialogflowV2beta1AnnotatedMessagePart[];
   }
+  export interface Schema$GoogleCloudDialogflowV2beta1MessageEntry {
+    createTime?: string | null;
+    languageCode?: string | null;
+    role?: string | null;
+    text?: string | null;
+  }
   export interface Schema$GoogleCloudDialogflowV2beta1OriginalDetectIntentRequest {
     payload?: {[key: string]: any} | null;
     source?: string | null;
@@ -2189,6 +2196,10 @@ export namespace dialogflow_v2 {
   export interface Schema$GoogleCloudDialogflowV2beta1ToolCallSuggestion {
     textUpdate?: string | null;
     toolCallInfo?: Schema$GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo;
+  }
+  export interface Schema$GoogleCloudDialogflowV2beta1TranslationSuggestion {
+    originalMessage?: Schema$GoogleCloudDialogflowV2beta1MessageEntry;
+    translatedMessage?: Schema$GoogleCloudDialogflowV2beta1MessageEntry;
   }
   export interface Schema$GoogleCloudDialogflowV2beta1WebhookRequest {
     alternativeQueryResults?: Schema$GoogleCloudDialogflowV2beta1QueryResult[];
@@ -2659,6 +2670,7 @@ export namespace dialogflow_v2 {
     summarizationContext?: Schema$GoogleCloudDialogflowV2SummarizationContext;
     tools?: string[] | null;
     toolsetTools?: Schema$GoogleCloudDialogflowV2ToolsetTool[];
+    translationContext?: Schema$GoogleCloudDialogflowV2TranslationContext;
     triggerEvent?: string | null;
     updateTime?: string | null;
   }
@@ -2708,6 +2720,7 @@ export namespace dialogflow_v2 {
     freeFormSuggestion?: Schema$GoogleCloudDialogflowV2FreeFormSuggestion;
     summarySuggestion?: Schema$GoogleCloudDialogflowV2SummarySuggestion;
     toolCallInfo?: Schema$GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo[];
+    translationSuggestion?: Schema$GoogleCloudDialogflowV2TranslationSuggestion;
   }
   export interface Schema$GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo {
     toolCall?: Schema$GoogleCloudDialogflowV2ToolCall;
@@ -2765,6 +2778,10 @@ export namespace dialogflow_v2 {
     enableEntityExtraction?: boolean | null;
     enableSentimentAnalysis?: boolean | null;
     enableSentimentAnalysisV3?: boolean | null;
+    sentimentAnalysisConfig?: Schema$GoogleCloudDialogflowV2HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig;
+  }
+  export interface Schema$GoogleCloudDialogflowV2HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig {
+    version?: string | null;
   }
   export interface Schema$GoogleCloudDialogflowV2HumanAgentAssistantConfigSuggestionConfig {
     companionAgent?: string | null;
@@ -3964,6 +3981,23 @@ export namespace dialogflow_v2 {
     displayName?: string | null;
   }
   export interface Schema$GoogleCloudDialogflowV2TrainAgentRequest {}
+  export interface Schema$GoogleCloudDialogflowV2TranslationContext {
+    agentLanguageCode?: string | null;
+    customerLanguageCode?: string | null;
+    translationCustomization?: Schema$GoogleCloudDialogflowV2TranslationCustomization;
+    version?: string | null;
+  }
+  export interface Schema$GoogleCloudDialogflowV2TranslationCustomization {
+    glossaryTerms?: Schema$GoogleCloudDialogflowV2TranslationCustomizationGlossaryTerm[];
+  }
+  export interface Schema$GoogleCloudDialogflowV2TranslationCustomizationGlossaryTerm {
+    agentLanguageGlossary?: string | null;
+    customerLanguageGlossary?: string | null;
+  }
+  export interface Schema$GoogleCloudDialogflowV2TranslationSuggestion {
+    originalMessage?: Schema$GoogleCloudDialogflowV2MessageEntry;
+    translatedMessage?: Schema$GoogleCloudDialogflowV2MessageEntry;
+  }
   export interface Schema$GoogleCloudDialogflowV2UndeployConversationModelOperationMetadata {
     conversationModel?: string | null;
     createTime?: string | null;
@@ -23155,6 +23189,7 @@ export namespace dialogflow_v2 {
      *       //   "summarizationContext": {},
      *       //   "tools": [],
      *       //   "toolsetTools": [],
+     *       //   "translationContext": {},
      *       //   "triggerEvent": "my_triggerEvent",
      *       //   "updateTime": "my_updateTime"
      *       // }
@@ -23177,6 +23212,7 @@ export namespace dialogflow_v2 {
      *   //   "summarizationContext": {},
      *   //   "tools": [],
      *   //   "toolsetTools": [],
+     *   //   "translationContext": {},
      *   //   "triggerEvent": "my_triggerEvent",
      *   //   "updateTime": "my_updateTime"
      *   // }
@@ -45194,6 +45230,7 @@ export namespace dialogflow_v2 {
      *       //   "summarizationContext": {},
      *       //   "tools": [],
      *       //   "toolsetTools": [],
+     *       //   "translationContext": {},
      *       //   "triggerEvent": "my_triggerEvent",
      *       //   "updateTime": "my_updateTime"
      *       // }
@@ -45216,6 +45253,7 @@ export namespace dialogflow_v2 {
      *   //   "summarizationContext": {},
      *   //   "tools": [],
      *   //   "toolsetTools": [],
+     *   //   "translationContext": {},
      *   //   "triggerEvent": "my_triggerEvent",
      *   //   "updateTime": "my_updateTime"
      *   // }
@@ -45511,6 +45549,7 @@ export namespace dialogflow_v2 {
      *   //   "summarizationContext": {},
      *   //   "tools": [],
      *   //   "toolsetTools": [],
+     *   //   "translationContext": {},
      *   //   "triggerEvent": "my_triggerEvent",
      *   //   "updateTime": "my_updateTime"
      *   // }
@@ -45825,6 +45864,7 @@ export namespace dialogflow_v2 {
      *       //   "summarizationContext": {},
      *       //   "tools": [],
      *       //   "toolsetTools": [],
+     *       //   "translationContext": {},
      *       //   "triggerEvent": "my_triggerEvent",
      *       //   "updateTime": "my_updateTime"
      *       // }
@@ -45847,6 +45887,7 @@ export namespace dialogflow_v2 {
      *   //   "summarizationContext": {},
      *   //   "tools": [],
      *   //   "toolsetTools": [],
+     *   //   "translationContext": {},
      *   //   "triggerEvent": "my_triggerEvent",
      *   //   "updateTime": "my_updateTime"
      *   // }

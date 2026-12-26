@@ -4,6 +4,15 @@
       "scopes": {
         "https://www.googleapis.com/auth/cloud-platform": {
           "description": "See, edit, configure, and delete your Google Cloud data and see the email address for your Google Account."
+        },
+        "https://www.googleapis.com/auth/cloud-platform.read-only": {
+          "description": "View your data across Google Cloud services and see the email address of your Google Account"
+        },
+        "https://www.googleapis.com/auth/developer-device-platform": {
+          "description": "See, edit, configure, and delete your Google Cloud Developer Device Platform data and see the email address for your Google Account"
+        },
+        "https://www.googleapis.com/auth/developer-device-platform.readonly": {
+          "description": "See your Google Cloud Developer Device Platform data and the email address of your Google Account"
         }
       }
     }
@@ -131,7 +140,10 @@
                 "$ref": "Location"
               },
               "scopes": [
-                "https://www.googleapis.com/auth/cloud-platform"
+                "https://www.googleapis.com/auth/cloud-platform",
+                "https://www.googleapis.com/auth/cloud-platform.read-only",
+                "https://www.googleapis.com/auth/developer-device-platform",
+                "https://www.googleapis.com/auth/developer-device-platform.readonly"
               ]
             },
             "list": {
@@ -178,7 +190,10 @@
                 "$ref": "ListLocationsResponse"
               },
               "scopes": [
-                "https://www.googleapis.com/auth/cloud-platform"
+                "https://www.googleapis.com/auth/cloud-platform",
+                "https://www.googleapis.com/auth/cloud-platform.read-only",
+                "https://www.googleapis.com/auth/developer-device-platform",
+                "https://www.googleapis.com/auth/developer-device-platform.readonly"
               ]
             }
           },
@@ -207,7 +222,10 @@
                     "$ref": "CatalogDevice"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/developer-device-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform.readonly"
                   ]
                 },
                 "list": {
@@ -248,7 +266,10 @@
                     "$ref": "CatalogListDevicesResponse"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/developer-device-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform.readonly"
                   ]
                 }
               }
@@ -280,7 +301,8 @@
                     "$ref": "Empty"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform"
                   ]
                 },
                 "delete": {
@@ -305,7 +327,8 @@
                     "$ref": "Empty"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform"
                   ]
                 },
                 "get": {
@@ -330,7 +353,10 @@
                     "$ref": "GoogleLongrunningOperation"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/developer-device-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform.readonly"
                   ]
                 },
                 "list": {
@@ -376,7 +402,10 @@
                     "$ref": "GoogleLongrunningListOperationsResponse"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/developer-device-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform.readonly"
                   ]
                 }
               }
@@ -411,7 +440,10 @@
                     "$ref": "BatchGetSessionsResponse"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/developer-device-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform.readonly"
                   ]
                 },
                 "cancel": {
@@ -439,7 +471,8 @@
                     "$ref": "CancelSessionResponse"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform"
                   ]
                 },
                 "create": {
@@ -477,7 +510,8 @@
                     "$ref": "GoogleLongrunningOperation"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform"
                   ]
                 },
                 "delete": {
@@ -507,7 +541,8 @@
                     "$ref": "GoogleLongrunningOperation"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform"
                   ]
                 },
                 "get": {
@@ -547,7 +582,10 @@
                     "$ref": "Session"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/developer-device-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform.readonly"
                   ]
                 },
                 "list": {
@@ -608,7 +646,10 @@
                     "$ref": "ListSessionsResponse"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/developer-device-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform.readonly"
                   ]
                 }
               }
@@ -637,7 +678,10 @@
                     "$ref": "CatalogSoftwareVersion"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/developer-device-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform.readonly"
                   ]
                 },
                 "list": {
@@ -678,7 +722,10 @@
                     "$ref": "CatalogListSoftwareVersionsResponse"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform"
+                    "https://www.googleapis.com/auth/cloud-platform",
+                    "https://www.googleapis.com/auth/cloud-platform.read-only",
+                    "https://www.googleapis.com/auth/developer-device-platform",
+                    "https://www.googleapis.com/auth/developer-device-platform.readonly"
                   ]
                 }
               }
@@ -688,7 +735,7 @@
       }
     }
   },
-  "revision": "20261204",
+  "revision": "20261211",
   "rootUrl": "https://devicerun.googleapis.com/",
   "schemas": {
     "AllocationConfig": {
@@ -882,6 +929,17 @@
       },
       "type": "object"
     },
+    "AndroidPerformanceMonitorDeviceAction": {
+      "description": "Collects performance metrics of an Android application from the device. Collected on physical Android devices only. While the run is in progress, the CPU usage and total memory usage of the monitored application are sampled at a regular interval of a few seconds. The samples are written to the `perfmonitor` directory of the execution output directory, as one gzipped JSON Lines file per series: /perfmonitor/cpu_total.jsonl.gz /perfmonitor/memory_total.jsonl.gz Both files are written by default. More series may be added in the future, so consumers must ignore files they do not know. Each file is newline-delimited JSON: every line is one independent, self-describing sample, which loads as is into tools such as BigQuery or pandas. A line looks like: {\"type\":\"MEMORY\",\"subType\":\"MEMORY_TOTAL\",\"unit\":\"KIBIBYTE\", \"sampleTime\":\"2026-09-10T10:00:01.250Z\",\"value\":45210.0} - `type`: the supertype of the metric, one of `CPU`, `MEMORY`. - `subType`: the series, one of `CPU_TOTAL`, `MEMORY_TOTAL`. - `unit`: the unit of `value`, `PERCENT` for CPU and `KIBIBYTE` for memory. - `sampleTime`: the time of the observation, an RFC 3339 UTC timestamp. - `value`: the observed value, a number. Fields may be added to a record in the future, so consumers must ignore fields they do not know. A file may contain no lines at all, for example when the application exited before the first sample was taken. An empty file means that no sample was collected, not that the run failed. Each record conforms to the JSON Schema at https://www.gstatic.com/devicerun/schemas/perf_metric_sample_v1.json.",
+      "id": "AndroidPerformanceMonitorDeviceAction",
+      "properties": {
+        "targetPackage": {
+          "description": "Optional. The name of the Android package to monitor, for example \"com.example.app\". Optional. If it is not specified, the package of the application installed as the `target_app` of the `android_install_packages` device action of the same device is monitored. The request is rejected if neither this field nor that `target_app` is specified.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "AndroidPullFilesDeviceAction": {
       "description": "Pulls directories and files from the device at the end of the run. Files will be copied to the '/artifacts' directory, with the absolute path structure preserved. Note that: 1. A clean device is provided for the run. 2. Any existing files in the output directory may be overwritten. 3. Pulling files is best effort. Will skip files if they don't exist on the device.",
       "id": "AndroidPullFilesDeviceAction",
@@ -957,6 +1015,25 @@
             "$ref": "Session"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "BillingReport": {
+      "description": "The billing information of a session/job/execution, calculated in the same way as the device time reported to Cloud Billing.",
+      "id": "BillingReport",
+      "properties": {
+        "physicalDeviceDuration": {
+          "description": "Output only. The billable physical device time, accumulated across all physical devices. Each device is billed for at least the minimum billable time per execution.",
+          "format": "google-duration",
+          "readOnly": true,
+          "type": "string"
+        },
+        "virtualDeviceDuration": {
+          "description": "Output only. The billable virtual device time, accumulated across all virtual devices. Each device is billed for at least the minimum billable time per execution.",
+          "format": "google-duration",
+          "readOnly": true,
+          "type": "string"
         }
       },
       "type": "object"
@@ -1485,6 +1562,10 @@
           "$ref": "AndroidOrientationDeviceAction",
           "description": "Sets the orientation of the device."
         },
+        "androidPerformanceMonitor": {
+          "$ref": "AndroidPerformanceMonitorDeviceAction",
+          "description": "Collects performance metrics of an Android application from the device."
+        },
         "androidPullFiles": {
           "$ref": "AndroidPullFilesDeviceAction",
           "description": "Pulls directories and files from the device at the end of the run."
@@ -1567,6 +1648,11 @@
       "description": "The runtime information and result report of a single on-device execution attempt.",
       "id": "ExecutionReport",
       "properties": {
+        "billingReport": {
+          "$ref": "BillingReport",
+          "description": "Output only. The billing report of the execution. Set once the session is done, unless the billing information is unavailable. The billable device time is zero if the execution failed due to an infrastructure error.",
+          "readOnly": true
+        },
         "displayName": {
           "description": "Output only. The display name of the execution, e.g. `execution-000` or `execution-001-rerun-000`, which is unique within the job. It is based on the shard index and the retry attempt of the execution, and is also the name of the execution directory in the output directory if set.",
           "readOnly": true,
@@ -1623,7 +1709,7 @@
       "id": "GcsPath",
       "properties": {
         "path": {
-          "description": "Required. The Google Cloud Storage path of the file or directory. Format: `gs:///`.",
+          "description": "Required. The Google Cloud Storage path of the file or directory. Format: `gs:///`. The path must not contain `.` or `..` segments, e.g. `gs://my-bucket/a/../b.apk` is rejected.",
           "type": "string"
         }
       },
@@ -1962,6 +2048,11 @@
       "description": "The runtime information and result report of a job.",
       "id": "JobReport",
       "properties": {
+        "billingReport": {
+          "$ref": "BillingReport",
+          "description": "Output only. The billing report of the job, which aggregates the billing reports of all executions of the job. Set once the session is done, unless the billing information is unavailable.",
+          "readOnly": true
+        },
         "displayName": {
           "description": "Output only. The display name of the job, which is unique within the session. It is the display_name set by users in the JobConfig, or `job-{index}` (e.g. `job-000`) based on the position of the job in the session if it is not set.",
           "readOnly": true,
@@ -2366,6 +2457,11 @@
       "description": "The runtime information and result report of a session.",
       "id": "SessionReport",
       "properties": {
+        "billingReport": {
+          "$ref": "BillingReport",
+          "description": "Output only. The billing report of the session, which aggregates the billing reports of all jobs in the session. Set once the session is done, unless the billing information is unavailable.",
+          "readOnly": true
+        },
         "endTime": {
           "description": "Output only. The end time of the session.",
           "format": "google-datetime",

@@ -478,9 +478,17 @@ export namespace composer_v1 {
      */
     resilienceMode?: string | null;
     /**
+     * Optional. The configuration for hibernating and resuming the environment on a schedule. Supported for environments that have `mode` set to `DEVELOPMENT`.
+     */
+    scheduledHibernationConfig?: Schema$ScheduledHibernationConfig;
+    /**
      * Optional. The configuration settings for software inside the environment.
      */
     softwareConfig?: Schema$SoftwareConfig;
+    /**
+     * Optional. The configuration for the user workloads (Kubernetes pods started using KubernetesPodOperator) running in the composer-user-workloads namespace. This field is supported for Cloud Composer environments in versions `composer-3-airflow-*.*.*` and newer.
+     */
+    userWorkloadsConfig?: Schema$UserWorkloadsConfig;
     /**
      * Optional. The configuration settings for the Airflow web server App Engine instance.
      */
@@ -1055,6 +1063,27 @@ export namespace composer_v1 {
     snapshotPath?: string | null;
   }
   /**
+   * The configuration for hibernating and resuming the environment on a schedule. Supported for environments that have `mode` set to `DEVELOPMENT`.
+   */
+  export interface Schema$ScheduledHibernationConfig {
+    /**
+     * Optional. Whether hibernating and resuming the environment on a schedule is enabled.
+     */
+    enabled?: boolean | null;
+    /**
+     * Optional. The cron expressions representing the times when the environment will automatically hibernate, entering the `HIBERNATED` state.
+     */
+    hibernationSchedules?: string[] | null;
+    /**
+     * Optional. The cron expressions representing the times when the environment will automatically resume, entering the `RUNNING` state.
+     */
+    resumptionSchedules?: string[] | null;
+    /**
+     * Optional. Time zone that sets the context to interpret the schedule expressions. Expected format is "UTC+05", "UTC-03", etc.
+     */
+    timeZone?: string | null;
+  }
+  /**
    * The configuration for scheduled snapshot creation mechanism.
    */
   export interface Schema$ScheduledSnapshotsConfig {
@@ -1232,6 +1261,15 @@ export namespace composer_v1 {
     memoryGb?: number | null;
   }
   /**
+   * Configuration for user workloads in a Composer environment.
+   */
+  export interface Schema$UserWorkloadsConfig {
+    /**
+     * Optional. A list of service accounts used by user workloads. Currently, only KubernetesPodOperator workloads support usage of custom service accounts different from the environment service account. There is a limit of 100 user workloads service accounts per Composer environment. Only used in Composer 3.
+     */
+    serviceAccounts?: Schema$UserWorkloadsServiceAccount[];
+  }
+  /**
    * User workloads ConfigMap used by Airflow tasks that run with Kubernetes executor or KubernetesPodOperator.
    */
   export interface Schema$UserWorkloadsConfigMap {
@@ -1256,6 +1294,19 @@ export namespace composer_v1 {
      * Identifier. The resource name of the Secret, in the form: "projects/{projectId\}/locations/{locationId\}/environments/{environmentId\}/userWorkloadsSecrets/{userWorkloadsSecretId\}"
      */
     name?: string | null;
+  }
+  /**
+   * Describes a Kubernetes Service Account and its corresponding Google Service Account.
+   */
+  export interface Schema$UserWorkloadsServiceAccount {
+    /**
+     * Required. The email address of the Google Service Account that will be used by the Kubernetes Service Account.
+     */
+    googleServiceAccount?: string | null;
+    /**
+     * Required. The name of the Kubernetes Service Account to be created in the Kubernetes cluster.
+     */
+    kubernetesServiceAccount?: string | null;
   }
   /**
    * The configuration settings for the Airflow web server App Engine instance. Supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*

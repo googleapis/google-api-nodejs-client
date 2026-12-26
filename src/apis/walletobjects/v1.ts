@@ -112,6 +112,7 @@ export namespace walletobjects_v1 {
    */
   export class Walletobjects {
     context: APIRequestContext;
+    analytics: Resource$Analytics;
     eventticketclass: Resource$Eventticketclass;
     eventticketobject: Resource$Eventticketobject;
     flightclass: Resource$Flightclass;
@@ -139,6 +140,7 @@ export namespace walletobjects_v1 {
         google,
       };
 
+      this.analytics = new Resource$Analytics(this.context);
       this.eventticketclass = new Resource$Eventticketclass(this.context);
       this.eventticketobject = new Resource$Eventticketobject(this.context);
       this.flightclass = new Resource$Flightclass(this.context);
@@ -555,6 +557,40 @@ export namespace walletobjects_v1 {
      * Metadata information from Fusion ID detection. Serialized FusionIdDetectionMetadata proto. Only set if from_fusion_id is set.
      */
     fusionIdDetectionMetadata?: string | null;
+  }
+  /**
+   * Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp
+   */
+  export interface Schema$Date {
+    /**
+     * Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
+     */
+    day?: number | null;
+    /**
+     * Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+     */
+    month?: number | null;
+    /**
+     * Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+     */
+    year?: number | null;
+  }
+  /**
+   * The aggregated metrics over a single time window specified by the given dates.
+   */
+  export interface Schema$DatedMetric {
+    /**
+     * The end of the date range (exclusive) covered by the metric.
+     */
+    endDate?: Schema$Date;
+    /**
+     * The aggregated metrics from start_date (inclusive) to end_date (exclusive).
+     */
+    metric?: Schema$Metric;
+    /**
+     * The start of the date range (inclusive) covered by the metric.
+     */
+    startDate?: Schema$Date;
   }
   export interface Schema$DateTime {
     /**
@@ -3010,6 +3046,23 @@ export namespace walletobjects_v1 {
      */
     messageType?: string | null;
   }
+  /**
+   * The aggregated metrics over a single time window.
+   */
+  export interface Schema$Metric {
+    /**
+     * The number of objects created.
+     */
+    objectsCreatedCount?: string | null;
+    /**
+     * The number of passes saved.
+     */
+    passesSavedCount?: string | null;
+    /**
+     * The number of views of saved passes.
+     */
+    passViewsCount?: string | null;
+  }
   export interface Schema$ModifyLinkedOfferObjects {
     /**
      * The linked offer object ids to add to the object.
@@ -3471,6 +3524,15 @@ export namespace walletobjects_v1 {
      * The cost of the ticket.
      */
     ticketCost?: Schema$TicketCost;
+  }
+  /**
+   * Response with the queried analytics.
+   */
+  export interface Schema$QueryAnalyticsResponse {
+    /**
+     * The series of metrics over the requested date range.
+     */
+    metrics?: Schema$DatedMetric[];
   }
   export interface Schema$ReservationInfo {
     /**
@@ -4398,6 +4460,203 @@ export namespace walletobjects_v1 {
      * Constraints that all must be met for the module to be shown.
      */
     viewConstraints?: Schema$ModuleViewConstraints;
+  }
+
+  export class Resource$Analytics {
+    context: APIRequestContext;
+    constructor(context: APIRequestContext) {
+      this.context = context;
+    }
+
+    /**
+     * Returns analytics for a particular class over a requested date range.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/walletobjects.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const walletobjects = google.walletobjects('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/wallet_object.issuer'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await walletobjects.analytics.queryAnalytics({
+     *     // Required. The ID of the class. Analytics data is queried on a per-class basis. Class IDs should follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you.
+     *     classId: 'placeholder-value',
+     *     // Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
+     *     'endDate.day': 'placeholder-value',
+     *     // Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+     *     'endDate.month': 'placeholder-value',
+     *     // Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+     *     'endDate.year': 'placeholder-value',
+     *     // Required. The ID of the issuer account.
+     *     issuerId: 'placeholder-value',
+     *     // Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
+     *     'startDate.day': 'placeholder-value',
+     *     // Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+     *     'startDate.month': 'placeholder-value',
+     *     // Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+     *     'startDate.year': 'placeholder-value',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "metrics": []
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    queryAnalytics(
+      params: Params$Resource$Analytics$Queryanalytics,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    queryAnalytics(
+      params?: Params$Resource$Analytics$Queryanalytics,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$QueryAnalyticsResponse>>;
+    queryAnalytics(
+      params: Params$Resource$Analytics$Queryanalytics,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    queryAnalytics(
+      params: Params$Resource$Analytics$Queryanalytics,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$QueryAnalyticsResponse>,
+      callback: BodyResponseCallback<Schema$QueryAnalyticsResponse>
+    ): void;
+    queryAnalytics(
+      params: Params$Resource$Analytics$Queryanalytics,
+      callback: BodyResponseCallback<Schema$QueryAnalyticsResponse>
+    ): void;
+    queryAnalytics(
+      callback: BodyResponseCallback<Schema$QueryAnalyticsResponse>
+    ): void;
+    queryAnalytics(
+      paramsOrCallback?:
+        | Params$Resource$Analytics$Queryanalytics
+        | BodyResponseCallback<Schema$QueryAnalyticsResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$QueryAnalyticsResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$QueryAnalyticsResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$QueryAnalyticsResponse>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Analytics$Queryanalytics;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Analytics$Queryanalytics;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl =
+        options.rootUrl || 'https://walletobjects.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/walletobjects/v1/analytics/{issuerId}').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['issuerId'],
+        pathParams: ['issuerId'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$QueryAnalyticsResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$QueryAnalyticsResponse>(parameters);
+      }
+    }
+  }
+
+  export interface Params$Resource$Analytics$Queryanalytics extends StandardParameters {
+    /**
+     * Required. The ID of the class. Analytics data is queried on a per-class basis. Class IDs should follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you.
+     */
+    classId?: string;
+    /**
+     * Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
+     */
+    'endDate.day'?: number;
+    /**
+     * Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+     */
+    'endDate.month'?: number;
+    /**
+     * Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+     */
+    'endDate.year'?: number;
+    /**
+     * Required. The ID of the issuer account.
+     */
+    issuerId?: string;
+    /**
+     * Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.
+     */
+    'startDate.day'?: number;
+    /**
+     * Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.
+     */
+    'startDate.month'?: number;
+    /**
+     * Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.
+     */
+    'startDate.year'?: number;
   }
 
   export class Resource$Eventticketclass {

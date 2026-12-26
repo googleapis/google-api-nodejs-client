@@ -1,0 +1,597 @@
+{
+  "basePath": "",
+  "baseUrl": "https://businessprofilereviews.googleapis.com/",
+  "batchPath": "batch",
+  "canonicalName": "Business Profile Reviews",
+  "description": "The Business Profile Reviews API provides access to the reviews of business locations on Google, their review summaries, and the owners' replies to reviews. Projects that have a quota of 0 after enabling the API need to request Business Profile API access at https://developers.google.com/my-business/content/prereqs#request-access. ",
+  "discoveryVersion": "v1",
+  "documentationLink": "https://developers.google.com/my-business/",
+  "fullyEncodeReservedExpansion": true,
+  "icons": {
+    "x16": "http://www.google.com/images/icons/product/search-16.gif",
+    "x32": "http://www.google.com/images/icons/product/search-32.gif"
+  },
+  "id": "businessprofilereviews:v1alpha",
+  "kind": "discovery#restDescription",
+  "mtlsRootUrl": "https://businessprofilereviews.mtls.googleapis.com/",
+  "name": "businessprofilereviews",
+  "ownerDomain": "google.com",
+  "ownerName": "Google",
+  "parameters": {
+    "$.xgafv": {
+      "description": "V1 error format.",
+      "enum": [
+        "1",
+        "2"
+      ],
+      "enumDescriptions": [
+        "v1 error format",
+        "v2 error format"
+      ],
+      "location": "query",
+      "type": "string"
+    },
+    "access_token": {
+      "description": "OAuth access token.",
+      "location": "query",
+      "type": "string"
+    },
+    "alt": {
+      "default": "json",
+      "description": "Data format for response.",
+      "enum": [
+        "json",
+        "media",
+        "proto"
+      ],
+      "enumDescriptions": [
+        "Responses with Content-Type of application/json",
+        "Media download with context-dependent Content-Type",
+        "Responses with Content-Type of application/x-protobuf"
+      ],
+      "location": "query",
+      "type": "string"
+    },
+    "callback": {
+      "description": "JSONP",
+      "location": "query",
+      "type": "string"
+    },
+    "fields": {
+      "description": "Selector specifying which fields to include in a partial response.",
+      "location": "query",
+      "type": "string"
+    },
+    "key": {
+      "description": "API key. Your API key identifies your project and provides you with API access, quota, and reports. Required unless you provide an OAuth 2.0 token.",
+      "location": "query",
+      "type": "string"
+    },
+    "oauth_token": {
+      "description": "OAuth 2.0 token for the current user.",
+      "location": "query",
+      "type": "string"
+    },
+    "prettyPrint": {
+      "default": "true",
+      "description": "Returns response with indentations and line breaks.",
+      "location": "query",
+      "type": "boolean"
+    },
+    "quotaUser": {
+      "description": "Available to use for quota purposes for server-side applications. Can be any arbitrary string assigned to a user, but should not exceed 40 characters.",
+      "location": "query",
+      "type": "string"
+    },
+    "uploadType": {
+      "description": "Legacy upload protocol for media (e.g. \"media\", \"multipart\").",
+      "location": "query",
+      "type": "string"
+    },
+    "upload_protocol": {
+      "description": "Upload protocol for media (e.g. \"raw\", \"multipart\").",
+      "location": "query",
+      "type": "string"
+    }
+  },
+  "protocol": "rest",
+  "resources": {
+    "locations": {
+      "methods": {
+        "getReviewSummary": {
+          "description": "Returns the review summary for the specified location. For a location that is not verified, the summary has an average rating and a review count of 0.",
+          "flatPath": "v1alpha/locations/{locationsId}/reviewSummary",
+          "httpMethod": "GET",
+          "id": "businessprofilereviews.locations.getReviewSummary",
+          "parameterOrder": [
+            "name"
+          ],
+          "parameters": {
+            "name": {
+              "description": "Required. The name of the review summary to fetch. Format: locations/{location}/reviewSummary",
+              "location": "path",
+              "pattern": "^locations/[^/]+/reviewSummary$",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "path": "v1alpha/{+name}",
+          "response": {
+            "$ref": "ReviewSummary"
+          }
+        },
+        "searchReviews": {
+          "description": "Returns paginated list of reviews for multiple locations across an account.",
+          "flatPath": "v1alpha/locations:searchReviews",
+          "httpMethod": "GET",
+          "id": "businessprofilereviews.locations.searchReviews",
+          "parameterOrder": [],
+          "parameters": {
+            "account": {
+              "description": "Required. The name of the account from which to retrieve a list of reviews across multiple locations.",
+              "location": "query",
+              "type": "string"
+            },
+            "locationNames": {
+              "description": "Required. A collection of locations to fetch reviews for, specified by their names.",
+              "location": "query",
+              "repeated": true,
+              "type": "string"
+            },
+            "orderBy": {
+              "description": "Optional. Specifies the field to sort reviews by. If unspecified, the order of reviews returned will default to `update_time desc`. Valid orders to sort by are `rating`, `rating desc` and `update_time desc`. `rating` will return reviews in ascending order. `update_time` (i.e. ascending order) is not supported.",
+              "location": "query",
+              "type": "string"
+            },
+            "pageSize": {
+              "description": "Optional. How many reviews to fetch per page. The default value is 50.",
+              "format": "int32",
+              "location": "query",
+              "type": "integer"
+            },
+            "pageToken": {
+              "description": "Optional. If specified, it fetches the next page of reviews.",
+              "location": "query",
+              "type": "string"
+            }
+          },
+          "path": "v1alpha/locations:searchReviews",
+          "response": {
+            "$ref": "SearchReviewsResponse"
+          }
+        }
+      },
+      "resources": {
+        "reviews": {
+          "methods": {
+            "deleteReply": {
+              "description": "Deletes the response to the specified review. This operation is only valid if the specified location is verified. Returns `FAILED_PRECONDITION` if the location is not verified.",
+              "flatPath": "v1alpha/locations/{locationsId}/reviews/{reviewsId}/reply",
+              "httpMethod": "DELETE",
+              "id": "businessprofilereviews.locations.reviews.deleteReply",
+              "parameterOrder": [
+                "name"
+              ],
+              "parameters": {
+                "name": {
+                  "description": "Required. The name of the review reply to delete.",
+                  "location": "path",
+                  "pattern": "^locations/[^/]+/reviews/[^/]+/reply$",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "path": "v1alpha/{+name}",
+              "response": {
+                "$ref": "Empty"
+              }
+            },
+            "get": {
+              "description": "Returns the specified review. Returns `NOT_FOUND` if the review does not exist, has been deleted, or belongs to a location that is not verified.",
+              "flatPath": "v1alpha/locations/{locationsId}/reviews/{reviewsId}",
+              "httpMethod": "GET",
+              "id": "businessprofilereviews.locations.reviews.get",
+              "parameterOrder": [
+                "name"
+              ],
+              "parameters": {
+                "name": {
+                  "description": "Required. The name of the review to fetch.",
+                  "location": "path",
+                  "pattern": "^locations/[^/]+/reviews/[^/]+$",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "path": "v1alpha/{+name}",
+              "response": {
+                "$ref": "Review"
+              }
+            },
+            "list": {
+              "description": "Returns the paginated list of reviews for the specified location. For a location that is not verified, the list is empty.",
+              "flatPath": "v1alpha/locations/{locationsId}/reviews",
+              "httpMethod": "GET",
+              "id": "businessprofilereviews.locations.reviews.list",
+              "parameterOrder": [
+                "parent"
+              ],
+              "parameters": {
+                "orderBy": {
+                  "description": "Optional. Specifies the field to sort reviews by. If unspecified, the order of reviews returned will default to `update_time desc`. Valid orders to sort by are `rating`, `rating desc` and `update_time desc`.",
+                  "location": "query",
+                  "type": "string"
+                },
+                "pageSize": {
+                  "description": "Optional. How many reviews to fetch per page. The maximum `page_size` is 50.",
+                  "format": "int32",
+                  "location": "query",
+                  "type": "integer"
+                },
+                "pageToken": {
+                  "description": "Optional. If specified, it fetches the next page of reviews.",
+                  "location": "query",
+                  "type": "string"
+                },
+                "parent": {
+                  "description": "Required. The name of the location to fetch reviews for.",
+                  "location": "path",
+                  "pattern": "^locations/[^/]+$",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "path": "v1alpha/{+parent}/reviews",
+              "response": {
+                "$ref": "ListReviewsResponse"
+              }
+            },
+            "updateReply": {
+              "description": "Updates the reply to the specified review. A reply is created if one does not exist. Returns `NOT_FOUND` if the location is not verified. The returned reply does not include the moderation state (`review_reply_state`) or policy violation; read the review with `GetReview`, `ListReviews`, or `SearchReviews` to get them.",
+              "flatPath": "v1alpha/locations/{locationsId}/reviews/{reviewsId}/reply",
+              "httpMethod": "PATCH",
+              "id": "businessprofilereviews.locations.reviews.updateReply",
+              "parameterOrder": [
+                "name"
+              ],
+              "parameters": {
+                "name": {
+                  "description": "Identifier. The resource name of the review reply. Format: locations/{location}/reviews/{review}/reply",
+                  "location": "path",
+                  "pattern": "^locations/[^/]+/reviews/[^/]+/reply$",
+                  "required": true,
+                  "type": "string"
+                },
+                "updateMask": {
+                  "description": "Optional. Update mask.",
+                  "format": "google-fieldmask",
+                  "location": "query",
+                  "type": "string"
+                }
+              },
+              "path": "v1alpha/{+name}",
+              "request": {
+                "$ref": "ReviewReply"
+              },
+              "response": {
+                "$ref": "ReviewReply"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "revision": "20261213",
+  "rootUrl": "https://businessprofilereviews.googleapis.com/",
+  "schemas": {
+    "Empty": {
+      "description": "A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }",
+      "id": "Empty",
+      "properties": {},
+      "type": "object"
+    },
+    "ListReviewsResponse": {
+      "description": "Response message for Reviews.ListReviews.",
+      "id": "ListReviewsResponse",
+      "properties": {
+        "nextPageToken": {
+          "description": "If the number of reviews exceeded the requested page size, this field is populated with a token to fetch the next page of reviews on a subsequent call to ListReviews. If there are no more reviews, this field is not present in the response.",
+          "type": "string"
+        },
+        "reviews": {
+          "description": "The reviews.",
+          "items": {
+            "$ref": "Review"
+          },
+          "type": "array"
+        },
+        "totalSize": {
+          "description": "The total number of reviews for this location.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Review": {
+      "description": "Represents a review for a listing.",
+      "id": "Review",
+      "properties": {
+        "comment": {
+          "description": "Output only. The body of the review as plain text with markups (in the original language of the review).",
+          "readOnly": true,
+          "type": "string"
+        },
+        "createTime": {
+          "description": "Output only. The timestamp for when the review was written.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        },
+        "name": {
+          "description": "Identifier. The resource name. `locations/{location}/reviews/{review}` The unique name for the review locations/*/reviews/*",
+          "type": "string"
+        },
+        "reviewId": {
+          "description": "Output only. The encrypted unique identifier.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "reviewMediaItems": {
+          "description": "Output only. The media items associated with the review.",
+          "items": {
+            "$ref": "ReviewMediaItem"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "reviewReply": {
+          "$ref": "ReviewReply",
+          "description": "Output only. The owner/manager of this location's reply to this review.",
+          "readOnly": true
+        },
+        "reviewReplyUrl": {
+          "description": "Output only. URL for replying to the review.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "reviewer": {
+          "$ref": "Reviewer",
+          "description": "Output only. The author of the review.",
+          "readOnly": true
+        },
+        "starRating": {
+          "description": "Output only. The star rating of the review.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "updateTime": {
+          "description": "Output only. The timestamp for when the review was last modified.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ReviewMediaItem": {
+      "description": "Represents a media item (photo or video) associated with a review.",
+      "id": "ReviewMediaItem",
+      "properties": {
+        "thumbnailLabel": {
+          "description": "Output only. Author-provided label for the `thumbnail_url`.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "thumbnailUrl": {
+          "description": "Output only. FIFE url for the photo, or video thumbnail if `video_url` is present.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "videoUrl": {
+          "description": "Output only. Playable video url.",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ReviewReply": {
+      "description": "Represents the location owner/manager's reply to a review.",
+      "id": "ReviewReply",
+      "properties": {
+        "comment": {
+          "description": "Required. The body of the reply as plain text with markups in its original language.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Identifier. The resource name of the review reply. Format: locations/{location}/reviews/{review}/reply",
+          "type": "string"
+        },
+        "policyViolation": {
+          "description": "Output only. The policy violation that resulted in rejection. Only populated if review_reply_state is REJECTED.",
+          "enum": [
+            "POLICY_VIOLATION_UNSPECIFIED",
+            "ACCOUNT_RESTRICTED_AND_SUSPENDED",
+            "ACCOUNT_RESTRICTED_AND_EDIT_REJECTED",
+            "ASSOCIATED_ACCOUNT_SUSPENDED",
+            "BUSINESS_INELIGIBLE",
+            "OWNERSHIP_REVOKED",
+            "LOCATION_SUSPENDED",
+            "LOCATION_DISABLED",
+            "LOCATION_VERIFICATION_REQUIRED",
+            "PO_BOX",
+            "GOOGLE_PAY_SUSPENSION",
+            "EDITING_RESTRICTION",
+            "ILLEGAL_BUSINESS_HOURS_EDIT",
+            "FAKE_ENGAGEMENT",
+            "ADULT_THEMED",
+            "SEXUALLY_EXPLICIT",
+            "ADVERTISING_AND_SOLICITATION",
+            "DANGEROUS",
+            "GIBBERISH_AND_REPETITIVE",
+            "REPETITIVE",
+            "UNCLEAR",
+            "ILLEGAL",
+            "OFF_TOPIC",
+            "OFFENSIVE",
+            "VIOLENCE_AND_GORE",
+            "CHILD_SAFETY",
+            "HARASSMENT",
+            "HATE_SPEECH",
+            "IMPERSONATION",
+            "MISINFORMATION",
+            "MISREPRESENTATION",
+            "OBSCENITY_AND_PROFANITY",
+            "PERSONAL_INFO",
+            "REGULATED_GOODS_AND_SERVICES",
+            "GENERIC_VANDALISM",
+            "GENERIC_FRAUD",
+            "PHOTOS_AND_VIDEOS_CRITERIA",
+            "MODERATION_ERROR",
+            "PRIVACY",
+            "GENERIC_VIOLATION",
+            "GENERIC_QUALITY",
+            "IDENTITY_CHANGE",
+            "GEOGRAPHIC_LOCATION_CHANGE"
+          ],
+          "enumDescriptions": [
+            "Represents an unspecified policy violation.",
+            "A Google Account associated with this Business Profile has been placed under restriction, resulting in the suspension of the Business Profile.",
+            "A Google Account associated with this Business Profile has been placed under restriction, causing edits to be rejected. Unlike ACCOUNT_RESTRICTED_AND_SUSPENDED, the Business Profile itself remains active and is not suspended.",
+            "A Google Account associated with this Business Profile is not in good standing. Business Profiles associated with that account have been suspended.",
+            "Your business is not eligible for a Business Profile.",
+            "Another Google Account has claimed this Business Profile. You can no longer manage this profile.",
+            "This Business Profile has been suspended.",
+            "This Business Profile has been disabled.",
+            "This Business Profile is not verified.",
+            "Your Business Profile has been suspended because your business address can't be a PO box.",
+            "Business Profiles associated with your Payments profile have been suspended.",
+            "This Business Profile is currently restricted from receiving public updates. Google has turned editing for this location to prevent policy-violating content.",
+            "Your business category can't edit business hours.",
+            "Content that violates our policy on fake engagement isn't allowed. Fake engagement includes incentivized content, content intended to manipulate a place's rating, and other content that doesn't represent a genuine experience.",
+            "Content that violates our policy on adult-themed content isn't allowed. Adult themes include both non-explicit sexual content and other adult content.",
+            "Content that violates our policy on sexually explicit content isn't allowed. Sexually explicit content includes genital nudity or depictions or descriptions of sexual acts.",
+            "Content that violates our policy on advertising or solicitation isn't allowed. Advertising and solicitation includes promotional or commercial content, or content posted in exchange for benefits.",
+            "Content that violates our policy on dangerous content isn't allowed. Dangerous content promotes, facilitates, or encourages harmful acts.",
+            "Content that violates our policy on unclear or repetitive content isn't allowed. Unclear or repetitive content dilutes useful information others can find on Google.",
+            "Content that violates our policy on repetitive content isn't allowed. Repetitive content includes identical or similar content added multiple times by one or more accounts.",
+            "Content that violates our policy on unclear content isn't allowed. Unclear content includes random characters or other content that lacks meaning.",
+            "Content that violates our policy on illegal content isn't allowed.",
+            "Content that violates our policy on off-topic content isn't allowed. Off-topic content includes general, political, or social commentary, and personal rants.",
+            "Content that violates our policy on offensive content isn't allowed. Offensive content may reasonably cause another to experience extreme anger, insult, or disrespect.",
+            "Content that violates our policy on violence and gore isn't allowed. Violence and gore includes content involving people or animals that is extreme and depicts realistic acts of violence, blood, body parts, or viscera.",
+            "Content that violates our policy on child safety isn't allowed. This includes subject matter that puts children at risk, exploits or abuses children, or uses Google services to endanger children.",
+            "Content that violates our policy on harassment isn't allowed. This includes content that bullies, threatens, sexualizes, or causes a person to fear for their safety.",
+            "Content that violates our policy on hate speech isn't allowed. Hate speech includes promoting or condoning violence, discrimination, disparagement, or inciting hatred based on a protected characteristic or other characteristics associated with systemic discrimination or marginalization.",
+            "Content that violates our policy on impersonation isn't allowed. Impersonation includes assuming a false identity in order to mislead others or gain improper benefits.",
+            "Content that violates our policy on misinformation isn't allowed. Misinformation includes false or inaccurate information that may cause significant harm to individuals, businesses, or society.",
+            "Content that violates our policy on misrepresentation isn't allowed. Misrepresentation includes misleading representations or omissions for the purpose of gaining improper benefit.",
+            "Content that violates our policy on obscenity or profanity isn't allowed. Obscenity and profanity includes words or gestures that are locally considered socially offensive or vulgar.",
+            "Content that violates our policy on personal information isn't allowed. Personal information includes private or confidential information, such as credit card details, medical records, or government-issued identification, whether yours or someone else's.",
+            "Content that violates our policy on regulated goods and services isn't allowed. This includes featuring calls to action or offers for the sale of products or services that are subject to local legal regulations.",
+            "Content that violates our policies on abusive or low quality content isn't allowed.",
+            "Content that violates our policies on deceptive content and behavior isn't allowed. Deceptive content intentionally misleads or deceives others.",
+            "Content that doesn't follow our photo and video criteria isn't allowed.",
+            "An error occurred while processing your content.",
+            "Content that violates the Maps User Contributed Content privacy policy isn't allowed.",
+            "Your content violates our policies and isn't allowed.",
+            "Content that violates our policies on low quality content isn't allowed.",
+            "The change made by you is very different from the business created. This violates our policy.",
+            "Indicates the physical geographic location (address or latitude/longitude) of the business has changed significantly since the profile was created."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "reviewReplyState": {
+          "description": "Output only. The state of the review reply.",
+          "enum": [
+            "STATE_UNSPECIFIED",
+            "PENDING",
+            "REJECTED",
+            "APPROVED"
+          ],
+          "enumDescriptions": [
+            "Indicates that the state is unspecified.",
+            "Indicates that the reply is pending moderation.",
+            "Indicates that the reply was rejected.",
+            "Indicates that the reply was approved."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "updateTime": {
+          "description": "Output only. The timestamp for when the reply was last modified.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ReviewSummary": {
+      "description": "Represents the review summary for a location.",
+      "id": "ReviewSummary",
+      "properties": {
+        "averageRating": {
+          "description": "Output only. The average star rating of all reviews for this location on a scale of 1.0 to 5.0, where 5.0 is the highest rating. The value is precise up to one decimal place (e.g. 4.2).",
+          "format": "double",
+          "readOnly": true,
+          "type": "number"
+        },
+        "name": {
+          "description": "Identifier. The resource name of the review summary. Format: locations/{location}/reviewSummary",
+          "type": "string"
+        },
+        "reviewCount": {
+          "description": "Output only. The total number of reviews for this location.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Reviewer": {
+      "description": "Represents the author of the review.",
+      "id": "Reviewer",
+      "properties": {
+        "displayName": {
+          "description": "Output only. The name of the reviewer.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "profilePhotoUri": {
+          "description": "Output only. The profile photo link of the reviewer.",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "SearchReviewsResponse": {
+      "description": "Response for the search reviews request.",
+      "id": "SearchReviewsResponse",
+      "properties": {
+        "nextPageToken": {
+          "description": "If the number of reviews exceeded the requested page size, this field is populated with a token to fetch the next page of reviews on a subsequent calls. If there are no more reviews, this field will not be present in the response.",
+          "type": "string"
+        },
+        "reviews": {
+          "description": "Reviews with location information.",
+          "items": {
+            "$ref": "Review"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "servicePath": "",
+  "title": "Business Profile Reviews API",
+  "version": "v1alpha",
+  "version_module": true
+}

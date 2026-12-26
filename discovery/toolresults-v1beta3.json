@@ -1464,7 +1464,7 @@
       }
     }
   },
-  "revision": "20260803",
+  "revision": "20261217",
   "rootUrl": "https://toolresults.googleapis.com/",
   "schemas": {
     "ANR": {
@@ -3012,7 +3012,7 @@
       "id": "PublishXunitXmlFilesRequest",
       "properties": {
         "xunitXmlFiles": {
-          "description": "URI of the Xunit XML files to publish. The maximum size of the file this reference is pointing to is 50MB. Required.",
+          "description": "URI of the Xunit XML files to publish. The maximum size of the file this reference is pointing to is 50MB. The maximum number of files per request is 20. Required.",
           "items": {
             "$ref": "FileReference"
           },

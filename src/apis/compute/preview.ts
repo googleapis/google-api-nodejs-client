@@ -118,6 +118,7 @@ export namespace compute_preview {
     context: APIRequestContext;
     acceleratorInterconnectMemberInstances: Resource$Acceleratorinterconnectmemberinstances;
     acceleratorInterconnects: Resource$Acceleratorinterconnects;
+    acceleratorPodControllers: Resource$Acceleratorpodcontrollers;
     acceleratorTypes: Resource$Acceleratortypes;
     addresses: Resource$Addresses;
     advice: Resource$Advice;
@@ -271,6 +272,9 @@ export namespace compute_preview {
       this.acceleratorInterconnectMemberInstances =
         new Resource$Acceleratorinterconnectmemberinstances(this.context);
       this.acceleratorInterconnects = new Resource$Acceleratorinterconnects(
+        this.context
+      );
+      this.acceleratorPodControllers = new Resource$Acceleratorpodcontrollers(
         this.context
       );
       this.acceleratorTypes = new Resource$Acceleratortypes(this.context);
@@ -684,6 +688,76 @@ export namespace compute_preview {
      * continue paging through the results.
      */
     nextPageToken?: string | null;
+  }
+  /**
+   * Represents a controller for managing out-of-band access to an accelerator
+   * domain (e.g., NVLink Domain).
+   */
+  export interface Schema$AcceleratorPodController {
+    /**
+     * Output only. [Output Only] Creation timestamp inRFC3339 text format.
+     */
+    creationTimestamp?: string | null;
+    /**
+     * An optional description of this resource.
+     */
+    description?: string | null;
+    /**
+     * Output only. [Output Only] The unique identifier for the resource. This identifier is
+     * defined by the server.
+     */
+    id?: string | null;
+    kind?: string | null;
+    /**
+     * Map of management interfaces. Keys must be valid RFC1035 names and at most
+     * 63 characters long.
+     * For TYPE_NVLINK_SWITCH_MONITORING interfaces, keys must match the pattern
+     * "gnmi-nvswitch-[0-8]" (e.g., "gnmi-nvswitch-0" through "gnmi-nvswitch-8").
+     * For TYPE_NVLINK_SWITCH_DEBUG interfaces, keys must match the pattern
+     * "gnoi-nvswitch-[0-8]" (e.g., "gnoi-nvswitch-0" through "gnoi-nvswitch-8").
+     */
+    managementInterfaces?: {[key: string]: Schema$ManagementInterface} | null;
+    /**
+     * Required. The name of the resource, provided by the client when initially creating
+     * the resource. The resource name must be 1-63 characters long, and comply
+     * withRFC1035.
+     * Specifically, the name must match the regular expression
+     * `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a
+     * lowercase letter, and all following characters must be a dash, lowercase
+     * letter, or digit, except the last character, which cannot be a dash.
+     */
+    name?: string | null;
+    /**
+     * Output only. [Output Only] Server-defined URL for the resource.
+     */
+    selfLink?: string | null;
+    /**
+     * Output only. [Output Only] Server-defined URL for the resource with the resource ID.
+     */
+    selfLinkWithId?: string | null;
+    /**
+     * Required. The target accelerator domain this controller manages.
+     * This must be a resolvable identifier for the specific NVLink Domain or
+     * TPU system (e.g., a Reservation Sub-block URI).
+     * Example:
+     * "projects/my-project/reservations/my-reservation/subBlocks/subblock-1".
+     */
+    target?: string | null;
+    /**
+     * Output only. [Output Only] URL of the zone where the accelerator pod controller resides.
+     */
+    zone?: string | null;
+  }
+  export interface Schema$AcceleratorPodControllersListResponse {
+    items?: Schema$AcceleratorPodController[];
+    kind?: string | null;
+    nextPageToken?: string | null;
+    selfLink?: string | null;
+    warning?: {
+      code?: string;
+      data?: Array<{key?: string; value?: string}>;
+      message?: string;
+    } | null;
   }
   /**
    * Info for accelerator topologies within a densely packed reservation.
@@ -2120,6 +2194,18 @@ export namespace compute_preview {
      * The log type that this config enables.
      */
     logType?: string | null;
+  }
+  /**
+   * Authentication configuration for the management interface, typically using
+   * mTLS.
+   */
+  export interface Schema$AuthenticationConfig {
+    /**
+     * Required. Resource name of the Cloud Certificate Manager TrustConfig used to validate
+     * client certificates for mTLS.
+     * Format: projects/{project\}/locations/{location\}/trustConfigs/{trust_config\}
+     */
+    trustConfig?: string | null;
   }
   /**
    * Represents an Autoscaler resource.
@@ -14402,6 +14488,13 @@ export namespace compute_preview {
      */
     machineType?: string | null;
     /**
+     * Map of management interfaces. Keys must be valid RFC1035 names and at most
+     * 63 characters long.
+     */
+    managementInterfaces?: {
+      [key: string]: Schema$InstanceManagementInterface;
+    } | null;
+    /**
      * The metadata key/value pairs assigned
      * to this instance. This includes metadata keys that were explicitly defined
      * for the instance.
@@ -16346,6 +16439,61 @@ export namespace compute_preview {
      * Output only. Error message.
      */
     message?: string | null;
+  }
+  /**
+   * Represents Out-of-Band (OOB) Host Management Interface configuration
+   * details for direct host control.
+   */
+  export interface Schema$InstanceManagementInterface {
+    /**
+     * The authentication configuration for secure connection.
+     */
+    authenticationConfig?: Schema$InstanceManagementInterfaceAuthenticationConfig;
+    /**
+     * The IPv4 internal IP address assigned to this management interface
+     * endpoint. This address will be used by the customer to route traffic to
+     * the management interface.
+     */
+    ipv4Address?: string | null;
+    /**
+     * The IPv6 internal IP address assigned to this management interface
+     * endpoint. This address will be used by the customer to route traffic to
+     * the management interface if IPv6 is supported and configured.
+     */
+    ipv6Address?: string | null;
+    /**
+     * The URL of the VPC network to which the management interface endpoint is
+     * attached. The customer must ensure that this network is correctly
+     * configured for routing to the instance.
+     */
+    network?: string | null;
+    /**
+     * Output only. [Output Only] The current state of the management interface endpoint.
+     */
+    state?: string | null;
+    /**
+     * The URL of the subnetwork from which to assign the IP address for the
+     * endpoint. The subnetwork must belong to the specified network and have
+     * available IP addresses.
+     */
+    subnetwork?: string | null;
+    /**
+     * Required. The type of management service this interface provides.
+     * Supported types include HOST_MANAGEMENT for direct host control.
+     */
+    type?: string | null;
+  }
+  /**
+   * Authentication configuration for the management interface, typically
+   * using mTLS.
+   */
+  export interface Schema$InstanceManagementInterfaceAuthenticationConfig {
+    /**
+     * Required. Resource name of the Cloud Certificate Manager TrustConfig used to
+     * validate client certificates for mTLS. Format:
+     * projects/{project\}/locations/{location\}/trustConfigs/{trust_config\}
+     */
+    trustConfig?: string | null;
   }
   export interface Schema$InstanceMoveRequest {
     /**
@@ -20935,6 +21083,45 @@ export namespace compute_preview {
       data?: Array<{key?: string; value?: string}>;
       message?: string;
     } | null;
+  }
+  /**
+   * Represents a managed interface for an accelerator domain.
+   * It defines the network endpoint and authentication configuration needed to
+   * access specific management services like NMX-C or gNMI.
+   */
+  export interface Schema$ManagementInterface {
+    authenticationConfig?: Schema$AuthenticationConfig;
+    /**
+     * The IPv4 internal IP address assigned to this management interface
+     * endpoint. This address will be used by the customer to route traffic to the
+     * management interface.
+     */
+    ipv4Address?: string | null;
+    /**
+     * The IPv6 internal IP address assigned to this management interface
+     * endpoint. This address will be used by the customer to route traffic to the
+     * management interface if IPv6 is supported and configured.
+     */
+    ipv6Address?: string | null;
+    /**
+     * The URL of the VPC network to which the management interface endpoint is
+     * attached. The customer must ensure that this network is correctly
+     * configured for routing to the accelerator domain.
+     */
+    network?: string | null;
+    state?: string | null;
+    /**
+     * The URL of the subnetwork from which to assign the IP address for the
+     * endpoint. The subnetwork must belong to the specified network and have
+     * available IP addresses.
+     */
+    subnetwork?: string | null;
+    /**
+     * Required. The type of management service this interface provides.
+     * Supported types include NMX-C for partition management and gNMI for switch
+     * monitoring.
+     */
+    type?: string | null;
   }
   /**
    * A metadata key/value entry.
@@ -34660,7 +34847,9 @@ export namespace compute_preview {
   }
   export interface Schema$SubnetworksScopedList {
     /**
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      */
     subnetworks?: Schema$Subnetwork[];
     /**
@@ -38558,6 +38747,16 @@ export namespace compute_preview {
   export interface Schema$WorkloadIdentityConfig {
     identity?: string | null;
     identityCertificateEnabled?: boolean | null;
+    /**
+     * The type of identity used by the instance. Supported values:
+     *
+     * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+     *   `SERVICE_ACCOUNT`.
+     * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+     *   identity.
+     * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+     *   identity.
+     */
     identityType?: string | null;
   }
   export interface Schema$XpnHostList {
@@ -40478,6 +40677,1154 @@ export namespace compute_preview {
      * Request body metadata
      */
     requestBody?: Schema$QueryFormabilityRequest;
+  }
+
+  export class Resource$Acceleratorpodcontrollers {
+    context: APIRequestContext;
+    constructor(context: APIRequestContext) {
+      this.context = context;
+    }
+
+    /**
+     * Deletes the specified AcceleratorPodController resource.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/compute.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const compute = google.compute('preview');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/compute',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await compute.acceleratorPodControllers.delete({
+     *     project: 'placeholder-value',
+     *
+     *     requestId: 'placeholder-value',
+     *
+     *     resourceId: '[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}',
+     *
+     *     zone: 'placeholder-value',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "clientOperationId": "my_clientOperationId",
+     *   //   "creationTimestamp": "my_creationTimestamp",
+     *   //   "description": "my_description",
+     *   //   "details": {},
+     *   //   "endTime": "my_endTime",
+     *   //   "error": {},
+     *   //   "getHealthOperationMetadata": {},
+     *   //   "getVersionOperationMetadata": {},
+     *   //   "httpErrorMessage": "my_httpErrorMessage",
+     *   //   "httpErrorStatusCode": 0,
+     *   //   "id": "my_id",
+     *   //   "insertTime": "my_insertTime",
+     *   //   "instancesBulkInsertOperationMetadata": {},
+     *   //   "instancesTroubleshootOperationMetadata": {},
+     *   //   "kind": "my_kind",
+     *   //   "name": "my_name",
+     *   //   "operationGroupId": "my_operationGroupId",
+     *   //   "operationType": "my_operationType",
+     *   //   "progress": 0,
+     *   //   "region": "my_region",
+     *   //   "selfLink": "my_selfLink",
+     *   //   "setCommonInstanceMetadataOperationMetadata": {},
+     *   //   "startTime": "my_startTime",
+     *   //   "status": "my_status",
+     *   //   "statusMessage": "my_statusMessage",
+     *   //   "targetId": "my_targetId",
+     *   //   "targetLink": "my_targetLink",
+     *   //   "user": "my_user",
+     *   //   "warnings": [],
+     *   //   "zone": "my_zone"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    delete(
+      params: Params$Resource$Acceleratorpodcontrollers$Delete,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    delete(
+      params?: Params$Resource$Acceleratorpodcontrollers$Delete,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    delete(
+      params: Params$Resource$Acceleratorpodcontrollers$Delete,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    delete(
+      params: Params$Resource$Acceleratorpodcontrollers$Delete,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    delete(
+      params: Params$Resource$Acceleratorpodcontrollers$Delete,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    delete(callback: BodyResponseCallback<Schema$Operation>): void;
+    delete(
+      paramsOrCallback?:
+        | Params$Resource$Acceleratorpodcontrollers$Delete
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Acceleratorpodcontrollers$Delete;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Acceleratorpodcontrollers$Delete;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://compute.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl +
+              '/compute/v1/projects/{project}/zones/{zone}/acceleratorPodControllers/{resourceId}'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'DELETE',
+            apiVersion: '2026-10-01-preview',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['project', 'zone', 'resourceId'],
+        pathParams: ['project', 'resourceId', 'zone'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+
+    /**
+     * Gets the specified AcceleratorPodController resource.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/compute.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const compute = google.compute('preview');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/compute',
+     *       'https://www.googleapis.com/auth/compute.readonly',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await compute.acceleratorPodControllers.get({
+     *     project: 'placeholder-value',
+     *
+     *     resourceId: '[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}',
+     *
+     *     zone: 'placeholder-value',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "creationTimestamp": "my_creationTimestamp",
+     *   //   "description": "my_description",
+     *   //   "id": "my_id",
+     *   //   "kind": "my_kind",
+     *   //   "managementInterfaces": {},
+     *   //   "name": "my_name",
+     *   //   "selfLink": "my_selfLink",
+     *   //   "selfLinkWithId": "my_selfLinkWithId",
+     *   //   "target": "my_target",
+     *   //   "zone": "my_zone"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    get(
+      params: Params$Resource$Acceleratorpodcontrollers$Get,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    get(
+      params?: Params$Resource$Acceleratorpodcontrollers$Get,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$AcceleratorPodController>>;
+    get(
+      params: Params$Resource$Acceleratorpodcontrollers$Get,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    get(
+      params: Params$Resource$Acceleratorpodcontrollers$Get,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$AcceleratorPodController>,
+      callback: BodyResponseCallback<Schema$AcceleratorPodController>
+    ): void;
+    get(
+      params: Params$Resource$Acceleratorpodcontrollers$Get,
+      callback: BodyResponseCallback<Schema$AcceleratorPodController>
+    ): void;
+    get(callback: BodyResponseCallback<Schema$AcceleratorPodController>): void;
+    get(
+      paramsOrCallback?:
+        | Params$Resource$Acceleratorpodcontrollers$Get
+        | BodyResponseCallback<Schema$AcceleratorPodController>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$AcceleratorPodController>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$AcceleratorPodController>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$AcceleratorPodController>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Acceleratorpodcontrollers$Get;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Acceleratorpodcontrollers$Get;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://compute.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl +
+              '/compute/v1/projects/{project}/zones/{zone}/acceleratorPodControllers/{resourceId}'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'GET',
+            apiVersion: '2026-10-01-preview',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['project', 'zone', 'resourceId'],
+        pathParams: ['project', 'resourceId', 'zone'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$AcceleratorPodController>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$AcceleratorPodController>(parameters);
+      }
+    }
+
+    /**
+     * Inserts a new AcceleratorPodController resource.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/compute.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const compute = google.compute('preview');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/compute',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await compute.acceleratorPodControllers.insert({
+     *     project: 'placeholder-value',
+     *
+     *     requestId: 'placeholder-value',
+     *
+     *     zone: 'placeholder-value',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "creationTimestamp": "my_creationTimestamp",
+     *       //   "description": "my_description",
+     *       //   "id": "my_id",
+     *       //   "kind": "my_kind",
+     *       //   "managementInterfaces": {},
+     *       //   "name": "my_name",
+     *       //   "selfLink": "my_selfLink",
+     *       //   "selfLinkWithId": "my_selfLinkWithId",
+     *       //   "target": "my_target",
+     *       //   "zone": "my_zone"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "clientOperationId": "my_clientOperationId",
+     *   //   "creationTimestamp": "my_creationTimestamp",
+     *   //   "description": "my_description",
+     *   //   "details": {},
+     *   //   "endTime": "my_endTime",
+     *   //   "error": {},
+     *   //   "getHealthOperationMetadata": {},
+     *   //   "getVersionOperationMetadata": {},
+     *   //   "httpErrorMessage": "my_httpErrorMessage",
+     *   //   "httpErrorStatusCode": 0,
+     *   //   "id": "my_id",
+     *   //   "insertTime": "my_insertTime",
+     *   //   "instancesBulkInsertOperationMetadata": {},
+     *   //   "instancesTroubleshootOperationMetadata": {},
+     *   //   "kind": "my_kind",
+     *   //   "name": "my_name",
+     *   //   "operationGroupId": "my_operationGroupId",
+     *   //   "operationType": "my_operationType",
+     *   //   "progress": 0,
+     *   //   "region": "my_region",
+     *   //   "selfLink": "my_selfLink",
+     *   //   "setCommonInstanceMetadataOperationMetadata": {},
+     *   //   "startTime": "my_startTime",
+     *   //   "status": "my_status",
+     *   //   "statusMessage": "my_statusMessage",
+     *   //   "targetId": "my_targetId",
+     *   //   "targetLink": "my_targetLink",
+     *   //   "user": "my_user",
+     *   //   "warnings": [],
+     *   //   "zone": "my_zone"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    insert(
+      params: Params$Resource$Acceleratorpodcontrollers$Insert,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    insert(
+      params?: Params$Resource$Acceleratorpodcontrollers$Insert,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    insert(
+      params: Params$Resource$Acceleratorpodcontrollers$Insert,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    insert(
+      params: Params$Resource$Acceleratorpodcontrollers$Insert,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    insert(
+      params: Params$Resource$Acceleratorpodcontrollers$Insert,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    insert(callback: BodyResponseCallback<Schema$Operation>): void;
+    insert(
+      paramsOrCallback?:
+        | Params$Resource$Acceleratorpodcontrollers$Insert
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Acceleratorpodcontrollers$Insert;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Acceleratorpodcontrollers$Insert;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://compute.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl +
+              '/compute/v1/projects/{project}/zones/{zone}/acceleratorPodControllers'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'POST',
+            apiVersion: '2026-10-01-preview',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['project', 'zone'],
+        pathParams: ['project', 'zone'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+
+    /**
+     * Lists the AcceleratorPodController resources in the specified zone.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/compute.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const compute = google.compute('preview');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/compute',
+     *       'https://www.googleapis.com/auth/compute.readonly',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await compute.acceleratorPodControllers.list({
+     *     // A filter expression that filters resources listed in the response. Most
+     *     // Compute resources support two types of filter expressions:
+     *     // expressions that support regular expressions and expressions that follow
+     *     // API improvement proposal AIP-160.
+     *     // These two types of filter expressions cannot be mixed in one request.
+     *     //
+     *     // If you want to use AIP-160, your expression must specify the field name, an
+     *     // operator, and the value that you want to use for filtering. The value
+     *     // must be a string, a number, or a boolean. The operator
+     *     // must be either `=`, `!=`, `\>`, `<`, `<=`, `\>=` or `:`.
+     *     //
+     *     // For example, if you are filtering Compute Engine instances, you can
+     *     // exclude instances named `example-instance` by specifying
+     *     // `name != example-instance`.
+     *     //
+     *     // The `:*` comparison can be used to test whether a key has been defined.
+     *     // For example, to find all objects with `owner` label use:
+     *     // ```
+     *     // labels.owner:*
+     *     // ```
+     *     //
+     *     // You can also filter nested fields. For example, you could specify
+     *     // `scheduling.automaticRestart = false` to include instances only
+     *     // if they are not scheduled for automatic restarts. You can use filtering
+     *     // on nested fields to filter based onresource labels.
+     *     //
+     *     // To filter on multiple expressions, provide each separate expression within
+     *     // parentheses. For example:
+     *     // ```
+     *     // (scheduling.automaticRestart = true)
+     *     // (cpuPlatform = "Intel Skylake")
+     *     // ```
+     *     // By default, each expression is an `AND` expression. However, you
+     *     // can include `AND` and `OR` expressions explicitly.
+     *     // For example:
+     *     // ```
+     *     // (cpuPlatform = "Intel Skylake") OR
+     *     // (cpuPlatform = "Intel Broadwell") AND
+     *     // (scheduling.automaticRestart = true)
+     *     // ```
+     *     //
+     *     // If you want to use a regular expression, use the `eq` (equal) or `ne`
+     *     // (not equal) operator against a single un-parenthesized expression with or
+     *     // without quotes or against multiple parenthesized expressions. Examples:
+     *     //
+     *     // `fieldname eq unquoted literal`
+     *     // `fieldname eq 'single quoted literal'`
+     *     // `fieldname eq "double quoted literal"`
+     *     // `(fieldname1 eq literal) (fieldname2 ne "literal")`
+     *     //
+     *     // The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
+     *     // The literal value must match the entire field.
+     *     //
+     *     // For example, to filter for instances that do not end with name "instance",
+     *     // you would use `name ne .*instance`.
+     *     //
+     *     // You cannot combine constraints on multiple fields using regular
+     *     // expressions.
+     *     //
+     *     // Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     *     // combined in the same request.
+     *     filter: 'placeholder-value',
+     *     // The maximum number of results per page that should be returned.
+     *     // If the number of available results is larger than `maxResults`,
+     *     // Compute Engine returns a `nextPageToken` that can be used to get
+     *     // the next page of results in subsequent list requests. Acceptable values are
+     *     // `0` to `500`, inclusive. (Default: `500`)
+     *     maxResults: 'placeholder-value',
+     *     // Sorts list results by a certain order. By default, results
+     *     // are returned in alphanumerical order based on the resource name.
+     *     //
+     *     // You can also sort results in descending order based on the creation
+     *     // timestamp using `orderBy="creationTimestamp desc"`. This sorts
+     *     // results based on the `creationTimestamp` field in
+     *     // reverse chronological order (newest result first). Use this to sort
+     *     // resources like operations so that the newest operation is returned first.
+     *     //
+     *     // Currently, only sorting by `name` (or `name asc`) and
+     *     // `creationTimestamp desc` is supported. Sorting by `name desc` or
+     *     // `creationTimestamp` (which defaults to ascending order) is not supported.
+     *     //
+     *     // For `aggregatedList` requests, `orderBy` sorts resources within each
+     *     // individual location (`zones/x`, `regions/x`, or `global`) rather than
+     *     // across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     *     // be combined with `filter` in the same request.
+     *     orderBy: 'placeholder-value',
+     *     // Specifies a page token to use. Set `pageToken` to the
+     *     // `nextPageToken` returned by a previous list request to get
+     *     // the next page of results.
+     *     pageToken: 'placeholder-value',
+     *
+     *     project: 'placeholder-value',
+     *
+     *     zone: 'placeholder-value',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "items": [],
+     *   //   "kind": "my_kind",
+     *   //   "nextPageToken": "my_nextPageToken",
+     *   //   "selfLink": "my_selfLink",
+     *   //   "warning": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    list(
+      params: Params$Resource$Acceleratorpodcontrollers$List,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    list(
+      params?: Params$Resource$Acceleratorpodcontrollers$List,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$AcceleratorPodControllersListResponse>
+    >;
+    list(
+      params: Params$Resource$Acceleratorpodcontrollers$List,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    list(
+      params: Params$Resource$Acceleratorpodcontrollers$List,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$AcceleratorPodControllersListResponse>,
+      callback: BodyResponseCallback<Schema$AcceleratorPodControllersListResponse>
+    ): void;
+    list(
+      params: Params$Resource$Acceleratorpodcontrollers$List,
+      callback: BodyResponseCallback<Schema$AcceleratorPodControllersListResponse>
+    ): void;
+    list(
+      callback: BodyResponseCallback<Schema$AcceleratorPodControllersListResponse>
+    ): void;
+    list(
+      paramsOrCallback?:
+        | Params$Resource$Acceleratorpodcontrollers$List
+        | BodyResponseCallback<Schema$AcceleratorPodControllersListResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$AcceleratorPodControllersListResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$AcceleratorPodControllersListResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$AcceleratorPodControllersListResponse>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Acceleratorpodcontrollers$List;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Acceleratorpodcontrollers$List;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://compute.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl +
+              '/compute/v1/projects/{project}/zones/{zone}/acceleratorPodControllers'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'GET',
+            apiVersion: '2026-10-01-preview',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['project', 'zone'],
+        pathParams: ['project', 'zone'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$AcceleratorPodControllersListResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$AcceleratorPodControllersListResponse>(
+          parameters
+        );
+      }
+    }
+
+    /**
+     * Patches the specified AcceleratorPodController resource.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/compute.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const compute = google.compute('preview');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/compute',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await compute.acceleratorPodControllers.patch({
+     *     project: 'placeholder-value',
+     *
+     *     requestId: 'placeholder-value',
+     *
+     *     resourceId: '[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?|[1-9][0-9]{0,19}',
+     *
+     *     updateMask: 'placeholder-value',
+     *
+     *     zone: 'placeholder-value',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "creationTimestamp": "my_creationTimestamp",
+     *       //   "description": "my_description",
+     *       //   "id": "my_id",
+     *       //   "kind": "my_kind",
+     *       //   "managementInterfaces": {},
+     *       //   "name": "my_name",
+     *       //   "selfLink": "my_selfLink",
+     *       //   "selfLinkWithId": "my_selfLinkWithId",
+     *       //   "target": "my_target",
+     *       //   "zone": "my_zone"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "clientOperationId": "my_clientOperationId",
+     *   //   "creationTimestamp": "my_creationTimestamp",
+     *   //   "description": "my_description",
+     *   //   "details": {},
+     *   //   "endTime": "my_endTime",
+     *   //   "error": {},
+     *   //   "getHealthOperationMetadata": {},
+     *   //   "getVersionOperationMetadata": {},
+     *   //   "httpErrorMessage": "my_httpErrorMessage",
+     *   //   "httpErrorStatusCode": 0,
+     *   //   "id": "my_id",
+     *   //   "insertTime": "my_insertTime",
+     *   //   "instancesBulkInsertOperationMetadata": {},
+     *   //   "instancesTroubleshootOperationMetadata": {},
+     *   //   "kind": "my_kind",
+     *   //   "name": "my_name",
+     *   //   "operationGroupId": "my_operationGroupId",
+     *   //   "operationType": "my_operationType",
+     *   //   "progress": 0,
+     *   //   "region": "my_region",
+     *   //   "selfLink": "my_selfLink",
+     *   //   "setCommonInstanceMetadataOperationMetadata": {},
+     *   //   "startTime": "my_startTime",
+     *   //   "status": "my_status",
+     *   //   "statusMessage": "my_statusMessage",
+     *   //   "targetId": "my_targetId",
+     *   //   "targetLink": "my_targetLink",
+     *   //   "user": "my_user",
+     *   //   "warnings": [],
+     *   //   "zone": "my_zone"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    patch(
+      params: Params$Resource$Acceleratorpodcontrollers$Patch,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    patch(
+      params?: Params$Resource$Acceleratorpodcontrollers$Patch,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    patch(
+      params: Params$Resource$Acceleratorpodcontrollers$Patch,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    patch(
+      params: Params$Resource$Acceleratorpodcontrollers$Patch,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    patch(
+      params: Params$Resource$Acceleratorpodcontrollers$Patch,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    patch(callback: BodyResponseCallback<Schema$Operation>): void;
+    patch(
+      paramsOrCallback?:
+        | Params$Resource$Acceleratorpodcontrollers$Patch
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Acceleratorpodcontrollers$Patch;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Acceleratorpodcontrollers$Patch;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://compute.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl +
+              '/compute/v1/projects/{project}/zones/{zone}/acceleratorPodControllers/{resourceId}'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'PATCH',
+            apiVersion: '2026-10-01-preview',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['project', 'zone', 'resourceId'],
+        pathParams: ['project', 'resourceId', 'zone'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+  }
+
+  export interface Params$Resource$Acceleratorpodcontrollers$Delete extends StandardParameters {
+    /**
+     *
+     */
+    project?: string;
+    /**
+     *
+     */
+    requestId?: string;
+    /**
+     *
+     */
+    resourceId?: string;
+    /**
+     *
+     */
+    zone?: string;
+  }
+  export interface Params$Resource$Acceleratorpodcontrollers$Get extends StandardParameters {
+    /**
+     *
+     */
+    project?: string;
+    /**
+     *
+     */
+    resourceId?: string;
+    /**
+     *
+     */
+    zone?: string;
+  }
+  export interface Params$Resource$Acceleratorpodcontrollers$Insert extends StandardParameters {
+    /**
+     *
+     */
+    project?: string;
+    /**
+     *
+     */
+    requestId?: string;
+    /**
+     *
+     */
+    zone?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$AcceleratorPodController;
+  }
+  export interface Params$Resource$Acceleratorpodcontrollers$List extends StandardParameters {
+    /**
+     * A filter expression that filters resources listed in the response. Most
+     * Compute resources support two types of filter expressions:
+     * expressions that support regular expressions and expressions that follow
+     * API improvement proposal AIP-160.
+     * These two types of filter expressions cannot be mixed in one request.
+     *
+     * If you want to use AIP-160, your expression must specify the field name, an
+     * operator, and the value that you want to use for filtering. The value
+     * must be a string, a number, or a boolean. The operator
+     * must be either `=`, `!=`, `\>`, `<`, `<=`, `\>=` or `:`.
+     *
+     * For example, if you are filtering Compute Engine instances, you can
+     * exclude instances named `example-instance` by specifying
+     * `name != example-instance`.
+     *
+     * The `:*` comparison can be used to test whether a key has been defined.
+     * For example, to find all objects with `owner` label use:
+     * ```
+     * labels.owner:*
+     * ```
+     *
+     * You can also filter nested fields. For example, you could specify
+     * `scheduling.automaticRestart = false` to include instances only
+     * if they are not scheduled for automatic restarts. You can use filtering
+     * on nested fields to filter based onresource labels.
+     *
+     * To filter on multiple expressions, provide each separate expression within
+     * parentheses. For example:
+     * ```
+     * (scheduling.automaticRestart = true)
+     * (cpuPlatform = "Intel Skylake")
+     * ```
+     * By default, each expression is an `AND` expression. However, you
+     * can include `AND` and `OR` expressions explicitly.
+     * For example:
+     * ```
+     * (cpuPlatform = "Intel Skylake") OR
+     * (cpuPlatform = "Intel Broadwell") AND
+     * (scheduling.automaticRestart = true)
+     * ```
+     *
+     * If you want to use a regular expression, use the `eq` (equal) or `ne`
+     * (not equal) operator against a single un-parenthesized expression with or
+     * without quotes or against multiple parenthesized expressions. Examples:
+     *
+     * `fieldname eq unquoted literal`
+     * `fieldname eq 'single quoted literal'`
+     * `fieldname eq "double quoted literal"`
+     * `(fieldname1 eq literal) (fieldname2 ne "literal")`
+     *
+     * The literal value is interpreted as a regular expression using GoogleRE2 library syntax.
+     * The literal value must match the entire field.
+     *
+     * For example, to filter for instances that do not end with name "instance",
+     * you would use `name ne .*instance`.
+     *
+     * You cannot combine constraints on multiple fields using regular
+     * expressions.
+     *
+     * Note: For non-aggregated `list` requests, `filter` and `orderBy` cannot be
+     * combined in the same request.
+     */
+    filter?: string;
+    /**
+     * The maximum number of results per page that should be returned.
+     * If the number of available results is larger than `maxResults`,
+     * Compute Engine returns a `nextPageToken` that can be used to get
+     * the next page of results in subsequent list requests. Acceptable values are
+     * `0` to `500`, inclusive. (Default: `500`)
+     */
+    maxResults?: number;
+    /**
+     * Sorts list results by a certain order. By default, results
+     * are returned in alphanumerical order based on the resource name.
+     *
+     * You can also sort results in descending order based on the creation
+     * timestamp using `orderBy="creationTimestamp desc"`. This sorts
+     * results based on the `creationTimestamp` field in
+     * reverse chronological order (newest result first). Use this to sort
+     * resources like operations so that the newest operation is returned first.
+     *
+     * Currently, only sorting by `name` (or `name asc`) and
+     * `creationTimestamp desc` is supported. Sorting by `name desc` or
+     * `creationTimestamp` (which defaults to ascending order) is not supported.
+     *
+     * For `aggregatedList` requests, `orderBy` sorts resources within each
+     * individual location (`zones/x`, `regions/x`, or `global`) rather than
+     * across all locations. For non-aggregated `list` requests, `orderBy` cannot
+     * be combined with `filter` in the same request.
+     */
+    orderBy?: string;
+    /**
+     * Specifies a page token to use. Set `pageToken` to the
+     * `nextPageToken` returned by a previous list request to get
+     * the next page of results.
+     */
+    pageToken?: string;
+    /**
+     *
+     */
+    project?: string;
+    /**
+     *
+     */
+    zone?: string;
+  }
+  export interface Params$Resource$Acceleratorpodcontrollers$Patch extends StandardParameters {
+    /**
+     *
+     */
+    project?: string;
+    /**
+     *
+     */
+    requestId?: string;
+    /**
+     *
+     */
+    resourceId?: string;
+    /**
+     *
+     */
+    updateMask?: string;
+    /**
+     *
+     */
+    zone?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$AcceleratorPodController;
   }
 
   export class Resource$Acceleratortypes {
@@ -112909,6 +114256,7 @@ export namespace compute_preview {
      *   //   "lastSuspendedTimestamp": "my_lastSuspendedTimestamp",
      *   //   "localSsdEncryptionMode": "my_localSsdEncryptionMode",
      *   //   "machineType": "my_machineType",
+     *   //   "managementInterfaces": {},
      *   //   "metadata": {},
      *   //   "minCpuPlatform": "my_minCpuPlatform",
      *   //   "name": "my_name",
@@ -114070,6 +115418,7 @@ export namespace compute_preview {
      *       //   "lastSuspendedTimestamp": "my_lastSuspendedTimestamp",
      *       //   "localSsdEncryptionMode": "my_localSsdEncryptionMode",
      *       //   "machineType": "my_machineType",
+     *       //   "managementInterfaces": {},
      *       //   "metadata": {},
      *       //   "minCpuPlatform": "my_minCpuPlatform",
      *       //   "name": "my_name",
@@ -119978,6 +121327,7 @@ export namespace compute_preview {
      *       //   "lastSuspendedTimestamp": "my_lastSuspendedTimestamp",
      *       //   "localSsdEncryptionMode": "my_localSsdEncryptionMode",
      *       //   "machineType": "my_machineType",
+     *       //   "managementInterfaces": {},
      *       //   "metadata": {},
      *       //   "minCpuPlatform": "my_minCpuPlatform",
      *       //   "name": "my_name",

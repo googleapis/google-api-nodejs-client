@@ -3044,7 +3044,7 @@
       }
     }
   },
-  "revision": "20261123",
+  "revision": "20261211",
   "rootUrl": "https://www.googleapis.com/",
   "schemas": {
     "About": {
@@ -3430,7 +3430,7 @@
           "type": "string"
         },
         "approvedRevisionId": {
-          "description": "The revision ID of the file when the approval completed successfully. This is only set when the approval status is APPROVED.",
+          "description": "The revision ID of the file when the approval completed successfully. This is only set when the approval status is `APPROVED`.",
           "type": "string"
         },
         "completeTime": {
@@ -4730,11 +4730,15 @@
               "type": "string"
             },
             "targetMimeType": {
-              "description": "Output only. The MIME type of the file that this shortcut points to. The value of this field is a snapshot of the target's MIME type, captured when the shortcut is created.",
+              "description": "Output only. The MIME type of the file that this shortcut points to. The value of this field is a snapshot of the target's MIME type, captured when the shortcut is created. For external shortcuts, the MIME type of the linked resource, such as `text/x-url`. You can't search for external shortcuts by `targetMimeType`.",
               "type": "string"
             },
             "targetResourceKey": {
               "description": "Output only. The `resourceKey` for the target file.",
+              "type": "string"
+            },
+            "targetUrl": {
+              "description": "Output only. The URL that this shortcut points to. Only populated for shortcuts with the MIME type `application/vnd.google-apps.external-shortcut`. Never set together with `targetId`.",
               "type": "string"
             }
           },

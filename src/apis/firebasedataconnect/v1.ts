@@ -125,6 +125,19 @@ export namespace firebasedataconnect_v1 {
   }
 
   /**
+   * Settings for AlloyDB instance configuration.
+   */
+  export interface Schema$AlloyDbInstance {
+    /**
+     * Output only. [Output only] The AlloyDB instance edition.
+     */
+    edition?: string | null;
+    /**
+     * Required. Name of the AlloyDB instance, in the format: ``` projects/{project\}/locations/{location\}/clusters/{cluster\}/instances/{instance\} ```
+     */
+    instance?: string | null;
+  }
+  /**
    * The request message for Operations.CancelOperation.
    */
   export interface Schema$CancelOperationRequest {}
@@ -769,6 +782,10 @@ export namespace firebasedataconnect_v1 {
    * Settings for PostgreSQL data source.
    */
   export interface Schema$PostgreSql {
+    /**
+     * AlloyDB configurations.
+     */
+    alloydb?: Schema$AlloyDbInstance;
     /**
      * Cloud SQL configurations.
      */
@@ -5256,7 +5273,7 @@ export namespace firebasedataconnect_v1 {
      *         firebasedataconnectService:
      *           'projects/my-project/locations/my-location/services/my-service',
      *         // Required. The name of the table to delete from.
-     *         firebasedataconnectTable: '.*',
+     *         firebasedataconnectTable: '[^/]+',
      *       },
      *     );
      *   console.log(res.data);
@@ -5405,7 +5422,7 @@ export namespace firebasedataconnect_v1 {
      *         firebasedataconnectService:
      *           'projects/my-project/locations/my-location/services/my-service',
      *         // Required. The name of the table to insert into.
-     *         firebasedataconnectTable: '.*',
+     *         firebasedataconnectTable: '[^/]+',
      *
      *         // Request body metadata
      *         requestBody: {
@@ -5564,7 +5581,7 @@ export namespace firebasedataconnect_v1 {
      *         firebasedataconnectService:
      *           'projects/my-project/locations/my-location/services/my-service',
      *         // Required. The name of the table to select from.
-     *         firebasedataconnectTable: '.*',
+     *         firebasedataconnectTable: '[^/]+',
      *       },
      *     );
      *   console.log(res.data);
@@ -5713,7 +5730,7 @@ export namespace firebasedataconnect_v1 {
      *         firebasedataconnectService:
      *           'projects/my-project/locations/my-location/services/my-service',
      *         // Required. The name of the table to update.
-     *         firebasedataconnectTable: '.*',
+     *         firebasedataconnectTable: '[^/]+',
      *
      *         // Request body metadata
      *         requestBody: {
@@ -5872,7 +5889,7 @@ export namespace firebasedataconnect_v1 {
      *         firebasedataconnectService:
      *           'projects/my-project/locations/my-location/services/my-service',
      *         // Required. The name of the table to upsert into.
-     *         firebasedataconnectTable: '.*',
+     *         firebasedataconnectTable: '[^/]+',
      *
      *         // Request body metadata
      *         requestBody: {
@@ -6101,7 +6118,7 @@ export namespace firebasedataconnect_v1 {
      *     await firebasedataconnect.projects.locations.services.postgrest.rpc.postgrestCallFunction(
      *       {
      *         // Required. The name of the database function.
-     *         firebasedataconnectFunction: '.*',
+     *         firebasedataconnectFunction: '[^/]+',
      *         // Required. The resource name of the service, in the format: `projects/{project\}/locations/{location\}/services/{service\}`
      *         firebasedataconnectService:
      *           'projects/my-project/locations/my-location/services/my-service',
@@ -6265,7 +6282,7 @@ export namespace firebasedataconnect_v1 {
      *     await firebasedataconnect.projects.locations.services.postgrest.rpc.postgrestQueryFunction(
      *       {
      *         // Required. The name of the database function.
-     *         firebasedataconnectFunction: '.*',
+     *         firebasedataconnectFunction: '[^/]+',
      *         // Required. The resource name of the service, in the format: `projects/{project\}/locations/{location\}/services/{service\}`
      *         firebasedataconnectService:
      *           'projects/my-project/locations/my-location/services/my-service',

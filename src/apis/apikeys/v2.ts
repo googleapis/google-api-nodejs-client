@@ -529,9 +529,7 @@ export namespace apikeys_v2 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/apikeys',
-     *       'https://www.googleapis.com/auth/apikeys.readonly',
      *       'https://www.googleapis.com/auth/cloud-platform',
-     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *     ],
      *   });
      *
@@ -1154,7 +1152,6 @@ export namespace apikeys_v2 {
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
      *     scopes: [
      *       'https://www.googleapis.com/auth/apikeys',
-     *       'https://www.googleapis.com/auth/apikeys.readonly',
      *       'https://www.googleapis.com/auth/cloud-platform',
      *       'https://www.googleapis.com/auth/cloud-platform.read-only',
      *     ],

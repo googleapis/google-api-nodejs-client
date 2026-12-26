@@ -685,6 +685,10 @@ export namespace firebaseappdistribution_v1alpha {
      */
     password?: string | null;
     /**
+     * Output only. Whether a password is saved for this credential.
+     */
+    passwordSet?: boolean | null;
+    /**
      * Optional. Username for automated tests
      */
     username?: string | null;
@@ -3003,6 +3007,8 @@ export namespace firebaseappdistribution_v1alpha {
      *       parent: 'projects/my-project/apps/my-app/releases/my-release',
      *       // Optional. The ID to use for the test, which will become the final component of the test's resource name. This value should be 4-63 characters, and valid characters are /a-z-/. If it is not provided one will be automatically generated.
      *       releaseTestId: 'placeholder-value',
+     *       // Optional. If true, uses the login credentials from the app's stored TestConfig verbatim. Must not be set if `release_test.login_credential` is set. Fails with `FAILED_PRECONDITION` if no credentials are saved in the TestConfig.
+     *       useTestConfigLoginCredentials: 'placeholder-value',
      *
      *       // Request body metadata
      *       requestBody: {
@@ -3467,6 +3473,10 @@ export namespace firebaseappdistribution_v1alpha {
      * Optional. The ID to use for the test, which will become the final component of the test's resource name. This value should be 4-63 characters, and valid characters are /a-z-/. If it is not provided one will be automatically generated.
      */
     releaseTestId?: string;
+    /**
+     * Optional. If true, uses the login credentials from the app's stored TestConfig verbatim. Must not be set if `release_test.login_credential` is set. Fails with `FAILED_PRECONDITION` if no credentials are saved in the TestConfig.
+     */
+    useTestConfigLoginCredentials?: boolean;
 
     /**
      * Request body metadata

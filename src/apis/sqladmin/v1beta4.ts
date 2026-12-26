@@ -102,7 +102,7 @@ export namespace sqladmin_v1beta4 {
   /**
    * Cloud SQL Admin API
    *
-   * Cloud SQL Admin API
+   * Cloud SQL Admin API.
    *
    * @example
    * ```js
@@ -116,6 +116,7 @@ export namespace sqladmin_v1beta4 {
     backups: Resource$Backups;
     blueGreenDeployments: Resource$Bluegreendeployments;
     connect: Resource$Connect;
+    customerManagedCertificates: Resource$Customermanagedcertificates;
     databases: Resource$Databases;
     flags: Resource$Flags;
     instances: Resource$Instances;
@@ -138,6 +139,8 @@ export namespace sqladmin_v1beta4 {
         this.context
       );
       this.connect = new Resource$Connect(this.context);
+      this.customerManagedCertificates =
+        new Resource$Customermanagedcertificates(this.context);
       this.databases = new Resource$Databases(this.context);
       this.flags = new Resource$Flags(this.context);
       this.instances = new Resource$Instances(this.context);
@@ -217,6 +220,15 @@ export namespace sqladmin_v1beta4 {
      * The region name for REGION_UNREACHABLE warning.
      */
     region?: string | null;
+  }
+  /**
+   * Configuration for automatic CMEK re-encryption when the primary version of the instance's Cloud KMS key rotates.
+   */
+  export interface Schema$AutoReencryptConfig {
+    /**
+     * Optional. The resources to re-encrypt automatically when the key rotates. An empty list disables automatic re-encryption. Duplicates are rejected. Order is not significant.
+     */
+    resources?: string[] | null;
   }
   /**
    * An available database version. It can be a major or a minor version.
@@ -813,6 +825,44 @@ export namespace sqladmin_v1beta4 {
     serverCaMode?: string | null;
   }
   /**
+   * A single certificate or key in a customer managed certificate bundle.
+   */
+  export interface Schema$CustomerManagedCertificate {
+    /**
+     * Required. The certificate type.
+     */
+    certificateType?: string | null;
+    /**
+     * Required. Input only. The PEM-encoded certificate or key content in base64 format.
+     */
+    content?: string | null;
+    /**
+     * Output only. File path of the PEM-encoded certificate or key content.
+     */
+    filePath?: string | null;
+  }
+  /**
+   * Customer managed certificate SSL configuration.
+   */
+  export interface Schema$CustomerManagedCertificateConfig {
+    /**
+     * Output only. The name of the customer managed certificate configuration. This name will be used to identify a certificate bundle.
+     */
+    bundle?: string | null;
+    /**
+     * Required. The server CA certificate, client key and client certificate.
+     */
+    customerManagedCertificates?: Schema$CustomerManagedCertificate[];
+    /**
+     * Required. The intent for this customer managed certificate configuration.
+     */
+    intent?: string | null;
+    /**
+     * DNS name associated with the primary instance in a replication topology. This is needed to insert a DNS entry in a replica VM.
+     */
+    primaryDnsRecord?: Schema$DNSEntry;
+  }
+  /**
    * Represents a SQL database on the Cloud SQL instance.
    */
   export interface Schema$Database {
@@ -1084,6 +1134,14 @@ export namespace sqladmin_v1beta4 {
      */
     upgradableDatabaseVersions?: Schema$AvailableDatabaseVersion[];
     /**
+     * Output only. The workload capture configuration for this instance. This field is set only when an active workload capture is present on the instance.
+     */
+    workloadCaptureConfig?: Schema$WorkloadCaptureConfig;
+    /**
+     * Output only. The workload replay configuration for this instance. This field is set only for workload replay instances.
+     */
+    workloadReplayConfig?: Schema$WorkloadReplayConfig;
+    /**
      * Output only. The dns name of the primary instance in a replication group.
      */
     writeEndpoint?: string | null;
@@ -1246,6 +1304,10 @@ export namespace sqladmin_v1beta4 {
    */
   export interface Schema$DiskEncryptionConfiguration {
     /**
+     * Optional. Automatic CMEK re-encryption configuration. If not set on create, the server applies the default (`[INSTANCE]` for CMEK instances). If not set on update, the current value is kept. Set it with an empty `resources` list to opt out.
+     */
+    autoReencryptConfig?: Schema$AutoReencryptConfig;
+    /**
      * Optional. Whether to enforce CMEK log encryption at source. When enforced, transaction logs are encrypted prior to being uploaded to Cloud Storage. If not enforced, then CMEK logs are encrypted by the Cloud Storage service.
      */
     cmekSourceLogEncryptionEnforced?: boolean | null;
@@ -1274,6 +1336,19 @@ export namespace sqladmin_v1beta4 {
      * KMS key version used to encrypt the Cloud SQL instance resource
      */
     kmsKeyVersionName?: string | null;
+  }
+  /**
+   * DNS Entry for the primary instance in a replication topology.
+   */
+  export interface Schema$DNSEntry {
+    /**
+     * Required. The DNS name.
+     */
+    dns?: string | null;
+    /**
+     * Required. The IP address.
+     */
+    ipv4Address?: string | null;
   }
   /**
    * DNS metadata.
@@ -1320,6 +1395,35 @@ export namespace sqladmin_v1beta4 {
      * Optional. Controls how the API should respond when the SQL execution result is incomplete due to the size limit or another error. The default mode is to throw an error.
      */
     partialResultMode?: string | null;
+    /**
+     * Optional. The resource name of the Secret Manager secret holding the password for the user to log into the database. The secret should be created using the regional endpoint (for API) or from the Regional Secrets page (for UI), and stored in the same region as the Cloud SQL instance. The expected resource name format is `projects/{project\}/locations/{location\}/secrets/{secret\}/versions/{secret_version\}`. This field is used together with the `user` field. The secret resource name will not be stored.
+     */
+    passwordSecretVersion?: string | null;
+    /**
+     * Optional. The maximum number of rows returned per SQL statement.
+     */
+    rowLimit?: string | null;
+    /**
+     * Required. SQL statements to run on the database. It can be a single statement or a sequence of statements separated by semicolons.
+     */
+    sqlStatement?: string | null;
+    /**
+     * Optional. The name of an existing database user to connect to the database. When `auto_iam_authn` is set to true, this field is ignored and the API caller's IAM user is used.
+     */
+    user?: string | null;
+  }
+  /**
+   * The request payload used to execute SQL statements in read-only mode.
+   */
+  export interface Schema$ExecuteSqlReadOnlyPayload {
+    /**
+     * Optional. When set to true, the API caller identity associated with the request is used for database authentication. The API caller must be an IAM user in the database.
+     */
+    autoIamAuthn?: boolean | null;
+    /**
+     * Optional. Name of the database on which the statement will be executed. For Postgres and SQL Server it's required, for MySQL it's optional.
+     */
+    database?: string | null;
     /**
      * Optional. The resource name of the Secret Manager secret holding the password for the user to log into the database. The secret should be created using the regional endpoint (for API) or from the Regional Secrets page (for UI), and stored in the same region as the Cloud SQL instance. The expected resource name format is `projects/{project\}/locations/{location\}/secrets/{secret\}/versions/{secret_version\}`. This field is used together with the `user` field. The secret resource name will not be stored.
      */
@@ -1555,7 +1659,7 @@ export namespace sqladmin_v1beta4 {
      */
     readTime?: string | null;
     /**
-     * Optional. If set, it will contain the cert valid duration.
+     * Optional. The valid duration of the certificate. The maximum duration is 25 hours.
      */
     validDuration?: string | null;
   }
@@ -1637,6 +1741,32 @@ export namespace sqladmin_v1beta4 {
      * Path to the import file in Cloud Storage, in the form `gs://bucketName/fileName`. Compressed gzip files (.gz) are supported when `fileType` is `SQL`. The instance must have write permissions to the bucket and read access to the file.
      */
     uri?: string | null;
+  }
+  /**
+   * Configuration for an IAM user created during instance creation.
+   */
+  export interface Schema$InitialUser {
+    /**
+     * Required. The name of the user in the Cloud SQL instance.
+     */
+    name?: string | null;
+    /**
+     * Optional. The database roles to be assigned to the user. If empty, will grant role `cloudsqlsuperuser`.
+     */
+    roles?: string[] | null;
+    /**
+     * Required. The user type. Cannot be BUILT_IN.
+     */
+    type?: string | null;
+  }
+  /**
+   * Configuration for users created during instance creation.
+   */
+  export interface Schema$InitialUsersConfig {
+    /**
+     * Optional. List of IAM users to be created during instance creation. A maximum of 5 users are allowed.
+     */
+    initialUsers?: Schema$InitialUser[];
   }
   /**
    * Insights configuration. This specifies when Cloud SQL Insights feature is enabled and optional configuration.
@@ -1941,7 +2071,7 @@ export namespace sqladmin_v1beta4 {
      */
     ipv4Enabled?: boolean | null;
     /**
-     * The resource link for the VPC network from which the Cloud SQL instance is accessible for private IP. For example, `/projects/myProject/global/networks/default`. This setting can be updated, but it cannot be removed after it is set.
+     * The resource name for the VPC network that your Cloud SQL instance uses for private IP connectivity. For example: `projects/myProject/global/networks/default`. After you set this field, you can update it, but you can't remove it.
      */
     privateNetwork?: string | null;
     /**
@@ -2015,6 +2145,15 @@ export namespace sqladmin_v1beta4 {
      * A token to retrieve the next page of results, or empty if there are no more results.
      */
     nextPageToken?: string | null;
+  }
+  /**
+   * Response message for SqlSslCertsService.ListCustomerManagedCertificates.
+   */
+  export interface Schema$ListCustomerManagedCertificatesResponse {
+    /**
+     * Required. List of customer managed SSL configurations for the instance. Note: Sensitive private keys (e.g., PEER_CLIENT_KEY) are redacted in this response.
+     */
+    customerManagedCertificates?: Schema$CustomerManagedCertificateConfig[];
   }
   /**
    * Preferred location. This specifies where a Cloud SQL instance is located. Note that if the preferred location is not available, the instance will be located as close as possible within the region. Only one location may be specified.
@@ -2531,7 +2670,7 @@ export namespace sqladmin_v1beta4 {
      */
     preferredZone?: string | null;
     /**
-     * Optional. The resource link for the VPC network from which the Cloud SQL instance is accessible for private IP. For example, `/projects/myProject/global/networks/default`.
+     * Optional. The resource name for the VPC network that your Cloud SQL instance uses for private IP connectivity. For example: `projects/myProject/global/networks/default`.
      */
     privateNetwork?: string | null;
     /**
@@ -2699,6 +2838,19 @@ export namespace sqladmin_v1beta4 {
      * Optional. Indicates whether Private Service Connect write endpoint DNS automation is enabled for this instance. When enabled, Cloud SQL provisions a universal global DNS record across all networks configured with Private Service Connect auto-connections that points to the cluster primary instance. This feature is only supported for Enterprise Plus edition. This will default to true for new enterprise plus instances when `psc_auto_dns_enabled` is enabled.
      */
     pscWriteEndpointDnsEnabled?: boolean | null;
+  }
+  /**
+   * Request parameters specific to PSC DNS networking reconciliation.
+   */
+  export interface Schema$PscDnsReconcileNetworkingRequest {
+    /**
+     * Optional. Set `true` to force the reset and reapplication of Private Service Connect connectivity infrastructure if standard reconciliation does not resolve automated DNS issues. This operation might cause a brief disruption in network connectivity for connected VPC networks while settings are reapplied. Use this option only when standard reconciliation fails to resolve networking issues (for example, if connectivity resources are stuck in an updating or creating state).
+     */
+    force?: boolean | null;
+    /**
+     * Optional. List of specific consumer VPC networks to reconcile. They must be specified as full resource names (e.g., "projects/my-consumer-project/global/networks/prod-vpc"). If empty, recreates Write Endpoints for all the consumer networks associated with this instance.
+     */
+    networks?: string[] | null;
   }
   /**
    * QueryResult contains the result of executing a single SQL statement.
@@ -2942,6 +3094,10 @@ export namespace sqladmin_v1beta4 {
      */
     connectorEnforcement?: string | null;
     /**
+     * Optional. Controls whether to allow connecting to the instance using the managed connect tunnel. When `ENABLED`, authorized users can connect to the instance through the managed connect tunnel. When `DISABLED` (the default), connections through the managed connect tunnel are rejected.
+     */
+    connectTunnelAccess?: string | null;
+    /**
      * Configuration specific to read replica instances. Indicates whether database flags for crash-safe replication are enabled. This property was only applicable to First Generation instances.
      */
     crashSafeReplicationEnabled?: boolean | null;
@@ -3006,6 +3162,10 @@ export namespace sqladmin_v1beta4 {
      */
     finalBackupConfig?: Schema$FinalBackupConfig;
     /**
+     * Optional. Input only. Users to be created on the instance during instance creation.
+     */
+    initialUsersConfig?: Schema$InitialUsersConfig;
+    /**
      * Insights configuration, for now relevant only for Postgres.
      */
     insightsConfig?: Schema$InsightsConfig;
@@ -3026,7 +3186,15 @@ export namespace sqladmin_v1beta4 {
      */
     maintenanceWindow?: Schema$MaintenanceWindow;
     /**
-     * The local user password validation policy of the instance for PostgreSQL and MySQL.
+     * Optional. Whether Microsoft Distributed Transaction Coordinator (MSDTC) is enabled for the instance. MSDTC is supported only for Cloud SQL for SQL Server instances that use private services access, with public IP and Private Service Connect disabled.
+     */
+    msdtcEnabled?: boolean | null;
+    /**
+     * Optional. The RPC authentication mode for Microsoft Distributed Transaction Coordinator (MSDTC). Takes effect only when `msdtc_enabled` is `true`.
+     */
+    msdtcRpcAuthMode?: string | null;
+    /**
+     * The local user password validation policy of the instance for PostgreSQL and MySQL. For SQL Server, see `sql_server_password_validation_policy`.
      */
     passwordValidationPolicy?: Schema$PasswordValidationPolicy;
     /**
@@ -3061,6 +3229,10 @@ export namespace sqladmin_v1beta4 {
      * SQL Server specific audit configuration.
      */
     sqlServerAuditConfig?: Schema$SqlServerAuditConfig;
+    /**
+     * Optional. Instance-level password validation policy configuration for SQL Server local logins.
+     */
+    sqlServerPasswordValidationPolicy?: Schema$SqlServerPasswordValidationPolicy;
     /**
      * Configuration to increase storage size automatically. The default value is true.
      */
@@ -3175,6 +3347,27 @@ export namespace sqladmin_v1beta4 {
      */
     operationId?: string | null;
   }
+  /**
+   * Execute SQL statements response. Execute SQL statements in read-only mode response.
+   */
+  export interface Schema$SqlInstancesExecuteSqlReadOnlyResponse {
+    /**
+     * A list of notices and warnings generated during query execution. For PostgreSQL, this includes all notices and warnings. For MySQL, this includes warnings generated by the last executed statement. To retrieve all warnings for a multi-statement query, `SHOW WARNINGS` must be executed after each statement.
+     */
+    messages?: Schema$Message[];
+    /**
+     * The additional metadata information regarding the execution of the SQL statements.
+     */
+    metadata?: Schema$Metadata;
+    /**
+     * The list of results after executing all the SQL statements.
+     */
+    results?: Schema$QueryResult[];
+    /**
+     * Contains the error from the database if the SQL execution failed.
+     */
+    status?: Schema$Status;
+  }
   export interface Schema$SqlInstancesExecuteSqlResponse {
     /**
      * A list of notices and warnings generated during query execution. For PostgreSQL, this includes all notices and warnings. For MySQL, this includes warnings generated by the last executed statement. To retrieve all warnings for a multi-statement query, `SHOW WARNINGS` must be executed after each statement.
@@ -3226,6 +3419,19 @@ export namespace sqladmin_v1beta4 {
      * Timestamp, identifies the latest recovery time of the source instance.
      */
     latestRecoveryTime?: string | null;
+  }
+  /**
+   * Request message for SqlInstancesService.ReconcileNetworking.
+   */
+  export interface Schema$SqlInstancesReconcileNetworkingRequest {
+    /**
+     * Optional. Region of the Cloud SQL instance.
+     */
+    location?: string | null;
+    /**
+     * Request to recreate Private Service Connect DNS write endpoints and reconcile Private Service Connect connectivity infrastructure for the instance.
+     */
+    pscDns?: Schema$PscDnsReconcileNetworkingRequest;
   }
   /**
    * The response for the release of the SSRS lease.
@@ -3418,6 +3624,31 @@ export namespace sqladmin_v1beta4 {
     tenantId?: string | null;
   }
   /**
+   * Represents instance-level password validation policy configurations for SQL Server local logins.
+   */
+  export interface Schema$SqlServerPasswordValidationPolicy {
+    /**
+     * Optional. Enables password policy enforcement for SQL Server logins created via Cloud SQL APIs. When set to `true`, Cloud SQL enforces default password policy rules when creating or altering logins via the Control Plane: - Minimum length of 8 characters (can be overridden by `password_minimum_length`). - Character complexity (password must contain characters from at least 3 of 4 categories: uppercase, lowercase, numbers, and special characters). - Password must not contain the SQL Server login name. Setting this flag to `true` also allows configuring custom password policy rules on the instance (such as history length, minimum age, and maximum age). Note: Password policies are already enforced by default for logins created directly within SQL Server T-SQL. Setting this flag to `true` will also enable password policy enforcement for logins created via Cloud SQL APIs.
+     */
+    enablePasswordPolicy?: boolean | null;
+    /**
+     * Optional. Specifies the number of previously used passwords that cannot be reused when creating or updating a password for a local login. Allowed values range from 1 to 24. If set to `null`, password history validation is disabled for the instance. Requires `enable_password_policy` to be `true`.
+     */
+    passwordHistoryLength?: number | null;
+    /**
+     * Optional. Specifies the maximum duration that a password remains valid before it expires for a local login. Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported). If set to `null`, password expiration validation is disabled for the instance. Requires `enable_password_policy` to be `true`.
+     */
+    passwordMaximumAge?: string | null;
+    /**
+     * Optional. Specifies the minimum duration that must pass before a password can be changed for a local login. Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported). If set to `null`, minimum age validation is disabled for the instance. Requires `enable_password_policy` to be `true`.
+     */
+    passwordMinimumAge?: string | null;
+    /**
+     * Optional. Specifies the minimum number of characters required for passwords on local logins. Allowed values range from 8 to 14 for SQL Server 2022, and 8 to 128 for SQL Server 2025. If unspecified, defaults to 8. Requires `enable_password_policy` to be `true`.
+     */
+    passwordMinimumLength?: number | null;
+  }
+  /**
    * Represents a Sql Server user on the Cloud SQL instance.
    */
   export interface Schema$SqlServerUserDetails {
@@ -3426,9 +3657,26 @@ export namespace sqladmin_v1beta4 {
      */
     disabled?: boolean | null;
     /**
+     * Optional. Lists the password policy boolean flags for this user. This includes flags to enable or disable password policy and password expiration rules configured on the Cloud SQL for SQL Server instance.
+     */
+    passwordPolicy?: Schema$SqlServerUserPasswordPolicy;
+    /**
      * Indicates the server roles for this user.
      */
     serverRoles?: string[] | null;
+  }
+  /**
+   * Represents password policy boolean flags for a SQL Server login that control whether instance-level password policy and expiration rules apply to this user.
+   */
+  export interface Schema$SqlServerUserPasswordPolicy {
+    /**
+     * Optional. Indicates whether the SQL Server `CHECK_EXPIRATION` policy is enforced for this login. If set to `true`, the login follows the password expiration rules configured on the instance, and the password periodically expires, requiring the user to change it to maintain access. If set to `false`, expiration rules are ignored for this login.
+     */
+    checkExpiry?: boolean | null;
+    /**
+     * Optional. Indicates whether the SQL Server `CHECK_POLICY` policy is enforced for this login. If set to `true`, the login follows the custom password policy configured on the instance (or the default policy if no custom policy is configured). If set to `false`, password policy rules are ignored for this login.
+     */
+    checkPolicy?: boolean | null;
   }
   /**
    * The sub operation type based on the operation type.
@@ -3571,6 +3819,10 @@ export namespace sqladmin_v1beta4 {
      */
     replayInstance?: string | null;
     /**
+     * Output only. The name of the source Cloud SQL instance where the workload was captured, excluding the project ID (for example, `my-source-instance`).
+     */
+    sourceInstance?: string | null;
+    /**
      * Output only. The ID of the workload to start executing on the replay instance. Each workload capture generates a unique ID in the format `workload-` (for example, `workload-1786046400`). Use this ID to start executing the recorded SQL queries.
      */
     workloadId?: string | null;
@@ -3705,6 +3957,23 @@ export namespace sqladmin_v1beta4 {
     logType?: string | null;
   }
   /**
+   * Request message for SqlSslCertsService.UpdateCustomerManagedCertificate.
+   */
+  export interface Schema$UpdateCustomerManagedCertificateRequest {
+    /**
+     * Optional. If set to true, and the customer managed certificate bundle configuration is not found, a new customer managed certificate bundle configuration will be created. In this situation, `update_mask` is ignored.
+     */
+    allowMissing?: boolean | null;
+    /**
+     * Required. The customer managed certificate bundle SSL configuration to update.
+     */
+    customerManagedCertificateConfig?: Schema$CustomerManagedCertificateConfig;
+    /**
+     * Optional. The list of fields to be updated.
+     */
+    updateMask?: string | null;
+  }
+  /**
    * A Cloud SQL user resource.
    */
   export interface Schema$User {
@@ -3830,9 +4099,17 @@ export namespace sqladmin_v1beta4 {
      */
     backupId?: string | null;
     /**
+     * Output only. The capture mode of the workload capture.
+     */
+    captureMode?: string | null;
+    /**
      * Output only. The end time of the workload capture.
      */
     endTime?: string | null;
+    /**
+     * Output only. The maximum duration for this workload capture.
+     */
+    maxCaptureDuration?: string | null;
     /**
      * Output only. The name of the replay instance, if live replay was enabled.
      */
@@ -3853,6 +4130,47 @@ export namespace sqladmin_v1beta4 {
      * Output only. The state of the workload capture.
      */
     workloadCaptureState?: string | null;
+    /**
+     * Output only. The ID of the captured workload.
+     */
+    workloadId?: string | null;
+  }
+  /**
+   * The workload capture configuration for a Cloud SQL primary instance.
+   */
+  export interface Schema$WorkloadCaptureConfig {
+    /**
+     * Output only. The base backup ID associated with the workload capture.
+     */
+    backupId?: string | null;
+    /**
+     * Output only. The mode of the workload capture.
+     */
+    captureMode?: string | null;
+    /**
+     * Output only. The end time of the workload capture. This field is unset while the capture is running.
+     */
+    endTime?: string | null;
+    /**
+     * Output only. The maximum duration for this workload capture.
+     */
+    maxCaptureDuration?: string | null;
+    /**
+     * Output only. The name of the replay instance, excluding the project ID, if live replay is enabled.
+     */
+    replayInstance?: string | null;
+    /**
+     * Output only. The retention period in days for the captured workload.
+     */
+    retentionDays?: number | null;
+    /**
+     * Output only. The start time of the workload capture.
+     */
+    startTime?: string | null;
+    /**
+     * Output only. The state of the workload capture.
+     */
+    state?: string | null;
     /**
      * Output only. The ID of the captured workload.
      */
@@ -3906,6 +4224,35 @@ export namespace sqladmin_v1beta4 {
      * Optional. Contains details about the stop workload capture operation.
      */
     stopWorkloadCaptureContext?: Schema$StopWorkloadCaptureContext;
+  }
+  /**
+   * The workload replay configuration for a Cloud SQL replay instance.
+   */
+  export interface Schema$WorkloadReplayConfig {
+    /**
+     * Output only. The end time of the workload replay. This field is unset while the replay is running.
+     */
+    endTime?: string | null;
+    /**
+     * Output only. The mode of the workload replay.
+     */
+    replayMode?: string | null;
+    /**
+     * Output only. The name of the source instance, excluding the project ID, where the workload was captured.
+     */
+    sourceInstance?: string | null;
+    /**
+     * Output only. The start time of the workload replay.
+     */
+    startTime?: string | null;
+    /**
+     * Output only. The state of the workload replay.
+     */
+    state?: string | null;
+    /**
+     * Output only. The ID of the captured workload being replayed.
+     */
+    workloadId?: string | null;
   }
 
   export class Resource$Backupruns {
@@ -6983,6 +7330,551 @@ export namespace sqladmin_v1beta4 {
     location?: string;
   }
 
+  export class Resource$Customermanagedcertificates {
+    context: APIRequestContext;
+    constructor(context: APIRequestContext) {
+      this.context = context;
+    }
+
+    /**
+     * Delete customer managed certificate bundle for an existing Cloud SQL instance.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/sqladmin.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const sqladmin = google.sqladmin('v1beta4');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/sqlservice.admin',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await sql.customerManagedCertificates.delete({
+     *     // Required. Name tag of the customer managed certificate bundle to delete. It must be alphanumeric and have a maximum length of 10 characters.
+     *     certificateBundle: 'placeholder-value',
+     *     // Required. Cloud SQL instance ID. This does not include the project ID.
+     *     instance: 'placeholder-value',
+     *     // Required. Project ID of the project that contains the instance.
+     *     project: 'placeholder-value',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "acquireSsrsLeaseContext": {},
+     *   //   "apiWarning": {},
+     *   //   "backupContext": {},
+     *   //   "endTime": "my_endTime",
+     *   //   "error": {},
+     *   //   "exportContext": {},
+     *   //   "importContext": {},
+     *   //   "insertTime": "my_insertTime",
+     *   //   "kind": "my_kind",
+     *   //   "name": "my_name",
+     *   //   "operationType": "my_operationType",
+     *   //   "preCheckMajorVersionUpgradeContext": {},
+     *   //   "selfLink": "my_selfLink",
+     *   //   "startTime": "my_startTime",
+     *   //   "startWorkloadCaptureContext": {},
+     *   //   "startWorkloadReplayContext": {},
+     *   //   "status": "my_status",
+     *   //   "stopWorkloadCaptureContext": {},
+     *   //   "stopWorkloadReplayContext": {},
+     *   //   "subOperationType": {},
+     *   //   "targetId": "my_targetId",
+     *   //   "targetLink": "my_targetLink",
+     *   //   "targetProject": "my_targetProject",
+     *   //   "user": "my_user"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    delete(
+      params: Params$Resource$Customermanagedcertificates$Delete,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    delete(
+      params?: Params$Resource$Customermanagedcertificates$Delete,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    delete(
+      params: Params$Resource$Customermanagedcertificates$Delete,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    delete(
+      params: Params$Resource$Customermanagedcertificates$Delete,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    delete(
+      params: Params$Resource$Customermanagedcertificates$Delete,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    delete(callback: BodyResponseCallback<Schema$Operation>): void;
+    delete(
+      paramsOrCallback?:
+        | Params$Resource$Customermanagedcertificates$Delete
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Customermanagedcertificates$Delete;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Customermanagedcertificates$Delete;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://sqladmin.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl +
+              '/sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'DELETE',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['project', 'instance', 'certificateBundle'],
+        pathParams: ['certificateBundle', 'instance', 'project'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+
+    /**
+     * List all customer managed certificate bundles for an existing Cloud SQL instance.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/sqladmin.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const sqladmin = google.sqladmin('v1beta4');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/sqlservice.admin',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await sql.customerManagedCertificates.list({
+     *     // Required. Cloud SQL instance ID. This does not include the project ID.
+     *     instance: 'placeholder-value',
+     *     // Required. Project ID of the project that contains the instance.
+     *     project: 'placeholder-value',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "customerManagedCertificates": []
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    list(
+      params: Params$Resource$Customermanagedcertificates$List,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    list(
+      params?: Params$Resource$Customermanagedcertificates$List,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$ListCustomerManagedCertificatesResponse>
+    >;
+    list(
+      params: Params$Resource$Customermanagedcertificates$List,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    list(
+      params: Params$Resource$Customermanagedcertificates$List,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$ListCustomerManagedCertificatesResponse>,
+      callback: BodyResponseCallback<Schema$ListCustomerManagedCertificatesResponse>
+    ): void;
+    list(
+      params: Params$Resource$Customermanagedcertificates$List,
+      callback: BodyResponseCallback<Schema$ListCustomerManagedCertificatesResponse>
+    ): void;
+    list(
+      callback: BodyResponseCallback<Schema$ListCustomerManagedCertificatesResponse>
+    ): void;
+    list(
+      paramsOrCallback?:
+        | Params$Resource$Customermanagedcertificates$List
+        | BodyResponseCallback<Schema$ListCustomerManagedCertificatesResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ListCustomerManagedCertificatesResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ListCustomerManagedCertificatesResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$ListCustomerManagedCertificatesResponse>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Customermanagedcertificates$List;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Customermanagedcertificates$List;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://sqladmin.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl +
+              '/sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['project', 'instance'],
+        pathParams: ['instance', 'project'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ListCustomerManagedCertificatesResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ListCustomerManagedCertificatesResponse>(
+          parameters
+        );
+      }
+    }
+
+    /**
+     * Upload and update customer managed certificate bundle for an existing Cloud SQL instance.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/sqladmin.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const sqladmin = google.sqladmin('v1beta4');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/sqlservice.admin',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await sql.customerManagedCertificates.update({
+     *     // Required. Name tag of the customer managed certificate bundle to update. It must be alphanumeric and have a maximum length of 10 characters.
+     *     certificateBundle: 'placeholder-value',
+     *     // Required. Cloud SQL instance ID. This does not include the project ID.
+     *     instance: 'placeholder-value',
+     *     // Required. Project ID of the project that contains the instance.
+     *     project: 'placeholder-value',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "allowMissing": false,
+     *       //   "customerManagedCertificateConfig": {},
+     *       //   "updateMask": "my_updateMask"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "acquireSsrsLeaseContext": {},
+     *   //   "apiWarning": {},
+     *   //   "backupContext": {},
+     *   //   "endTime": "my_endTime",
+     *   //   "error": {},
+     *   //   "exportContext": {},
+     *   //   "importContext": {},
+     *   //   "insertTime": "my_insertTime",
+     *   //   "kind": "my_kind",
+     *   //   "name": "my_name",
+     *   //   "operationType": "my_operationType",
+     *   //   "preCheckMajorVersionUpgradeContext": {},
+     *   //   "selfLink": "my_selfLink",
+     *   //   "startTime": "my_startTime",
+     *   //   "startWorkloadCaptureContext": {},
+     *   //   "startWorkloadReplayContext": {},
+     *   //   "status": "my_status",
+     *   //   "stopWorkloadCaptureContext": {},
+     *   //   "stopWorkloadReplayContext": {},
+     *   //   "subOperationType": {},
+     *   //   "targetId": "my_targetId",
+     *   //   "targetLink": "my_targetLink",
+     *   //   "targetProject": "my_targetProject",
+     *   //   "user": "my_user"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    update(
+      params: Params$Resource$Customermanagedcertificates$Update,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    update(
+      params?: Params$Resource$Customermanagedcertificates$Update,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    update(
+      params: Params$Resource$Customermanagedcertificates$Update,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    update(
+      params: Params$Resource$Customermanagedcertificates$Update,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    update(
+      params: Params$Resource$Customermanagedcertificates$Update,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    update(callback: BodyResponseCallback<Schema$Operation>): void;
+    update(
+      paramsOrCallback?:
+        | Params$Resource$Customermanagedcertificates$Update
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Customermanagedcertificates$Update;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Customermanagedcertificates$Update;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://sqladmin.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl +
+              '/sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'PATCH',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['project', 'instance', 'certificateBundle'],
+        pathParams: ['certificateBundle', 'instance', 'project'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+  }
+
+  export interface Params$Resource$Customermanagedcertificates$Delete extends StandardParameters {
+    /**
+     * Required. Name tag of the customer managed certificate bundle to delete. It must be alphanumeric and have a maximum length of 10 characters.
+     */
+    certificateBundle?: string;
+    /**
+     * Required. Cloud SQL instance ID. This does not include the project ID.
+     */
+    instance?: string;
+    /**
+     * Required. Project ID of the project that contains the instance.
+     */
+    project?: string;
+  }
+  export interface Params$Resource$Customermanagedcertificates$List extends StandardParameters {
+    /**
+     * Required. Cloud SQL instance ID. This does not include the project ID.
+     */
+    instance?: string;
+    /**
+     * Required. Project ID of the project that contains the instance.
+     */
+    project?: string;
+  }
+  export interface Params$Resource$Customermanagedcertificates$Update extends StandardParameters {
+    /**
+     * Required. Name tag of the customer managed certificate bundle to update. It must be alphanumeric and have a maximum length of 10 characters.
+     */
+    certificateBundle?: string;
+    /**
+     * Required. Cloud SQL instance ID. This does not include the project ID.
+     */
+    instance?: string;
+    /**
+     * Required. Project ID of the project that contains the instance.
+     */
+    project?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$UpdateCustomerManagedCertificateRequest;
+  }
+
   export class Resource$Databases {
     context: APIRequestContext;
     constructor(context: APIRequestContext) {
@@ -9805,6 +10697,176 @@ export namespace sqladmin_v1beta4 {
     }
 
     /**
+     * Execute SQL statements in read-only mode.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/sqladmin.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const sqladmin = google.sqladmin('v1beta4');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/sqlservice.admin',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await sql.instances.executeSqlReadOnly({
+     *     // Required. Database instance ID. This does not include the project ID.
+     *     instance: 'placeholder-value',
+     *     // Optional. Region of the Cloud SQL instance.
+     *     location: 'placeholder-value',
+     *     // Required. Project ID of the project that contains the instance.
+     *     project: 'placeholder-value',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "autoIamAuthn": false,
+     *       //   "database": "my_database",
+     *       //   "passwordSecretVersion": "my_passwordSecretVersion",
+     *       //   "rowLimit": "my_rowLimit",
+     *       //   "sqlStatement": "my_sqlStatement",
+     *       //   "user": "my_user"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "messages": [],
+     *   //   "metadata": {},
+     *   //   "results": [],
+     *   //   "status": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    executeSqlReadOnly(
+      params: Params$Resource$Instances$Executesqlreadonly,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    executeSqlReadOnly(
+      params?: Params$Resource$Instances$Executesqlreadonly,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$SqlInstancesExecuteSqlReadOnlyResponse>
+    >;
+    executeSqlReadOnly(
+      params: Params$Resource$Instances$Executesqlreadonly,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    executeSqlReadOnly(
+      params: Params$Resource$Instances$Executesqlreadonly,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$SqlInstancesExecuteSqlReadOnlyResponse>,
+      callback: BodyResponseCallback<Schema$SqlInstancesExecuteSqlReadOnlyResponse>
+    ): void;
+    executeSqlReadOnly(
+      params: Params$Resource$Instances$Executesqlreadonly,
+      callback: BodyResponseCallback<Schema$SqlInstancesExecuteSqlReadOnlyResponse>
+    ): void;
+    executeSqlReadOnly(
+      callback: BodyResponseCallback<Schema$SqlInstancesExecuteSqlReadOnlyResponse>
+    ): void;
+    executeSqlReadOnly(
+      paramsOrCallback?:
+        | Params$Resource$Instances$Executesqlreadonly
+        | BodyResponseCallback<Schema$SqlInstancesExecuteSqlReadOnlyResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$SqlInstancesExecuteSqlReadOnlyResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$SqlInstancesExecuteSqlReadOnlyResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$SqlInstancesExecuteSqlReadOnlyResponse>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Instances$Executesqlreadonly;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Instances$Executesqlreadonly;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://sqladmin.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl +
+              '/sql/v1beta4/projects/{project}/instances/{instance}/executeSqlReadOnly'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['project', 'instance'],
+        pathParams: ['instance', 'project'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$SqlInstancesExecuteSqlReadOnlyResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$SqlInstancesExecuteSqlReadOnlyResponse>(
+          parameters
+        );
+      }
+    }
+
+    /**
      * Exports data from a Cloud SQL instance to a Cloud Storage bucket as a SQL dump or CSV file.
      * @example
      * ```js
@@ -10247,6 +11309,8 @@ export namespace sqladmin_v1beta4 {
      *   //   "switchTransactionLogsToCloudStorageEnabled": false,
      *   //   "tags": {},
      *   //   "upgradableDatabaseVersions": [],
+     *   //   "workloadCaptureConfig": {},
+     *   //   "workloadReplayConfig": {},
      *   //   "writeEndpoint": "my_writeEndpoint"
      *   // }
      * }
@@ -10611,6 +11675,8 @@ export namespace sqladmin_v1beta4 {
      *       //   "switchTransactionLogsToCloudStorageEnabled": false,
      *       //   "tags": {},
      *       //   "upgradableDatabaseVersions": [],
+     *       //   "workloadCaptureConfig": {},
+     *       //   "workloadReplayConfig": {},
      *       //   "writeEndpoint": "my_writeEndpoint"
      *       // }
      *     },
@@ -11456,6 +12522,8 @@ export namespace sqladmin_v1beta4 {
      *       //   "switchTransactionLogsToCloudStorageEnabled": false,
      *       //   "tags": {},
      *       //   "upgradableDatabaseVersions": [],
+     *       //   "workloadCaptureConfig": {},
+     *       //   "workloadReplayConfig": {},
      *       //   "writeEndpoint": "my_writeEndpoint"
      *       // }
      *     },
@@ -13473,6 +14541,171 @@ export namespace sqladmin_v1beta4 {
     }
 
     /**
+     * Starts a Cloud SQL instance.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/sqladmin.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const sqladmin = google.sqladmin('v1beta4');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/sqlservice.admin',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await sql.instances.start({
+     *     // Required. Cloud SQL instance ID. This does not include the project ID.
+     *     instance: 'placeholder-value',
+     *     // Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the region is determined from the instance.
+     *     location: 'placeholder-value',
+     *     // Required. Project ID of the project that contains the instance to be started.
+     *     project: 'placeholder-value',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "acquireSsrsLeaseContext": {},
+     *   //   "apiWarning": {},
+     *   //   "backupContext": {},
+     *   //   "endTime": "my_endTime",
+     *   //   "error": {},
+     *   //   "exportContext": {},
+     *   //   "importContext": {},
+     *   //   "insertTime": "my_insertTime",
+     *   //   "kind": "my_kind",
+     *   //   "name": "my_name",
+     *   //   "operationType": "my_operationType",
+     *   //   "preCheckMajorVersionUpgradeContext": {},
+     *   //   "selfLink": "my_selfLink",
+     *   //   "startTime": "my_startTime",
+     *   //   "startWorkloadCaptureContext": {},
+     *   //   "startWorkloadReplayContext": {},
+     *   //   "status": "my_status",
+     *   //   "stopWorkloadCaptureContext": {},
+     *   //   "stopWorkloadReplayContext": {},
+     *   //   "subOperationType": {},
+     *   //   "targetId": "my_targetId",
+     *   //   "targetLink": "my_targetLink",
+     *   //   "targetProject": "my_targetProject",
+     *   //   "user": "my_user"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    start(
+      params: Params$Resource$Instances$Start,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    start(
+      params?: Params$Resource$Instances$Start,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    start(
+      params: Params$Resource$Instances$Start,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    start(
+      params: Params$Resource$Instances$Start,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    start(
+      params: Params$Resource$Instances$Start,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    start(callback: BodyResponseCallback<Schema$Operation>): void;
+    start(
+      paramsOrCallback?:
+        | Params$Resource$Instances$Start
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback || {}) as Params$Resource$Instances$Start;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Instances$Start;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://sqladmin.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl +
+              '/sql/v1beta4/projects/{project}/instances/{instance}:start'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['project', 'instance'],
+        pathParams: ['instance', 'project'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+
+    /**
      * Starts the replication in the read replica instance.
      * @example
      * ```js
@@ -13617,6 +14850,171 @@ export namespace sqladmin_v1beta4 {
             url: (
               rootUrl +
               '/sql/v1beta4/projects/{project}/instances/{instance}/startReplica'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['project', 'instance'],
+        pathParams: ['instance', 'project'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+
+    /**
+     * Stops a Cloud SQL instance.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/sqladmin.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const sqladmin = google.sqladmin('v1beta4');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/sqlservice.admin',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await sql.instances.stop({
+     *     // Required. Cloud SQL instance ID. This does not include the project ID.
+     *     instance: 'placeholder-value',
+     *     // Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the region is determined from the instance.
+     *     location: 'placeholder-value',
+     *     // Required. Project ID of the project that contains the instance to be stopped.
+     *     project: 'placeholder-value',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "acquireSsrsLeaseContext": {},
+     *   //   "apiWarning": {},
+     *   //   "backupContext": {},
+     *   //   "endTime": "my_endTime",
+     *   //   "error": {},
+     *   //   "exportContext": {},
+     *   //   "importContext": {},
+     *   //   "insertTime": "my_insertTime",
+     *   //   "kind": "my_kind",
+     *   //   "name": "my_name",
+     *   //   "operationType": "my_operationType",
+     *   //   "preCheckMajorVersionUpgradeContext": {},
+     *   //   "selfLink": "my_selfLink",
+     *   //   "startTime": "my_startTime",
+     *   //   "startWorkloadCaptureContext": {},
+     *   //   "startWorkloadReplayContext": {},
+     *   //   "status": "my_status",
+     *   //   "stopWorkloadCaptureContext": {},
+     *   //   "stopWorkloadReplayContext": {},
+     *   //   "subOperationType": {},
+     *   //   "targetId": "my_targetId",
+     *   //   "targetLink": "my_targetLink",
+     *   //   "targetProject": "my_targetProject",
+     *   //   "user": "my_user"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    stop(
+      params: Params$Resource$Instances$Stop,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    stop(
+      params?: Params$Resource$Instances$Stop,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    stop(
+      params: Params$Resource$Instances$Stop,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    stop(
+      params: Params$Resource$Instances$Stop,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    stop(
+      params: Params$Resource$Instances$Stop,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    stop(callback: BodyResponseCallback<Schema$Operation>): void;
+    stop(
+      paramsOrCallback?:
+        | Params$Resource$Instances$Stop
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback || {}) as Params$Resource$Instances$Stop;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Instances$Stop;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://sqladmin.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl +
+              '/sql/v1beta4/projects/{project}/instances/{instance}:stop'
             ).replace(/([^:]\/)\/+/g, '$1'),
             method: 'POST',
             apiVersion: '',
@@ -14245,6 +15643,8 @@ export namespace sqladmin_v1beta4 {
      *       //   "switchTransactionLogsToCloudStorageEnabled": false,
      *       //   "tags": {},
      *       //   "upgradableDatabaseVersions": [],
+     *       //   "workloadCaptureConfig": {},
+     *       //   "workloadReplayConfig": {},
      *       //   "writeEndpoint": "my_writeEndpoint"
      *       // }
      *     },
@@ -14539,6 +15939,25 @@ export namespace sqladmin_v1beta4 {
      * Request body metadata
      */
     requestBody?: Schema$ExecuteSqlPayload;
+  }
+  export interface Params$Resource$Instances$Executesqlreadonly extends StandardParameters {
+    /**
+     * Required. Database instance ID. This does not include the project ID.
+     */
+    instance?: string;
+    /**
+     * Optional. Region of the Cloud SQL instance.
+     */
+    location?: string;
+    /**
+     * Required. Project ID of the project that contains the instance.
+     */
+    project?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$ExecuteSqlReadOnlyPayload;
   }
   export interface Params$Resource$Instances$Export extends StandardParameters {
     /**
@@ -14906,6 +16325,20 @@ export namespace sqladmin_v1beta4 {
      */
     requestBody?: Schema$InstancesRotateServerCertificateRequest;
   }
+  export interface Params$Resource$Instances$Start extends StandardParameters {
+    /**
+     * Required. Cloud SQL instance ID. This does not include the project ID.
+     */
+    instance?: string;
+    /**
+     * Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the region is determined from the instance.
+     */
+    location?: string;
+    /**
+     * Required. Project ID of the project that contains the instance to be started.
+     */
+    project?: string;
+  }
   export interface Params$Resource$Instances$Startreplica extends StandardParameters {
     /**
      * Cloud SQL read replica instance name.
@@ -14917,6 +16350,20 @@ export namespace sqladmin_v1beta4 {
     location?: string;
     /**
      * ID of the project that contains the read replica.
+     */
+    project?: string;
+  }
+  export interface Params$Resource$Instances$Stop extends StandardParameters {
+    /**
+     * Required. Cloud SQL instance ID. This does not include the project ID.
+     */
+    instance?: string;
+    /**
+     * Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the region is determined from the instance.
+     */
+    location?: string;
+    /**
+     * Required. Project ID of the project that contains the instance to be stopped.
      */
     project?: string;
   }
@@ -16007,6 +17454,179 @@ export namespace sqladmin_v1beta4 {
     }
 
     /**
+     * Repairs and recreates networking resources for a Cloud SQL instance. For Private Service Connect (PSC), this operation recreates PSC DNS write endpoints on specified VPC networks and reconciles Private Service Connect connectivity infrastructure for the instance.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/sqladmin.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const sqladmin = google.sqladmin('v1beta4');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/sqlservice.admin',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await sql.projects.instances.reconcileNetworking({
+     *     // Required. Cloud SQL instance ID.
+     *     instance: 'placeholder-value',
+     *     // Required. Project ID of the project that contains the instance.
+     *     project: 'placeholder-value',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "location": "my_location",
+     *       //   "pscDns": {}
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "acquireSsrsLeaseContext": {},
+     *   //   "apiWarning": {},
+     *   //   "backupContext": {},
+     *   //   "endTime": "my_endTime",
+     *   //   "error": {},
+     *   //   "exportContext": {},
+     *   //   "importContext": {},
+     *   //   "insertTime": "my_insertTime",
+     *   //   "kind": "my_kind",
+     *   //   "name": "my_name",
+     *   //   "operationType": "my_operationType",
+     *   //   "preCheckMajorVersionUpgradeContext": {},
+     *   //   "selfLink": "my_selfLink",
+     *   //   "startTime": "my_startTime",
+     *   //   "startWorkloadCaptureContext": {},
+     *   //   "startWorkloadReplayContext": {},
+     *   //   "status": "my_status",
+     *   //   "stopWorkloadCaptureContext": {},
+     *   //   "stopWorkloadReplayContext": {},
+     *   //   "subOperationType": {},
+     *   //   "targetId": "my_targetId",
+     *   //   "targetLink": "my_targetLink",
+     *   //   "targetProject": "my_targetProject",
+     *   //   "user": "my_user"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    reconcileNetworking(
+      params: Params$Resource$Projects$Instances$Reconcilenetworking,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    reconcileNetworking(
+      params?: Params$Resource$Projects$Instances$Reconcilenetworking,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    reconcileNetworking(
+      params: Params$Resource$Projects$Instances$Reconcilenetworking,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    reconcileNetworking(
+      params: Params$Resource$Projects$Instances$Reconcilenetworking,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    reconcileNetworking(
+      params: Params$Resource$Projects$Instances$Reconcilenetworking,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    reconcileNetworking(callback: BodyResponseCallback<Schema$Operation>): void;
+    reconcileNetworking(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Instances$Reconcilenetworking
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Instances$Reconcilenetworking;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Instances$Reconcilenetworking;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://sqladmin.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (
+              rootUrl +
+              '/sql/v1beta4/projects/{project}/instances/{instance}:reconcileNetworking'
+            ).replace(/([^:]\/)\/+/g, '$1'),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['project', 'instance'],
+        pathParams: ['instance', 'project'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+
+    /**
      * Reschedules the maintenance on the given instance.
      * @example
      * ```js
@@ -16753,6 +18373,21 @@ export namespace sqladmin_v1beta4 {
      * Request body metadata
      */
     requestBody?: Schema$PerformDiskShrinkContext;
+  }
+  export interface Params$Resource$Projects$Instances$Reconcilenetworking extends StandardParameters {
+    /**
+     * Required. Cloud SQL instance ID.
+     */
+    instance?: string;
+    /**
+     * Required. Project ID of the project that contains the instance.
+     */
+    project?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$SqlInstancesReconcileNetworkingRequest;
   }
   export interface Params$Resource$Projects$Instances$Reschedulemaintenance extends StandardParameters {
     /**

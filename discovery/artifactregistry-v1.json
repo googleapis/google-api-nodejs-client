@@ -946,8 +946,7 @@
                     "$ref": "Operation"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/cloud-platform.read-only"
+                    "https://www.googleapis.com/auth/cloud-platform"
                   ]
                 },
                 "removePrewarmedArtifact": {
@@ -975,8 +974,7 @@
                     "$ref": "RemovePrewarmedArtifactResponse"
                   },
                   "scopes": [
-                    "https://www.googleapis.com/auth/cloud-platform",
-                    "https://www.googleapis.com/auth/cloud-platform.read-only"
+                    "https://www.googleapis.com/auth/cloud-platform"
                   ]
                 },
                 "setIamPolicy": {
@@ -2714,7 +2712,7 @@
       }
     }
   },
-  "revision": "20261031",
+  "revision": "20261204",
   "rootUrl": "https://artifactregistry.googleapis.com/",
   "schemas": {
     "AptArtifact": {
@@ -4784,6 +4782,11 @@
         "mavenConfig": {
           "$ref": "MavenRepositoryConfig",
           "description": "Maven repository config contains repository level configuration for the repositories of maven type."
+        },
+        "maxSizeBytes": {
+          "description": "Optional. The maximum allowed size of the repository in bytes. If set to a positive value, pushes and uploads to the repository will be rejected once the repository size reaches or exceeds this limit. If `0`, no size limit is enforced. Only supported for `STANDARD_REPOSITORY`.",
+          "format": "int64",
+          "type": "string"
         },
         "mode": {
           "description": "Optional. The mode of the repository.",

@@ -180,7 +180,7 @@ export namespace bigqueryconnection_v1 {
      */
     crossCloudCacheOptions?: Schema$CrossCloudCacheOptions;
     /**
-     * Optional. The Service Directory resource name for routing traffic to AWS over a private network connection through Cross-Cloud Interconnect, in the format `projects/{project_id\}/locations/{location\}/namespaces/{namespace_id\}/services/{service_id\}`. If both this field and `s3_service_directory_service` are set, this field takes precedence.
+     * Optional. The Service Directory resource name for routing traffic to AWS over a private network connection through Cross-Cloud Interconnect, in the format `projects/{project_id\}/locations/{location\}/namespaces/{namespace_id\}/services/{service_id\}`.
      */
     serviceDirectoryService?: string | null;
   }
@@ -374,6 +374,10 @@ export namespace bigqueryconnection_v1 {
      * Output only. The last update timestamp of the connection.
      */
     lastModifiedTime?: string | null;
+    /**
+     * Optional. Model Context Protocol (MCP) properties.
+     */
+    mcp?: Schema$McpProperties;
     /**
      * Output only. The resource name of the connection in the form of: `projects/{project_id\}/locations/{location_id\}/connections/{connection_id\}`
      */
@@ -628,6 +632,23 @@ export namespace bigqueryconnection_v1 {
     nextPageToken?: string | null;
   }
   /**
+   * Contains connection properties specific to Model Context Protocol (MCP) servers.
+   */
+  export interface Schema$McpProperties {
+    /**
+     * Optional. Specifies which tools on the remote MCP server can be called. If omitted or set to `ALLOWED_TOOLS_UNSPECIFIED`, defaults to `READ_ONLY_TOOLS`.
+     */
+    allowedTools?: string | null;
+    /**
+     * Optional. OAuth 2.0 configuration for authenticating to the remote MCP server.
+     */
+    oauthConfig?: Schema$OAuthConfig;
+    /**
+     * Optional. The base URL of the remote MCP server, including the `https://` scheme, host, and optional path (for example, `https://example.googleapis.com/mcp`).
+     */
+    serverUrl?: string | null;
+  }
+  /**
    * Configuration of the Dataproc Metastore Service.
    */
   export interface Schema$MetastoreServiceConfig {
@@ -635,6 +656,51 @@ export namespace bigqueryconnection_v1 {
      * Optional. Resource name of an existing Dataproc Metastore service. Example: * `projects/[project_id]/locations/[region]/services/[service_id]`
      */
     metastoreService?: string | null;
+  }
+  /**
+   * Configures authentication to a remote service using OAuth 2.0.
+   */
+  export interface Schema$OAuthConfig {
+    /**
+     * Optional. The OAuth 2.0 authorization endpoint URL of the external identity provider (for example, `https://login.microsoftonline.com/{tenant\}/oauth2/v2.0/authorize` or `https://github.com/login/oauth/authorize?allow_signup=true`), where users are directed to grant consent. This URL can include query parameters required or supported by the identity provider (for example, `?prompt=consent`, `?access_type=offline`, or `?allow_signup=true`). Required when connecting to a third-party service with `grant_type` set to `AUTHORIZATION_CODE`. Omit for Google (`*.googleapis.com`) services or when `grant_type` is `CLIENT_CREDENTIALS`. Unlike `consent_url` (which is an output-only, per-user link containing dynamic session parameters), this field is the static endpoint URL configured by the connection administrator.
+     */
+    authorizationUrl?: string | null;
+    /**
+     * Optional. The OAuth 2.0 client ID issued by the external identity provider when registering the OAuth application. Required when connecting to a third-party service (for both `AUTHORIZATION_CODE` and `CLIENT_CREDENTIALS` grant types). Omit for Google (`*.googleapis.com`) services.
+     */
+    clientId?: string | null;
+    /**
+     * Optional. Input only. The plaintext OAuth 2.0 client secret corresponding to `client_id`. This value is write-only: it is securely stored for token exchanges and is never returned in read responses (see `client_secret_set` to check whether a secret has been configured). Required for third-party services unless `client_secret_version` is specified instead. Mutually exclusive with `client_secret_version`.
+     */
+    clientSecret?: string | null;
+    /**
+     * Output only. Indicates whether a `client_secret` has been configured on this connection (since `client_secret` itself is input-only and omitted from read responses).
+     */
+    clientSecretSet?: boolean | null;
+    /**
+     * Optional. The Secret Manager resource name of a secret version containing the OAuth 2.0 client secret corresponding to `client_id`. Format: `projects/{project\}/secrets/{secret\}/versions/{version\}` Use this field instead of `client_secret` to manage and rotate the client secret in your own Secret Manager project. Mutually exclusive with `client_secret`.
+     */
+    clientSecretVersion?: string | null;
+    /**
+     * Output only. The per-user OAuth 2.0 consent URL that the caller must visit in a browser to grant consent for this connection. This field is dynamically computed for the calling principal on `ConnectionService.GetConnection` and is not persisted on the connection. It is populated only when the connection's `grant_type` requires per-user consent.
+     */
+    consentUrl?: string | null;
+    /**
+     * Optional. The OAuth 2.0 grant type that determines how credentials are obtained and whose identity is presented to the remote service. If omitted or set to `GRANT_TYPE_UNSPECIFIED`, defaults to `AUTHORIZATION_CODE`.
+     */
+    grantType?: string | null;
+    /**
+     * Output only. The OAuth 2.0 redirect URI (callback URL) generated by BigQuery for this connection. Populated when connecting to a third-party service with `grant_type` set to `AUTHORIZATION_CODE`. The connection administrator must register this URL as an allowed redirect URI in their third-party OAuth application settings so that the identity provider can redirect users back to Google Cloud after they grant consent via `consent_url`.
+     */
+    redirectUrl?: string | null;
+    /**
+     * Optional. The OAuth 2.0 scopes to request from the authorization server when obtaining credentials (for example, `https://www.googleapis.com/auth/drive.readonly`). When per-user consent is required, the user is prompted to grant the union of these scopes on the authorization server's consent screen.
+     */
+    scopes?: string[] | null;
+    /**
+     * Optional. The OAuth 2.0 token endpoint URL of the external identity provider (for example, `https://login.microsoftonline.com/{tenant\}/oauth2/v2.0/token`), used to exchange authorization codes or client credentials for access tokens. Required when connecting to a third-party service (for both `AUTHORIZATION_CODE` and `CLIENT_CREDENTIALS` grant types). Omit for Google (`*.googleapis.com`) services, which use Google's built-in OAuth endpoints automatically.
+     */
+    tokenUrl?: string | null;
   }
   /**
    * An Identity and Access Management (IAM) policy, which specifies access controls for Google Cloud resources. A `Policy` is a collection of `bindings`. A `binding` binds one or more `members`, or principals, to a single `role`. Principals can be user accounts, service accounts, Google groups, and domains (such as G Suite). A `role` is a named list of permissions; each `role` can be an IAM predefined role or a user-created custom role. For some types of Google Cloud resources, a `binding` can also specify a `condition`, which is a logical expression that allows access to a resource only if the expression evaluates to `true`. A condition can add constraints based on attributes of the request, the resource, or both. To learn which resources support conditions in their IAM policies, see the [IAM documentation](https://cloud.google.com/iam/help/conditions/resource-policies). **JSON example:** ``` { "bindings": [ { "role": "roles/resourcemanager.organizationAdmin", "members": [ "user:mike@example.com", "group:admins@example.com", "domain:google.com", "serviceAccount:my-project-id@appspot.gserviceaccount.com" ] \}, { "role": "roles/resourcemanager.organizationViewer", "members": [ "user:eve@example.com" ], "condition": { "title": "expirable access", "description": "Does not grant access after Sep 2020", "expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", \} \} ], "etag": "BwWWja0YfJA=", "version": 3 \} ``` **YAML example:** ``` bindings: - members: - user:mike@example.com - group:admins@example.com - domain:google.com - serviceAccount:my-project-id@appspot.gserviceaccount.com role: roles/resourcemanager.organizationAdmin - members: - user:eve@example.com role: roles/resourcemanager.organizationViewer condition: title: expirable access description: Does not grant access after Sep 2020 expression: request.time < timestamp('2020-10-01T00:00:00.000Z') etag: BwWWja0YfJA= version: 3 ``` For a description of IAM and its features, see the [IAM documentation](https://cloud.google.com/iam/docs/).
@@ -817,6 +883,7 @@ export namespace bigqueryconnection_v1 {
      *       //   "hasCredential": false,
      *       //   "kmsKeyName": "my_kmsKeyName",
      *       //   "lastModifiedTime": "my_lastModifiedTime",
+     *       //   "mcp": {},
      *       //   "name": "my_name",
      *       //   "salesforceDataCloud": {},
      *       //   "spark": {}
@@ -839,6 +906,7 @@ export namespace bigqueryconnection_v1 {
      *   //   "hasCredential": false,
      *   //   "kmsKeyName": "my_kmsKeyName",
      *   //   "lastModifiedTime": "my_lastModifiedTime",
+     *   //   "mcp": {},
      *   //   "name": "my_name",
      *   //   "salesforceDataCloud": {},
      *   //   "spark": {}
@@ -1128,6 +1196,7 @@ export namespace bigqueryconnection_v1 {
      *   //   "hasCredential": false,
      *   //   "kmsKeyName": "my_kmsKeyName",
      *   //   "lastModifiedTime": "my_lastModifiedTime",
+     *   //   "mcp": {},
      *   //   "name": "my_name",
      *   //   "salesforceDataCloud": {},
      *   //   "spark": {}
@@ -1582,6 +1651,7 @@ export namespace bigqueryconnection_v1 {
      *       //   "hasCredential": false,
      *       //   "kmsKeyName": "my_kmsKeyName",
      *       //   "lastModifiedTime": "my_lastModifiedTime",
+     *       //   "mcp": {},
      *       //   "name": "my_name",
      *       //   "salesforceDataCloud": {},
      *       //   "spark": {}
@@ -1604,6 +1674,7 @@ export namespace bigqueryconnection_v1 {
      *   //   "hasCredential": false,
      *   //   "kmsKeyName": "my_kmsKeyName",
      *   //   "lastModifiedTime": "my_lastModifiedTime",
+     *   //   "mcp": {},
      *   //   "name": "my_name",
      *   //   "salesforceDataCloud": {},
      *   //   "spark": {}

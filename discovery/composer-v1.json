@@ -1561,7 +1561,7 @@
       }
     }
   },
-  "revision": "20261129",
+  "revision": "20261213",
   "rootUrl": "https://composer.googleapis.com/",
   "schemas": {
     "AirflowMetadataRetentionPolicyConfig": {
@@ -2114,9 +2114,17 @@
           ],
           "type": "string"
         },
+        "scheduledHibernationConfig": {
+          "$ref": "ScheduledHibernationConfig",
+          "description": "Optional. The configuration for hibernating and resuming the environment on a schedule. Supported for environments that have `mode` set to `DEVELOPMENT`."
+        },
         "softwareConfig": {
           "$ref": "SoftwareConfig",
           "description": "Optional. The configuration settings for software inside the environment."
+        },
+        "userWorkloadsConfig": {
+          "$ref": "UserWorkloadsConfig",
+          "description": "Optional. The configuration for the user workloads (Kubernetes pods started using KubernetesPodOperator) running in the composer-user-workloads namespace. This field is supported for Cloud Composer environments in versions `composer-3-airflow-*.*.*` and newer."
         },
         "webServerConfig": {
           "$ref": "WebServerConfig",
@@ -2880,6 +2888,35 @@
       },
       "type": "object"
     },
+    "ScheduledHibernationConfig": {
+      "description": "The configuration for hibernating and resuming the environment on a schedule. Supported for environments that have `mode` set to `DEVELOPMENT`.",
+      "id": "ScheduledHibernationConfig",
+      "properties": {
+        "enabled": {
+          "description": "Optional. Whether hibernating and resuming the environment on a schedule is enabled.",
+          "type": "boolean"
+        },
+        "hibernationSchedules": {
+          "description": "Optional. The cron expressions representing the times when the environment will automatically hibernate, entering the `HIBERNATED` state.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "resumptionSchedules": {
+          "description": "Optional. The cron expressions representing the times when the environment will automatically resume, entering the `RUNNING` state.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "timeZone": {
+          "description": "Optional. Time zone that sets the context to interpret the schedule expressions. Expected format is \"UTC+05\", \"UTC-03\", etc.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "ScheduledSnapshotsConfig": {
       "description": "The configuration for scheduled snapshot creation mechanism.",
       "id": "ScheduledSnapshotsConfig",
@@ -3137,6 +3174,20 @@
       },
       "type": "object"
     },
+    "UserWorkloadsConfig": {
+      "description": "Configuration for user workloads in a Composer environment.",
+      "id": "UserWorkloadsConfig",
+      "properties": {
+        "serviceAccounts": {
+          "description": "Optional. A list of service accounts used by user workloads. Currently, only KubernetesPodOperator workloads support usage of custom service accounts different from the environment service account. There is a limit of 100 user workloads service accounts per Composer environment. Only used in Composer 3.",
+          "items": {
+            "$ref": "UserWorkloadsServiceAccount"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "UserWorkloadsConfigMap": {
       "description": "User workloads ConfigMap used by Airflow tasks that run with Kubernetes executor or KubernetesPodOperator.",
       "id": "UserWorkloadsConfigMap",
@@ -3168,6 +3219,21 @@
         },
         "name": {
           "description": "Identifier. The resource name of the Secret, in the form: \"projects/{projectId}/locations/{locationId}/environments/{environmentId}/userWorkloadsSecrets/{userWorkloadsSecretId}\"",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UserWorkloadsServiceAccount": {
+      "description": "Describes a Kubernetes Service Account and its corresponding Google Service Account.",
+      "id": "UserWorkloadsServiceAccount",
+      "properties": {
+        "googleServiceAccount": {
+          "description": "Required. The email address of the Google Service Account that will be used by the Kubernetes Service Account.",
+          "type": "string"
+        },
+        "kubernetesServiceAccount": {
+          "description": "Required. The name of the Kubernetes Service Account to be created in the Kubernetes cluster.",
           "type": "string"
         }
       },

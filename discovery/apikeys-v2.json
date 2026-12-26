@@ -167,9 +167,7 @@
           },
           "scopes": [
             "https://www.googleapis.com/auth/apikeys",
-            "https://www.googleapis.com/auth/apikeys.readonly",
-            "https://www.googleapis.com/auth/cloud-platform",
-            "https://www.googleapis.com/auth/cloud-platform.read-only"
+            "https://www.googleapis.com/auth/cloud-platform"
           ]
         }
       }
@@ -311,7 +309,6 @@
                   },
                   "scopes": [
                     "https://www.googleapis.com/auth/apikeys",
-                    "https://www.googleapis.com/auth/apikeys.readonly",
                     "https://www.googleapis.com/auth/cloud-platform",
                     "https://www.googleapis.com/auth/cloud-platform.read-only"
                   ]
@@ -446,7 +443,7 @@
       }
     }
   },
-  "revision": "20261110",
+  "revision": "20261203",
   "rootUrl": "https://apikeys.googleapis.com/",
   "schemas": {
     "Operation": {

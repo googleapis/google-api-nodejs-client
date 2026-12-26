@@ -597,6 +597,10 @@ export namespace analyticsadmin_v1alpha {
      */
     betweenFilter?: Schema$GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterBetweenFilter;
     /**
+     * A filter for empty values such as `(not set)` and `""` values.
+     */
+    emptyFilter?: Schema$GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter;
+    /**
      * Required. Immutable. The dimension name or metric name to filter. If the field name refers to a custom dimension or metric, a scope prefix will be added to the front of the custom dimensions or metric name. For more on scope prefixes or custom dimensions/metrics, reference the [Google Analytics Data API documentation] (https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema#custom_dimensions).
      */
     fieldName?: string | null;
@@ -630,6 +634,10 @@ export namespace analyticsadmin_v1alpha {
      */
     toValue?: Schema$GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterNumericValue;
   }
+  /**
+   * A filter for empty values. Matches dimension values that are `""` or `(not set)`.
+   */
+  export interface Schema$GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter {}
   /**
    * A filter for a string dimension that matches a particular list of options.
    */
@@ -1787,6 +1795,10 @@ export namespace analyticsadmin_v1alpha {
    */
   export interface Schema$GoogleAnalyticsAdminV1alphaExpandedDataSetFilter {
     /**
+     * A filter for empty values such as `(not set)` and `""` values.
+     */
+    emptyFilter?: Schema$GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter;
+    /**
      * Required. The dimension name to filter.
      */
     fieldName?: string | null;
@@ -1799,6 +1811,10 @@ export namespace analyticsadmin_v1alpha {
      */
     stringFilter?: Schema$GoogleAnalyticsAdminV1alphaExpandedDataSetFilterStringFilter;
   }
+  /**
+   * A filter for empty values. Matches dimension values that are `""` or `(not set)`.
+   */
+  export interface Schema$GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter {}
   /**
    * A logical expression of EnhancedDataSet dimension filters.
    */
@@ -2787,7 +2803,7 @@ export namespace analyticsadmin_v1alpha {
      */
     action?: string[] | null;
     /**
-     * Optional. If set, only return changes if they are made by a user in this list.
+     * Optional. If set, only return changes if they are made by a user in this list. At most 100 email addresses can be specified.
      */
     actorEmail?: string[] | null;
     /**

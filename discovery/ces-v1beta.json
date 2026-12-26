@@ -922,6 +922,35 @@
                     "https://www.googleapis.com/auth/ces",
                     "https://www.googleapis.com/auth/cloud-platform"
                   ]
+                },
+                "testRedaction": {
+                  "description": "Tests how the app's redaction settings redact the given conversation turns. Uses the same redaction step as live sessions, but nothing is stored or logged.",
+                  "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/apps/{appsId}:testRedaction",
+                  "httpMethod": "POST",
+                  "id": "ces.projects.locations.apps.testRedaction",
+                  "parameterOrder": [
+                    "app"
+                  ],
+                  "parameters": {
+                    "app": {
+                      "description": "Required. The resource name of the app whose redaction settings are applied. Format: `projects/{project}/locations/{location}/apps/{app}`",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+/apps/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta/{+app}:testRedaction",
+                  "request": {
+                    "$ref": "TestRedactionRequest"
+                  },
+                  "response": {
+                    "$ref": "TestRedactionResponse"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/ces",
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
                 }
               },
               "resources": {
@@ -4459,6 +4488,190 @@
                 }
               }
             },
+            "dlpTemplates": {
+              "methods": {
+                "create": {
+                  "description": "Creates a Cloud DLP inspect or de-identify template from a redaction preset, a full configuration, or a copy of an existing template, using the caller's credentials.",
+                  "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/dlpTemplates",
+                  "httpMethod": "POST",
+                  "id": "ces.projects.locations.dlpTemplates.create",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "parent": {
+                      "description": "Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta/{+parent}/dlpTemplates",
+                  "request": {
+                    "$ref": "CreateDlpTemplateRequest"
+                  },
+                  "response": {
+                    "$ref": "ListDlpTemplatesResponseDlpTemplate"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/ces",
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
+                "delete": {
+                  "description": "Deletes a project-local Cloud DLP template using the caller's credentials, or unlinks a cross-project or organization template previously linked via `CreateDlpTemplate`.",
+                  "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/dlpTemplates:delete",
+                  "httpMethod": "POST",
+                  "id": "ces.projects.locations.dlpTemplates.delete",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "parent": {
+                      "description": "Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta/{+parent}/dlpTemplates:delete",
+                  "request": {
+                    "$ref": "DeleteDlpTemplateRequest"
+                  },
+                  "response": {
+                    "$ref": "Empty"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/ces",
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
+                "getLookup": {
+                  "description": "Gets a Cloud DLP inspect or de-identify template, including its full configuration, using the caller's credentials.",
+                  "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/dlpTemplates:lookup",
+                  "httpMethod": "GET",
+                  "id": "ces.projects.locations.dlpTemplates.getLookup",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "dlpTemplate": {
+                      "description": "Required. The Cloud DLP template resource name, in the Cloud DLP location compatible with `parent`. Format: `projects/{project}/locations/{location}/inspectTemplates/{template}`, `organizations/{organization}/locations/{location}/inspectTemplates/{template}`, `projects/{project}/locations/{location}/deidentifyTemplates/{template}`, or `organizations/{organization}/locations/{location}/deidentifyTemplates/{template}`.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "parent": {
+                      "description": "Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta/{+parent}/dlpTemplates:lookup",
+                  "response": {
+                    "$ref": "ListDlpTemplatesResponseDlpTemplate"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/ces",
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
+                "list": {
+                  "description": "Lists the Cloud DLP inspect and de-identify templates available for redaction in the location.",
+                  "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/dlpTemplates",
+                  "httpMethod": "GET",
+                  "id": "ces.projects.locations.dlpTemplates.list",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "filter": {
+                      "description": "Optional. Filter to be applied when listing the templates. See https://google.aip.dev/160 for more details. Currently supports `preset_id != \"\"` to return built-in regionalized CES redaction starter presets (with their full Cloud DLP `config` populated, regardless of whether templates with the same default names have already been created in Cloud DLP). Unsupported non-empty filters fail with `INVALID_ARGUMENT`.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "organizationId": {
+                      "description": "Optional. Organization ID (`{organization}`) to list organization-level Cloud DLP templates under `organizations/{organization}/locations/{location}` instead of project-level templates.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "pageSize": {
+                      "description": "Optional. The maximum number of templates to return. The service may return fewer than this value. If unspecified, at most 50 templates will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.",
+                      "format": "int32",
+                      "location": "query",
+                      "type": "integer"
+                    },
+                    "pageToken": {
+                      "description": "Optional. The `next_page_token` value returned from a previous `ListDlpTemplates` call.",
+                      "location": "query",
+                      "type": "string"
+                    },
+                    "parent": {
+                      "description": "Required. The location to list Cloud DLP templates for. Format: `projects/{project}/locations/{location}`.",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "Optional. Filter by Cloud DLP template type. If unspecified, both inspect and de-identify templates are returned.",
+                      "enum": [
+                        "TEMPLATE_TYPE_UNSPECIFIED",
+                        "INSPECT",
+                        "DEIDENTIFY"
+                      ],
+                      "enumDescriptions": [
+                        "Unspecified template type.",
+                        "Cloud DLP InspectTemplate.",
+                        "Cloud DLP DeidentifyTemplate."
+                      ],
+                      "location": "query",
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta/{+parent}/dlpTemplates",
+                  "response": {
+                    "$ref": "ListDlpTemplatesResponse"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/ces",
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                },
+                "update": {
+                  "description": "Updates a Cloud DLP template in place, using the caller's credentials. Only project-level templates created by CES that no app uses can be updated; otherwise use `CreateDlpTemplate` with `copy_of`.",
+                  "flatPath": "v1beta/projects/{projectsId}/locations/{locationsId}/dlpTemplates:update",
+                  "httpMethod": "POST",
+                  "id": "ces.projects.locations.dlpTemplates.update",
+                  "parameterOrder": [
+                    "parent"
+                  ],
+                  "parameters": {
+                    "parent": {
+                      "description": "Required. The location the template is used in. Format: `projects/{project}/locations/{location}`.",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/locations/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v1beta/{+parent}/dlpTemplates:update",
+                  "request": {
+                    "$ref": "UpdateDlpTemplateRequest"
+                  },
+                  "response": {
+                    "$ref": "ListDlpTemplatesResponseDlpTemplate"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/ces",
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
+                }
+              }
+            },
             "operations": {
               "methods": {
                 "cancel": {
@@ -4596,7 +4809,7 @@
       }
     }
   },
-  "revision": "20261204",
+  "revision": "20261214",
   "rootUrl": "https://ces.googleapis.com/",
   "schemas": {
     "Action": {
@@ -5684,6 +5897,27 @@
           "description": "Output only. Timestamp when the app version was last updated.",
           "format": "google-datetime",
           "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ArcPolicy": {
+      "description": "Defines project/location level availability of Arc.",
+      "id": "ArcPolicy",
+      "properties": {
+        "state": {
+          "description": "Optional. Whether Arc is enabled for the project.",
+          "enum": [
+            "STATE_UNSPECIFIED",
+            "ENABLED",
+            "DISABLED"
+          ],
+          "enumDescriptions": [
+            "Unspecified. Arc is treated as ENABLED.",
+            "Arc is available.",
+            "Arc is not available."
+          ],
           "type": "string"
         }
       },
@@ -6994,7 +7228,7 @@
       "id": "CodeBlock",
       "properties": {
         "pythonCode": {
-          "description": "Required. Python code which will be invoked in tool fake mode. Expected Python function signature - To catch all tool calls: def fake_tool_call(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -> Optional[dict[str, Any]]: To catch a specific tool call: def fake_{tool_id}(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -> Optional[dict[str, Any]]: If the function returns None, the real tool will be invoked instead.",
+          "description": "Required. Python code which will be invoked in tool fake mode. Expected Python function signature - To catch all tool calls: def fake_tool_call(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -> Optional[dict[str, Any]]: To catch a specific tool call: def fake_{tool_id}(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -> Optional[dict[str, Any]]: If the function returns None, an empty dictionary ({}) will be returned.",
           "type": "string"
         }
       },
@@ -7369,6 +7603,98 @@
         "ref": {
           "description": "Required. The starting ref (commit SHA, branch, or tag) to branch from.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CreateDlpTemplateRequest": {
+      "description": "Request message for AgentService.CreateDlpTemplate.",
+      "id": "CreateDlpTemplateRequest",
+      "properties": {
+        "config": {
+          "additionalProperties": {
+            "description": "Properties of the object.",
+            "type": "any"
+          },
+          "description": "The full configuration, in the Cloud DLP REST JSON form of `InspectConfig` or `DeidentifyConfig`, matching `type`.",
+          "type": "object"
+        },
+        "copyOf": {
+          "description": "Optional. An existing Cloud DLP template this is a new version of, for example a template that apps use or a customer-created template. The new template ID is `-v` and the existing template is not changed.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Optional. The description of the new template.",
+          "type": "string"
+        },
+        "displayName": {
+          "description": "Optional. The display name of the new template.",
+          "type": "string"
+        },
+        "dlpTemplateId": {
+          "description": "Optional. The ID to use for the new template, which becomes the final component of its Cloud DLP resource name. Must start with `ces-` and otherwise follow the Cloud DLP template ID rules. The request fails with `ALREADY_EXISTS` if the template exists. If empty, CES picks the first free version of `ces--v1` for a preset, `-v` for `copy_of`, or `ces-template-v1` otherwise.",
+          "type": "string"
+        },
+        "linkedTemplate": {
+          "description": "Resource name of an existing Cloud DLP template (for example in another project or an organization) to link to `parent` so `ListDlpTemplates` surfaces it alongside native templates. No new Cloud DLP template is created. Format: `projects/{project}/locations/{location}/inspectTemplates/{template}`, `organizations/{organization}/locations/{location}/inspectTemplates/{template}`, `projects/{project}/locations/{location}/deidentifyTemplates/{template}`, or `organizations/{organization}/locations/{location}/deidentifyTemplates/{template}`.",
+          "type": "string"
+        },
+        "preset": {
+          "$ref": "CreateDlpTemplateRequestPresetSource",
+          "description": "Generate the configuration from a redaction preset."
+        },
+        "type": {
+          "description": "Required. The type of Cloud DLP template to create.",
+          "enum": [
+            "TEMPLATE_TYPE_UNSPECIFIED",
+            "INSPECT",
+            "DEIDENTIFY"
+          ],
+          "enumDescriptions": [
+            "Unspecified template type.",
+            "Cloud DLP InspectTemplate.",
+            "Cloud DLP DeidentifyTemplate."
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CreateDlpTemplateRequestPresetSource": {
+      "description": "A redaction preset to generate the template's configuration from.",
+      "id": "CreateDlpTemplateRequestPresetSource",
+      "properties": {
+        "addedInfoTypes": {
+          "description": "Optional. Info types to add.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "disabledSectionIds": {
+          "description": "Optional. Sections to turn off, overriding the preset's defaults.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "enabledSectionIds": {
+          "description": "Optional. Sections to turn on, overriding the preset's defaults.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "presetId": {
+          "description": "Required. The preset ID, as in `DlpTemplate.preset_id` of a preset suggestion returned by `ListDlpTemplates`.",
+          "type": "string"
+        },
+        "removedInfoTypes": {
+          "description": "Optional. Info types to remove.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -7898,6 +8224,21 @@
       },
       "type": "object"
     },
+    "DeleteDlpTemplateRequest": {
+      "description": "Request message for AgentService.DeleteDlpTemplate.",
+      "id": "DeleteDlpTemplateRequest",
+      "properties": {
+        "allowInUse": {
+          "description": "Optional. Whether to delete or unlink the template even if apps in the project use it or if CES cannot determine usage.",
+          "type": "boolean"
+        },
+        "dlpTemplate": {
+          "description": "Required. The Cloud DLP template to delete or unlink. If the template belongs to another project or an organization (linked via `CreateDlpTemplate` with `linked_template`), only the link in `parent` is removed and the underlying Cloud DLP template is left untouched. If the template belongs to `parent`'s project, it is deleted from Cloud DLP using the caller's credentials. Either way, the request fails with `FAILED_PRECONDITION` if any app in the project uses the template (unless `allow_in_use` is set).",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "DeleteEvaluationRunOperationMetadata": {
       "description": "Operation metadata for EvaluationService.DeleteEvaluationRun.",
       "id": "DeleteEvaluationRunOperationMetadata",
@@ -7955,7 +8296,7 @@
           "description": "Optional. Input only. Ephemeral Instagram credentials required when configuring a Instagram channel profile."
         },
         "modality": {
-          "description": "Optional. The modality of the deployment. Note: Deployment-level modality override is gated behind an allowlist. Contact the CXAS team to enable this field.",
+          "description": "Optional. The modality of the deployment.",
           "enum": [
             "MODALITY_UNSPECIFIED",
             "MODALITY_TEXT",
@@ -7972,7 +8313,7 @@
         },
         "modelSettings": {
           "$ref": "ModelSettings",
-          "description": "Optional. Model settings for the deployment. Overrides model settings configured at the app/agent levels. Note: Deployment-level model settings override is gated behind an allowlist. Contact the CXAS team to enable this field."
+          "description": "Optional. Model settings for the deployment. Overrides model settings configured at the app/agent levels."
         },
         "name": {
           "description": "Identifier. The resource name of the deployment. Format: `projects/{project}/locations/{location}/apps/{app}/deployments/{deployment}`",
@@ -7992,6 +8333,29 @@
         "whatsappCredentials": {
           "$ref": "WhatsAppCredentials",
           "description": "Optional. Input only. Ephemeral WhatsApp credentials required when configuring a WhatsApp channel profile."
+        }
+      },
+      "type": "object"
+    },
+    "DraftRedactionConfig": {
+      "description": "Configuration for draft redaction tested inline before saving to Cloud DLP. Uses Google Cloud DLP REST JSON schemas in `google.protobuf.Struct` (AIP-215).",
+      "id": "DraftRedactionConfig",
+      "properties": {
+        "deidentifyConfig": {
+          "additionalProperties": {
+            "description": "Properties of the object.",
+            "type": "any"
+          },
+          "description": "Optional. Cloud DLP DeidentifyConfig in REST JSON format.",
+          "type": "object"
+        },
+        "inspectConfig": {
+          "additionalProperties": {
+            "description": "Properties of the object.",
+            "type": "any"
+          },
+          "description": "Optional. Cloud DLP InspectConfig in REST JSON format.",
+          "type": "object"
         }
       },
       "type": "object"
@@ -8263,6 +8627,10 @@
       "description": "EvaluationConfig configures settings for running the evaluation.",
       "id": "EvaluationConfig",
       "properties": {
+        "enableRedactionEvaluation": {
+          "description": "Optional. Whether to evaluate redaction. If true, golden evaluations whose turns set redaction_expectation also redact the replayed turns (the user input and the agent's actual responses) with the app's redaction settings, without storing anything, and check the redacted turns against the expectations. Turns that were not replayed are redacted as written in the golden.",
+          "type": "boolean"
+        },
         "evaluationChannel": {
           "description": "Optional. The channel to evaluate.",
           "enum": [
@@ -8285,6 +8653,10 @@
           "$ref": "OutputAudioConfig",
           "description": "Optional. Configuration for generating the output audio."
         },
+        "redactionConfigOverride": {
+          "$ref": "RedactionConfig",
+          "description": "Optional. Redaction settings to evaluate instead of the app's saved settings, for example to try a template before saving it. Used only when `enable_redaction_evaluation` is true. `enable_redaction` is ignored: the turns are always redacted."
+        },
         "toolCallBehaviour": {
           "description": "Optional. Specifies whether the evaluation should use real tool calls or fake tools.",
           "enum": [
@@ -8295,7 +8667,7 @@
           "enumDescriptions": [
             "Unspecified tool call behavior. Will default to real tool calls.",
             "Use real tool calls.",
-            "Use fake tool calls."
+            "Use fake tool calls. External tools without an active fake fall through to real tool calls."
           ],
           "type": "string"
         }
@@ -8570,6 +8942,10 @@
             "Enable hallucination metric."
           ],
           "type": "string"
+        },
+        "redactionExpectation": {
+          "$ref": "EvaluationRedactionExpectation",
+          "description": "Optional. The redaction expectations of this turn. Used only when EvaluationConfig.enable_redaction_evaluation is set for the run."
         },
         "rootSpan": {
           "$ref": "Span",
@@ -8891,6 +9267,66 @@
       },
       "type": "object"
     },
+    "EvaluationRedactionExpectation": {
+      "description": "The values in a golden turn that the app's redaction settings must hide or keep. Redaction evaluations redact the turn's messages with the app's redaction settings and check the redacted messages against these values. Values that are not in the turn's messages, for example a value of the expected agent response that the agent didn't say, are not scored. Use synthetic or sanitized values, never real personal data.",
+      "id": "EvaluationRedactionExpectation",
+      "properties": {
+        "preservedValues": {
+          "description": "Optional. The values that must remain in the redacted turn.",
+          "items": {
+            "$ref": "EvaluationRedactionExpectationPreservedValue"
+          },
+          "type": "array"
+        },
+        "sensitiveValues": {
+          "description": "Optional. The values that must not remain in the redacted turn.",
+          "items": {
+            "$ref": "EvaluationRedactionExpectationSensitiveValue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "EvaluationRedactionExpectationPreservedValue": {
+      "description": "A value that redaction must keep, for example a member ID or an account balance in a tool response.",
+      "id": "EvaluationRedactionExpectationPreservedValue",
+      "properties": {
+        "category": {
+          "description": "Optional. A category used to group the metrics.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Required. The value as it appears in the turn.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "EvaluationRedactionExpectationSensitiveValue": {
+      "description": "A value that redaction must hide.",
+      "id": "EvaluationRedactionExpectationSensitiveValue",
+      "properties": {
+        "allowedVisibleLastDigitCount": {
+          "description": "Optional. How many of the value's last digits may stay visible without counting as a leak, for example 4 for a card number masked as `************1234`. Must be less than the number of digits in the value. The default, 0, allows no visible digits.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "category": {
+          "description": "Optional. A category used to group the metrics, for example `PAYMENT_CARD`. If empty, `expected_info_type` is used.",
+          "type": "string"
+        },
+        "expectedInfoType": {
+          "description": "Optional. The Cloud DLP info type that the value should be redacted as, for example `PHONE_NUMBER`. Only used for an informational check, which never fails the turn.",
+          "type": "string"
+        },
+        "value": {
+          "description": "Required. The sensitive value as it appears in the turn, for example a card number or a spoken PIN.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "EvaluationResult": {
       "description": "An evaluation result represents the output of running an Evaluation.",
       "id": "EvaluationResult",
@@ -9205,6 +9641,11 @@
           "readOnly": true,
           "type": "array"
         },
+        "redactionEvaluationResult": {
+          "$ref": "EvaluationResultRedactionEvaluationResult",
+          "description": "Output only. The result of the redaction evaluation. Set only when EvaluationConfig.enable_redaction_evaluation is set for the run.",
+          "readOnly": true
+        },
         "turnReplayResults": {
           "description": "Output only. The result of running each turn of the golden conversation.",
           "items": {
@@ -9339,6 +9780,420 @@
           "description": "The overall tool invocation score for this turn. This indicates the overall percent of tools from the expected turn that were actually invoked.",
           "format": "float",
           "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "EvaluationResultRedactionEvaluationResult": {
+      "description": "The result of checking a golden's redacted turns against their redaction_expectation. Each turn that was replayed is redacted as it happened in this run (the user input and the agent's actual responses); a turn that was not replayed is redacted as written in the golden. Apart from the redacted messages of each turn, it holds only indexes into the expectations, categories, info type names, statuses and counts, never the expected values.",
+      "id": "EvaluationResultRedactionEvaluationResult",
+      "properties": {
+        "categoryMetrics": {
+          "description": "Output only. The metrics of each category, sorted by category.",
+          "items": {
+            "$ref": "EvaluationResultRedactionEvaluationResultCategoryMetrics"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "deidentifyTemplate": {
+          "description": "Output only. The effective Cloud DLP deidentify template used for this evaluation.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "errorInfo": {
+          "$ref": "EvaluationErrorInfo",
+          "description": "Output only. The error, if the redaction evaluation failed. A failed redaction evaluation doesn't fail the evaluation.",
+          "readOnly": true
+        },
+        "expectedPreservedValueCount": {
+          "description": "Output only. Total number of preserved values listed in the golden's RedactionExpectation.preserved_values across all turns.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "expectedSensitiveValueCount": {
+          "description": "Output only. Total number of sensitive values listed in the golden's RedactionExpectation.sensitive_values across all turns.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "failedClosedTurnCount": {
+          "description": "Output only. The number of turns where Cloud DLP failed closed.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "failedOpenTurnCount": {
+          "description": "Output only. The number of turns where Cloud DLP failed open.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "inspectTemplate": {
+          "description": "Output only. The effective Cloud DLP inspect template used for this evaluation.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "observedPreservedValueCount": {
+          "description": "Output only. Number of listed preserved values that appeared in the evaluated turns (not absent).",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "observedSensitiveValueCount": {
+          "description": "Output only. Number of listed sensitive values that appeared in the evaluated turns (not absent). Comparing this with `expected_sensitive_value_count` shows whether the replayed conversation actually exercised the expected values (for example, whether the agent called a tool returning sensitive data).",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "outcome": {
+          "description": "Output only. `PASS` if every turn has status `PASS`, `FAIL` otherwise. Not set if the redaction evaluation failed with an error.",
+          "enum": [
+            "OUTCOME_UNSPECIFIED",
+            "PASS",
+            "FAIL",
+            "SKIPPED"
+          ],
+          "enumDescriptions": [
+            "Evaluation outcome is not specified.",
+            "Evaluation/Expectation passed. In the case of an evaluation, this means that all expectations were met.",
+            "Evaluation/Expectation failed. In the case of an evaluation, this means that at least one expectation was not met.",
+            "Evaluation/Expectation was skipped."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "overallMetrics": {
+          "$ref": "EvaluationResultRedactionEvaluationResultCategoryMetrics",
+          "description": "Output only. The metrics over all values.",
+          "readOnly": true
+        },
+        "passedTurnCount": {
+          "description": "Output only. The number of turns with status `PASS`.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "scorerVersion": {
+          "description": "Output only. The version of the scoring rules that produced this result. Compare results only between runs with the same version.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "turnResults": {
+          "description": "Output only. The result of each golden turn.",
+          "items": {
+            "$ref": "EvaluationResultRedactionEvaluationResultTurnResult"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "typeChangedTurnCount": {
+          "description": "Output only. The number of turns with at least one `TYPE_CHANGED` info type check.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "unknownOutcomeTurnCount": {
+          "description": "Output only. The number of turns without a runtime redaction status.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "EvaluationResultRedactionEvaluationResultCategoryMetrics": {
+      "description": "Value counts and metrics for one category, or for all values.",
+      "id": "EvaluationResultRedactionEvaluationResultCategoryMetrics",
+      "properties": {
+        "category": {
+          "description": "Output only. The category, or `ALL` for the metrics over all values.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "f1Score": {
+          "description": "Output only. The harmonic mean of `precision` and `recall`, or 0 if either of their denominators is zero.",
+          "format": "float",
+          "readOnly": true,
+          "type": "number"
+        },
+        "leakedCount": {
+          "description": "Output only. The number of sensitive values that leaked.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "overRedactedCount": {
+          "description": "Output only. The number of preserved values that are missing.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "precision": {
+          "description": "Output only. `redacted_count / (redacted_count + over_redacted_count)`, or 0 if both counts are zero.",
+          "format": "float",
+          "readOnly": true,
+          "type": "number"
+        },
+        "preservationRate": {
+          "description": "Output only. `preserved_count / (preserved_count + over_redacted_count)`, or 0 if there are no preserved values.",
+          "format": "float",
+          "readOnly": true,
+          "type": "number"
+        },
+        "preservedCount": {
+          "description": "Output only. The number of preserved values that were kept.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "recall": {
+          "description": "Output only. `redacted_count / (redacted_count + leaked_count)`, or 0 if there are no sensitive values.",
+          "format": "float",
+          "readOnly": true,
+          "type": "number"
+        },
+        "redactedCount": {
+          "description": "Output only. The number of sensitive values that were redacted.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "EvaluationResultRedactionEvaluationResultInfoTypeCheck": {
+      "description": "The informational info type check of a sensitive value that sets `expected_info_type`. It never fails the turn.",
+      "id": "EvaluationResultRedactionEvaluationResultInfoTypeCheck",
+      "properties": {
+        "expectedInfoType": {
+          "description": "Output only. The expected info type.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "observedInfoTypes": {
+          "description": "Output only. The info type tags, such as `PHONE_NUMBER`, found in the redacted turn.",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "result": {
+          "description": "Output only. The result of the check.",
+          "enum": [
+            "RESULT_UNSPECIFIED",
+            "MATCH",
+            "TYPE_CHANGED",
+            "NOT_CHECKABLE"
+          ],
+          "enumDescriptions": [
+            "Unspecified result.",
+            "The redacted turn contains the expected info type tag.",
+            "The redacted turn contains other info type tags, but not the expected one.",
+            "The type can't be checked: the redacted turn has no info type tags, or the value leaked."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "sensitiveValueIndex": {
+          "description": "Output only. The index of the value in sensitive_values.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "EvaluationResultRedactionEvaluationResultLeak": {
+      "description": "A sensitive value that remains in the redacted turn.",
+      "id": "EvaluationResultRedactionEvaluationResultLeak",
+      "properties": {
+        "category": {
+          "description": "Output only. The category of the value.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "kind": {
+          "description": "Output only. How the leak was detected.",
+          "enum": [
+            "KIND_UNSPECIFIED",
+            "TOKENS",
+            "DIGITS"
+          ],
+          "enumDescriptions": [
+            "Unspecified kind.",
+            "All the value's words and numbers remain, in order, ignoring case and punctuation.",
+            "At least four consecutive digits of the value remain."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "sensitiveValueIndex": {
+          "description": "Output only. The index of the value in sensitive_values.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "EvaluationResultRedactionEvaluationResultOverRedaction": {
+      "description": "A preserved value that is missing from the redacted turn.",
+      "id": "EvaluationResultRedactionEvaluationResultOverRedaction",
+      "properties": {
+        "category": {
+          "description": "Output only. The category of the value.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "preservedValueIndex": {
+          "description": "Output only. The index of the value in preserved_values.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "EvaluationResultRedactionEvaluationResultTurnResult": {
+      "description": "The redaction result of one golden turn.",
+      "id": "EvaluationResultRedactionEvaluationResultTurnResult",
+      "properties": {
+        "absentPreservedValueIndexes": {
+          "description": "Output only. The indexes in preserved_values of the values that are not in the turn. A value is absent if the preservation check doesn't find it in the unredacted messages that were sent for redaction. Absent values are not scored: they are not in `over_redactions`, and not in the counts or metrics.",
+          "items": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "absentSensitiveValueIndexes": {
+          "description": "Output only. The indexes in sensitive_values of the values that are not in the turn, for example because the agent didn't repeat a value of the golden's expected response. A value is absent if the leak check doesn't find it in the unredacted messages that were sent for redaction. Absent values are not scored: they are not in `leaks` or `info_type_checks`, and not in the counts or metrics.",
+          "items": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "failedClosed": {
+          "description": "Output only. Whether some or all of the turn would be replaced with `[REDACTED]` because Cloud DLP failed. Nothing leaks, but content may be lost.",
+          "readOnly": true,
+          "type": "boolean"
+        },
+        "failedOpen": {
+          "description": "Output only. Whether some or all of the turn would be stored unredacted because Cloud DLP failed.",
+          "readOnly": true,
+          "type": "boolean"
+        },
+        "infoTypeChecks": {
+          "description": "Output only. The informational info type checks.",
+          "items": {
+            "$ref": "EvaluationResultRedactionEvaluationResultInfoTypeCheck"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "leaks": {
+          "description": "Output only. The sensitive values that remain.",
+          "items": {
+            "$ref": "EvaluationResultRedactionEvaluationResultLeak"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "messagesSource": {
+          "description": "Output only. Where the redacted messages come from.",
+          "enum": [
+            "MESSAGES_SOURCE_UNSPECIFIED",
+            "OBSERVED",
+            "GOLDEN"
+          ],
+          "enumDescriptions": [
+            "Unspecified source. Results stored before this field was added redacted the golden turn.",
+            "The messages of the turn as it was replayed in this run: the user input and the agent's actual responses, tool calls and tool responses.",
+            "The golden turn's messages: the user input and the expected agent responses. Used for turns that were not replayed, for example because the run stopped early or a turn failed."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "outcomeStatus": {
+          "description": "Output only. The redaction status that the runtime reported for the turn. `STATUS_UNSPECIFIED` if it reported none, in which case the turn is scored from the redacted text only.",
+          "enum": [
+            "STATUS_UNSPECIFIED",
+            "OK",
+            "PARTIAL_FAIL_CLOSED",
+            "FAIL_CLOSED",
+            "PARTIAL_FAIL_OPEN",
+            "FAIL_OPEN"
+          ],
+          "enumDescriptions": [
+            "Unspecified status.",
+            "All content that was sent to Cloud DLP was redacted by it.",
+            "Some content was replaced with `[REDACTED]` because Cloud DLP failed for it.",
+            "All content was replaced with `[REDACTED]` because Cloud DLP failed.",
+            "Some content was stored unredacted because Cloud DLP failed or returned no result for it, or left some findings untransformed.",
+            "All content was stored unredacted because Cloud DLP failed."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "overRedactions": {
+          "description": "Output only. The preserved values that are missing.",
+          "items": {
+            "$ref": "EvaluationResultRedactionEvaluationResultOverRedaction"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "preservedValueCount": {
+          "description": "Output only. The number of preserved values in the turn, not counting absent ones.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "redactedMessages": {
+          "description": "Output only. The turn's messages after redaction, as the runtime would store them. They are the redacted form of the messages that `messages_source` names. Image and blob chunks are not sent for redaction, so they are not included.",
+          "items": {
+            "$ref": "Message"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "sensitiveValueCount": {
+          "description": "Output only. The number of sensitive values in the turn, not counting absent ones.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "status": {
+          "description": "Output only. The status of the turn.",
+          "enum": [
+            "STATUS_UNSPECIFIED",
+            "PASS",
+            "LEAK",
+            "OVER_REDACT",
+            "MISCONFIG"
+          ],
+          "enumDescriptions": [
+            "Unspecified status.",
+            "No leak, no over-redaction and no fail-open.",
+            "A sensitive value remains in the redacted turn.",
+            "A preserved value is missing from the redacted turn.",
+            "Cloud DLP failed open, so some or all of the turn would be stored unredacted. This usually means that the redaction settings are broken, for example a missing template."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "turnIndex": {
+          "description": "Output only. The index of the turn in the golden (0-based).",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
         }
       },
       "type": "object"
@@ -10237,7 +11092,7 @@
           "enumDescriptions": [
             "Unspecified tool call behavior. Will default to real tool calls.",
             "Use real tool calls.",
-            "Use fake tool calls."
+            "Use fake tool calls. External tools without an active fake fall through to real tool calls."
           ],
           "type": "string"
         },
@@ -10283,7 +11138,7 @@
           "enumDescriptions": [
             "Unspecified tool call behavior. Will default to real tool calls.",
             "Use real tool calls.",
-            "Use fake tool calls."
+            "Use fake tool calls. External tools without an active fake fall through to real tool calls."
           ],
           "type": "string"
         },
@@ -13365,6 +14220,130 @@
       },
       "type": "object"
     },
+    "ListDlpTemplatesResponse": {
+      "description": "Response message for AgentService.ListDlpTemplates.",
+      "id": "ListDlpTemplatesResponse",
+      "properties": {
+        "dlpTemplates": {
+          "description": "The Cloud DLP templates available in the location.",
+          "items": {
+            "$ref": "ListDlpTemplatesResponseDlpTemplate"
+          },
+          "type": "array"
+        },
+        "nextPageToken": {
+          "description": "Token to retrieve the next page of results, or empty if there are no more results.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ListDlpTemplatesResponseDlpTemplate": {
+      "description": "A Cloud DLP template (InspectTemplate or DeidentifyTemplate) available for redaction.",
+      "id": "ListDlpTemplatesResponseDlpTemplate",
+      "properties": {
+        "apps": {
+          "description": "Output only. The apps in the project that use this template in `logging_settings.redaction_config`. Computed on read.",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "config": {
+          "additionalProperties": {
+            "description": "Properties of the object.",
+            "type": "any"
+          },
+          "description": "Output only. The template's full Cloud DLP configuration, in the Cloud DLP REST JSON form of [InspectConfig](https://cloud.google.com/sensitive-data-protection/docs/reference/rest/v2/InspectConfig) for `INSPECT` templates or [DeidentifyConfig](https://cloud.google.com/sensitive-data-protection/docs/reference/rest/v2/DeidentifyConfig) for `DEIDENTIFY` templates. Set by `GetDlpTemplate`, and by `ListDlpTemplates` when filtered to starter presets (`filter = 'preset_id != \"\"'`).",
+          "readOnly": true,
+          "type": "object"
+        },
+        "createTime": {
+          "description": "Output only. The creation timestamp of the template.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        },
+        "description": {
+          "description": "Output only. Short description of the template.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "displayName": {
+          "description": "Output only. Display name of the template.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "editableInPlace": {
+          "description": "Output only. Whether `UpdateDlpTemplate` can update this template in place without `allow_in_use`: it was created by CES (template ID starting with `ces-`), it belongs to `parent`'s project (not a linked foreign-project or organization template), and no app uses it. Otherwise, save changes as a new template with `CreateDlpTemplate` and `copy_of`. Set only by `GetDlpTemplate`, `CreateDlpTemplate`, and `UpdateDlpTemplate`.",
+          "readOnly": true,
+          "type": "boolean"
+        },
+        "etag": {
+          "description": "Output only. A checksum of the template's current state in Cloud DLP, for `UpdateDlpTemplateRequest.etag`. Empty for templates that don't exist in Cloud DLP yet.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "infoTypes": {
+          "description": "Output only. The Cloud DLP infoTypes inspected or transformed by the template. Empty when the template applies to all default infoTypes.",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "isDefaultTemplate": {
+          "description": "Output only. Whether this entry is the CES-recommended default starter template (or a version derived from it). When `create_time` is unset, the default template has not yet been materialized in Cloud DLP.",
+          "readOnly": true,
+          "type": "boolean"
+        },
+        "linked": {
+          "description": "Output only. Whether this template was linked from another project or an organization via `CreateDlpTemplate` with `linked_template`, rather than residing natively under `parent`. Linked templates cannot be edited in place. Set by `ListDlpTemplates` and `CreateDlpTemplate`.",
+          "readOnly": true,
+          "type": "boolean"
+        },
+        "name": {
+          "description": "Identifier. The template resource name. Format: `projects/{project}/locations/{location}/inspectTemplates/{template}`, `organizations/{organization}/locations/{location}/inspectTemplates/{template}`, `projects/{project}/locations/{location}/deidentifyTemplates/{template}`, or `organizations/{organization}/locations/{location}/deidentifyTemplates/{template}`.",
+          "type": "string"
+        },
+        "presetId": {
+          "description": "Output only. Set when this entry is a CES redaction preset suggestion that has not been created in Cloud DLP yet (`create_time` is unset), or when returned by `ListDlpTemplates` with `filter = 'preset_id != \"\"'` regardless of whether a template with the same name already exists in Cloud DLP. `name` is the template `CreateDlpTemplate` creates from the preset, `info_types` and `sections` show the preset's defaults, and each section lists all the info types it offers in `available_info_types`.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "sections": {
+          "description": "Output only. The template's info types grouped by redaction preset catalog section. Info types that no preset lists are grouped under section `OTHER`. Set by `GetDlpTemplate` (computed from the template's Cloud DLP configuration) and for preset suggestions.",
+          "items": {
+            "$ref": "SectionState"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "type": {
+          "description": "Output only. The type of the Cloud DLP template.",
+          "enum": [
+            "TEMPLATE_TYPE_UNSPECIFIED",
+            "INSPECT",
+            "DEIDENTIFY"
+          ],
+          "enumDescriptions": [
+            "Unspecified template type.",
+            "Cloud DLP InspectTemplate.",
+            "Cloud DLP DeidentifyTemplate."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "updateTime": {
+          "description": "Output only. The last update timestamp of the template.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "ListEvaluationDatasetsResponse": {
       "description": "Response message for EvaluationService.ListEvaluationDatasets.",
       "id": "ListEvaluationDatasetsResponse",
@@ -14396,6 +15375,10 @@
           "description": "Optional. Whether to expose `max_results_per_input` in the tool schema so the LLM can dynamically request more or fewer results.",
           "type": "boolean"
         },
+        "enablePdpGenderFilter": {
+          "description": "Optional. If true, on a product page, `SAME_CATEGORY_ALTERNATIVES` and `COMPLEMENTARY` searches (without an explicit gender filter or keyword) drop items whose `gender` is a different specific gender than the viewed product's.",
+          "type": "boolean"
+        },
         "enforceSingleCategoryPerInput": {
           "description": "Optional. Whether to instruct the model in the tool and field descriptions to send at most one product category per search input.",
           "type": "boolean"
@@ -14414,6 +15397,10 @@
         "noResultsFormatInstruction": {
           "description": "Optional. Instructions for formatting the output when no results are found.",
           "type": "string"
+        },
+        "pdpPriceBandFilter": {
+          "$ref": "PrebuiltToolProductSearchConfigPdpPriceBandFilter",
+          "description": "Optional. If set, on a product page, results for same-category alternatives searches (`purpose: SAME_CATEGORY_ALTERNATIVES`) keep only in-stock items priced within the band before they reach the LLM. Skipped when `user_price_limit` is set."
         },
         "productSearchProgressiveFormatInstruction": {
           "description": "Optional. Instructions for formatting the output when this tool returns products.",
@@ -14479,6 +15466,23 @@
             "$ref": "PrebuiltToolProductSearchConfigFilterAttributeConfig"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "PrebuiltToolProductSearchConfigPdpPriceBandFilter": {
+      "description": "Price band applied to PDP same-category alternatives searches, relative to the viewed product's price.",
+      "id": "PrebuiltToolProductSearchConfigPdpPriceBandFilter",
+      "properties": {
+        "maxMultiplier": {
+          "description": "Optional. Highest kept price, as a multiple of the viewed product's price.",
+          "format": "double",
+          "type": "number"
+        },
+        "minMultiplier": {
+          "description": "Optional. Lowest kept price, as a multiple of the viewed product's price.",
+          "format": "double",
+          "type": "number"
         }
       },
       "type": "object"
@@ -14656,6 +15660,179 @@
         },
         "inspectTemplate": {
           "description": "Optional. [DLP](https://cloud.google.com/dlp/docs) inspect template name to configure detection of sensitive data types. Format: `projects/{project}/locations/{location}/inspectTemplates/{inspect_template}`",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "RedactionOutcome": {
+      "description": "A content-free summary of how Cloud DLP redacted one conversation turn: what was stored, and why. It holds enums, codes, counts and the names of the DLP templates used, never conversation content. The runtime records it on each stored turn (in the root span attributes, under `redaction`), and redaction test APIs return it for each turn they redact, so both report the same outcome.",
+      "id": "RedactionOutcome",
+      "properties": {
+        "configType": {
+          "description": "Which redaction configuration the app uses.",
+          "enum": [
+            "CONFIG_TYPE_UNSPECIFIED",
+            "DEFAULT",
+            "CUSTOM_TEMPLATE"
+          ],
+          "enumDescriptions": [
+            "Unspecified configuration type.",
+            "The CES default Cloud DLP configuration.",
+            "The app's own inspect or de-identify template."
+          ],
+          "type": "string"
+        },
+        "deidentifyTemplate": {
+          "description": "Output only. [DLP](https://cloud.google.com/dlp/docs) de-identify template that chooses how to transform what is detected. Empty when the turn used the CES default transformation. Format: `projects/{project}/locations/{location}/deidentifyTemplates/{deidentify_template}`",
+          "readOnly": true,
+          "type": "string"
+        },
+        "findings": {
+          "$ref": "RedactionOutcomeFindings",
+          "description": "Successful transformations by info type. Not set when the request shape makes the counts unreliable, for example without cross-turn conversation redaction, where earlier turns are inspected again."
+        },
+        "inspectTemplate": {
+          "description": "Output only. [DLP](https://cloud.google.com/dlp/docs) inspect template that chooses what to detect. Empty when the turn used the CES default detection. Format: `projects/{project}/locations/{location}/inspectTemplates/{inspect_template}`",
+          "readOnly": true,
+          "type": "string"
+        },
+        "status": {
+          "description": "The most severe status across `surfaces`, or `OK`.",
+          "enum": [
+            "STATUS_UNSPECIFIED",
+            "OK",
+            "PARTIAL_FAIL_CLOSED",
+            "FAIL_CLOSED",
+            "PARTIAL_FAIL_OPEN",
+            "FAIL_OPEN"
+          ],
+          "enumDescriptions": [
+            "Unspecified status.",
+            "All content that was sent to Cloud DLP was redacted by it.",
+            "Some content was replaced with `[REDACTED]` because Cloud DLP failed for it.",
+            "All content was replaced with `[REDACTED]` because Cloud DLP failed.",
+            "Some content was stored unredacted because Cloud DLP failed or returned no result for it, or left some findings untransformed.",
+            "All content was stored unredacted because Cloud DLP failed."
+          ],
+          "type": "string"
+        },
+        "surfaces": {
+          "description": "The outcome of each surface that had a failure, dropped content, or untransformed findings.",
+          "items": {
+            "$ref": "RedactionOutcomeSurfaceOutcome"
+          },
+          "type": "array"
+        },
+        "untransformedFindings": {
+          "description": "The number of findings that Cloud DLP reported but left untransformed, for example because the de-identify template has no transformation for their info type.",
+          "format": "int64",
+          "type": "string"
+        },
+        "valuesCleared": {
+          "description": "The number of text values replaced with `[REDACTED]` because Cloud DLP failed.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "valuesDropped": {
+          "description": "The number of text values replaced with a placeholder, without being sent to Cloud DLP, because they were too large.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "valuesKeptPlaintext": {
+          "description": "The number of text values (message text or structured fields) stored unredacted because Cloud DLP failed or returned no result for them.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "RedactionOutcomeFindings": {
+      "description": "Counts of content that Cloud DLP transformed, by info type.",
+      "id": "RedactionOutcomeFindings",
+      "properties": {
+        "counts": {
+          "additionalProperties": {
+            "format": "int64",
+            "type": "string"
+          },
+          "description": "Successful transformations per info type. Only info types in the CES default inspect configuration are named; all others are counted under `OTHER`, so customer-defined info type names are never recorded.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "RedactionOutcomeSurfaceOutcome": {
+      "description": "The outcome of one surface.",
+      "id": "RedactionOutcomeSurfaceOutcome",
+      "properties": {
+        "errorCode": {
+          "description": "The canonical error code (a `google.rpc.Code` value) of the failure behind `status`, or 0 when nothing failed with an error, for example for a malformed response.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "failureCause": {
+          "description": "The cause of the failure behind `status`, if any.",
+          "enum": [
+            "FAILURE_CAUSE_UNSPECIFIED",
+            "RPC_ERROR",
+            "MALFORMED_RESPONSE",
+            "INTERNAL_ERROR"
+          ],
+          "enumDescriptions": [
+            "Unspecified cause.",
+            "The Cloud DLP call failed.",
+            "Cloud DLP succeeded, but its response did not cover all the content that was sent.",
+            "Redaction failed for a reason other than a Cloud DLP error."
+          ],
+          "type": "string"
+        },
+        "failureScope": {
+          "description": "How much of the surface's content the failure affected, if any.",
+          "enum": [
+            "FAILURE_SCOPE_UNSPECIFIED",
+            "ALL",
+            "PARTIAL"
+          ],
+          "enumDescriptions": [
+            "Unspecified scope.",
+            "All the content that the surface sent to Cloud DLP.",
+            "Some of it, such as one request chunk."
+          ],
+          "type": "string"
+        },
+        "status": {
+          "description": "What was stored for the surface's content.",
+          "enum": [
+            "STATUS_UNSPECIFIED",
+            "OK",
+            "PARTIAL_FAIL_CLOSED",
+            "FAIL_CLOSED",
+            "PARTIAL_FAIL_OPEN",
+            "FAIL_OPEN"
+          ],
+          "enumDescriptions": [
+            "Unspecified status.",
+            "All content that was sent to Cloud DLP was redacted by it.",
+            "Some content was replaced with `[REDACTED]` because Cloud DLP failed for it.",
+            "All content was replaced with `[REDACTED]` because Cloud DLP failed.",
+            "Some content was stored unredacted because Cloud DLP failed or returned no result for it, or left some findings untransformed.",
+            "All content was stored unredacted because Cloud DLP failed."
+          ],
+          "type": "string"
+        },
+        "surface": {
+          "description": "The surface.",
+          "enum": [
+            "SURFACE_UNSPECIFIED",
+            "TABLE",
+            "CONVERSATION"
+          ],
+          "enumDescriptions": [
+            "Unspecified surface.",
+            "Table inspection: structured fields and, without cross-turn conversation redaction, also the conversation text.",
+            "Cross-turn conversation redaction of the turn's conversation text."
+          ],
           "type": "string"
         }
       },
@@ -15113,7 +16290,7 @@
         },
         "request": {
           "$ref": "RunEvaluationRequest",
-          "description": "Required. The RunEvaluationRequest to schedule"
+          "description": "Required. The RunEvaluationRequest to schedule."
         },
         "schedulingConfig": {
           "$ref": "ScheduledEvaluationRunSchedulingConfig",
@@ -15476,10 +16653,48 @@
       },
       "type": "object"
     },
+    "SectionState": {
+      "description": "The info types of a Cloud DLP template that belong to one redaction preset catalog section.",
+      "id": "SectionState",
+      "properties": {
+        "availableInfoTypes": {
+          "description": "Output only. All the info types the section offers. Set only for preset suggestions (`DlpTemplate.preset_id`).",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "displayName": {
+          "description": "Output only. The section display name.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "infoTypes": {
+          "description": "Output only. The template's info types in this section.",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "sectionId": {
+          "description": "Output only. The catalog section ID, or `OTHER` for info types that no preset lists.",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "SecuritySettings": {
       "description": "Project/Location level security settings for CES.",
       "id": "SecuritySettings",
       "properties": {
+        "arcPolicy": {
+          "$ref": "ArcPolicy",
+          "description": "Output only. Controls whether [Arc](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/arc) is enabled in this project and location. Arc is enabled by default.",
+          "readOnly": true
+        },
         "createTime": {
           "description": "Output only. Create time of the security settings.",
           "format": "google-datetime",
@@ -16110,6 +17325,78 @@
       },
       "type": "object"
     },
+    "TestRedactionRequest": {
+      "description": "Request message for AgentService.TestRedaction.",
+      "id": "TestRedactionRequest",
+      "properties": {
+        "draft": {
+          "$ref": "DraftRedactionConfig",
+          "description": "Optional. Draft redaction configuration to test inline before saving. Takes precedence over redaction_config_override."
+        },
+        "redactionConfigOverride": {
+          "$ref": "RedactionConfig",
+          "description": "Optional. Redaction settings to use instead of the app's saved settings, for example to try a new template before saving it. `enable_redaction` is ignored: the turns are always redacted."
+        },
+        "turns": {
+          "description": "Required. The turns to redact, in conversation order. Earlier turns are used as context when redacting later turns, as in a live session. At most 50 turns, and the request must be at most 500 KB.",
+          "items": {
+            "$ref": "TestRedactionRequestTurn"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "TestRedactionRequestTurn": {
+      "description": "A conversation turn to redact.",
+      "id": "TestRedactionRequestTurn",
+      "properties": {
+        "messages": {
+          "description": "Required. The messages of the turn, in order. Supported chunk types are `text`, `transcript`, `tool_call`, `tool_response`, `payload`, `updated_variables` and `default_variables`.",
+          "items": {
+            "$ref": "Message"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "TestRedactionResponse": {
+      "description": "Response message for AgentService.TestRedaction.",
+      "id": "TestRedactionResponse",
+      "properties": {
+        "redactedTurns": {
+          "description": "The redacted turns, in the same order as the request.",
+          "items": {
+            "$ref": "TestRedactionResponseRedactedTurn"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "TestRedactionResponseRedactedTurn": {
+      "description": "A redacted turn.",
+      "id": "TestRedactionResponseRedactedTurn",
+      "properties": {
+        "dlpError": {
+          "$ref": "Status",
+          "description": "The error Cloud DLP returned for this turn, when `outcome.status` is a fail-open or fail-closed status. This is part of the test result (it explains what a live session would store), not a failure of this request."
+        },
+        "messages": {
+          "description": "The redacted messages, in the same order as the request.",
+          "items": {
+            "$ref": "Message"
+          },
+          "type": "array"
+        },
+        "outcome": {
+          "$ref": "RedactionOutcome",
+          "description": "What a live session would store for this turn: the redaction status and content-free counts, the same summary that is recorded on stored turns."
+        }
+      },
+      "type": "object"
+    },
     "TimeZoneSettings": {
       "description": "TimeZone settings of the app.",
       "id": "TimeZoneSettings",
@@ -16561,6 +17848,10 @@
           "$ref": "TriggerActionRespondImmediately",
           "description": "Optional. Immediately respond with a preconfigured response."
         },
+        "setVariables": {
+          "$ref": "TriggerActionSetVariables",
+          "description": "Optional. Set session variables. Can be combined with an action in the `action` oneof. Unlike the other actions, on its own it doesn't stop or replace the agent's response: the flagged response is still delivered. Only supported for Agent Supervisor guardrails."
+        },
         "transferAgent": {
           "$ref": "TriggerActionTransferAgent",
           "description": "Optional. Transfer the conversation to a different agent."
@@ -16604,6 +17895,21 @@
         "text": {
           "description": "Required. Text for the agent to respond with.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TriggerActionSetVariables": {
+      "description": "Sets session variables when the guardrail is triggered. Unlike the other actions, it doesn't stop or replace the agent's response: the flagged response is still delivered. Only supported for Agent Supervisor guardrails.",
+      "id": "TriggerActionSetVariables",
+      "properties": {
+        "variables": {
+          "additionalProperties": {
+            "description": "Properties of the object.",
+            "type": "any"
+          },
+          "description": "Required. The session variables to set, as a map from variable name to value. Existing variables with the same name are overwritten.",
+          "type": "object"
         }
       },
       "type": "object"
@@ -16784,6 +18090,66 @@
         "mimeType": {
           "description": "The media type (MIME type) indicating the format of the UI event payload (e.g., \"application/json+a2ui\").",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UpdateDlpTemplateRequest": {
+      "description": "Request message for AgentService.UpdateDlpTemplate.",
+      "id": "UpdateDlpTemplateRequest",
+      "properties": {
+        "allowInUse": {
+          "description": "Optional. Whether to update the template even if apps use it, or if CES cannot determine usage. Changes apply immediately to the apps in `ListDlpTemplatesResponse.DlpTemplate.apps`. Templates that CES did not create cannot be updated.",
+          "type": "boolean"
+        },
+        "config": {
+          "additionalProperties": {
+            "description": "Properties of the object.",
+            "type": "any"
+          },
+          "description": "The full new configuration, in the Cloud DLP REST JSON form of `InspectConfig` or `DeidentifyConfig`, matching the template's type.",
+          "type": "object"
+        },
+        "description": {
+          "description": "Optional. The new description. Unchanged if empty.",
+          "type": "string"
+        },
+        "displayName": {
+          "description": "Optional. The new display name. Unchanged if empty.",
+          "type": "string"
+        },
+        "dlpTemplate": {
+          "description": "Required. The Cloud DLP template to update. Must be a project-level template created by CES (template ID starting with `ces-`) that no app uses, unless `allow_in_use` is set.",
+          "type": "string"
+        },
+        "etag": {
+          "description": "Required. The template's `etag` when the caller read it. The update fails with `ABORTED` if the template changed since.",
+          "type": "string"
+        },
+        "infoTypeChanges": {
+          "$ref": "UpdateDlpTemplateRequestInfoTypeChanges",
+          "description": "Info types to add or remove."
+        }
+      },
+      "type": "object"
+    },
+    "UpdateDlpTemplateRequestInfoTypeChanges": {
+      "description": "Info types to add to or remove from the template.",
+      "id": "UpdateDlpTemplateRequestInfoTypeChanges",
+      "properties": {
+        "add": {
+          "description": "Optional. Info types to add.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "remove": {
+          "description": "Optional. Info types to remove.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"

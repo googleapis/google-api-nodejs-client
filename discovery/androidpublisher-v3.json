@@ -6106,7 +6106,7 @@
       }
     }
   },
-  "revision": "20261208",
+  "revision": "20261216",
   "rootUrl": "https://androidpublisher.googleapis.com/",
   "schemas": {
     "Abi": {
@@ -7703,6 +7703,10 @@
         "firstReleaseDate": {
           "$ref": "Date",
           "description": "The date when the app was first released."
+        },
+        "firstReleaseDateInTheUnitedStates": {
+          "$ref": "Date",
+          "description": "The date when the app was first released in the United States. Empty if the release date in the United States is unavailable."
         },
         "hasInAppAds": {
           "description": "Whether the app has ads.",
@@ -10443,7 +10447,7 @@
       "type": "object"
     },
     "ListReleaseSummariesResponse": {
-      "description": "Response listing all releases for a given track that are either ready to be sent for review, in review, approved, not approved or available.",
+      "description": "Response listing all releases for a given track that are either ready to be sent for review, queued for review, in review, approved, not approved or available.",
       "id": "ListReleaseSummariesResponse",
       "properties": {
         "releases": {
@@ -12876,7 +12880,8 @@
             "RELEASE_LIFECYCLE_STATE_IN_REVIEW",
             "RELEASE_LIFECYCLE_STATE_APPROVED_NOT_PUBLISHED",
             "RELEASE_LIFECYCLE_STATE_NOT_APPROVED",
-            "RELEASE_LIFECYCLE_STATE_PUBLISHED"
+            "RELEASE_LIFECYCLE_STATE_PUBLISHED",
+            "RELEASE_LIFECYCLE_STATE_QUEUED"
           ],
           "enumDescriptions": [
             "Not specified.",
@@ -12885,7 +12890,8 @@
             "Submitted and in review",
             "Passed review and is ready to be published manually by developer",
             "App was rejected in review",
-            "Available to users on the track. This includes fully- or partially-rolled out releases and any halted release that can be resumed."
+            "Available to users on the track. This includes fully- or partially-rolled out releases and any halted release that can be resumed.",
+            "Queued to be sent for review once the release in review gets a review decision."
           ],
           "type": "string"
         },

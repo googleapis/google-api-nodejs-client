@@ -1099,7 +1099,7 @@ export namespace merchantapi_reports_v1 {
    */
   export interface Schema$YoutubeCampaignProductsStatsView {
     /**
-     * Required. The id of the campaign. Required filter in `WHERE` clause.
+     * Required. The id of the campaign. Required filter in `WHERE` clause. Cannot be selected.
      */
     campaignId?: string | null;
     /**
@@ -1229,11 +1229,11 @@ export namespace merchantapi_reports_v1 {
    */
   export interface Schema$YoutubeCampaignVideosStatsView {
     /**
-     * The ID of the campaign. Required filter in `WHERE` clause.
+     * The ID of the campaign. Required filter in `WHERE` clause. Cannot be selected.
      */
     campaignId?: string | null;
     /**
-     * The ID of the creator channel. Required filter in `WHERE` clause.
+     * The ID of the creator channel. Required filter in `WHERE` clause. Cannot be selected.
      */
     channelId?: string | null;
     /**
@@ -1403,6 +1403,10 @@ export namespace merchantapi_reports_v1 {
      */
     grossSales?: Schema$Price;
     /**
+     * Optional. The number of product impressions, which is the number of times your tagged products were shown to viewers on the creator's YouTube content.
+     */
+    impressions?: string | null;
+    /**
      * The net sales amount (includes both purchase and refunds).
      */
     netSales?: Schema$Price;
@@ -1428,7 +1432,7 @@ export namespace merchantapi_reports_v1 {
    */
   export interface Schema$YoutubeIndividualCampaignStatsView {
     /**
-     * The ID of the campaign. **Condition on `campaign_id` is required in the `WHERE` clause.**
+     * The ID of the campaign. **Condition on `campaign_id` is required in the `WHERE` clause.** Cannot be selected.
      */
     campaignId?: string | null;
     /**

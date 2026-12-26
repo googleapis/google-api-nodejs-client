@@ -848,7 +848,7 @@ export namespace identitytoolkit_v2 {
    */
   export interface Schema$GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig {
     /**
-     * The reCAPTCHA config for email/password provider, containing the enforcement status. The email/password provider contains all email related user flows protected by reCAPTCHA.
+     * The reCAPTCHA config for email/password provider, containing the enforcement status. The email/password provider contains all email related user flows protected by reCAPTCHA. Supports `OFF`, `AUDIT`, and `ENFORCE`.
      */
     emailPasswordEnforcementState?: string | null;
     /**
@@ -856,7 +856,7 @@ export namespace identitytoolkit_v2 {
      */
     managedRules?: Schema$GoogleCloudIdentitytoolkitAdminV2RecaptchaManagedRule[];
     /**
-     * The reCAPTCHA config for phone provider, containing the enforcement status. The phone provider contains all SMS related user flows protected by reCAPTCHA.
+     * The reCAPTCHA config for phone provider, containing the enforcement status. The phone provider contains all SMS related user flows protected by reCAPTCHA. Supports `OFF` and `ENFORCE`.
      */
     phoneEnforcementState?: string | null;
     /**
@@ -864,7 +864,7 @@ export namespace identitytoolkit_v2 {
      */
     recaptchaKeys?: Schema$GoogleCloudIdentitytoolkitAdminV2RecaptchaKey[];
     /**
-     * The managed rules for the authentication action based on reCAPTCHA toll fraud risk scores. Toll fraud managed rules will only take effect when the phone_enforcement_state is AUDIT or ENFORCE and use_sms_toll_fraud_protection is true.
+     * The managed rules for the authentication action based on reCAPTCHA toll fraud risk scores. Toll fraud managed rules will only take effect when the phone_enforcement_state is ENFORCE and use_sms_toll_fraud_protection is true.
      */
     tollFraudManagedRules?: Schema$GoogleCloudIdentitytoolkitAdminV2RecaptchaTollFraudManagedRule[];
     /**
@@ -872,11 +872,11 @@ export namespace identitytoolkit_v2 {
      */
     useAccountDefender?: boolean | null;
     /**
-     * Whether to use the rCE bot score for reCAPTCHA phone provider. Can only be true when the phone_enforcement_state is AUDIT or ENFORCE.
+     * Whether to use the rCE bot score for reCAPTCHA phone provider. Can only be true when the phone_enforcement_state is ENFORCE.
      */
     useSmsBotScore?: boolean | null;
     /**
-     * Whether to use the rCE sms toll fraud protection risk score for reCAPTCHA phone provider. Can only be true when the phone_enforcement_state is AUDIT or ENFORCE.
+     * Whether to use the rCE sms toll fraud protection risk score for reCAPTCHA phone provider. Can only be true when the phone_enforcement_state is ENFORCE.
      */
     useSmsTollFraudProtection?: boolean | null;
   }

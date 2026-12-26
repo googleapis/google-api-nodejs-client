@@ -105,6 +105,76 @@
   },
   "protocol": "rest",
   "resources": {
+    "analytics": {
+      "methods": {
+        "queryAnalytics": {
+          "description": "Returns analytics for a particular class over a requested date range.",
+          "flatPath": "walletobjects/v1/analytics/{issuerId}",
+          "httpMethod": "GET",
+          "id": "walletobjects.analytics.queryAnalytics",
+          "parameterOrder": [
+            "issuerId"
+          ],
+          "parameters": {
+            "classId": {
+              "description": "Required. The ID of the class. Analytics data is queried on a per-class basis. Class IDs should follow the format `issuerID.identifier` where `issuerID` is issued by Google and `identifier` is chosen by you.",
+              "location": "query",
+              "type": "string"
+            },
+            "endDate.day": {
+              "description": "Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.",
+              "format": "int32",
+              "location": "query",
+              "type": "integer"
+            },
+            "endDate.month": {
+              "description": "Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.",
+              "format": "int32",
+              "location": "query",
+              "type": "integer"
+            },
+            "endDate.year": {
+              "description": "Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.",
+              "format": "int32",
+              "location": "query",
+              "type": "integer"
+            },
+            "issuerId": {
+              "description": "Required. The ID of the issuer account.",
+              "format": "int64",
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "startDate.day": {
+              "description": "Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.",
+              "format": "int32",
+              "location": "query",
+              "type": "integer"
+            },
+            "startDate.month": {
+              "description": "Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.",
+              "format": "int32",
+              "location": "query",
+              "type": "integer"
+            },
+            "startDate.year": {
+              "description": "Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.",
+              "format": "int32",
+              "location": "query",
+              "type": "integer"
+            }
+          },
+          "path": "walletobjects/v1/analytics/{issuerId}",
+          "response": {
+            "$ref": "QueryAnalyticsResponse"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/wallet_object.issuer"
+          ]
+        }
+      }
+    },
     "eventticketclass": {
       "methods": {
         "addmessage": {
@@ -2731,7 +2801,7 @@
       }
     }
   },
-  "revision": "20261111",
+  "revision": "20261218",
   "rootUrl": "https://walletobjects.googleapis.com/",
   "schemas": {
     "ActivationOptions": {
@@ -3453,12 +3523,53 @@
       },
       "type": "object"
     },
+    "Date": {
+      "description": "Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: * A full date, with non-zero year, month, and day values. * A month and day, with a zero year (for example, an anniversary). * A year on its own, with a zero month and a zero day. * A year and month, with a zero day (for example, a credit card expiration date). Related types: * google.type.TimeOfDay * google.type.DateTime * google.protobuf.Timestamp",
+      "id": "Date",
+      "properties": {
+        "day": {
+          "description": "Day of a month. Must be from 1 to 31 and valid for the year and month, or 0 to specify a year by itself or a year and month where the day isn't significant.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "month": {
+          "description": "Month of a year. Must be from 1 to 12, or 0 to specify a year without a month and day.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "year": {
+          "description": "Year of the date. Must be from 1 to 9999, or 0 to specify a date without a year.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "DateTime": {
       "id": "DateTime",
       "properties": {
         "date": {
           "description": "An ISO 8601 extended format date/time. Offset may or may not be required (refer to the parent field's documentation). Time may be specified up to nanosecond precision. Offsets may be specified with seconds precision (even though offset seconds is not part of ISO 8601). For example: `1985-04-12T23:20:50.52Z` would be 20 minutes and 50.52 seconds after the 23rd hour of April 12th, 1985 in UTC. `1985-04-12T19:20:50.52-04:00` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985, 4 hours before UTC (same instant in time as the above example). If the date/time is intended for a physical location in New York, this would be the equivalent of Eastern Daylight Time (EDT). Remember that offset varies in regions that observe Daylight Saving Time (or Summer Time), depending on the time of the year. `1985-04-12T19:20:50.52` would be 20 minutes and 50.52 seconds after the 19th hour of April 12th, 1985 with no offset information. Providing an offset makes this an absolute instant in time around the world. The date/time will be adjusted based on the user's time zone. For example, a time of `2018-06-19T18:30:00-04:00` will be 18:30:00 for a user in New York and 15:30:00 for a user in Los Angeles. Omitting the offset makes this a local date/time, representing several instants in time around the world. The date/time will always be in the user's current time zone. For example, a time of `2018-06-19T18:30:00` will be 18:30:00 for a user in New York and also 18:30:00 for a user in Los Angeles. This is useful when the same local date/time should apply to many physical locations across several time zones.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "DatedMetric": {
+      "description": "The aggregated metrics over a single time window specified by the given dates.",
+      "id": "DatedMetric",
+      "properties": {
+        "endDate": {
+          "$ref": "Date",
+          "description": "The end of the date range (exclusive) covered by the metric."
+        },
+        "metric": {
+          "$ref": "Metric",
+          "description": "The aggregated metrics from start_date (inclusive) to end_date (exclusive)."
+        },
+        "startDate": {
+          "$ref": "Date",
+          "description": "The start of the date range (inclusive) covered by the metric."
         }
       },
       "type": "object"
@@ -4028,7 +4139,7 @@
             "Unspecified preference.",
             "The Pass object is shareable by a user and can be saved by any number of different users, and on any number of devices. Partners typically use this setup for passes that do not need to be restricted to a single user or pinned to a single device.",
             "An object can only be saved by one user, but this user can view and use it on multiple of their devices. Once the first user saves the object, no other user will be allowed to view or save it.",
-            "An object can only be saved by one user on a single device. Intended for use by select partners in limited circumstances. An example use case is a transit ticket that should be \"device pinned\", meaning it can be saved, viewed and used only by a single user on a single device. Contact support for additional information.",
+            "An object can only be saved by one user on a single device. Intended for use by select partners in limited circumstances. An example use case is a transit ticket that should be \"device pinned\", meaning it can be saved, viewed and used only by a single user on a single device.",
             "Legacy alias for `MULTIPLE_HOLDERS`. Deprecated.",
             "Legacy alias for `ONE_USER_ALL_DEVICES`. Deprecated.",
             "Legacy alias for `ONE_USER_ONE_DEVICE`. Deprecated."
@@ -4873,7 +4984,7 @@
             "Unspecified preference.",
             "The Pass object is shareable by a user and can be saved by any number of different users, and on any number of devices. Partners typically use this setup for passes that do not need to be restricted to a single user or pinned to a single device.",
             "An object can only be saved by one user, but this user can view and use it on multiple of their devices. Once the first user saves the object, no other user will be allowed to view or save it.",
-            "An object can only be saved by one user on a single device. Intended for use by select partners in limited circumstances. An example use case is a transit ticket that should be \"device pinned\", meaning it can be saved, viewed and used only by a single user on a single device. Contact support for additional information.",
+            "An object can only be saved by one user on a single device. Intended for use by select partners in limited circumstances. An example use case is a transit ticket that should be \"device pinned\", meaning it can be saved, viewed and used only by a single user on a single device.",
             "Legacy alias for `MULTIPLE_HOLDERS`. Deprecated.",
             "Legacy alias for `ONE_USER_ALL_DEVICES`. Deprecated.",
             "Legacy alias for `ONE_USER_ONE_DEVICE`. Deprecated."
@@ -5372,7 +5483,7 @@
             "Unspecified preference.",
             "The Pass object is shareable by a user and can be saved by any number of different users, and on any number of devices. Partners typically use this setup for passes that do not need to be restricted to a single user or pinned to a single device.",
             "An object can only be saved by one user, but this user can view and use it on multiple of their devices. Once the first user saves the object, no other user will be allowed to view or save it.",
-            "An object can only be saved by one user on a single device. Intended for use by select partners in limited circumstances. An example use case is a transit ticket that should be \"device pinned\", meaning it can be saved, viewed and used only by a single user on a single device. Contact support for additional information.",
+            "An object can only be saved by one user on a single device. Intended for use by select partners in limited circumstances. An example use case is a transit ticket that should be \"device pinned\", meaning it can be saved, viewed and used only by a single user on a single device.",
             "Legacy alias for `MULTIPLE_HOLDERS`. Deprecated.",
             "Legacy alias for `ONE_USER_ALL_DEVICES`. Deprecated.",
             "Legacy alias for `ONE_USER_ONE_DEVICE`. Deprecated."
@@ -5845,7 +5956,7 @@
             "Unspecified preference.",
             "The Pass object is shareable by a user and can be saved by any number of different users, and on any number of devices. Partners typically use this setup for passes that do not need to be restricted to a single user or pinned to a single device.",
             "An object can only be saved by one user, but this user can view and use it on multiple of their devices. Once the first user saves the object, no other user will be allowed to view or save it.",
-            "An object can only be saved by one user on a single device. Intended for use by select partners in limited circumstances. An example use case is a transit ticket that should be \"device pinned\", meaning it can be saved, viewed and used only by a single user on a single device. Contact support for additional information.",
+            "An object can only be saved by one user on a single device. Intended for use by select partners in limited circumstances. An example use case is a transit ticket that should be \"device pinned\", meaning it can be saved, viewed and used only by a single user on a single device.",
             "Legacy alias for `MULTIPLE_HOLDERS`. Deprecated.",
             "Legacy alias for `ONE_USER_ALL_DEVICES`. Deprecated.",
             "Legacy alias for `ONE_USER_ONE_DEVICE`. Deprecated."
@@ -6756,7 +6867,7 @@
             "Unspecified preference.",
             "The Pass object is shareable by a user and can be saved by any number of different users, and on any number of devices. Partners typically use this setup for passes that do not need to be restricted to a single user or pinned to a single device.",
             "An object can only be saved by one user, but this user can view and use it on multiple of their devices. Once the first user saves the object, no other user will be allowed to view or save it.",
-            "An object can only be saved by one user on a single device. Intended for use by select partners in limited circumstances. An example use case is a transit ticket that should be \"device pinned\", meaning it can be saved, viewed and used only by a single user on a single device. Contact support for additional information.",
+            "An object can only be saved by one user on a single device. Intended for use by select partners in limited circumstances. An example use case is a transit ticket that should be \"device pinned\", meaning it can be saved, viewed and used only by a single user on a single device.",
             "Legacy alias for `MULTIPLE_HOLDERS`. Deprecated.",
             "Legacy alias for `ONE_USER_ALL_DEVICES`. Deprecated.",
             "Legacy alias for `ONE_USER_ONE_DEVICE`. Deprecated."
@@ -7528,6 +7639,28 @@
       },
       "type": "object"
     },
+    "Metric": {
+      "description": "The aggregated metrics over a single time window.",
+      "id": "Metric",
+      "properties": {
+        "objectsCreatedCount": {
+          "description": "The number of objects created.",
+          "format": "int64",
+          "type": "string"
+        },
+        "passViewsCount": {
+          "description": "The number of views of saved passes.",
+          "format": "int64",
+          "type": "string"
+        },
+        "passesSavedCount": {
+          "description": "The number of passes saved.",
+          "format": "int64",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "ModifyLinkedOfferObjects": {
       "id": "ModifyLinkedOfferObjects",
       "properties": {
@@ -7775,7 +7908,7 @@
             "Unspecified preference.",
             "The Pass object is shareable by a user and can be saved by any number of different users, and on any number of devices. Partners typically use this setup for passes that do not need to be restricted to a single user or pinned to a single device.",
             "An object can only be saved by one user, but this user can view and use it on multiple of their devices. Once the first user saves the object, no other user will be allowed to view or save it.",
-            "An object can only be saved by one user on a single device. Intended for use by select partners in limited circumstances. An example use case is a transit ticket that should be \"device pinned\", meaning it can be saved, viewed and used only by a single user on a single device. Contact support for additional information.",
+            "An object can only be saved by one user on a single device. Intended for use by select partners in limited circumstances. An example use case is a transit ticket that should be \"device pinned\", meaning it can be saved, viewed and used only by a single user on a single device.",
             "Legacy alias for `MULTIPLE_HOLDERS`. Deprecated.",
             "Legacy alias for `ONE_USER_ALL_DEVICES`. Deprecated.",
             "Legacy alias for `ONE_USER_ONE_DEVICE`. Deprecated."
@@ -8322,6 +8455,20 @@
         "ticketCost": {
           "$ref": "TicketCost",
           "description": "The cost of the ticket."
+        }
+      },
+      "type": "object"
+    },
+    "QueryAnalyticsResponse": {
+      "description": "Response with the queried analytics.",
+      "id": "QueryAnalyticsResponse",
+      "properties": {
+        "metrics": {
+          "description": "The series of metrics over the requested date range.",
+          "items": {
+            "$ref": "DatedMetric"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -9229,7 +9376,7 @@
             "Unspecified preference.",
             "The Pass object is shareable by a user and can be saved by any number of different users, and on any number of devices. Partners typically use this setup for passes that do not need to be restricted to a single user or pinned to a single device.",
             "An object can only be saved by one user, but this user can view and use it on multiple of their devices. Once the first user saves the object, no other user will be allowed to view or save it.",
-            "An object can only be saved by one user on a single device. Intended for use by select partners in limited circumstances. An example use case is a transit ticket that should be \"device pinned\", meaning it can be saved, viewed and used only by a single user on a single device. Contact support for additional information.",
+            "An object can only be saved by one user on a single device. Intended for use by select partners in limited circumstances. An example use case is a transit ticket that should be \"device pinned\", meaning it can be saved, viewed and used only by a single user on a single device.",
             "Legacy alias for `MULTIPLE_HOLDERS`. Deprecated.",
             "Legacy alias for `ONE_USER_ALL_DEVICES`. Deprecated.",
             "Legacy alias for `ONE_USER_ONE_DEVICE`. Deprecated."

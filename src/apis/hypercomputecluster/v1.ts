@@ -129,7 +129,7 @@ export namespace hypercomputecluster_v1 {
    */
   export interface Schema$BootDisk {
     /**
-     * Optional. The size of the disk in gigabytes (GB), which must be at least 40 GB.
+     * Optional. The size of the disk in gigabytes (GB).
      */
     sizeGb?: string | null;
     /**
@@ -431,7 +431,7 @@ export namespace hypercomputecluster_v1 {
      */
     network?: string | null;
     /**
-     * Required. Immutable. Particular subnetwork to use, in the format `projects/{project\}/regions/{region\}/subnetworks/{subnetwork\}`.
+     * Optional. Immutable. Particular subnetwork to use, in the format `projects/{project\}/regions/{region\}/subnetworks/{subnetwork\}`. Required unless `subnetworks` is set; `subnetwork` and `subnetworks` are mutually exclusive.
      */
     subnetwork?: string | null;
   }
@@ -569,7 +569,7 @@ export namespace hypercomputecluster_v1 {
      */
     network?: string | null;
     /**
-     * Output only. Name of the particular subnetwork being used by the cluster, in the format `projects/{project\}/regions/{region\}/subnetworks/{subnetwork\}`.
+     * Output only. Name of the particular subnetwork being used by the cluster, in the format `projects/{project\}/regions/{region\}/subnetworks/{subnetwork\}`. If the cluster uses multiple subnetworks of this network, this is the primary subnetwork.
      */
     subnetwork?: string | null;
   }

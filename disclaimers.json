@@ -808,10 +808,6 @@
     "package": "@google-cloud/oracledatabase"
   },
   {
-    "api": "parallelstore",
-    "package": "@google-cloud/parallelstore"
-  },
-  {
     "api": "parametermanager",
     "package": "@google-cloud/parametermanager"
   },

@@ -291,6 +291,10 @@ export namespace looker_v1 {
    */
   export interface Schema$ExportMetadata {
     /**
+     * Cloud SQL backup resource name (`projects/{project\}/backups/{backup\}`) produced by GCP-native Cloud SQL export. When populated, logical MySQL dump files are omitted and Looker Core restores directly from this backup.
+     */
+    cloudSqlBackup?: string | null;
+    /**
      * Opaque capability token for O2C Elite System Activity (ESA) direct dataset migration, encrypted by the exporter with the export encryption key (base64-encoded Cloud KMS ciphertext). It is minted by the exporter together with the cloned source dataset; Looker Core CLH decrypts it with the import's service account and presents the plaintext to Looker Original when the import requests access to that dataset.
      */
     esaMigrationToken?: string | null;

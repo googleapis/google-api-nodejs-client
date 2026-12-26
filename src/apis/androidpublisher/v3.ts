@@ -1267,6 +1267,10 @@ export namespace androidpublisher_v3 {
      */
     firstReleaseDate?: Schema$Date;
     /**
+     * The date when the app was first released in the United States. Empty if the release date in the United States is unavailable.
+     */
+    firstReleaseDateInTheUnitedStates?: Schema$Date;
+    /**
      * Whether the app has ads.
      */
     hasInAppAds?: boolean | null;
@@ -3199,7 +3203,7 @@ export namespace androidpublisher_v3 {
     recentUpdateEvents?: Schema$RecentUpdateEvent[];
   }
   /**
-   * Response listing all releases for a given track that are either ready to be sent for review, in review, approved, not approved or available.
+   * Response listing all releases for a given track that are either ready to be sent for review, queued for review, in review, approved, not approved or available.
    */
   export interface Schema$ListReleaseSummariesResponse {
     /**

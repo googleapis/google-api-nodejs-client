@@ -420,7 +420,7 @@ export namespace drive_v3 {
      */
     approvalId?: string | null;
     /**
-     * The revision ID of the file when the approval completed successfully. This is only set when the approval status is APPROVED.
+     * The revision ID of the file when the approval completed successfully. This is only set when the approval status is `APPROVED`.
      */
     approvedRevisionId?: string | null;
     /**
@@ -1195,6 +1195,7 @@ export namespace drive_v3 {
       targetId?: string;
       targetMimeType?: string;
       targetResourceKey?: string;
+      targetUrl?: string;
     } | null;
     /**
      * Output only. Size in bytes of blobs and Google Workspace editor files. Won't be populated for files that have no size, like shortcuts and folders.

@@ -214,7 +214,7 @@ export namespace firebaseapphosting_v1beta {
      */
     reconciling?: boolean | null;
     /**
-     * Optional. A field that, if true, indicates that incoming request logs are disabled for this backend. Incoming request logs are enabled by default.
+     * Optional. A field that, if true, indicates that incoming request logs are disabled for this backend. Incoming request logs are enabled by default. See [Firebase documentation](https://firebase.google.com/docs/app-hosting/logging) for more details.
      */
     requestLogsDisabled?: boolean | null;
     /**
