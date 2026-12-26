@@ -8591,7 +8591,7 @@
       }
     }
   },
-  "revision": "20261106",
+  "revision": "20261213",
   "rootUrl": "https://dialogflow.googleapis.com/",
   "schemas": {
     "GoogleCloudDialogflowCxV3AdvancedSettings": {
@@ -13515,6 +13515,9 @@
             "$ref": "GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo"
           },
           "type": "array"
+        },
+        "translationSuggestion": {
+          "$ref": "GoogleCloudDialogflowV2TranslationSuggestion"
         }
       },
       "type": "object"
@@ -14997,6 +15000,37 @@
       },
       "type": "object"
     },
+    "GoogleCloudDialogflowV2MessageEntry": {
+      "id": "GoogleCloudDialogflowV2MessageEntry",
+      "properties": {
+        "createTime": {
+          "format": "google-datetime",
+          "type": "string"
+        },
+        "languageCode": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "ROLE_UNSPECIFIED",
+            "HUMAN_AGENT",
+            "AUTOMATED_AGENT",
+            "END_USER"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudDialogflowV2OriginalDetectIntentRequest": {
       "id": "GoogleCloudDialogflowV2OriginalDetectIntentRequest",
       "properties": {
@@ -15707,6 +15741,20 @@
         },
         "toolCallInfo": {
           "$ref": "GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDialogflowV2TranslationSuggestion": {
+      "id": "GoogleCloudDialogflowV2TranslationSuggestion",
+      "properties": {
+        "originalMessage": {
+          "$ref": "GoogleCloudDialogflowV2MessageEntry",
+          "readOnly": true
+        },
+        "translatedMessage": {
+          "$ref": "GoogleCloudDialogflowV2MessageEntry",
+          "readOnly": true
         }
       },
       "type": "object"
@@ -18330,6 +18378,9 @@
           },
           "type": "array"
         },
+        "translationContext": {
+          "$ref": "GoogleCloudDialogflowV2beta1TranslationContext"
+        },
         "triggerEvent": {
           "enum": [
             "TRIGGER_EVENT_UNSPECIFIED",
@@ -18539,6 +18590,9 @@
             "$ref": "GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo"
           },
           "type": "array"
+        },
+        "translationSuggestion": {
+          "$ref": "GoogleCloudDialogflowV2beta1TranslationSuggestion"
         }
       },
       "type": "object"
@@ -18733,6 +18787,28 @@
         },
         "enableSentimentAnalysisV3": {
           "type": "boolean"
+        },
+        "sentimentAnalysisConfig": {
+          "$ref": "GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig": {
+      "id": "GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageAnalysisConfigSentimentAnalysisConfig",
+      "properties": {
+        "version": {
+          "enum": [
+            "VERSION_UNSPECIFIED",
+            "V3",
+            "V4"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            ""
+          ],
+          "type": "string"
         }
       },
       "type": "object"
@@ -24217,6 +24293,62 @@
     "GoogleCloudDialogflowV2beta1TrainAgentRequest": {
       "id": "GoogleCloudDialogflowV2beta1TrainAgentRequest",
       "properties": {},
+      "type": "object"
+    },
+    "GoogleCloudDialogflowV2beta1TranslationContext": {
+      "id": "GoogleCloudDialogflowV2beta1TranslationContext",
+      "properties": {
+        "agentLanguageCode": {
+          "type": "string"
+        },
+        "customerLanguageCode": {
+          "type": "string"
+        },
+        "translationCustomization": {
+          "$ref": "GoogleCloudDialogflowV2beta1TranslationCustomization"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDialogflowV2beta1TranslationCustomization": {
+      "id": "GoogleCloudDialogflowV2beta1TranslationCustomization",
+      "properties": {
+        "glossaryTerms": {
+          "items": {
+            "$ref": "GoogleCloudDialogflowV2beta1TranslationCustomizationGlossaryTerm"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDialogflowV2beta1TranslationCustomizationGlossaryTerm": {
+      "id": "GoogleCloudDialogflowV2beta1TranslationCustomizationGlossaryTerm",
+      "properties": {
+        "agentLanguageGlossary": {
+          "type": "string"
+        },
+        "customerLanguageGlossary": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDialogflowV2beta1TranslationSuggestion": {
+      "id": "GoogleCloudDialogflowV2beta1TranslationSuggestion",
+      "properties": {
+        "originalMessage": {
+          "$ref": "GoogleCloudDialogflowV2beta1MessageEntry",
+          "readOnly": true
+        },
+        "translatedMessage": {
+          "$ref": "GoogleCloudDialogflowV2beta1MessageEntry",
+          "readOnly": true
+        }
+      },
       "type": "object"
     },
     "GoogleCloudDialogflowV2beta1UndeletePhoneNumberRequest": {
