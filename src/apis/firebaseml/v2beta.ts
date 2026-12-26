@@ -202,6 +202,10 @@ export namespace firebaseml_v2beta {
    */
   export interface Schema$GoogleCloudAiplatformV1beta1AudioTranscription {
     /**
+     * Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this audio segment (e.g. "en", "es"). Populated automatically in `VERBATIM` transcription mode.
+     */
+    languageCode?: string | null;
+    /**
      * Optional. A label identifying the speaker of this audio segment (e.g. `spk_1`, `spk_2`). Present when `diarization` is set.
      */
     speakerLabel?: string | null;
@@ -740,6 +744,10 @@ export namespace firebaseml_v2beta {
      * Optional. Description and purpose of the function. Model uses it to decide how and whether to call the function.
      */
     description?: string | null;
+    /**
+     * Optional. Specifies whether the model gives an interim response before calling this function. This is a hint to the model, so the behavior is best effort. This field is currently only supported by the BidiGenerateContent method.
+     */
+    interimResponse?: string | null;
     /**
      * Required. The name of the function to call. Must start with a letter or an underscore. Must be a-z, A-Z, 0-9, or contain underscores, dots, colons and dashes, with a maximum length of 128.
      */
@@ -1485,15 +1493,19 @@ export namespace firebaseml_v2beta {
    */
   export interface Schema$GoogleCloudAiplatformV1beta1ImageConfig {
     /**
-     * Optional. The desired aspect ratio for the generated images. The following aspect ratios are supported: "1:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9"
+     * Optional. The desired aspect ratio for the generated images. Supported aspect ratios depend on the model and include: "1:1" "1:4", "4:1" "1:8", "8:1" "2:3", "3:2" "3:4", "4:3" "4:5", "5:4" "9:16", "16:9" "21:9" Cannot be specified when `image_size` is set to custom pixel dimensions.
      */
     aspectRatio?: string | null;
+    /**
+     * Optional. Background transparency mode for generated images.
+     */
+    background?: string | null;
     /**
      * Optional. The image output format for generated images.
      */
     imageOutputOptions?: Schema$GoogleCloudAiplatformV1beta1ImageConfigImageOutputOptions;
     /**
-     * Optional. Specifies the size of generated images. Supported values are `1K`, `2K`, `4K`. If not specified, the model will use default value `1K`.
+     * Optional. Specifies the size of generated images. Supported values depend on the model and include `512`, `1K`, `2K`, `4K`, `8K`, or custom pixel dimensions in `x` format (for example, `1024x1024`). Custom pixel dimensions cannot be combined with `aspect_ratio`. If not specified, the model uses its default size.
      */
     imageSize?: string | null;
     /**
@@ -1504,6 +1516,10 @@ export namespace firebaseml_v2beta {
      * Optional. Controls whether prominent people (celebrities) generation is allowed. If used with personGeneration, personGeneration enum would take precedence. For instance, if ALLOW_NONE is set, all person generation would be blocked. If this field is unspecified, the default behavior is to allow prominent people.
      */
     prominentPeople?: string | null;
+    /**
+     * Optional. Optional image task. If not set, the model decides what to do from the prompt and input images.
+     */
+    task?: string | null;
   }
   /**
    * The image output format for generated images.
@@ -1517,6 +1533,15 @@ export namespace firebaseml_v2beta {
      * Optional. The image format that the output should be saved as.
      */
     mimeType?: string | null;
+  }
+  /**
+   * Metadata describing how the model uses an input image.
+   */
+  export interface Schema$GoogleCloudAiplatformV1beta1ImageMetadata {
+    /**
+     * Optional. How the model uses this image.
+     */
+    referenceType?: string | null;
   }
   /**
    * Configuration for image-specific output formatting.
@@ -1650,6 +1675,10 @@ export namespace firebaseml_v2beta {
      */
     functionResponse?: Schema$GoogleCloudAiplatformV1beta1FunctionResponse;
     /**
+     * Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image.
+     */
+    imageMetadata?: Schema$GoogleCloudAiplatformV1beta1ImageMetadata;
+    /**
      * Optional. The inline data content of the part. This can be used to include images, audio, or video in a request.
      */
     inlineData?: Schema$GoogleCloudAiplatformV1beta1Blob;
@@ -1686,7 +1715,7 @@ export namespace firebaseml_v2beta {
      */
     toolCall?: Schema$GoogleCloudAiplatformV1beta1PartToolCall;
     /**
-     * Optional. The output from a server-side `ToolCall` execution. This field is populated by the client with the results of executing the corresponding `ToolCall`.
+     * Optional. The output from a server-side `ToolCall` execution. The server populates this field with the results of executing the corresponding `ToolCall`. The client should pass this message back to the API in a subsequent turn along with the corresponding `ToolCall`.
      */
     toolResponse?: Schema$GoogleCloudAiplatformV1beta1PartToolResponse;
     /**
