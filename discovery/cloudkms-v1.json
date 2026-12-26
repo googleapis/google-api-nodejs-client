@@ -249,7 +249,7 @@
           ]
         },
         "getKajPolicyConfig": {
-          "description": "Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.",
+          "description": "Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. # IAM Permissions Authorization requires the following IAM permission on the specified resource `name`: - `cloudkms.kajPolicyConfigs.get`",
           "flatPath": "v1/folders/{foldersId}/kajPolicyConfig",
           "httpMethod": "GET",
           "id": "cloudkms.folders.getKajPolicyConfig",
@@ -336,7 +336,7 @@
           ]
         },
         "updateKajPolicyConfig": {
-          "description": "Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.",
+          "description": "Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. # IAM Permissions Authorization requires the following IAM permission on the specified resource `key_access_justifications_policy_config.name`: - `cloudkms.kajPolicyConfigs.update`",
           "flatPath": "v1/folders/{foldersId}/kajPolicyConfig",
           "httpMethod": "PATCH",
           "id": "cloudkms.folders.updateKajPolicyConfig",
@@ -375,7 +375,7 @@
     "organizations": {
       "methods": {
         "getKajPolicyConfig": {
-          "description": "Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.",
+          "description": "Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. # IAM Permissions Authorization requires the following IAM permission on the specified resource `name`: - `cloudkms.kajPolicyConfigs.get`",
           "flatPath": "v1/organizations/{organizationsId}/kajPolicyConfig",
           "httpMethod": "GET",
           "id": "cloudkms.organizations.getKajPolicyConfig",
@@ -401,7 +401,7 @@
           ]
         },
         "updateKajPolicyConfig": {
-          "description": "Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.",
+          "description": "Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. # IAM Permissions Authorization requires the following IAM permission on the specified resource `key_access_justifications_policy_config.name`: - `cloudkms.kajPolicyConfigs.update`",
           "flatPath": "v1/organizations/{organizationsId}/kajPolicyConfig",
           "httpMethod": "PATCH",
           "id": "cloudkms.organizations.updateKajPolicyConfig",
@@ -466,7 +466,7 @@
           ]
         },
         "getKajPolicyConfig": {
-          "description": "Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.",
+          "description": "Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. # IAM Permissions Authorization requires the following IAM permission on the specified resource `name`: - `cloudkms.kajPolicyConfigs.get`",
           "flatPath": "v1/projects/{projectsId}/kajPolicyConfig",
           "httpMethod": "GET",
           "id": "cloudkms.projects.getKajPolicyConfig",
@@ -518,7 +518,7 @@
           ]
         },
         "showEffectiveKeyAccessJustificationsEnrollmentConfig": {
-          "description": "Returns the KeyAccessJustificationsEnrollmentConfig of the resource closest to the given project in hierarchy.",
+          "description": "Returns the KeyAccessJustificationsEnrollmentConfig of the resource closest to the given project in hierarchy. # IAM Permissions Authorization requires the following IAM permission on the specified resource `project`: - `cloudkms.projects.showEffectiveKajEnrollmentConfig`",
           "flatPath": "v1/projects/{projectsId}:showEffectiveKeyAccessJustificationsEnrollmentConfig",
           "httpMethod": "GET",
           "id": "cloudkms.projects.showEffectiveKeyAccessJustificationsEnrollmentConfig",
@@ -544,7 +544,7 @@
           ]
         },
         "showEffectiveKeyAccessJustificationsPolicyConfig": {
-          "description": "Returns the KeyAccessJustificationsPolicyConfig of the resource closest to the given project in hierarchy.",
+          "description": "Returns the KeyAccessJustificationsPolicyConfig of the resource closest to the given project in hierarchy. # IAM Permissions Authorization requires the following IAM permission on the specified resource `project`: - `cloudkms.projects.showEffectiveKajPolicyConfig`",
           "flatPath": "v1/projects/{projectsId}:showEffectiveKeyAccessJustificationsPolicyConfig",
           "httpMethod": "GET",
           "id": "cloudkms.projects.showEffectiveKeyAccessJustificationsPolicyConfig",
@@ -605,7 +605,7 @@
           ]
         },
         "updateKajPolicyConfig": {
-          "description": "Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.",
+          "description": "Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. # IAM Permissions Authorization requires the following IAM permission on the specified resource `key_access_justifications_policy_config.name`: - `cloudkms.kajPolicyConfigs.update`",
           "flatPath": "v1/projects/{projectsId}/kajPolicyConfig",
           "httpMethod": "PATCH",
           "id": "cloudkms.projects.updateKajPolicyConfig",
@@ -644,7 +644,7 @@
         "locations": {
           "methods": {
             "generateRandomBytes": {
-              "description": "Generate random bytes using the Cloud KMS randomness source in the provided location.",
+              "description": "Generate random bytes using the Cloud KMS randomness source in the provided location. # IAM Permissions Authorization requires the following IAM permission on the specified resource `location`: - `cloudkms.locations.generateRandomBytes`",
               "flatPath": "v1/projects/{projectsId}/locations/{locationsId}:generateRandomBytes",
               "httpMethod": "POST",
               "id": "cloudkms.projects.locations.generateRandomBytes",
@@ -773,7 +773,7 @@
               ]
             },
             "updateEkmConfig": {
-              "description": "Updates the EkmConfig singleton resource for a given project and location.",
+              "description": "Updates the EkmConfig singleton resource for a given project and location. # IAM Permissions Authorization requires the following IAM permission on the specified resource `ekm_config.name`: - `cloudkms.ekmConfigs.update`",
               "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/ekmConfig",
               "httpMethod": "PATCH",
               "id": "cloudkms.projects.locations.updateEkmConfig",
@@ -782,7 +782,7 @@
               ],
               "parameters": {
                 "name": {
-                  "description": "Output only. The resource name for the EkmConfig in the format `projects/*/locations/*/ekmConfig`.",
+                  "description": "Identifier. The resource name for the EkmConfig in the format `projects/*/locations/*/ekmConfig`.",
                   "location": "path",
                   "pattern": "^projects/[^/]+/locations/[^/]+/ekmConfig$",
                   "required": true,
@@ -812,7 +812,7 @@
             "ekmConfig": {
               "methods": {
                 "getIamPolicy": {
-                  "description": "Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.",
+                  "description": "Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/ekmConfig:getIamPolicy",
                   "httpMethod": "GET",
                   "id": "cloudkms.projects.locations.ekmConfig.getIamPolicy",
@@ -844,7 +844,7 @@
                   ]
                 },
                 "setIamPolicy": {
-                  "description": "Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.",
+                  "description": "Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/ekmConfig:setIamPolicy",
                   "httpMethod": "POST",
                   "id": "cloudkms.projects.locations.ekmConfig.setIamPolicy",
@@ -873,7 +873,7 @@
                   ]
                 },
                 "testIamPermissions": {
-                  "description": "Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may \"fail open\" without warning.",
+                  "description": "Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may \"fail open\" without warning. # IAM Permissions Calling this method does not require any IAM permissions on `resource`. The response returns the subset of the requested `permissions` that the caller has on `resource`.",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/ekmConfig:testIamPermissions",
                   "httpMethod": "POST",
                   "id": "cloudkms.projects.locations.ekmConfig.testIamPermissions",
@@ -966,7 +966,7 @@
                   ]
                 },
                 "getIamPolicy": {
-                  "description": "Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.",
+                  "description": "Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/ekmConnections/{ekmConnectionsId}:getIamPolicy",
                   "httpMethod": "GET",
                   "id": "cloudkms.projects.locations.ekmConnections.getIamPolicy",
@@ -1045,7 +1045,7 @@
                   ]
                 },
                 "patch": {
-                  "description": "Updates an EkmConnection's metadata.",
+                  "description": "Updates an EkmConnection's metadata. # IAM Permissions Authorization requires the following IAM permission on the specified resource `ekm_connection.name`: - `cloudkms.ekmConnections.update`",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/ekmConnections/{ekmConnectionsId}",
                   "httpMethod": "PATCH",
                   "id": "cloudkms.projects.locations.ekmConnections.patch",
@@ -1054,7 +1054,7 @@
                   ],
                   "parameters": {
                     "name": {
-                      "description": "Output only. The resource name for the EkmConnection in the format `projects/*/locations/*/ekmConnections/*`.",
+                      "description": "Identifier. The resource name for the EkmConnection in the format `projects/*/locations/*/ekmConnections/*`.",
                       "location": "path",
                       "pattern": "^projects/[^/]+/locations/[^/]+/ekmConnections/[^/]+$",
                       "required": true,
@@ -1080,7 +1080,7 @@
                   ]
                 },
                 "setIamPolicy": {
-                  "description": "Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.",
+                  "description": "Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/ekmConnections/{ekmConnectionsId}:setIamPolicy",
                   "httpMethod": "POST",
                   "id": "cloudkms.projects.locations.ekmConnections.setIamPolicy",
@@ -1109,7 +1109,7 @@
                   ]
                 },
                 "testIamPermissions": {
-                  "description": "Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may \"fail open\" without warning.",
+                  "description": "Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may \"fail open\" without warning. # IAM Permissions Calling this method does not require any IAM permissions on `resource`. The response returns the subset of the requested `permissions` that the caller has on `resource`.",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/ekmConnections/{ekmConnectionsId}:testIamPermissions",
                   "httpMethod": "POST",
                   "id": "cloudkms.projects.locations.ekmConnections.testIamPermissions",
@@ -1228,7 +1228,7 @@
                   ]
                 },
                 "list": {
-                  "description": "Lists KeyHandles.",
+                  "description": "Lists KeyHandles. For resource types that share a single KeyHandle per project and location, the response can contain more than one `KeyHandle` for the same resource type. This happens when the CryptoKey of an earlier `KeyHandle` is unusable, and a new `KeyHandle` and `CryptoKey` have been provisioned to replace them. For example, a `CryptoKey` becomes unusable when its primary `CryptoKeyVersion` is `DISABLED` or `DESTROYED`.",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyHandles",
                   "httpMethod": "GET",
                   "id": "cloudkms.projects.locations.keyHandles.list",
@@ -1360,7 +1360,7 @@
                   ]
                 },
                 "getIamPolicy": {
-                  "description": "Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.",
+                  "description": "Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}:getIamPolicy",
                   "httpMethod": "GET",
                   "id": "cloudkms.projects.locations.keyRings.getIamPolicy",
@@ -1439,7 +1439,7 @@
                   ]
                 },
                 "setIamPolicy": {
-                  "description": "Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.",
+                  "description": "Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}:setIamPolicy",
                   "httpMethod": "POST",
                   "id": "cloudkms.projects.locations.keyRings.setIamPolicy",
@@ -1468,7 +1468,7 @@
                   ]
                 },
                 "testIamPermissions": {
-                  "description": "Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may \"fail open\" without warning.",
+                  "description": "Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may \"fail open\" without warning. # IAM Permissions Calling this method does not require any IAM permissions on `resource`. The response returns the subset of the requested `permissions` that the caller has on `resource`.",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}:testIamPermissions",
                   "httpMethod": "POST",
                   "id": "cloudkms.projects.locations.keyRings.testIamPermissions",
@@ -1501,7 +1501,7 @@
                 "cryptoKeys": {
                   "methods": {
                     "create": {
-                      "description": "Create a new CryptoKey within a KeyRing. CryptoKey.purpose and CryptoKey.version_template.algorithm are required.",
+                      "description": "Create a new CryptoKey within a KeyRing. CryptoKey.purpose and CryptoKey.version_template.algorithm are required. # IAM Permissions Authorization requires the following IAM permission on the specified resource `parent`: - `cloudkms.cryptoKeys.create` Some key configurations require the following additional permissions: - `cloudkms.ekmConnections.use` on the `EkmConnection` specified in crypto_key_backend when protection_level is `EXTERNAL_VPC` and crypto_key_backend is set - `cloudkms.singleTenantHsmInstances.use` on the `SingleTenantHsmInstance` specified in crypto_key_backend when protection_level is `HSM_SINGLE_TENANT` - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `parent` when algorithm is `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `RSA_SIGN_RAW_PKCS1_4096` - `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `parent` when algorithm is `AES_128_CBC` or `AES_256_CBC` - `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `parent` when algorithm is `AES_128_CTR` or `AES_256_CTR`",
                       "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}/cryptoKeys",
                       "httpMethod": "POST",
                       "id": "cloudkms.projects.locations.keyRings.cryptoKeys.create",
@@ -1655,7 +1655,7 @@
                       ]
                     },
                     "getIamPolicy": {
-                      "description": "Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.",
+                      "description": "Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)",
                       "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}/cryptoKeys/{cryptoKeysId}:getIamPolicy",
                       "httpMethod": "GET",
                       "id": "cloudkms.projects.locations.keyRings.cryptoKeys.getIamPolicy",
@@ -1747,7 +1747,7 @@
                       ]
                     },
                     "patch": {
-                      "description": "Update a CryptoKey.",
+                      "description": "Update a CryptoKey. # IAM Permissions Authorization requires the following IAM permission on the specified resource `crypto_key.name`: - `cloudkms.cryptoKeys.update` In addition, when updating algorithm, authorization requires: - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `crypto_key.name` when setting algorithm to `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `RSA_SIGN_RAW_PKCS1_4096` - `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `crypto_key.name` when setting algorithm to `AES_128_CBC` or `AES_256_CBC` - `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `crypto_key.name` when setting algorithm to `AES_128_CTR` or `AES_256_CTR`",
                       "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}/cryptoKeys/{cryptoKeysId}",
                       "httpMethod": "PATCH",
                       "id": "cloudkms.projects.locations.keyRings.cryptoKeys.patch",
@@ -1756,7 +1756,7 @@
                       ],
                       "parameters": {
                         "name": {
-                          "description": "Output only. The resource name for this CryptoKey in the format `projects/*/locations/*/keyRings/*/cryptoKeys/*`.",
+                          "description": "Identifier. The resource name for this CryptoKey in the format `projects/*/locations/*/keyRings/*/cryptoKeys/*`.",
                           "location": "path",
                           "pattern": "^projects/[^/]+/locations/[^/]+/keyRings/[^/]+/cryptoKeys/[^/]+$",
                           "required": true,
@@ -1782,7 +1782,7 @@
                       ]
                     },
                     "setIamPolicy": {
-                      "description": "Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.",
+                      "description": "Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)",
                       "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}/cryptoKeys/{cryptoKeysId}:setIamPolicy",
                       "httpMethod": "POST",
                       "id": "cloudkms.projects.locations.keyRings.cryptoKeys.setIamPolicy",
@@ -1811,7 +1811,7 @@
                       ]
                     },
                     "testIamPermissions": {
-                      "description": "Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may \"fail open\" without warning.",
+                      "description": "Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may \"fail open\" without warning. # IAM Permissions Calling this method does not require any IAM permissions on `resource`. The response returns the subset of the requested `permissions` that the caller has on `resource`.",
                       "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}/cryptoKeys/{cryptoKeysId}:testIamPermissions",
                       "httpMethod": "POST",
                       "id": "cloudkms.projects.locations.keyRings.cryptoKeys.testIamPermissions",
@@ -1931,7 +1931,7 @@
                           ]
                         },
                         "create": {
-                          "description": "Create a new CryptoKeyVersion in a CryptoKey. The server will assign the next sequential id. If unset, state will be set to ENABLED.",
+                          "description": "Create a new CryptoKeyVersion in a CryptoKey. The server will assign the next sequential id. If unset, state will be set to ENABLED. # IAM Permissions Authorization requires the following IAM permission on the specified resource `parent`: - `cloudkms.cryptoKeyVersions.create` Some key configurations require the following additional permissions: - `cloudkms.ekmConnections.use` on the `EkmConnection` specified in ekm_connection_backend_override when set - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `parent` when the parent key's algorithm is `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `RSA_SIGN_RAW_PKCS1_4096` - `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `parent` when the parent key's algorithm is `AES_128_CBC` or `AES_256_CBC` - `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `parent` when the parent key's algorithm is `AES_128_CTR` or `AES_256_CTR`",
                           "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}/cryptoKeys/{cryptoKeysId}/cryptoKeyVersions",
                           "httpMethod": "POST",
                           "id": "cloudkms.projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.create",
@@ -2044,7 +2044,7 @@
                           ]
                         },
                         "exportTrustedKeyWrappedCryptoKeyVersion": {
-                          "description": "Exports a CryptoKeyVersion with a trusted key. The CryptoKeyVersion must have trusted_wrapping_enabled set to true. The CryptoKeyVersion of the [wrapping_key] must have the AES_WRAPPING purpose. The [wrapping_key] must have the AES_256_KWP algorithm.",
+                          "description": "Exports a CryptoKeyVersion with a trusted key. The CryptoKeyVersion must have trusted_wrapping_enabled set to true. The CryptoKeyVersion of the [wrapping_key] must have the AES_WRAPPING purpose. The [wrapping_key] must have the AES_256_KWP algorithm. # IAM Permissions Authorization requires the following IAM permissions: - `cloudkms.cryptoKeyVersions.get` on `name` - `cloudkms.cryptoKeyVersions.trustedImportExport` on `wrapping_key`",
                           "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}/cryptoKeys/{cryptoKeysId}/cryptoKeyVersions/{cryptoKeyVersionsId}:exportTrustedKeyWrappedCryptoKeyVersion",
                           "httpMethod": "GET",
                           "id": "cloudkms.projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.exportTrustedKeyWrappedCryptoKeyVersion",
@@ -2146,7 +2146,7 @@
                           ]
                         },
                         "import": {
-                          "description": "Import wrapped key material into a CryptoKeyVersion. All requests must specify a CryptoKey. If a CryptoKeyVersion is additionally specified in the request, key material will be reimported into that version. Otherwise, a new version will be created, and will be assigned the next sequential id within the CryptoKey.",
+                          "description": "Import wrapped key material into a CryptoKeyVersion. All requests must specify a CryptoKey. If a CryptoKeyVersion is additionally specified in the request, key material will be reimported into that version. Otherwise, a new version will be created, and will be assigned the next sequential id within the CryptoKey. # IAM Permissions Authorization requires the following IAM permissions: - `cloudkms.cryptoKeyVersions.create` on `parent` when creating a new CryptoKeyVersion (when `crypto_key_version` is not specified), or `cloudkms.cryptoKeyVersions.update` on `crypto_key_version` when reimporting into an existing version - `cloudkms.importJobs.useToImport` on `import_job` Some key configurations require the following additional permissions: - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `parent` when `algorithm` is `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `RSA_SIGN_RAW_PKCS1_4096` - `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `parent` when `algorithm` is `AES_128_CBC` or `AES_256_CBC` - `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `parent` when `algorithm` is `AES_128_CTR` or `AES_256_CTR`",
                           "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}/cryptoKeys/{cryptoKeysId}/cryptoKeyVersions:import",
                           "httpMethod": "POST",
                           "id": "cloudkms.projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.import",
@@ -2175,7 +2175,7 @@
                           ]
                         },
                         "importTrustedKeyWrappedCryptoKeyVersion": {
-                          "description": "Import wrapped key material into a CryptoKeyVersion with a trusted key. All requests must specify a CryptoKey. If a CryptoKeyVersion is additionally specified in the request, key material will be reimported into that version. Otherwise, a new version will be created, and will be assigned the next sequential id within the CryptoKey. The CryptoKeyVersion will have trusted_wrapping_enabled set to true.",
+                          "description": "Import wrapped key material into a CryptoKeyVersion with a trusted key. All requests must specify a CryptoKey. If a CryptoKeyVersion is additionally specified in the request, key material will be reimported into that version. Otherwise, a new version will be created, and will be assigned the next sequential id within the CryptoKey. The CryptoKeyVersion will have trusted_wrapping_enabled set to true. # IAM Permissions Authorization requires the following IAM permissions: - `cloudkms.cryptoKeyVersions.create` on `parent` when creating a new CryptoKeyVersion (when `crypto_key_version` is not specified), or `cloudkms.cryptoKeyVersions.update` on `crypto_key_version` when reimporting into an existing version - `cloudkms.cryptoKeyVersions.trustedImportExport` on `importing_key`",
                           "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}/cryptoKeys/{cryptoKeysId}/cryptoKeyVersions:importTrustedKeyWrappedCryptoKeyVersion",
                           "httpMethod": "POST",
                           "id": "cloudkms.projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.importTrustedKeyWrappedCryptoKeyVersion",
@@ -2322,7 +2322,7 @@
                           ]
                         },
                         "patch": {
-                          "description": "Update a CryptoKeyVersion's metadata. state may be changed between ENABLED and DISABLED using this method. See DestroyCryptoKeyVersion and RestoreCryptoKeyVersion to move between other states.",
+                          "description": "Update a CryptoKeyVersion's metadata. state may be changed between ENABLED and DISABLED using this method. See DestroyCryptoKeyVersion and RestoreCryptoKeyVersion to move between other states. # IAM Permissions Authorization requires the following IAM permission on the specified resource `crypto_key_version.name`: - `cloudkms.cryptoKeyVersions.update` In addition, when changing the `EkmConnection` associated with an `EXTERNAL_VPC` key version (for example, when updating ekm_connection_backend_override or changing protection_level from `EXTERNAL` to `EXTERNAL_VPC`), authorization requires the following IAM permission on the target `EkmConnection`: - `cloudkms.ekmConnections.use`",
                           "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}/cryptoKeys/{cryptoKeysId}/cryptoKeyVersions/{cryptoKeyVersionsId}",
                           "httpMethod": "PATCH",
                           "id": "cloudkms.projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.patch",
@@ -2331,7 +2331,7 @@
                           ],
                           "parameters": {
                             "name": {
-                              "description": "Output only. The resource name for this CryptoKeyVersion in the format `projects/*/locations/*/keyRings/*/cryptoKeys/*/cryptoKeyVersions/*`.",
+                              "description": "Identifier. The resource name for this CryptoKeyVersion in the format `projects/*/locations/*/keyRings/*/cryptoKeys/*/cryptoKeyVersions/*`.",
                               "location": "path",
                               "pattern": "^projects/[^/]+/locations/[^/]+/keyRings/[^/]+/cryptoKeys/[^/]+/cryptoKeyVersions/[^/]+$",
                               "required": true,
@@ -2450,7 +2450,7 @@
                 "importJobs": {
                   "methods": {
                     "create": {
-                      "description": "Create a new ImportJob within a KeyRing. ImportJob.import_method is required.",
+                      "description": "Create a new ImportJob within a KeyRing. ImportJob.import_method is required. # IAM Permissions Authorization requires the following IAM permission on the specified resource `parent`: - `cloudkms.importJobs.create` In addition, when protection_level is `HSM_SINGLE_TENANT`, authorization requires the following IAM permission on the `SingleTenantHsmInstance` specified in crypto_key_backend: - `cloudkms.singleTenantHsmInstances.use`",
                       "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}/importJobs",
                       "httpMethod": "POST",
                       "id": "cloudkms.projects.locations.keyRings.importJobs.create",
@@ -2529,7 +2529,7 @@
                       ]
                     },
                     "getIamPolicy": {
-                      "description": "Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.",
+                      "description": "Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)",
                       "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}/importJobs/{importJobsId}:getIamPolicy",
                       "httpMethod": "GET",
                       "id": "cloudkms.projects.locations.keyRings.importJobs.getIamPolicy",
@@ -2608,7 +2608,7 @@
                       ]
                     },
                     "setIamPolicy": {
-                      "description": "Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.",
+                      "description": "Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)",
                       "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}/importJobs/{importJobsId}:setIamPolicy",
                       "httpMethod": "POST",
                       "id": "cloudkms.projects.locations.keyRings.importJobs.setIamPolicy",
@@ -2637,7 +2637,7 @@
                       ]
                     },
                     "testIamPermissions": {
-                      "description": "Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may \"fail open\" without warning.",
+                      "description": "Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may \"fail open\" without warning. # IAM Permissions Calling this method does not require any IAM permissions on `resource`. The response returns the subset of the requested `permissions` that the caller has on `resource`.",
                       "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}/importJobs/{importJobsId}:testIamPermissions",
                       "httpMethod": "POST",
                       "id": "cloudkms.projects.locations.keyRings.importJobs.testIamPermissions",
@@ -3089,7 +3089,7 @@
       }
     }
   },
-  "revision": "20260917",
+  "revision": "20261210",
   "rootUrl": "https://cloudkms.googleapis.com/",
   "schemas": {
     "AddQuorumMember": {
@@ -3559,8 +3559,7 @@
           "type": "object"
         },
         "name": {
-          "description": "Output only. The resource name for this CryptoKey in the format `projects/*/locations/*/keyRings/*/cryptoKeys/*`.",
-          "readOnly": true,
+          "description": "Identifier. The resource name for this CryptoKey in the format `projects/*/locations/*/keyRings/*/cryptoKeys/*`.",
           "type": "string"
         },
         "nextRotationTime": {
@@ -3787,8 +3786,7 @@
           "type": "string"
         },
         "name": {
-          "description": "Output only. The resource name for this CryptoKeyVersion in the format `projects/*/locations/*/keyRings/*/cryptoKeys/*/cryptoKeyVersions/*`.",
-          "readOnly": true,
+          "description": "Identifier. The resource name for this CryptoKeyVersion in the format `projects/*/locations/*/keyRings/*/cryptoKeys/*/cryptoKeyVersions/*`.",
           "type": "string"
         },
         "protectionLevel": {
@@ -4173,8 +4171,7 @@
           "type": "string"
         },
         "name": {
-          "description": "Output only. The resource name for the EkmConfig in the format `projects/*/locations/*/ekmConfig`.",
-          "readOnly": true,
+          "description": "Identifier. The resource name for the EkmConfig in the format `projects/*/locations/*/ekmConfig`.",
           "type": "string"
         }
       },
@@ -4213,8 +4210,7 @@
           "type": "string"
         },
         "name": {
-          "description": "Output only. The resource name for the EkmConnection in the format `projects/*/locations/*/ekmConnections/*`.",
-          "readOnly": true,
+          "description": "Identifier. The resource name for the EkmConnection in the format `projects/*/locations/*/ekmConnections/*`.",
           "type": "string"
         },
         "serviceResolvers": {
@@ -4555,7 +4551,7 @@
           "type": "string"
         },
         "trustedWrappingEnabled": {
-          "description": "Optional. Whether trusted wrapping will be enabled on the imported [CryptoKeyVersion]. This field is only supported for keys with CryptoKeyVersionTemplate.protection_level HSM_SINGLE_TENANT. This field is supported for all CryptoKeyPurposes besides ENCRYPT_DECRYPT.",
+          "description": "Optional. Whether trusted wrapping will be enabled on the imported CryptoKeyVersion. This field is only supported for keys with CryptoKeyVersionTemplate.protection_level HSM_SINGLE_TENANT. This field is supported for all CryptoKeyPurposes besides ENCRYPT_DECRYPT.",
           "type": "boolean"
         },
         "wrappedKey": {
@@ -4632,8 +4628,7 @@
           "type": "string"
         },
         "name": {
-          "description": "Output only. The resource name for this ImportJob in the format `projects/*/locations/*/keyRings/*/importJobs/*`.",
-          "readOnly": true,
+          "description": "Identifier. The resource name for this ImportJob in the format `projects/*/locations/*/keyRings/*/importJobs/*`.",
           "type": "string"
         },
         "protectionLevel": {
@@ -4985,8 +4980,7 @@
           "type": "string"
         },
         "name": {
-          "description": "Output only. The resource name for the KeyRing in the format `projects/*/locations/*/keyRings/*`.",
-          "readOnly": true,
+          "description": "Identifier. The resource name for the KeyRing in the format `projects/*/locations/*/keyRings/*`.",
           "type": "string"
         }
       },

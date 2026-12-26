@@ -432,7 +432,7 @@ export namespace cloudkms_v1 {
      */
     labels?: {[key: string]: string} | null;
     /**
-     * Output only. The resource name for this CryptoKey in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x`.
+     * Identifier. The resource name for this CryptoKey in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x`.
      */
     name?: string | null;
     /**
@@ -513,7 +513,7 @@ export namespace cloudkms_v1 {
      */
     importTime?: string | null;
     /**
-     * Output only. The resource name for this CryptoKeyVersion in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x/cryptoKeyVersions/x`.
+     * Identifier. The resource name for this CryptoKeyVersion in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x/cryptoKeyVersions/x`.
      */
     name?: string | null;
     /**
@@ -668,7 +668,7 @@ export namespace cloudkms_v1 {
      */
     defaultEkmConnection?: string | null;
     /**
-     * Output only. The resource name for the EkmConfig in the format `projects/x/locations/x/ekmConfig`.
+     * Identifier. The resource name for the EkmConfig in the format `projects/x/locations/x/ekmConfig`.
      */
     name?: string | null;
   }
@@ -693,7 +693,7 @@ export namespace cloudkms_v1 {
      */
     keyManagementMode?: string | null;
     /**
-     * Output only. The resource name for the EkmConnection in the format `projects/x/locations/x/ekmConnections/x`.
+     * Identifier. The resource name for the EkmConnection in the format `projects/x/locations/x/ekmConnections/x`.
      */
     name?: string | null;
     /**
@@ -861,7 +861,7 @@ export namespace cloudkms_v1 {
      */
     rsaAesWrappedKey?: string | null;
     /**
-     * Optional. Whether trusted wrapping will be enabled on the imported [CryptoKeyVersion]. This field is only supported for keys with CryptoKeyVersionTemplate.protection_level HSM_SINGLE_TENANT. This field is supported for all CryptoKeyPurposes besides ENCRYPT_DECRYPT.
+     * Optional. Whether trusted wrapping will be enabled on the imported CryptoKeyVersion. This field is only supported for keys with CryptoKeyVersionTemplate.protection_level HSM_SINGLE_TENANT. This field is supported for all CryptoKeyPurposes besides ENCRYPT_DECRYPT.
      */
     trustedWrappingEnabled?: boolean | null;
     /**
@@ -902,7 +902,7 @@ export namespace cloudkms_v1 {
      */
     importMethod?: string | null;
     /**
-     * Output only. The resource name for this ImportJob in the format `projects/x/locations/x/keyRings/x/importJobs/x`.
+     * Identifier. The resource name for this ImportJob in the format `projects/x/locations/x/keyRings/x/importJobs/x`.
      */
     name?: string | null;
     /**
@@ -1025,7 +1025,7 @@ export namespace cloudkms_v1 {
      */
     createTime?: string | null;
     /**
-     * Output only. The resource name for the KeyRing in the format `projects/x/locations/x/keyRings/x`.
+     * Identifier. The resource name for the KeyRing in the format `projects/x/locations/x/keyRings/x`.
      */
     name?: string | null;
   }
@@ -2089,7 +2089,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+     * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. # IAM Permissions Authorization requires the following IAM permission on the specified resource `name`: - `cloudkms.kajPolicyConfigs.get`
      * @example
      * ```js
      * // Before running the sample:
@@ -2547,7 +2547,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+     * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. # IAM Permissions Authorization requires the following IAM permission on the specified resource `key_access_justifications_policy_config.name`: - `cloudkms.kajPolicyConfigs.update`
      * @example
      * ```js
      * // Before running the sample:
@@ -2764,7 +2764,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+     * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. # IAM Permissions Authorization requires the following IAM permission on the specified resource `name`: - `cloudkms.kajPolicyConfigs.get`
      * @example
      * ```js
      * // Before running the sample:
@@ -2913,7 +2913,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+     * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. # IAM Permissions Authorization requires the following IAM permission on the specified resource `key_access_justifications_policy_config.name`: - `cloudkms.kajPolicyConfigs.update`
      * @example
      * ```js
      * // Before running the sample:
@@ -3248,7 +3248,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+     * Gets the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. # IAM Permissions Authorization requires the following IAM permission on the specified resource `name`: - `cloudkms.kajPolicyConfigs.get`
      * @example
      * ```js
      * // Before running the sample:
@@ -3549,7 +3549,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Returns the KeyAccessJustificationsEnrollmentConfig of the resource closest to the given project in hierarchy.
+     * Returns the KeyAccessJustificationsEnrollmentConfig of the resource closest to the given project in hierarchy. # IAM Permissions Authorization requires the following IAM permission on the specified resource `project`: - `cloudkms.projects.showEffectiveKajEnrollmentConfig`
      * @example
      * ```js
      * // Before running the sample:
@@ -3705,7 +3705,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Returns the KeyAccessJustificationsPolicyConfig of the resource closest to the given project in hierarchy.
+     * Returns the KeyAccessJustificationsPolicyConfig of the resource closest to the given project in hierarchy. # IAM Permissions Authorization requires the following IAM permission on the specified resource `project`: - `cloudkms.projects.showEffectiveKajPolicyConfig`
      * @example
      * ```js
      * // Before running the sample:
@@ -4014,7 +4014,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project.
+     * Updates the KeyAccessJustificationsPolicyConfig for a given organization, folder, or project. # IAM Permissions Authorization requires the following IAM permission on the specified resource `key_access_justifications_policy_config.name`: - `cloudkms.kajPolicyConfigs.update`
      * @example
      * ```js
      * // Before running the sample:
@@ -4266,7 +4266,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Generate random bytes using the Cloud KMS randomness source in the provided location.
+     * Generate random bytes using the Cloud KMS randomness source in the provided location. # IAM Permissions Authorization requires the following IAM permission on the specified resource `location`: - `cloudkms.locations.generateRandomBytes`
      * @example
      * ```js
      * // Before running the sample:
@@ -4847,7 +4847,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Updates the EkmConfig singleton resource for a given project and location.
+     * Updates the EkmConfig singleton resource for a given project and location. # IAM Permissions Authorization requires the following IAM permission on the specified resource `ekm_config.name`: - `cloudkms.ekmConfigs.update`
      * @example
      * ```js
      * // Before running the sample:
@@ -4880,7 +4880,7 @@ export namespace cloudkms_v1 {
      *
      *   // Do the magic
      *   const res = await cloudkms.projects.locations.updateEkmConfig({
-     *     // Output only. The resource name for the EkmConfig in the format `projects/x/locations/x/ekmConfig`.
+     *     // Identifier. The resource name for the EkmConfig in the format `projects/x/locations/x/ekmConfig`.
      *     name: 'projects/my-project/locations/my-location/ekmConfig',
      *     // Required. List of fields to be updated in this request.
      *     updateMask: 'placeholder-value',
@@ -5042,7 +5042,7 @@ export namespace cloudkms_v1 {
   }
   export interface Params$Resource$Projects$Locations$Updateekmconfig extends StandardParameters {
     /**
-     * Output only. The resource name for the EkmConfig in the format `projects/x/locations/x/ekmConfig`.
+     * Identifier. The resource name for the EkmConfig in the format `projects/x/locations/x/ekmConfig`.
      */
     name?: string;
     /**
@@ -5063,7 +5063,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
+     * Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
      * @example
      * ```js
      * // Before running the sample:
@@ -5208,7 +5208,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+     * Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
      * @example
      * ```js
      * // Before running the sample:
@@ -5360,7 +5360,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
+     * Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning. # IAM Permissions Calling this method does not require any IAM permissions on `resource`. The response returns the subset of the requested `permissions` that the caller has on `resource`.
      * @example
      * ```js
      * // Before running the sample:
@@ -5854,7 +5854,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
+     * Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
      * @example
      * ```js
      * // Before running the sample:
@@ -6153,7 +6153,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Updates an EkmConnection's metadata.
+     * Updates an EkmConnection's metadata. # IAM Permissions Authorization requires the following IAM permission on the specified resource `ekm_connection.name`: - `cloudkms.ekmConnections.update`
      * @example
      * ```js
      * // Before running the sample:
@@ -6186,7 +6186,7 @@ export namespace cloudkms_v1 {
      *
      *   // Do the magic
      *   const res = await cloudkms.projects.locations.ekmConnections.patch({
-     *     // Output only. The resource name for the EkmConnection in the format `projects/x/locations/x/ekmConnections/x`.
+     *     // Identifier. The resource name for the EkmConnection in the format `projects/x/locations/x/ekmConnections/x`.
      *     name: 'projects/my-project/locations/my-location/ekmConnections/my-ekmConnection',
      *     // Required. List of fields to be updated in this request.
      *     updateMask: 'placeholder-value',
@@ -6310,7 +6310,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+     * Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
      * @example
      * ```js
      * // Before running the sample:
@@ -6463,7 +6463,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
+     * Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning. # IAM Permissions Calling this method does not require any IAM permissions on `resource`. The response returns the subset of the requested `permissions` that the caller has on `resource`.
      * @example
      * ```js
      * // Before running the sample:
@@ -6815,7 +6815,7 @@ export namespace cloudkms_v1 {
   }
   export interface Params$Resource$Projects$Locations$Ekmconnections$Patch extends StandardParameters {
     /**
-     * Output only. The resource name for the EkmConnection in the format `projects/x/locations/x/ekmConnections/x`.
+     * Identifier. The resource name for the EkmConnection in the format `projects/x/locations/x/ekmConnections/x`.
      */
     name?: string;
     /**
@@ -7157,7 +7157,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Lists KeyHandles.
+     * Lists KeyHandles. For resource types that share a single KeyHandle per project and location, the response can contain more than one `KeyHandle` for the same resource type. This happens when the CryptoKey of an earlier `KeyHandle` is unusable, and a new `KeyHandle` and `CryptoKey` have been provisioned to replace them. For example, a `CryptoKey` becomes unusable when its primary `CryptoKeyVersion` is `DISABLED` or `DESTROYED`.
      * @example
      * ```js
      * // Before running the sample:
@@ -7788,7 +7788,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
+     * Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
      * @example
      * ```js
      * // Before running the sample:
@@ -8083,7 +8083,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+     * Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
      * @example
      * ```js
      * // Before running the sample:
@@ -8234,7 +8234,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
+     * Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning. # IAM Permissions Calling this method does not require any IAM permissions on `resource`. The response returns the subset of the requested `permissions` that the caller has on `resource`.
      * @example
      * ```js
      * // Before running the sample:
@@ -8480,7 +8480,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Create a new CryptoKey within a KeyRing. CryptoKey.purpose and CryptoKey.version_template.algorithm are required.
+     * Create a new CryptoKey within a KeyRing. CryptoKey.purpose and CryptoKey.version_template.algorithm are required. # IAM Permissions Authorization requires the following IAM permission on the specified resource `parent`: - `cloudkms.cryptoKeys.create` Some key configurations require the following additional permissions: - `cloudkms.ekmConnections.use` on the `EkmConnection` specified in crypto_key_backend when protection_level is `EXTERNAL_VPC` and crypto_key_backend is set - `cloudkms.singleTenantHsmInstances.use` on the `SingleTenantHsmInstance` specified in crypto_key_backend when protection_level is `HSM_SINGLE_TENANT` - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `parent` when algorithm is `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `RSA_SIGN_RAW_PKCS1_4096` - `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `parent` when algorithm is `AES_128_CBC` or `AES_256_CBC` - `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `parent` when algorithm is `AES_128_CTR` or `AES_256_CTR`
      * @example
      * ```js
      * // Before running the sample:
@@ -9257,7 +9257,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
+     * Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
      * @example
      * ```js
      * // Before running the sample:
@@ -9558,7 +9558,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Update a CryptoKey.
+     * Update a CryptoKey. # IAM Permissions Authorization requires the following IAM permission on the specified resource `crypto_key.name`: - `cloudkms.cryptoKeys.update` In addition, when updating algorithm, authorization requires: - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `crypto_key.name` when setting algorithm to `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `RSA_SIGN_RAW_PKCS1_4096` - `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `crypto_key.name` when setting algorithm to `AES_128_CBC` or `AES_256_CBC` - `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `crypto_key.name` when setting algorithm to `AES_128_CTR` or `AES_256_CTR`
      * @example
      * ```js
      * // Before running the sample:
@@ -9591,7 +9591,7 @@ export namespace cloudkms_v1 {
      *
      *   // Do the magic
      *   const res = await cloudkms.projects.locations.keyRings.cryptoKeys.patch({
-     *     // Output only. The resource name for this CryptoKey in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x`.
+     *     // Identifier. The resource name for this CryptoKey in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x`.
      *     name: 'projects/my-project/locations/my-location/keyRings/my-keyRing/cryptoKeys/my-cryptoKey',
      *     // Required. List of fields to be updated in this request.
      *     updateMask: 'placeholder-value',
@@ -9727,7 +9727,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+     * Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
      * @example
      * ```js
      * // Before running the sample:
@@ -9881,7 +9881,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
+     * Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning. # IAM Permissions Calling this method does not require any IAM permissions on `resource`. The response returns the subset of the requested `permissions` that the caller has on `resource`.
      * @example
      * ```js
      * // Before running the sample:
@@ -10292,7 +10292,7 @@ export namespace cloudkms_v1 {
   }
   export interface Params$Resource$Projects$Locations$Keyrings$Cryptokeys$Patch extends StandardParameters {
     /**
-     * Output only. The resource name for this CryptoKey in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x`.
+     * Identifier. The resource name for this CryptoKey in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x`.
      */
     name?: string;
     /**
@@ -10668,7 +10668,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Create a new CryptoKeyVersion in a CryptoKey. The server will assign the next sequential id. If unset, state will be set to ENABLED.
+     * Create a new CryptoKeyVersion in a CryptoKey. The server will assign the next sequential id. If unset, state will be set to ENABLED. # IAM Permissions Authorization requires the following IAM permission on the specified resource `parent`: - `cloudkms.cryptoKeyVersions.create` Some key configurations require the following additional permissions: - `cloudkms.ekmConnections.use` on the `EkmConnection` specified in ekm_connection_backend_override when set - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `parent` when the parent key's algorithm is `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `RSA_SIGN_RAW_PKCS1_4096` - `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `parent` when the parent key's algorithm is `AES_128_CBC` or `AES_256_CBC` - `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `parent` when the parent key's algorithm is `AES_128_CTR` or `AES_256_CTR`
      * @example
      * ```js
      * // Before running the sample:
@@ -11325,7 +11325,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Exports a CryptoKeyVersion with a trusted key. The CryptoKeyVersion must have trusted_wrapping_enabled set to true. The CryptoKeyVersion of the [wrapping_key] must have the AES_WRAPPING purpose. The [wrapping_key] must have the AES_256_KWP algorithm.
+     * Exports a CryptoKeyVersion with a trusted key. The CryptoKeyVersion must have trusted_wrapping_enabled set to true. The CryptoKeyVersion of the [wrapping_key] must have the AES_WRAPPING purpose. The [wrapping_key] must have the AES_256_KWP algorithm. # IAM Permissions Authorization requires the following IAM permissions: - `cloudkms.cryptoKeyVersions.get` on `name` - `cloudkms.cryptoKeyVersions.trustedImportExport` on `wrapping_key`
      * @example
      * ```js
      * // Before running the sample:
@@ -11790,7 +11790,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Import wrapped key material into a CryptoKeyVersion. All requests must specify a CryptoKey. If a CryptoKeyVersion is additionally specified in the request, key material will be reimported into that version. Otherwise, a new version will be created, and will be assigned the next sequential id within the CryptoKey.
+     * Import wrapped key material into a CryptoKeyVersion. All requests must specify a CryptoKey. If a CryptoKeyVersion is additionally specified in the request, key material will be reimported into that version. Otherwise, a new version will be created, and will be assigned the next sequential id within the CryptoKey. # IAM Permissions Authorization requires the following IAM permissions: - `cloudkms.cryptoKeyVersions.create` on `parent` when creating a new CryptoKeyVersion (when `crypto_key_version` is not specified), or `cloudkms.cryptoKeyVersions.update` on `crypto_key_version` when reimporting into an existing version - `cloudkms.importJobs.useToImport` on `import_job` Some key configurations require the following additional permissions: - `cloudkms.cryptoKeyVersions.manageRawPKCS1Keys` on `parent` when `algorithm` is `RSA_SIGN_RAW_PKCS1_2048`, `RSA_SIGN_RAW_PKCS1_3072`, or `RSA_SIGN_RAW_PKCS1_4096` - `cloudkms.cryptoKeyVersions.manageRawAesCbcKeys` on `parent` when `algorithm` is `AES_128_CBC` or `AES_256_CBC` - `cloudkms.cryptoKeyVersions.manageRawAesCtrKeys` on `parent` when `algorithm` is `AES_128_CTR` or `AES_256_CTR`
      * @example
      * ```js
      * // Before running the sample:
@@ -11965,7 +11965,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Import wrapped key material into a CryptoKeyVersion with a trusted key. All requests must specify a CryptoKey. If a CryptoKeyVersion is additionally specified in the request, key material will be reimported into that version. Otherwise, a new version will be created, and will be assigned the next sequential id within the CryptoKey. The CryptoKeyVersion will have trusted_wrapping_enabled set to true.
+     * Import wrapped key material into a CryptoKeyVersion with a trusted key. All requests must specify a CryptoKey. If a CryptoKeyVersion is additionally specified in the request, key material will be reimported into that version. Otherwise, a new version will be created, and will be assigned the next sequential id within the CryptoKey. The CryptoKeyVersion will have trusted_wrapping_enabled set to true. # IAM Permissions Authorization requires the following IAM permissions: - `cloudkms.cryptoKeyVersions.create` on `parent` when creating a new CryptoKeyVersion (when `crypto_key_version` is not specified), or `cloudkms.cryptoKeyVersions.update` on `crypto_key_version` when reimporting into an existing version - `cloudkms.cryptoKeyVersions.trustedImportExport` on `importing_key`
      * @example
      * ```js
      * // Before running the sample:
@@ -12620,7 +12620,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Update a CryptoKeyVersion's metadata. state may be changed between ENABLED and DISABLED using this method. See DestroyCryptoKeyVersion and RestoreCryptoKeyVersion to move between other states.
+     * Update a CryptoKeyVersion's metadata. state may be changed between ENABLED and DISABLED using this method. See DestroyCryptoKeyVersion and RestoreCryptoKeyVersion to move between other states. # IAM Permissions Authorization requires the following IAM permission on the specified resource `crypto_key_version.name`: - `cloudkms.cryptoKeyVersions.update` In addition, when changing the `EkmConnection` associated with an `EXTERNAL_VPC` key version (for example, when updating ekm_connection_backend_override or changing protection_level from `EXTERNAL` to `EXTERNAL_VPC`), authorization requires the following IAM permission on the target `EkmConnection`: - `cloudkms.ekmConnections.use`
      * @example
      * ```js
      * // Before running the sample:
@@ -12655,7 +12655,7 @@ export namespace cloudkms_v1 {
      *   const res =
      *     await cloudkms.projects.locations.keyRings.cryptoKeys.cryptoKeyVersions.patch(
      *       {
-     *         // Output only. The resource name for this CryptoKeyVersion in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x/cryptoKeyVersions/x`.
+     *         // Identifier. The resource name for this CryptoKeyVersion in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x/cryptoKeyVersions/x`.
      *         name: 'projects/my-project/locations/my-location/keyRings/my-keyRing/cryptoKeys/my-cryptoKey/cryptoKeyVersions/my-cryptoKeyVersion',
      *         // Required. List of fields to be updated in this request.
      *         updateMask: 'placeholder-value',
@@ -13460,7 +13460,7 @@ export namespace cloudkms_v1 {
   }
   export interface Params$Resource$Projects$Locations$Keyrings$Cryptokeys$Cryptokeyversions$Patch extends StandardParameters {
     /**
-     * Output only. The resource name for this CryptoKeyVersion in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x/cryptoKeyVersions/x`.
+     * Identifier. The resource name for this CryptoKeyVersion in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x/cryptoKeyVersions/x`.
      */
     name?: string;
     /**
@@ -13514,7 +13514,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Create a new ImportJob within a KeyRing. ImportJob.import_method is required.
+     * Create a new ImportJob within a KeyRing. ImportJob.import_method is required. # IAM Permissions Authorization requires the following IAM permission on the specified resource `parent`: - `cloudkms.importJobs.create` In addition, when protection_level is `HSM_SINGLE_TENANT`, authorization requires the following IAM permission on the `SingleTenantHsmInstance` specified in crypto_key_backend: - `cloudkms.singleTenantHsmInstances.use`
      * @example
      * ```js
      * // Before running the sample:
@@ -13836,7 +13836,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
+     * Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.getIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.getIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.getIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.getIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.getIamPolicy` (for an `EkmConnection`)
      * @example
      * ```js
      * // Before running the sample:
@@ -14135,7 +14135,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+     * Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors. # IAM Permissions Authorization requires the following IAM permission on the specified `resource`, depending on the resource type: - `cloudkms.keyRings.setIamPolicy` (for a `KeyRing`) - `cloudkms.cryptoKeys.setIamPolicy` (for a `CryptoKey`) - `cloudkms.importJobs.setIamPolicy` (for an `ImportJob`) - `cloudkms.ekmConfigs.setIamPolicy` (for an `EkmConfig`) - `cloudkms.ekmConnections.setIamPolicy` (for an `EkmConnection`)
      * @example
      * ```js
      * // Before running the sample:
@@ -14289,7 +14289,7 @@ export namespace cloudkms_v1 {
     }
 
     /**
-     * Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
+     * Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning. # IAM Permissions Calling this method does not require any IAM permissions on `resource`. The response returns the subset of the requested `permissions` that the caller has on `resource`.
      * @example
      * ```js
      * // Before running the sample:
