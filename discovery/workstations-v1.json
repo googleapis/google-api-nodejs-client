@@ -1291,7 +1291,7 @@
       }
     }
   },
-  "revision": "20261116",
+  "revision": "20261202",
   "rootUrl": "https://workstations.googleapis.com/",
   "schemas": {
     "Accelerator": {
@@ -1456,7 +1456,8 @@
           "type": "string"
         },
         "runAsUser": {
-          "description": "Optional. If set, overrides the USER specified in the image with the given uid.",
+          "deprecated": true,
+          "description": "Optional. Deprecated: Specify USER in your container image instead. This still runs the container in privileged mode.",
           "format": "int32",
           "type": "integer"
         },
