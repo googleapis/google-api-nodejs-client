@@ -1561,7 +1561,7 @@
       }
     }
   },
-  "revision": "20261129",
+  "revision": "20261213",
   "rootUrl": "https://composer.googleapis.com/",
   "schemas": {
     "AirflowMetadataRetentionPolicyConfig": {
@@ -2135,6 +2135,10 @@
         "softwareConfig": {
           "$ref": "SoftwareConfig",
           "description": "Optional. The configuration settings for software inside the environment."
+        },
+        "userWorkloadsConfig": {
+          "$ref": "UserWorkloadsConfig",
+          "description": "Optional. The configuration for the user workloads (Kubernetes pods started using KubernetesPodOperator) running in the composer-user-workloads namespace. This field is supported for Cloud Composer environments in versions `composer-3-airflow-*.*.*` and newer."
         },
         "webServerConfig": {
           "$ref": "WebServerConfig",
@@ -3212,6 +3216,20 @@
       },
       "type": "object"
     },
+    "UserWorkloadsConfig": {
+      "description": "Configuration for user workloads in a Composer environment.",
+      "id": "UserWorkloadsConfig",
+      "properties": {
+        "serviceAccounts": {
+          "description": "Optional. A list of service accounts used by user workloads. Currently, only KubernetesPodOperator workloads support usage of custom service accounts different from the environment service account. There is a limit of 100 user workloads service accounts per Composer environment. Only used in Composer 3.",
+          "items": {
+            "$ref": "UserWorkloadsServiceAccount"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "UserWorkloadsConfigMap": {
       "description": "User workloads ConfigMap used by Airflow tasks that run with Kubernetes executor or KubernetesPodOperator.",
       "id": "UserWorkloadsConfigMap",
@@ -3247,6 +3265,21 @@
         },
         "type": {
           "description": "Optional. The \"type\" field of Kubernetes Secret. For details see: https://kubernetes.io/docs/concepts/configuration/secret/#secret-types",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UserWorkloadsServiceAccount": {
+      "description": "Describes a Kubernetes Service Account and its corresponding Google Service Account.",
+      "id": "UserWorkloadsServiceAccount",
+      "properties": {
+        "googleServiceAccount": {
+          "description": "Required. The email address of the Google Service Account that will be used by the Kubernetes Service Account.",
+          "type": "string"
+        },
+        "kubernetesServiceAccount": {
+          "description": "Required. The name of the Kubernetes Service Account to be created in the Kubernetes cluster.",
           "type": "string"
         }
       },

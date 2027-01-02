@@ -490,6 +490,10 @@ export namespace composer_v1beta1 {
      */
     softwareConfig?: Schema$SoftwareConfig;
     /**
+     * Optional. The configuration for the user workloads (Kubernetes pods started using KubernetesPodOperator) running in the composer-user-workloads namespace. This field is supported for Cloud Composer environments in versions `composer-3-airflow-*.*.*` and newer.
+     */
+    userWorkloadsConfig?: Schema$UserWorkloadsConfig;
+    /**
      * Optional. The configuration settings for the Airflow web server App Engine instance. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*.
      */
     webServerConfig?: Schema$WebServerConfig;
@@ -1278,6 +1282,15 @@ export namespace composer_v1beta1 {
     memoryGb?: number | null;
   }
   /**
+   * Configuration for user workloads in a Composer environment.
+   */
+  export interface Schema$UserWorkloadsConfig {
+    /**
+     * Optional. A list of service accounts used by user workloads. Currently, only KubernetesPodOperator workloads support usage of custom service accounts different from the environment service account. There is a limit of 100 user workloads service accounts per Composer environment. Only used in Composer 3.
+     */
+    serviceAccounts?: Schema$UserWorkloadsServiceAccount[];
+  }
+  /**
    * User workloads ConfigMap used by Airflow tasks that run with Kubernetes executor or KubernetesPodOperator.
    */
   export interface Schema$UserWorkloadsConfigMap {
@@ -1306,6 +1319,19 @@ export namespace composer_v1beta1 {
      * Optional. The "type" field of Kubernetes Secret. For details see: https://kubernetes.io/docs/concepts/configuration/secret/#secret-types
      */
     type?: string | null;
+  }
+  /**
+   * Describes a Kubernetes Service Account and its corresponding Google Service Account.
+   */
+  export interface Schema$UserWorkloadsServiceAccount {
+    /**
+     * Required. The email address of the Google Service Account that will be used by the Kubernetes Service Account.
+     */
+    googleServiceAccount?: string | null;
+    /**
+     * Required. The name of the Kubernetes Service Account to be created in the Kubernetes cluster.
+     */
+    kubernetesServiceAccount?: string | null;
   }
   /**
    * The configuration settings for the Airflow web server App Engine instance. Supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*.
