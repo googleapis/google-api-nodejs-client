@@ -466,6 +466,10 @@ export namespace dataplex_v1 {
      */
     displayOrder?: number | null;
     /**
+     * Optional. The Search annotation defines how a field is indexed and retrieved in search.
+     */
+    search?: Schema$GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch;
+    /**
      * Optional. You can use String Type annotations to specify special meaning to string fields. The following values are supported: richText: The field must be interpreted as a rich text field. markdown: The field must be interpreted as a markdown field. url: A fully qualified URL link. resource: A service qualified resource reference.
      */
     stringType?: string | null;
@@ -473,6 +477,15 @@ export namespace dataplex_v1 {
      * Optional. Suggested hints for string fields. You can use them to suggest values to users through console.
      */
     stringValues?: string[] | null;
+  }
+  /**
+   * The Search annotation defines how a field is indexed and retrieved in search.
+   */
+  export interface Schema$GoogleCloudDataplexV1AspectTypeMetadataTemplateAnnotationsSearch {
+    /**
+     * Optional. Marks a field as retrievable so that its value is returned in SearchEntriesResult.aspect_field_values of semantic search results (SearchEntriesRequest.semantic_search set to true). Can only be set on primitive and enum fields, including the items of arrays and maps. Ignored for aspect types whose data_classification is METADATA_AND_DATA.
+     */
+    retrievable?: boolean | null;
   }
   /**
    * Definition of the constraints of a field.
@@ -894,6 +907,51 @@ export namespace dataplex_v1 {
    */
   export interface Schema$GoogleCloudDataplexV1CancelMetadataJobRequest {}
   /**
+   * A change event represents a single change to a resource in the Knowledge Catalog.The old_state and new_state fields (of type ResourceState) represent the state of the resource before and after the change, respectively. For CREATE events, old_state is not set. For DELETE events, new_state is not set.These states are not full copies of the resource, but are stripped down to contain only: The fields that were actually modified in this change, as specified in the change_mask. Resource identifiers and required fields necessary to identify and interpret the resource: For EntryGroup: name is omitted as it is already present in ChangeEvent.resource. For Entry: entry_type (Required). name is omitted as it is already present in ChangeEvent.resource. For EntryLink: entry_link_type (Required). entry_references is included for CREATE and DELETE events. name is omitted as it is already present in ChangeEvent.resource. Modified aspects (contained within Entry or EntryLink), whose keys are listed in aspect_keys. The populated fields of each Aspect depend on how the aspect changed: For created aspects (present only in new_state): only data and, if set, aspect_source are populated. Other fields such as aspect_type and path are omitted (they can be derived from the aspect map key). For updated aspects (present in old_state and new_state): only the modified fields among data and aspect_source are populated. For example, an aspect_source-only update populates only aspect_source and omits data (omitting data does not indicate that data was cleared). Other fields such as aspect_type and path are omitted. For deleted aspects (present only in old_state): the full Aspect before deletion is populated, including aspect_type, path (for Entry), data, aspect_source (if set), and output-only metadata fields (create_time and update_time).Output-only metadata fields of the resource, create_time and update_time, are excluded from old_state and new_state as they are redundant with the ChangeEvent's own event_time.
+   */
+  export interface Schema$GoogleCloudDataplexV1ChangeEvent {
+    /**
+     * Output only. The type of action that triggered this change event.
+     */
+    actionType?: string | null;
+    /**
+     * Output only. The keys of the Aspects that were modified in this change. Only populated if the changed resource is an Entry or EntryLink. Uses the same key format as Entry.aspects and EntryLink.aspects: {project_number\}.{location_id\}.{aspect_type_id\} for top-level aspects, or {project_number\}.{location_id\}.{aspect_type_id\}@{path\} for path-level Entry aspects.
+     */
+    aspectKeys?: string[] | null;
+    /**
+     * Output only. The email address of the user or service account that initiated the change.
+     */
+    author?: string | null;
+    /**
+     * Output only. The field mask containing the paths of the fields modified in this change. For CREATE and DELETE actions, this mask contains a single path '*' representing a full change of all fields in the resource.
+     */
+    changeMask?: string | null;
+    /**
+     * Output only. The time when the change was applied to the catalog.
+     */
+    eventTime?: string | null;
+    /**
+     * Output only. Identifier. The relative resource name of the change event, in the format: projects/{project_id_or_number\}/locations/{location_id\}/entryGroups/{entry_group_id\}/changeEvents/{change_event_id\}.
+     */
+    name?: string | null;
+    /**
+     * Output only. The state of the resource after this change was applied. In case of DELETE, this field is not set. This sub-message is populated ONLY with the fields specified in the change_mask and ONLY with the aspects specified in aspect_keys. This field is omitted in ListChangeEvents and only returned in GetChangeEvent.
+     */
+    newState?: Schema$GoogleCloudDataplexV1ResourceState;
+    /**
+     * Output only. The state of the resource before this change was applied. In case of CREATE, this field is not set. This sub-message is populated ONLY with the fields specified in the change_mask and ONLY with the aspects specified in aspect_keys. This field is omitted in ListChangeEvents and only returned in GetChangeEvent.
+     */
+    oldState?: Schema$GoogleCloudDataplexV1ResourceState;
+    /**
+     * Output only. The relative resource name of the resource that was changed, e.g.: projects/{project_id\}/locations/{location_id\}/entryGroups/{entry_group_id\}/entries/{entry_id\}.
+     */
+    resource?: string | null;
+    /**
+     * Output only. The type of resource that was changed.
+     */
+    resourceType?: string | null;
+  }
+  /**
    * Represents a proposed change to a metadata resource.
    */
   export interface Schema$GoogleCloudDataplexV1ChangeRequest {
@@ -1027,15 +1085,15 @@ export namespace dataplex_v1 {
    */
   export interface Schema$GoogleCloudDataplexV1ContactIdentity {
     /**
-     * Optional. Email ID or freeform ID of the Contact person.
+     * Optional. Email ID or freeform ID of the Contact person. If provided, must not be blank and cannot have leading or trailing whitespace.
      */
     contactId?: string | null;
     /**
-     * Required. Name of the contact person for the Data Domain; unvalidated freeform text.
+     * Required. Name of the contact person for the Data Domain; freeform text. Must not be blank and cannot have leading or trailing whitespace.
      */
     contactName?: string | null;
     /**
-     * Required. Designation of the person i.e. Data Steward or Data Analyst. Example values: owner, steward, producer, admin.
+     * Required. Designation of the person i.e. Data Steward or Data Analyst. Example values: owner, steward, producer, admin. Must not be blank and cannot have leading or trailing whitespace.
      */
     contactRole?: string | null;
   }
@@ -1044,7 +1102,7 @@ export namespace dataplex_v1 {
    */
   export interface Schema$GoogleCloudDataplexV1Contacts {
     /**
-     * Required. Identities of the business contacts.
+     * Required. Identities of the business contacts. Must not be empty, and at least one contact must have the role owner.
      */
     identities?: Schema$GoogleCloudDataplexV1ContactIdentity[];
   }
@@ -1147,6 +1205,10 @@ export namespace dataplex_v1 {
     accessGroupConfigs?: {
       [key: string]: Schema$GoogleCloudDataplexV1DataAssetAccessGroupConfig;
     } | null;
+    /**
+     * Output only. Type of the data asset.
+     */
+    assetType?: string | null;
     /**
      * Output only. The time at which the data asset was created.
      */
@@ -2120,6 +2182,78 @@ export namespace dataplex_v1 {
     state?: string | null;
   }
   /**
+   * DataQualityRollupDimensionResult provides a per-dimension view of the rollup results.
+   */
+  export interface Schema$GoogleCloudDataplexV1DataQualityRollupDimensionResult {
+    /**
+     * Output only. The dimension config specified in the DataQualityRollupSpec, as is.
+     */
+    dimension?: Schema$GoogleCloudDataplexV1DataQualityRollupDimensionThreshold;
+    /**
+     * Output only. Number of member assets evaluated for this dimension in a Data Product scan.
+     */
+    evaluatedAssetCount?: number | null;
+    /**
+     * Output only. Whether the dimension passed or failed.
+     */
+    passed?: boolean | null;
+    /**
+     * Output only. The dimension-level data quality score for this data scan job.The score ranges between 0.0, 100.0.
+     */
+    score?: number | null;
+  }
+  /**
+   * DataQualityRollupDimensionThreshold provides a threshold for a dimension.
+   */
+  export interface Schema$GoogleCloudDataplexV1DataQualityRollupDimensionThreshold {
+    /**
+     * Required. The name of the dimension. Only predefined dimensions are supported. Allowed values are: COMPLETENESS, ACCURACY, CONSISTENCY, VALIDITY, UNIQUENESS, FRESHNESS, and VOLUME.
+     */
+    name?: string | null;
+    /**
+     * Required. The minimum passing quality score threshold in 0.0, 100.0.
+     */
+    threshold?: number | null;
+  }
+  /**
+   * The output of a data quality rollup scan.
+   */
+  export interface Schema$GoogleCloudDataplexV1DataQualityRollupResult {
+    /**
+     * Output only. The status of publishing the data scan as Dataplex Universal Catalog metadata.
+     */
+    catalogPublishingStatus?: Schema$GoogleCloudDataplexV1DataScanCatalogPublishingStatus;
+    /**
+     * Output only. A list of results at the dimension level.
+     */
+    dimensionResults?: Schema$GoogleCloudDataplexV1DataQualityRollupDimensionResult[];
+    /**
+     * Output only. Overall data quality result -- true if all thresholds passed.
+     */
+    passed?: boolean | null;
+    /**
+     * Output only. The overall data quality score in 0.0, 100.0.
+     */
+    score?: number | null;
+  }
+  /**
+   * Settings for a data quality rollup scan.
+   */
+  export interface Schema$GoogleCloudDataplexV1DataQualityRollupSpec {
+    /**
+     * Optional. If set, the latest DataScan job result will be published as Dataplex Universal Catalog metadata.
+     */
+    catalogPublishingEnabled?: boolean | null;
+    /**
+     * Optional. The dimension thresholds for the data quality rollup scan.
+     */
+    dimensionThresholds?: Schema$GoogleCloudDataplexV1DataQualityRollupDimensionThreshold[];
+    /**
+     * Optional. The minimum passing quality score threshold in 0.0, 100.0.
+     */
+    overallScoreThreshold?: number | null;
+  }
+  /**
    * A rule captures data quality intent about a data source.
    */
   export interface Schema$GoogleCloudDataplexV1DataQualityRule {
@@ -2680,7 +2814,7 @@ export namespace dataplex_v1 {
     scoreThreshold?: number | null;
   }
   /**
-   * Represents a user-visible job which provides the insights for the related data source.For example: Data quality: generates queries based on the rules and runs against the data to get data quality check results. For more information, see Auto data quality overview (https://cloud.google.com/dataplex/docs/auto-data-quality-overview). Data profile: analyzes the data in tables and generates insights about the structure, content and relationships (such as null percent, cardinality, min/max/mean, etc). For more information, see About data profiling (https://cloud.google.com/dataplex/docs/data-profiling-overview). Data discovery: scans data in Cloud Storage buckets to extract and then catalog metadata. For more information, see Discover and catalog Cloud Storage data (https://cloud.google.com/bigquery/docs/automatic-discovery). Data documentation: analyzes the table or dataset metadata and generates insights. For tables, insights include descriptions and sample SQL queries. For datasets, insights include descriptions, schema relationships and sample SQL queries. For more information, see Generate data insights in BigQuery (https://cloud.google.com/bigquery/docs/data-insights).
+   * Represents a user-visible job which provides the insights for the related data source.For example: Data quality: generates queries based on the rules and runs against the data to get data quality check results. For more information, see Auto data quality overview (https://cloud.google.com/dataplex/docs/auto-data-quality-overview). Data profile: analyzes the data in tables and generates insights about the structure, content and relationships (such as null percent, cardinality, min/max/mean, etc). For more information, see About data profiling (https://cloud.google.com/dataplex/docs/data-profiling-overview). Data discovery: scans data in Cloud Storage buckets to extract and then catalog metadata. For more information, see Discover and catalog Cloud Storage data (https://cloud.google.com/bigquery/docs/automatic-discovery). Data documentation: analyzes the table or dataset metadata and generates insights. For tables, insights include descriptions and sample SQL queries. For datasets, insights include descriptions, schema relationships and sample SQL queries. For more information, see Generate data insights in BigQuery (https://cloud.google.com/bigquery/docs/data-insights). Data quality rollup: computes overall and per-dimension data quality scores for a data product and evaluates them against the configured thresholds.
    */
   export interface Schema$GoogleCloudDataplexV1DataScan {
     /**
@@ -2719,6 +2853,14 @@ export namespace dataplex_v1 {
      * Output only. The result of a data quality scan.
      */
     dataQualityResult?: Schema$GoogleCloudDataplexV1DataQualityResult;
+    /**
+     * Output only. The result of a data quality rollup scan.
+     */
+    dataQualityRollupResult?: Schema$GoogleCloudDataplexV1DataQualityRollupResult;
+    /**
+     * Optional. Settings for a data quality rollup scan.
+     */
+    dataQualityRollupSpec?: Schema$GoogleCloudDataplexV1DataQualityRollupSpec;
     /**
      * Settings for a data quality scan.
      */
@@ -3061,6 +3203,14 @@ export namespace dataplex_v1 {
      */
     dataQualityResult?: Schema$GoogleCloudDataplexV1DataQualityResult;
     /**
+     * Output only. The result of a data quality rollup scan.
+     */
+    dataQualityRollupResult?: Schema$GoogleCloudDataplexV1DataQualityRollupResult;
+    /**
+     * Output only. Settings for a data quality rollup scan.
+     */
+    dataQualityRollupSpec?: Schema$GoogleCloudDataplexV1DataQualityRollupSpec;
+    /**
      * Output only. Settings for a data quality scan.
      */
     dataQualitySpec?: Schema$GoogleCloudDataplexV1DataQualitySpec;
@@ -3106,7 +3256,7 @@ export namespace dataplex_v1 {
      */
     entity?: string | null;
     /**
-     * Immutable. The service-qualified full resource name of the cloud resource for a DataScan job to scan against. The field could either be: Cloud Storage bucket for DataDiscoveryScan Format: //storage.googleapis.com/projects/PROJECT_ID/buckets/BUCKET_ID or BigQuery table of type "TABLE" for DataProfileScan/DataQualityScan/DataDocumentationScan Format: //bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID/tables/TABLE_ID or BigQuery dataset for DataDocumentationScan only Format: //bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID
+     * Immutable. The service-qualified full resource name of the cloud resource for a DataScan job to scan against. The field could either be: Cloud Storage bucket for DataDiscoveryScan Format: //storage.googleapis.com/projects/PROJECT_ID/buckets/BUCKET_ID or BigQuery table of type "TABLE" for DataProfileScan/DataQualityScan/DataDocumentationScan Format: //bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID/tables/TABLE_ID or BigQuery dataset for DataDocumentationScan only Format: //bigquery.googleapis.com/projects/PROJECT_ID/datasets/DATASET_ID or Data product for DataQualityRollupScan only Format: //dataplex.googleapis.com/projects/PROJECT_ID/locations/LOCATION_ID/dataProducts/DATA_PRODUCT_ID
      */
     resource?: string | null;
   }
@@ -4308,6 +4458,19 @@ export namespace dataplex_v1 {
     nextPageToken?: string | null;
   }
   /**
+   * Response message for ListChangeEvents.
+   */
+  export interface Schema$GoogleCloudDataplexV1ListChangeEventsResponse {
+    /**
+     * The list of ChangeEvents.
+     */
+    changeEvents?: Schema$GoogleCloudDataplexV1ChangeEvent[];
+    /**
+     * A token, which can be sent as page_token to retrieve the next page. If this field is omitted, there are no subsequent pages.
+     */
+    nextPageToken?: string | null;
+  }
+  /**
    * Response message for ListChangeRequests.
    */
   export interface Schema$GoogleCloudDataplexV1ListChangeRequestsResponse {
@@ -5142,6 +5305,23 @@ export namespace dataplex_v1 {
     changeRequestName?: string | null;
   }
   /**
+   * Wrapper for polymorphic resource payloads. Represents a partial state of a resource in a ChangeEvent. See the ChangeEvent documentation for details on which fields are populated in this message.
+   */
+  export interface Schema$GoogleCloudDataplexV1ResourceState {
+    /**
+     * Output only. The state of the Entry.
+     */
+    entry?: Schema$GoogleCloudDataplexV1Entry;
+    /**
+     * Output only. The state of the EntryGroup.
+     */
+    entryGroup?: Schema$GoogleCloudDataplexV1EntryGroup;
+    /**
+     * Output only. The state of the EntryLink.
+     */
+    entryLink?: Schema$GoogleCloudDataplexV1EntryLink;
+  }
+  /**
    * Run DataScan Request
    */
   export interface Schema$GoogleCloudDataplexV1RunDataScanRequest {}
@@ -5277,6 +5457,10 @@ export namespace dataplex_v1 {
    * A single result of a SearchEntries request.
    */
   export interface Schema$GoogleCloudDataplexV1SearchEntriesResult {
+    /**
+     * Values of the retrievable fields of the aspects of the entry, populated for semantic search (SearchEntriesRequest.semantic_search set to true).
+     */
+    aspectFieldValues?: Schema$GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue[];
     dataplexEntry?: Schema$GoogleCloudDataplexV1Entry;
     /**
      * Linked resource name.
@@ -5286,6 +5470,19 @@ export namespace dataplex_v1 {
      * Snippets.
      */
     snippets?: Schema$GoogleCloudDataplexV1SearchEntriesResultSnippets;
+  }
+  /**
+   * Represents a single value from an aspect.
+   */
+  export interface Schema$GoogleCloudDataplexV1SearchEntriesResultAspectFieldValue {
+    /**
+     * Canonical path of the aspect field. For struct_value, the aspect key: {project_id\}.{location\}.{aspect_type_id\}, followed by @{path\} for an aspect on a path of the entry, such as a column.
+     */
+    path?: string | null;
+    /**
+     * The retrievable fields of an aspect, keyed by field name, with nested records as structs and arrays as lists.
+     */
+    structValue?: {[key: string]: any} | null;
   }
   /**
    * Snippets for the entry, contains HTML-style highlighting for matched tokens, will be used in UI.
@@ -8578,7 +8775,7 @@ export namespace dataplex_v1 {
     }
 
     /**
-     * Looks up LLM Context for the specified resources.Note: For each resource, LookupContext retrieves up to 5 linked Business Glossary terms (definition entry links) and includes up to 25 top-level schema fields by default (when all_schema_fields is false, subject to context_budget). On wide tables with many column-level glossary terms, some linked terms may not be returned.
+     * Looks up LLM Context for the specified resources.Note: For each resource, LookupContext retrieves up to 10 linked Business Glossary terms (definition entry links) and includes up to 25 top-level schema fields by default (when all_schema_fields is false, subject to context_budget). On wide tables with many column-level glossary terms, some linked terms may not be returned.
      * @example
      * ```js
      * // Before running the sample:
@@ -17258,6 +17455,7 @@ export namespace dataplex_v1 {
      *       // request body parameters
      *       // {
      *       //   "accessGroupConfigs": {},
+     *       //   "assetType": "my_assetType",
      *       //   "createTime": "my_createTime",
      *       //   "etag": "my_etag",
      *       //   "labels": {},
@@ -17572,6 +17770,7 @@ export namespace dataplex_v1 {
      *   // Example response
      *   // {
      *   //   "accessGroupConfigs": {},
+     *   //   "assetType": "my_assetType",
      *   //   "createTime": "my_createTime",
      *   //   "etag": "my_etag",
      *   //   "labels": {},
@@ -17890,6 +18089,7 @@ export namespace dataplex_v1 {
      *       // request body parameters
      *       // {
      *       //   "accessGroupConfigs": {},
+     *       //   "assetType": "my_assetType",
      *       //   "createTime": "my_createTime",
      *       //   "etag": "my_etag",
      *       //   "labels": {},
@@ -18152,6 +18352,8 @@ export namespace dataplex_v1 {
      *       //   "dataProfileResult": {},
      *       //   "dataProfileSpec": {},
      *       //   "dataQualityResult": {},
+     *       //   "dataQualityRollupResult": {},
+     *       //   "dataQualityRollupSpec": {},
      *       //   "dataQualitySpec": {},
      *       //   "description": "my_description",
      *       //   "displayName": "my_displayName",
@@ -18635,6 +18837,8 @@ export namespace dataplex_v1 {
      *   //   "dataProfileResult": {},
      *   //   "dataProfileSpec": {},
      *   //   "dataQualityResult": {},
+     *   //   "dataQualityRollupResult": {},
+     *   //   "dataQualityRollupSpec": {},
      *   //   "dataQualitySpec": {},
      *   //   "description": "my_description",
      *   //   "displayName": "my_displayName",
@@ -19114,6 +19318,8 @@ export namespace dataplex_v1 {
      *       //   "dataProfileResult": {},
      *       //   "dataProfileSpec": {},
      *       //   "dataQualityResult": {},
+     *       //   "dataQualityRollupResult": {},
+     *       //   "dataQualityRollupSpec": {},
      *       //   "dataQualitySpec": {},
      *       //   "description": "my_description",
      *       //   "displayName": "my_displayName",
@@ -19846,7 +20052,7 @@ export namespace dataplex_v1 {
     }
 
     /**
-     * Cancels a running/pending DataScan job.
+     * Cancels a running or pending DataScanJob resource.Canceling a job for a DataScan resource of type DATA_DOCUMENTATION is not supported. You can cancel jobs only for DataScan resources of type DATA_QUALITY, DATA_PROFILE, DATA_DISCOVERY, or DATA_QUALITY_ROLLUP.
      * @example
      * ```js
      * // Before running the sample:
@@ -20207,6 +20413,8 @@ export namespace dataplex_v1 {
      *   //   "dataProfileResult": {},
      *   //   "dataProfileSpec": {},
      *   //   "dataQualityResult": {},
+     *   //   "dataQualityRollupResult": {},
+     *   //   "dataQualityRollupSpec": {},
      *   //   "dataQualitySpec": {},
      *   //   "endTime": "my_endTime",
      *   //   "message": "my_message",
@@ -21554,10 +21762,13 @@ export namespace dataplex_v1 {
 
   export class Resource$Projects$Locations$Entrygroups {
     context: APIRequestContext;
+    changeEvents: Resource$Projects$Locations$Entrygroups$Changeevents;
     entries: Resource$Projects$Locations$Entrygroups$Entries;
     entryLinks: Resource$Projects$Locations$Entrygroups$Entrylinks;
     constructor(context: APIRequestContext) {
       this.context = context;
+      this.changeEvents =
+        new Resource$Projects$Locations$Entrygroups$Changeevents(this.context);
       this.entries = new Resource$Projects$Locations$Entrygroups$Entries(
         this.context
       );
@@ -23284,6 +23495,358 @@ export namespace dataplex_v1 {
      * Request body metadata
      */
     requestBody?: Schema$GoogleIamV1TestIamPermissionsRequest;
+  }
+
+  export class Resource$Projects$Locations$Entrygroups$Changeevents {
+    context: APIRequestContext;
+    constructor(context: APIRequestContext) {
+      this.context = context;
+    }
+
+    /**
+     * Gets details of a single ChangeEvent.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/dataplex.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const dataplex = google.dataplex('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await dataplex.projects.locations.entryGroups.changeEvents.get({
+     *     // Required. The resource name of the ChangeEvent, in the format: projects/{project_id_or_number\}/locations/{location_id\}/entryGroups/{entry_group_id\}/changeEvents/{change_event_id\}.
+     *     name: 'projects/my-project/locations/my-location/entryGroups/my-entryGroup/changeEvents/my-changeEvent',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "actionType": "my_actionType",
+     *   //   "aspectKeys": [],
+     *   //   "author": "my_author",
+     *   //   "changeMask": "my_changeMask",
+     *   //   "eventTime": "my_eventTime",
+     *   //   "name": "my_name",
+     *   //   "newState": {},
+     *   //   "oldState": {},
+     *   //   "resource": "my_resource",
+     *   //   "resourceType": "my_resourceType"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    get(
+      params: Params$Resource$Projects$Locations$Entrygroups$Changeevents$Get,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    get(
+      params?: Params$Resource$Projects$Locations$Entrygroups$Changeevents$Get,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$GoogleCloudDataplexV1ChangeEvent>
+    >;
+    get(
+      params: Params$Resource$Projects$Locations$Entrygroups$Changeevents$Get,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    get(
+      params: Params$Resource$Projects$Locations$Entrygroups$Changeevents$Get,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ChangeEvent>,
+      callback: BodyResponseCallback<Schema$GoogleCloudDataplexV1ChangeEvent>
+    ): void;
+    get(
+      params: Params$Resource$Projects$Locations$Entrygroups$Changeevents$Get,
+      callback: BodyResponseCallback<Schema$GoogleCloudDataplexV1ChangeEvent>
+    ): void;
+    get(
+      callback: BodyResponseCallback<Schema$GoogleCloudDataplexV1ChangeEvent>
+    ): void;
+    get(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Entrygroups$Changeevents$Get
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ChangeEvent>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ChangeEvent>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ChangeEvent>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$GoogleCloudDataplexV1ChangeEvent>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Entrygroups$Changeevents$Get;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Entrygroups$Changeevents$Get;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://dataplex.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$GoogleCloudDataplexV1ChangeEvent>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$GoogleCloudDataplexV1ChangeEvent>(
+          parameters
+        );
+      }
+    }
+
+    /**
+     * Lists ChangeEvents under an entry group, or across all entry groups in a project and location (using wildcard -). Results are returned in reverse chronological order (event_time descending). The new_state and old_state fields in the returned ChangeEvent objects are omitted. Use GetChangeEvent to retrieve them.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/dataplex.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const dataplex = google.dataplex('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/dataplex.read-write',
+     *       'https://www.googleapis.com/auth/dataplex.readonly',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await dataplex.projects.locations.entryGroups.changeEvents.list({
+     *     // Optional. Filter expression to restrict the returned change events. Supported filter fields and operators: - resource: Exact match (=) or prefix match (:). - resource_type: Exact match (=). - action_type: Exact match (=). - author: Exact match (=). - event_time: Relational operators (\>, \>=, <, <=). - aspect_keys: Has element operator (:). Filters by modified aspect keys.String equality (=) and aspect_keys (:) support * wildcards. * cannot be escaped to match a literal asterisk in these operators (\* is still treated as a wildcard), whereas resource: performs a literal prefix match.
+     *     filter: 'placeholder-value',
+     *     // Optional. Maximum number of ChangeEvents to return. The service may return fewer than this value. If unspecified, at most 10 events will be returned. The maximum value is 100; values above 100 will be coerced to 100.
+     *     pageSize: 'placeholder-value',
+     *     // Optional. A page token, received from a previous ListChangeEvents call. Provide this to retrieve the subsequent page.
+     *     pageToken: 'placeholder-value',
+     *     // Required. The parent entry group name, in the format: projects/{project_id_or_number\}/locations/{location_id\}/entryGroups/{entry_group_id\}. Use - as the entry_group_id to list change events across all entry groups.
+     *     parent:
+     *       'projects/my-project/locations/my-location/entryGroups/my-entryGroup',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "changeEvents": [],
+     *   //   "nextPageToken": "my_nextPageToken"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    list(
+      params: Params$Resource$Projects$Locations$Entrygroups$Changeevents$List,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    list(
+      params?: Params$Resource$Projects$Locations$Entrygroups$Changeevents$List,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$GoogleCloudDataplexV1ListChangeEventsResponse>
+    >;
+    list(
+      params: Params$Resource$Projects$Locations$Entrygroups$Changeevents$List,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    list(
+      params: Params$Resource$Projects$Locations$Entrygroups$Changeevents$List,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ListChangeEventsResponse>,
+      callback: BodyResponseCallback<Schema$GoogleCloudDataplexV1ListChangeEventsResponse>
+    ): void;
+    list(
+      params: Params$Resource$Projects$Locations$Entrygroups$Changeevents$List,
+      callback: BodyResponseCallback<Schema$GoogleCloudDataplexV1ListChangeEventsResponse>
+    ): void;
+    list(
+      callback: BodyResponseCallback<Schema$GoogleCloudDataplexV1ListChangeEventsResponse>
+    ): void;
+    list(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Entrygroups$Changeevents$List
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ListChangeEventsResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ListChangeEventsResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$GoogleCloudDataplexV1ListChangeEventsResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$GoogleCloudDataplexV1ListChangeEventsResponse>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Entrygroups$Changeevents$List;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Entrygroups$Changeevents$List;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://dataplex.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+parent}/changeEvents').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$GoogleCloudDataplexV1ListChangeEventsResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$GoogleCloudDataplexV1ListChangeEventsResponse>(
+          parameters
+        );
+      }
+    }
+  }
+
+  export interface Params$Resource$Projects$Locations$Entrygroups$Changeevents$Get extends StandardParameters {
+    /**
+     * Required. The resource name of the ChangeEvent, in the format: projects/{project_id_or_number\}/locations/{location_id\}/entryGroups/{entry_group_id\}/changeEvents/{change_event_id\}.
+     */
+    name?: string;
+  }
+  export interface Params$Resource$Projects$Locations$Entrygroups$Changeevents$List extends StandardParameters {
+    /**
+     * Optional. Filter expression to restrict the returned change events. Supported filter fields and operators: - resource: Exact match (=) or prefix match (:). - resource_type: Exact match (=). - action_type: Exact match (=). - author: Exact match (=). - event_time: Relational operators (\>, \>=, <, <=). - aspect_keys: Has element operator (:). Filters by modified aspect keys.String equality (=) and aspect_keys (:) support * wildcards. * cannot be escaped to match a literal asterisk in these operators (\* is still treated as a wildcard), whereas resource: performs a literal prefix match.
+     */
+    filter?: string;
+    /**
+     * Optional. Maximum number of ChangeEvents to return. The service may return fewer than this value. If unspecified, at most 10 events will be returned. The maximum value is 100; values above 100 will be coerced to 100.
+     */
+    pageSize?: number;
+    /**
+     * Optional. A page token, received from a previous ListChangeEvents call. Provide this to retrieve the subsequent page.
+     */
+    pageToken?: string;
+    /**
+     * Required. The parent entry group name, in the format: projects/{project_id_or_number\}/locations/{location_id\}/entryGroups/{entry_group_id\}. Use - as the entry_group_id to list change events across all entry groups.
+     */
+    parent?: string;
   }
 
   export class Resource$Projects$Locations$Entrygroups$Entries {
