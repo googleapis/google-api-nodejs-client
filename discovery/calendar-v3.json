@@ -946,7 +946,7 @@
               "type": "boolean"
             },
             "sendUpdates": {
-              "description": "Guests who should receive notifications about the deletion of the event.",
+              "description": "Guests who should receive notifications about the deletion of the event. The default is externalOnly.",
               "enum": [
                 "all",
                 "externalOnly",
@@ -1117,7 +1117,7 @@
               "type": "boolean"
             },
             "sendUpdates": {
-              "description": "Whether to send notifications about the creation of the new event. Note that some emails might still be sent. The default is false.",
+              "description": "Guests who should receive notifications about the creation of the new event. The default is externalOnly.",
               "enum": [
                 "all",
                 "externalOnly",
@@ -1432,7 +1432,7 @@
               "type": "boolean"
             },
             "sendUpdates": {
-              "description": "Guests who should receive notifications about the change of the event's organizer.",
+              "description": "Guests who should receive notifications about the change of the event's organizer. The default is externalOnly.",
               "enum": [
                 "all",
                 "externalOnly",
@@ -1512,7 +1512,7 @@
               "type": "boolean"
             },
             "sendUpdates": {
-              "description": "Guests who should receive notifications about the event update (for example, title changes, etc.).",
+              "description": "Guests who should receive notifications about the event update (for example, title changes, etc.). The default is externalOnly.",
               "enum": [
                 "all",
                 "externalOnly",
@@ -1567,7 +1567,7 @@
               "type": "boolean"
             },
             "sendUpdates": {
-              "description": "Guests who should receive notifications about the creation of the new event.",
+              "description": "Guests who should receive notifications about the creation of the new event. The default is externalOnly.",
               "enum": [
                 "all",
                 "externalOnly",
@@ -1654,7 +1654,7 @@
               "type": "boolean"
             },
             "sendUpdates": {
-              "description": "Guests who should receive notifications about the event update (for example, title changes, etc.).",
+              "description": "Guests who should receive notifications about the event update (for example, title changes, etc.). The default is externalOnly.",
               "enum": [
                 "all",
                 "externalOnly",
@@ -1978,7 +1978,7 @@
       }
     }
   },
-  "revision": "20261030",
+  "revision": "20261207",
   "rootUrl": "https://www.googleapis.com/",
   "schemas": {
     "Acl": {
