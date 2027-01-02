@@ -15132,11 +15132,11 @@ export namespace chromemanagement_v1 {
      *
      *   // Do the magic
      *   const res = await chromemanagement.customers.telemetry.devices.list({
-     *     // Optional. Only include resources that match the filter. Requests that don't specify a "reports_timestamp" value will default to returning only recent reports. Specify "reports_timestamp\>=0" to get all report data. Supported filter fields: - org_unit_id - serial_number - device_id - reports_timestamp The "reports_timestamp" filter accepts either the Unix Epoch milliseconds format or the RFC3339 UTC "Zulu" format with nanosecond resolution and up to nine fractional digits. Both formats should be surrounded by simple double quotes. Examples: "2014-10-02T15:01:23Z", "2014-10-02T15:01:23.045123456Z", "1679283943823".
+     *     // Optional. Only include resources that match the filter. Requests that don't specify a "reports_timestamp" value will default to returning only recent reports. Specify "reports_timestamp\>=0" to get all report data. Supported filter fields: * `org_unit_id` * `serial_number` * `device_id` * `reports_timestamp`: Accepts either the Unix Epoch milliseconds format or the RFC3339 UTC "Zulu" format with nanosecond resolution and up to nine fractional digits. Both formats should be surrounded by simple double quotes. Examples: "2014-10-02T15:01:23Z", "2014-10-02T15:01:23.045123456Z", "1679283943823". * `status`: Equality (`=`) only; accepts the case-insensitive values `ACTIVE` (default unless filtering by `device_id`), `DISABLED`, `DEPROVISIONED`, or `ALL` (any of those three states). May be specified at most once and cannot be combined with `device_id`.
      *     filter: 'placeholder-value',
      *     // Maximum number of results to return. Default value is 100. Maximum value is 1000.
      *     pageSize: 'placeholder-value',
-     *     // Token to specify next page in the list.
+     *     // Token to specify next page in the list. When paginating, all other parameters provided to `ListTelemetryDevices` must match the call that provided the page token.
      *     pageToken: 'placeholder-value',
      *     // Required. Customer id or "my_customer" to use the customer associated to the account making the request.
      *     parent: 'customers/my-customer',
@@ -15271,7 +15271,7 @@ export namespace chromemanagement_v1 {
   }
   export interface Params$Resource$Customers$Telemetry$Devices$List extends StandardParameters {
     /**
-     * Optional. Only include resources that match the filter. Requests that don't specify a "reports_timestamp" value will default to returning only recent reports. Specify "reports_timestamp\>=0" to get all report data. Supported filter fields: - org_unit_id - serial_number - device_id - reports_timestamp The "reports_timestamp" filter accepts either the Unix Epoch milliseconds format or the RFC3339 UTC "Zulu" format with nanosecond resolution and up to nine fractional digits. Both formats should be surrounded by simple double quotes. Examples: "2014-10-02T15:01:23Z", "2014-10-02T15:01:23.045123456Z", "1679283943823".
+     * Optional. Only include resources that match the filter. Requests that don't specify a "reports_timestamp" value will default to returning only recent reports. Specify "reports_timestamp\>=0" to get all report data. Supported filter fields: * `org_unit_id` * `serial_number` * `device_id` * `reports_timestamp`: Accepts either the Unix Epoch milliseconds format or the RFC3339 UTC "Zulu" format with nanosecond resolution and up to nine fractional digits. Both formats should be surrounded by simple double quotes. Examples: "2014-10-02T15:01:23Z", "2014-10-02T15:01:23.045123456Z", "1679283943823". * `status`: Equality (`=`) only; accepts the case-insensitive values `ACTIVE` (default unless filtering by `device_id`), `DISABLED`, `DEPROVISIONED`, or `ALL` (any of those three states). May be specified at most once and cannot be combined with `device_id`.
      */
     filter?: string;
     /**
@@ -15279,7 +15279,7 @@ export namespace chromemanagement_v1 {
      */
     pageSize?: number;
     /**
-     * Token to specify next page in the list.
+     * Token to specify next page in the list. When paginating, all other parameters provided to `ListTelemetryDevices` must match the call that provided the page token.
      */
     pageToken?: string;
     /**
