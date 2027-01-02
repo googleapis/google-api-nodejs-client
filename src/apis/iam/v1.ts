@@ -166,6 +166,15 @@ export namespace iam_v1 {
     permissionDelta?: Schema$PermissionDelta;
   }
   /**
+   * Represents the metadata for an installed app.
+   */
+  export interface Schema$AppMetadata {
+    /**
+     * Required. Immutable. The OAuth client ID of the app to be installed.
+     */
+    clientId?: string | null;
+  }
+  /**
    * Defines which workloads can receive an identity within a pool. When an AttestationRule is defined under a managed identity, matching workloads may receive that identity.
    */
   export interface Schema$AttestationRule {
@@ -671,6 +680,19 @@ export namespace iam_v1 {
      * To retrieve the next page of results, set ListServiceAccountsRequest.page_token to this value.
      */
     nextPageToken?: string | null;
+  }
+  /**
+   * Response message for ListWorkforcePoolInstalledApps.
+   */
+  export interface Schema$ListWorkforcePoolInstalledAppsResponse {
+    /**
+     * Optional. A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages.
+     */
+    nextPageToken?: string | null;
+    /**
+     * Output only. A list of workforce pool installed apps.
+     */
+    workforcePoolInstalledApps?: Schema$WorkforcePoolInstalledApp[];
   }
   /**
    * Response message for ListWorkforcePoolProviderKeys.
@@ -1445,6 +1467,10 @@ export namespace iam_v1 {
     restoredAccount?: Schema$ServiceAccount;
   }
   /**
+   * Request message for UndeleteWorkforcePoolInstalledApp.
+   */
+  export interface Schema$UndeleteWorkforcePoolInstalledAppRequest {}
+  /**
    * Request message for UndeleteWorkforcePoolProviderKey.
    */
   export interface Schema$UndeleteWorkforcePoolProviderKeyRequest {}
@@ -1531,6 +1557,39 @@ export namespace iam_v1 {
     sessionDuration?: string | null;
     /**
      * Output only. The state of the pool.
+     */
+    state?: string | null;
+  }
+  /**
+   * Represents a workforce pool installed app. Used to indicate that a workforce pool administrator has completed the installation process, thereby giving consent for the installed app, that is, OAuth Client, to access workforce pool users' information and resources.
+   */
+  export interface Schema$WorkforcePoolInstalledApp {
+    /**
+     * All scopes supported by Workforce Identity Federation are granted for the installed application.
+     */
+    allScopesGranted?: boolean | null;
+    /**
+     * Immutable. Metadata for the app.
+     */
+    appMetadata?: Schema$AppMetadata;
+    /**
+     * Optional. A description of the workforce pool installed app. Cannot exceed 256 characters.
+     */
+    description?: string | null;
+    /**
+     * Optional. A display name of the workforce pool installed app Cannot exceed 32 characters.
+     */
+    displayName?: string | null;
+    /**
+     * Output only. Time after which the workforce pool installed app will be permanently purged and cannot be recovered.
+     */
+    expireTime?: string | null;
+    /**
+     * Identifier. The resource name of the workforce pool installed app. Format: `locations/{location\}/workforcePools/{workforce_pool\}/installedApps/{installed_app\}`
+     */
+    name?: string | null;
+    /**
+     * Output only. The state of the workforce pool installed app.
      */
     state?: string | null;
   }
@@ -2199,11 +2258,15 @@ export namespace iam_v1 {
 
   export class Resource$Locations$Workforcepools {
     context: APIRequestContext;
+    installedApps: Resource$Locations$Workforcepools$Installedapps;
     operations: Resource$Locations$Workforcepools$Operations;
     providers: Resource$Locations$Workforcepools$Providers;
     subjects: Resource$Locations$Workforcepools$Subjects;
     constructor(context: APIRequestContext) {
       this.context = context;
+      this.installedApps = new Resource$Locations$Workforcepools$Installedapps(
+        this.context
+      );
       this.operations = new Resource$Locations$Workforcepools$Operations(
         this.context
       );
@@ -3654,6 +3717,1002 @@ export namespace iam_v1 {
      * Request body metadata
      */
     requestBody?: Schema$UndeleteWorkforcePoolRequest;
+  }
+
+  export class Resource$Locations$Workforcepools$Installedapps {
+    context: APIRequestContext;
+    constructor(context: APIRequestContext) {
+      this.context = context;
+    }
+
+    /**
+     * Creates a new WorkforcePoolInstalledApp in a WorkforcePool. You cannot reuse the name of a deleted workforce pool installed app until 30 days after deletion.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/iam.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const iam = google.iam('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await iam.locations.workforcePools.installedApps.create({
+     *     // Required. The pool to create this workforce pool installed app in. Format: `locations/{location\}/workforcePools/{workforce_pool\}`
+     *     parent: 'locations/my-location/workforcePools/my-workforcePool',
+     *     // Required. The ID to use for the workforce pool installed app, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters `[a-z0-9-]`. The prefix `gcp-` is reserved for use by Google, and may not be specified.
+     *     workforcePoolInstalledAppId: 'placeholder-value',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "allScopesGranted": false,
+     *       //   "appMetadata": {},
+     *       //   "description": "my_description",
+     *       //   "displayName": "my_displayName",
+     *       //   "expireTime": "my_expireTime",
+     *       //   "name": "my_name",
+     *       //   "state": "my_state"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "allScopesGranted": false,
+     *   //   "appMetadata": {},
+     *   //   "description": "my_description",
+     *   //   "displayName": "my_displayName",
+     *   //   "expireTime": "my_expireTime",
+     *   //   "name": "my_name",
+     *   //   "state": "my_state"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    create(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Create,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    create(
+      params?: Params$Resource$Locations$Workforcepools$Installedapps$Create,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$WorkforcePoolInstalledApp>>;
+    create(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Create,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    create(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Create,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>,
+      callback: BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+    ): void;
+    create(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Create,
+      callback: BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+    ): void;
+    create(
+      callback: BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+    ): void;
+    create(
+      paramsOrCallback?:
+        | Params$Resource$Locations$Workforcepools$Installedapps$Create
+        | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$WorkforcePoolInstalledApp>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Locations$Workforcepools$Installedapps$Create;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Locations$Workforcepools$Installedapps$Create;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://iam.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+parent}/installedApps').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$WorkforcePoolInstalledApp>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$WorkforcePoolInstalledApp>(parameters);
+      }
+    }
+
+    /**
+     * Deletes a WorkforcePoolInstalledApp. You can undelete a workforce pool installed app for 30 days. After 30 days, deletion is permanent. You cannot update deleted workforce pool installed apps. However, you can view and list them.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/iam.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const iam = google.iam('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await iam.locations.workforcePools.installedApps.delete({
+     *     // Required. The name of the workforce pool installed app to delete. Format: `locations/{location\}/workforcePools/{workforce_pool\}/installedApps/{installed_app\}`
+     *     name: 'locations/my-location/workforcePools/my-workforcePool/installedApps/my-installedApp',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "allScopesGranted": false,
+     *   //   "appMetadata": {},
+     *   //   "description": "my_description",
+     *   //   "displayName": "my_displayName",
+     *   //   "expireTime": "my_expireTime",
+     *   //   "name": "my_name",
+     *   //   "state": "my_state"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    delete(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Delete,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    delete(
+      params?: Params$Resource$Locations$Workforcepools$Installedapps$Delete,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$WorkforcePoolInstalledApp>>;
+    delete(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Delete,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    delete(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Delete,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>,
+      callback: BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+    ): void;
+    delete(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Delete,
+      callback: BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+    ): void;
+    delete(
+      callback: BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+    ): void;
+    delete(
+      paramsOrCallback?:
+        | Params$Resource$Locations$Workforcepools$Installedapps$Delete
+        | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$WorkforcePoolInstalledApp>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Locations$Workforcepools$Installedapps$Delete;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Locations$Workforcepools$Installedapps$Delete;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://iam.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'DELETE',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$WorkforcePoolInstalledApp>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$WorkforcePoolInstalledApp>(parameters);
+      }
+    }
+
+    /**
+     * Gets an individual WorkforcePoolInstalledApp.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/iam.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const iam = google.iam('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await iam.locations.workforcePools.installedApps.get({
+     *     // Required. The name of the workforce pool installed app to retrieve. Format: `locations/{location\}/workforcePools/{workforce_pool\}/installedApps/{installed_app\}`
+     *     name: 'locations/my-location/workforcePools/my-workforcePool/installedApps/my-installedApp',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "allScopesGranted": false,
+     *   //   "appMetadata": {},
+     *   //   "description": "my_description",
+     *   //   "displayName": "my_displayName",
+     *   //   "expireTime": "my_expireTime",
+     *   //   "name": "my_name",
+     *   //   "state": "my_state"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    get(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Get,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    get(
+      params?: Params$Resource$Locations$Workforcepools$Installedapps$Get,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$WorkforcePoolInstalledApp>>;
+    get(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Get,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    get(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Get,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>,
+      callback: BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+    ): void;
+    get(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Get,
+      callback: BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+    ): void;
+    get(callback: BodyResponseCallback<Schema$WorkforcePoolInstalledApp>): void;
+    get(
+      paramsOrCallback?:
+        | Params$Resource$Locations$Workforcepools$Installedapps$Get
+        | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$WorkforcePoolInstalledApp>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Locations$Workforcepools$Installedapps$Get;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Locations$Workforcepools$Installedapps$Get;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://iam.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$WorkforcePoolInstalledApp>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$WorkforcePoolInstalledApp>(parameters);
+      }
+    }
+
+    /**
+     * Lists all non-deleted WorkforcePoolInstalledApps in a WorkforcePool. If `show_deleted` is set to `true`, then deleted installed apps are also listed.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/iam.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const iam = google.iam('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await iam.locations.workforcePools.installedApps.list({
+     *     // Optional. The maximum number of workforce pool installed apps to return. If unspecified, at most 50 workforce pool installed apps will be returned. The maximum value is 100; values above 100 are truncated to 100.
+     *     pageSize: 'placeholder-value',
+     *     // Optional. A page token, received from a previous `ListWorkforcePoolInstalledApps` call. Provide this to retrieve the subsequent page.
+     *     pageToken: 'placeholder-value',
+     *     // Required. The parent to list installed apps, format: 'locations/{location\}/workforcePools/{workforce_pool\}'
+     *     parent: 'locations/my-location/workforcePools/my-workforcePool',
+     *     // Optional. Whether to return soft-deleted workforce pool installed apps.
+     *     showDeleted: 'placeholder-value',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "nextPageToken": "my_nextPageToken",
+     *   //   "workforcePoolInstalledApps": []
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    list(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$List,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    list(
+      params?: Params$Resource$Locations$Workforcepools$Installedapps$List,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$ListWorkforcePoolInstalledAppsResponse>
+    >;
+    list(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$List,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    list(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$List,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$ListWorkforcePoolInstalledAppsResponse>,
+      callback: BodyResponseCallback<Schema$ListWorkforcePoolInstalledAppsResponse>
+    ): void;
+    list(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$List,
+      callback: BodyResponseCallback<Schema$ListWorkforcePoolInstalledAppsResponse>
+    ): void;
+    list(
+      callback: BodyResponseCallback<Schema$ListWorkforcePoolInstalledAppsResponse>
+    ): void;
+    list(
+      paramsOrCallback?:
+        | Params$Resource$Locations$Workforcepools$Installedapps$List
+        | BodyResponseCallback<Schema$ListWorkforcePoolInstalledAppsResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ListWorkforcePoolInstalledAppsResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ListWorkforcePoolInstalledAppsResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$ListWorkforcePoolInstalledAppsResponse>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Locations$Workforcepools$Installedapps$List;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Locations$Workforcepools$Installedapps$List;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://iam.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+parent}/installedApps').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ListWorkforcePoolInstalledAppsResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ListWorkforcePoolInstalledAppsResponse>(
+          parameters
+        );
+      }
+    }
+
+    /**
+     * Updates an existing WorkforcePoolInstalledApp.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/iam.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const iam = google.iam('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await iam.locations.workforcePools.installedApps.patch({
+     *     // Identifier. The resource name of the workforce pool installed app. Format: `locations/{location\}/workforcePools/{workforce_pool\}/installedApps/{installed_app\}`
+     *     name: 'locations/my-location/workforcePools/my-workforcePool/installedApps/my-installedApp',
+     *     // Required. The list of fields to update.
+     *     updateMask: 'placeholder-value',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "allScopesGranted": false,
+     *       //   "appMetadata": {},
+     *       //   "description": "my_description",
+     *       //   "displayName": "my_displayName",
+     *       //   "expireTime": "my_expireTime",
+     *       //   "name": "my_name",
+     *       //   "state": "my_state"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "allScopesGranted": false,
+     *   //   "appMetadata": {},
+     *   //   "description": "my_description",
+     *   //   "displayName": "my_displayName",
+     *   //   "expireTime": "my_expireTime",
+     *   //   "name": "my_name",
+     *   //   "state": "my_state"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    patch(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Patch,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    patch(
+      params?: Params$Resource$Locations$Workforcepools$Installedapps$Patch,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$WorkforcePoolInstalledApp>>;
+    patch(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Patch,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    patch(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Patch,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>,
+      callback: BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+    ): void;
+    patch(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Patch,
+      callback: BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+    ): void;
+    patch(
+      callback: BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+    ): void;
+    patch(
+      paramsOrCallback?:
+        | Params$Resource$Locations$Workforcepools$Installedapps$Patch
+        | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$WorkforcePoolInstalledApp>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Locations$Workforcepools$Installedapps$Patch;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Locations$Workforcepools$Installedapps$Patch;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://iam.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'PATCH',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$WorkforcePoolInstalledApp>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$WorkforcePoolInstalledApp>(parameters);
+      }
+    }
+
+    /**
+     * Undeletes a WorkforcePoolInstalledApp, as long as it was deleted fewer than 30 days ago.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/iam.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const iam = google.iam('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await iam.locations.workforcePools.installedApps.undelete({
+     *     // Required. The name of the workforce pool installed app to undelete. Format: `locations/{location\}/workforcePools/{workforce_pool\}/installedApps/{installed_app\}`
+     *     name: 'locations/my-location/workforcePools/my-workforcePool/installedApps/my-installedApp',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {}
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "allScopesGranted": false,
+     *   //   "appMetadata": {},
+     *   //   "description": "my_description",
+     *   //   "displayName": "my_displayName",
+     *   //   "expireTime": "my_expireTime",
+     *   //   "name": "my_name",
+     *   //   "state": "my_state"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    undelete(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Undelete,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    undelete(
+      params?: Params$Resource$Locations$Workforcepools$Installedapps$Undelete,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$WorkforcePoolInstalledApp>>;
+    undelete(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Undelete,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    undelete(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Undelete,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>,
+      callback: BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+    ): void;
+    undelete(
+      params: Params$Resource$Locations$Workforcepools$Installedapps$Undelete,
+      callback: BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+    ): void;
+    undelete(
+      callback: BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+    ): void;
+    undelete(
+      paramsOrCallback?:
+        | Params$Resource$Locations$Workforcepools$Installedapps$Undelete
+        | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$WorkforcePoolInstalledApp>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$WorkforcePoolInstalledApp>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Locations$Workforcepools$Installedapps$Undelete;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Locations$Workforcepools$Installedapps$Undelete;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://iam.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}:undelete').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$WorkforcePoolInstalledApp>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$WorkforcePoolInstalledApp>(parameters);
+      }
+    }
+  }
+
+  export interface Params$Resource$Locations$Workforcepools$Installedapps$Create extends StandardParameters {
+    /**
+     * Required. The pool to create this workforce pool installed app in. Format: `locations/{location\}/workforcePools/{workforce_pool\}`
+     */
+    parent?: string;
+    /**
+     * Required. The ID to use for the workforce pool installed app, which becomes the final component of the resource name. This value should be 4-32 characters, and may contain the characters `[a-z0-9-]`. The prefix `gcp-` is reserved for use by Google, and may not be specified.
+     */
+    workforcePoolInstalledAppId?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$WorkforcePoolInstalledApp;
+  }
+  export interface Params$Resource$Locations$Workforcepools$Installedapps$Delete extends StandardParameters {
+    /**
+     * Required. The name of the workforce pool installed app to delete. Format: `locations/{location\}/workforcePools/{workforce_pool\}/installedApps/{installed_app\}`
+     */
+    name?: string;
+  }
+  export interface Params$Resource$Locations$Workforcepools$Installedapps$Get extends StandardParameters {
+    /**
+     * Required. The name of the workforce pool installed app to retrieve. Format: `locations/{location\}/workforcePools/{workforce_pool\}/installedApps/{installed_app\}`
+     */
+    name?: string;
+  }
+  export interface Params$Resource$Locations$Workforcepools$Installedapps$List extends StandardParameters {
+    /**
+     * Optional. The maximum number of workforce pool installed apps to return. If unspecified, at most 50 workforce pool installed apps will be returned. The maximum value is 100; values above 100 are truncated to 100.
+     */
+    pageSize?: number;
+    /**
+     * Optional. A page token, received from a previous `ListWorkforcePoolInstalledApps` call. Provide this to retrieve the subsequent page.
+     */
+    pageToken?: string;
+    /**
+     * Required. The parent to list installed apps, format: 'locations/{location\}/workforcePools/{workforce_pool\}'
+     */
+    parent?: string;
+    /**
+     * Optional. Whether to return soft-deleted workforce pool installed apps.
+     */
+    showDeleted?: boolean;
+  }
+  export interface Params$Resource$Locations$Workforcepools$Installedapps$Patch extends StandardParameters {
+    /**
+     * Identifier. The resource name of the workforce pool installed app. Format: `locations/{location\}/workforcePools/{workforce_pool\}/installedApps/{installed_app\}`
+     */
+    name?: string;
+    /**
+     * Required. The list of fields to update.
+     */
+    updateMask?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$WorkforcePoolInstalledApp;
+  }
+  export interface Params$Resource$Locations$Workforcepools$Installedapps$Undelete extends StandardParameters {
+    /**
+     * Required. The name of the workforce pool installed app to undelete. Format: `locations/{location\}/workforcePools/{workforce_pool\}/installedApps/{installed_app\}`
+     */
+    name?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$UndeleteWorkforcePoolInstalledAppRequest;
   }
 
   export class Resource$Locations$Workforcepools$Operations {
@@ -8902,11 +9961,527 @@ export namespace iam_v1 {
 
   export class Resource$Organizations {
     context: APIRequestContext;
+    locations: Resource$Organizations$Locations;
     roles: Resource$Organizations$Roles;
     constructor(context: APIRequestContext) {
       this.context = context;
+      this.locations = new Resource$Organizations$Locations(this.context);
       this.roles = new Resource$Organizations$Roles(this.context);
     }
+  }
+
+  export class Resource$Organizations$Locations {
+    context: APIRequestContext;
+    workloadIdentityPools: Resource$Organizations$Locations$Workloadidentitypools;
+    constructor(context: APIRequestContext) {
+      this.context = context;
+      this.workloadIdentityPools =
+        new Resource$Organizations$Locations$Workloadidentitypools(
+          this.context
+        );
+    }
+  }
+
+  export class Resource$Organizations$Locations$Workloadidentitypools {
+    context: APIRequestContext;
+    constructor(context: APIRequestContext) {
+      this.context = context;
+    }
+
+    /**
+     * Gets an individual WorkloadIdentityPool.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/iam.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const iam = google.iam('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await iam.organizations.locations.workloadIdentityPools.get({
+     *     // Required. The name of the pool to retrieve.
+     *     name: 'organizations/my-organization/locations/my-location/workloadIdentityPools/my-workloadIdentityPool',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "description": "my_description",
+     *   //   "disabled": false,
+     *   //   "displayName": "my_displayName",
+     *   //   "expireTime": "my_expireTime",
+     *   //   "inlineCertificateIssuanceConfig": {},
+     *   //   "inlineTrustConfig": {},
+     *   //   "mode": "my_mode",
+     *   //   "name": "my_name",
+     *   //   "state": "my_state"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    get(
+      params: Params$Resource$Organizations$Locations$Workloadidentitypools$Get,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    get(
+      params?: Params$Resource$Organizations$Locations$Workloadidentitypools$Get,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$WorkloadIdentityPool>>;
+    get(
+      params: Params$Resource$Organizations$Locations$Workloadidentitypools$Get,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    get(
+      params: Params$Resource$Organizations$Locations$Workloadidentitypools$Get,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$WorkloadIdentityPool>,
+      callback: BodyResponseCallback<Schema$WorkloadIdentityPool>
+    ): void;
+    get(
+      params: Params$Resource$Organizations$Locations$Workloadidentitypools$Get,
+      callback: BodyResponseCallback<Schema$WorkloadIdentityPool>
+    ): void;
+    get(callback: BodyResponseCallback<Schema$WorkloadIdentityPool>): void;
+    get(
+      paramsOrCallback?:
+        | Params$Resource$Organizations$Locations$Workloadidentitypools$Get
+        | BodyResponseCallback<Schema$WorkloadIdentityPool>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$WorkloadIdentityPool>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$WorkloadIdentityPool>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$WorkloadIdentityPool>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Organizations$Locations$Workloadidentitypools$Get;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Organizations$Locations$Workloadidentitypools$Get;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://iam.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$WorkloadIdentityPool>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$WorkloadIdentityPool>(parameters);
+      }
+    }
+
+    /**
+     * Lists all non-deleted WorkloadIdentityPools in a project. If `show_deleted` is set to `true`, then deleted pools are also listed.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/iam.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const iam = google.iam('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await iam.organizations.locations.workloadIdentityPools.list({
+     *     // The maximum number of pools to return. If unspecified, at most 50 pools are returned. The maximum value is 1000; values above are 1000 truncated to 1000.
+     *     pageSize: 'placeholder-value',
+     *     // A page token, received from a previous `ListWorkloadIdentityPools` call. Provide this to retrieve the subsequent page.
+     *     pageToken: 'placeholder-value',
+     *     // Required. The parent resource to list pools for.
+     *     parent: 'organizations/my-organization/locations/my-location',
+     *     // Whether to return soft-deleted pools.
+     *     showDeleted: 'placeholder-value',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "nextPageToken": "my_nextPageToken",
+     *   //   "workloadIdentityPools": []
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    list(
+      params: Params$Resource$Organizations$Locations$Workloadidentitypools$List,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    list(
+      params?: Params$Resource$Organizations$Locations$Workloadidentitypools$List,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$ListWorkloadIdentityPoolsResponse>
+    >;
+    list(
+      params: Params$Resource$Organizations$Locations$Workloadidentitypools$List,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    list(
+      params: Params$Resource$Organizations$Locations$Workloadidentitypools$List,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$ListWorkloadIdentityPoolsResponse>,
+      callback: BodyResponseCallback<Schema$ListWorkloadIdentityPoolsResponse>
+    ): void;
+    list(
+      params: Params$Resource$Organizations$Locations$Workloadidentitypools$List,
+      callback: BodyResponseCallback<Schema$ListWorkloadIdentityPoolsResponse>
+    ): void;
+    list(
+      callback: BodyResponseCallback<Schema$ListWorkloadIdentityPoolsResponse>
+    ): void;
+    list(
+      paramsOrCallback?:
+        | Params$Resource$Organizations$Locations$Workloadidentitypools$List
+        | BodyResponseCallback<Schema$ListWorkloadIdentityPoolsResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ListWorkloadIdentityPoolsResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ListWorkloadIdentityPoolsResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$ListWorkloadIdentityPoolsResponse>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Organizations$Locations$Workloadidentitypools$List;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Organizations$Locations$Workloadidentitypools$List;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://iam.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+parent}/workloadIdentityPools').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ListWorkloadIdentityPoolsResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ListWorkloadIdentityPoolsResponse>(
+          parameters
+        );
+      }
+    }
+
+    /**
+     * Updates an existing WorkloadIdentityPool.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/iam.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const iam = google.iam('v1');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await iam.organizations.locations.workloadIdentityPools.patch({
+     *     // Identifier. The resource name of the pool.
+     *     name: 'organizations/my-organization/locations/my-location/workloadIdentityPools/my-workloadIdentityPool',
+     *     // Required. The list of fields to update.
+     *     updateMask: 'placeholder-value',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "description": "my_description",
+     *       //   "disabled": false,
+     *       //   "displayName": "my_displayName",
+     *       //   "expireTime": "my_expireTime",
+     *       //   "inlineCertificateIssuanceConfig": {},
+     *       //   "inlineTrustConfig": {},
+     *       //   "mode": "my_mode",
+     *       //   "name": "my_name",
+     *       //   "state": "my_state"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "done": false,
+     *   //   "error": {},
+     *   //   "metadata": {},
+     *   //   "name": "my_name",
+     *   //   "response": {}
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    patch(
+      params: Params$Resource$Organizations$Locations$Workloadidentitypools$Patch,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    patch(
+      params?: Params$Resource$Organizations$Locations$Workloadidentitypools$Patch,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Operation>>;
+    patch(
+      params: Params$Resource$Organizations$Locations$Workloadidentitypools$Patch,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    patch(
+      params: Params$Resource$Organizations$Locations$Workloadidentitypools$Patch,
+      options: MethodOptions | BodyResponseCallback<Schema$Operation>,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    patch(
+      params: Params$Resource$Organizations$Locations$Workloadidentitypools$Patch,
+      callback: BodyResponseCallback<Schema$Operation>
+    ): void;
+    patch(callback: BodyResponseCallback<Schema$Operation>): void;
+    patch(
+      paramsOrCallback?:
+        | Params$Resource$Organizations$Locations$Workloadidentitypools$Patch
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Operation>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Operation> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Operation>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Organizations$Locations$Workloadidentitypools$Patch;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Organizations$Locations$Workloadidentitypools$Patch;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://iam.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1/{+name}').replace(/([^:]\/)\/+/g, '$1'),
+            method: 'PATCH',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['name'],
+        pathParams: ['name'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Operation>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Operation>(parameters);
+      }
+    }
+  }
+
+  export interface Params$Resource$Organizations$Locations$Workloadidentitypools$Get extends StandardParameters {
+    /**
+     * Required. The name of the pool to retrieve.
+     */
+    name?: string;
+  }
+  export interface Params$Resource$Organizations$Locations$Workloadidentitypools$List extends StandardParameters {
+    /**
+     * The maximum number of pools to return. If unspecified, at most 50 pools are returned. The maximum value is 1000; values above are 1000 truncated to 1000.
+     */
+    pageSize?: number;
+    /**
+     * A page token, received from a previous `ListWorkloadIdentityPools` call. Provide this to retrieve the subsequent page.
+     */
+    pageToken?: string;
+    /**
+     * Required. The parent resource to list pools for.
+     */
+    parent?: string;
+    /**
+     * Whether to return soft-deleted pools.
+     */
+    showDeleted?: boolean;
+  }
+  export interface Params$Resource$Organizations$Locations$Workloadidentitypools$Patch extends StandardParameters {
+    /**
+     * Identifier. The resource name of the pool.
+     */
+    name?: string;
+    /**
+     * Required. The list of fields to update.
+     */
+    updateMask?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$WorkloadIdentityPool;
   }
 
   export class Resource$Organizations$Roles {
