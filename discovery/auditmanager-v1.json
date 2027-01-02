@@ -31,13 +31,13 @@
     },
     {
       "description": "Regional Endpoint",
-      "endpointUrl": "https://auditmanager.europe-west1.rep.googleapis.com/",
-      "location": "europe-west1"
+      "endpointUrl": "https://auditmanager.asia-south1.rep.googleapis.com/",
+      "location": "asia-south1"
     },
     {
       "description": "Regional Endpoint",
-      "endpointUrl": "https://auditmanager.asia-south1.rep.googleapis.com/",
-      "location": "asia-south1"
+      "endpointUrl": "https://auditmanager.europe-west1.rep.googleapis.com/",
+      "location": "europe-west1"
     }
   ],
   "fullyEncodeReservedExpansion": true,
@@ -134,6 +134,35 @@
       "resources": {
         "locations": {
           "methods": {
+            "downloadCertifications": {
+              "description": "Download multiple compliance documents in a single zip file.",
+              "flatPath": "v1/folders/{foldersId}/locations/{locationsId}:downloadCertifications",
+              "httpMethod": "POST",
+              "id": "auditmanager.folders.locations.downloadCertifications",
+              "parameterOrder": [
+                "name"
+              ],
+              "parameters": {
+                "name": {
+                  "description": "Required. The name of the organization, folder, or project that you want to download compliance documents for. Supported formats include: `organizations/{organization}/locations/global` `folders/{folder}/locations/global` `projects/{project}/locations/global`",
+                  "location": "path",
+                  "pattern": "^folders/[^/]+/locations/[^/]+$",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "path": "v1/{+name}:downloadCertifications",
+              "request": {
+                "$ref": "DownloadCertificationsRequest"
+              },
+              "response": {
+                "$ref": "DownloadCertificationsResponse"
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/cloud-auditmanager",
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
             "enrollResource": {
               "description": "Adds your project, folder, or organization to Audit Manager. This method creates the Audit Manager service agent in your workload and grants required permissions to the service agent. If you make this request on a workload that's already enrolled, then this method overrides the existing set of destinations.",
               "flatPath": "v1/folders/{foldersId}/locations/{locationsId}:enrollResource",
@@ -264,7 +293,7 @@
             "auditSchedules": {
               "methods": {
                 "create": {
-                  "description": "Creates a new audit schedule in a given project and location.",
+                  "description": "Creates a new audit schedule in a given location for an organization, folder, or project.",
                   "flatPath": "v1/folders/{foldersId}/locations/{locationsId}/auditSchedules",
                   "httpMethod": "POST",
                   "id": "auditmanager.folders.locations.auditSchedules.create",
@@ -278,7 +307,7 @@
                       "type": "string"
                     },
                     "parent": {
-                      "description": "Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`",
+                      "description": "Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}`",
                       "location": "path",
                       "pattern": "^folders/[^/]+/locations/[^/]+$",
                       "required": true,
@@ -329,7 +358,7 @@
                   ]
                 },
                 "list": {
-                  "description": "Lists audit schedules in a given project and location.",
+                  "description": "Lists audit schedules in a given location for an organization, folder, or project.",
                   "flatPath": "v1/folders/{foldersId}/locations/{locationsId}/auditSchedules",
                   "httpMethod": "GET",
                   "id": "auditmanager.folders.locations.auditSchedules.list",
@@ -620,6 +649,35 @@
       "resources": {
         "locations": {
           "methods": {
+            "downloadCertifications": {
+              "description": "Download multiple compliance documents in a single zip file.",
+              "flatPath": "v1/organizations/{organizationsId}/locations/{locationsId}:downloadCertifications",
+              "httpMethod": "POST",
+              "id": "auditmanager.organizations.locations.downloadCertifications",
+              "parameterOrder": [
+                "name"
+              ],
+              "parameters": {
+                "name": {
+                  "description": "Required. The name of the organization, folder, or project that you want to download compliance documents for. Supported formats include: `organizations/{organization}/locations/global` `folders/{folder}/locations/global` `projects/{project}/locations/global`",
+                  "location": "path",
+                  "pattern": "^organizations/[^/]+/locations/[^/]+$",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "path": "v1/{+name}:downloadCertifications",
+              "request": {
+                "$ref": "DownloadCertificationsRequest"
+              },
+              "response": {
+                "$ref": "DownloadCertificationsResponse"
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/cloud-auditmanager",
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
             "enrollResource": {
               "description": "Adds your project, folder, or organization to Audit Manager. This method creates the Audit Manager service agent in your workload and grants required permissions to the service agent. If you make this request on a workload that's already enrolled, then this method overrides the existing set of destinations.",
               "flatPath": "v1/organizations/{organizationsId}/locations/{locationsId}:enrollResource",
@@ -750,7 +808,7 @@
             "auditSchedules": {
               "methods": {
                 "create": {
-                  "description": "Creates a new audit schedule in a given project and location.",
+                  "description": "Creates a new audit schedule in a given location for an organization, folder, or project.",
                   "flatPath": "v1/organizations/{organizationsId}/locations/{locationsId}/auditSchedules",
                   "httpMethod": "POST",
                   "id": "auditmanager.organizations.locations.auditSchedules.create",
@@ -764,7 +822,7 @@
                       "type": "string"
                     },
                     "parent": {
-                      "description": "Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`",
+                      "description": "Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}`",
                       "location": "path",
                       "pattern": "^organizations/[^/]+/locations/[^/]+$",
                       "required": true,
@@ -815,7 +873,7 @@
                   ]
                 },
                 "list": {
-                  "description": "Lists audit schedules in a given project and location.",
+                  "description": "Lists audit schedules in a given location for an organization, folder, or project.",
                   "flatPath": "v1/organizations/{organizationsId}/locations/{locationsId}/auditSchedules",
                   "httpMethod": "GET",
                   "id": "auditmanager.organizations.locations.auditSchedules.list",
@@ -1238,6 +1296,35 @@
       "resources": {
         "locations": {
           "methods": {
+            "downloadCertifications": {
+              "description": "Download multiple compliance documents in a single zip file.",
+              "flatPath": "v1/projects/{projectsId}/locations/{locationsId}:downloadCertifications",
+              "httpMethod": "POST",
+              "id": "auditmanager.projects.locations.downloadCertifications",
+              "parameterOrder": [
+                "name"
+              ],
+              "parameters": {
+                "name": {
+                  "description": "Required. The name of the organization, folder, or project that you want to download compliance documents for. Supported formats include: `organizations/{organization}/locations/global` `folders/{folder}/locations/global` `projects/{project}/locations/global`",
+                  "location": "path",
+                  "pattern": "^projects/[^/]+/locations/[^/]+$",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "path": "v1/{+name}:downloadCertifications",
+              "request": {
+                "$ref": "DownloadCertificationsRequest"
+              },
+              "response": {
+                "$ref": "DownloadCertificationsResponse"
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/cloud-auditmanager",
+                "https://www.googleapis.com/auth/cloud-platform"
+              ]
+            },
             "enrollResource": {
               "description": "Adds your project, folder, or organization to Audit Manager. This method creates the Audit Manager service agent in your workload and grants required permissions to the service agent. If you make this request on a workload that's already enrolled, then this method overrides the existing set of destinations.",
               "flatPath": "v1/projects/{projectsId}/locations/{locationsId}:enrollResource",
@@ -1442,7 +1529,7 @@
             "auditSchedules": {
               "methods": {
                 "create": {
-                  "description": "Creates a new audit schedule in a given project and location.",
+                  "description": "Creates a new audit schedule in a given location for an organization, folder, or project.",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/auditSchedules",
                   "httpMethod": "POST",
                   "id": "auditmanager.projects.locations.auditSchedules.create",
@@ -1456,7 +1543,7 @@
                       "type": "string"
                     },
                     "parent": {
-                      "description": "Required. Project or folder that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}`",
+                      "description": "Required. Project, folder, or organization that this audit schedule is for, in one of the following formats: * `projects/{project}/locations/{location}` * `folders/{folder}/locations/{location}` * `organizations/{organization}/locations/{location}`",
                       "location": "path",
                       "pattern": "^projects/[^/]+/locations/[^/]+$",
                       "required": true,
@@ -1507,7 +1594,7 @@
                   ]
                 },
                 "list": {
-                  "description": "Lists audit schedules in a given project and location.",
+                  "description": "Lists audit schedules in a given location for an organization, folder, or project.",
                   "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/auditSchedules",
                   "httpMethod": "GET",
                   "id": "auditmanager.projects.locations.auditSchedules.list",
@@ -1890,9 +1977,371 @@
       }
     }
   },
-  "revision": "20261116",
+  "revision": "20261217",
   "rootUrl": "https://auditmanager.googleapis.com/",
   "schemas": {
+    "AuditCloudControlDetail": {
+      "description": "A cloud control in a framework.",
+      "id": "AuditCloudControlDetail",
+      "properties": {
+        "description": {
+          "description": "Output only. The description of the cloud control.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "displayName": {
+          "description": "Output only. The friendly name of the cloud control.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "majorRevisionId": {
+          "description": "Output only. The major version of the cloud control.",
+          "format": "int64",
+          "readOnly": true,
+          "type": "string"
+        },
+        "name": {
+          "description": "Output only. The name of the cloud control, in one of the following formats: * `organizations/{organization}/locations/{location}/cloudControls/{cloud_control}` * `projects/{project}/locations/{location}/cloudControls/{cloud_control}` When available, this value matches the `cloud_control_resource_name` field of the `AuditObservationDetail` messages that were evaluated for this cloud control.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "parameters": {
+          "description": "Output only. The effective parameter values, including your overrides and default values, that were used to evaluate the cloud control.",
+          "items": {
+            "$ref": "AuditParameter"
+          },
+          "readOnly": true,
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "AuditCloudControlGroupDetail": {
+      "description": "A cloud control group in a framework. A cloud control group associates a set of cloud controls with a control of the framework.",
+      "id": "AuditCloudControlGroupDetail",
+      "properties": {
+        "cloudControls": {
+          "description": "Output only. The cloud controls that are included in the cloud control group.",
+          "items": {
+            "$ref": "AuditCloudControlDetail"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "control": {
+          "description": "Output only. The name of the industry-defined control that's associated with the cloud controls in this group, in one of the following formats: * `organizations/{organization}/locations/{location}/controls/{control}` * `projects/{project}/locations/{location}/controls/{control}` Empty if the cloud control group isn't associated with a control.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "controlId": {
+          "description": "Output only. The identifier of the control that's associated with the cloud control group. The identifier is the same as the control report name. It isn't necessarily the same as the `{control}` segment of the `control` resource name. Empty if the cloud control group isn't associated with a control.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "description": {
+          "description": "Output only. The description of the cloud control group.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "majorRevisionId": {
+          "description": "Output only. The major version of the cloud control group.",
+          "format": "int64",
+          "readOnly": true,
+          "type": "string"
+        },
+        "name": {
+          "description": "Output only. The name of the cloud control group, in one of the following formats: * `organizations/{organization}/locations/{location}/cloudControlGroups/{cloud_control_group}` * `projects/{project}/locations/{location}/cloudControlGroups/{cloud_control_group}`",
+          "readOnly": true,
+          "type": "string"
+        },
+        "type": {
+          "description": "Output only. The type of cloud control group.",
+          "enum": [
+            "CLOUD_CONTROL_GROUP_TYPE_UNSPECIFIED",
+            "BUILT_IN",
+            "CUSTOM"
+          ],
+          "enumDescriptions": [
+            "Default value. This value is unused.",
+            "A cloud control group that's provided and managed by Google.",
+            "A cloud control group that's created and managed by you."
+          ],
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AuditFrameworkDetail": {
+      "description": "The compliance framework that an audit report was generated for, exported to your Cloud Storage bucket as part of the audit report. Use it to map each observation to the cloud controls, cloud control groups, and controls of the framework.",
+      "id": "AuditFrameworkDetail",
+      "properties": {
+        "cloudControlGroups": {
+          "description": "Output only. The cloud control groups that are included in the framework.",
+          "items": {
+            "$ref": "AuditCloudControlGroupDetail"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "cloudControls": {
+          "description": "Output only. The cloud controls that are directly included in the framework without a cloud control group.",
+          "items": {
+            "$ref": "AuditCloudControlDetail"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "description": {
+          "description": "Output only. The description of the framework.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "displayName": {
+          "description": "Output only. The friendly name of the framework.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "majorRevisionId": {
+          "description": "Output only. The major version of the framework that was used for the audit report.",
+          "format": "int64",
+          "readOnly": true,
+          "type": "string"
+        },
+        "name": {
+          "description": "Output only. The name of the framework, in one of the following formats: * `organizations/{organization}/locations/{location}/frameworks/{framework}` * `projects/{project}/locations/{location}/frameworks/{framework}`",
+          "readOnly": true,
+          "type": "string"
+        },
+        "type": {
+          "description": "Output only. The type of framework.",
+          "enum": [
+            "FRAMEWORK_TYPE_UNSPECIFIED",
+            "BUILT_IN",
+            "CUSTOM"
+          ],
+          "enumDescriptions": [
+            "Default value. This value is unused.",
+            "A framework that's provided and managed by Google.",
+            "A framework that's created and managed by you."
+          ],
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AuditObservationDetail": {
+      "description": "The detailed information for a single observation that's exported to your Cloud Storage bucket as part of an audit report.",
+      "id": "AuditObservationDetail",
+      "properties": {
+        "actualValue": {
+          "description": "Output only. The actual value of the measured field on the resource.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "cloudControlDisplayName": {
+          "description": "Output only. The display name of the cloud control.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "cloudControlResourceName": {
+          "description": "Output only. The resource name of the cloud control.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "customerRemediationInstructions": {
+          "description": "Output only. Instructions to resolve the observation.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "evaluatedAssetTypeDetails": {
+          "description": "Output only. The evaluated asset types and their instances.",
+          "items": {
+            "$ref": "EvaluatedAssetTypeDetail"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "evaluationState": {
+          "description": "Output only. The evaluation state of the observation.",
+          "enum": [
+            "EVALUATION_STATE_UNSPECIFIED",
+            "EVALUATION_STATE_COMPLIANT",
+            "EVALUATION_STATE_VIOLATION",
+            "EVALUATION_STATE_ERROR",
+            "EVALUATION_STATE_INCONCLUSIVE",
+            "EVALUATION_STATE_NOT_SUPPORTED"
+          ],
+          "enumDescriptions": [
+            "Default value. This value is unused.",
+            "The evaluation passed.",
+            "The evaluation detected a violation.",
+            "An error was encountered during evaluation.",
+            "The evaluation is inconclusive. This state occurs when Audit Manager can't determine the compliance state of the control.",
+            "The evaluation isn't supported."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "evidencePath": {
+          "description": "Output only. The path to the evidence in your Cloud Storage bucket.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "expectationDescription": {
+          "description": "Output only. A human-readable description of the expectation. This field is set only for manual measurements and data extraction constraints.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "expectedValue": {
+          "description": "Output only. The expected value of the measured field.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "expressionDescription": {
+          "description": "Output only. A human-readable description of the expression that was evaluated for the observation.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "measuredField": {
+          "description": "Output only. The hierarchy of the attribute that's measured. For example, `attribute1 -> attribute2 -> attribute3`.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "measurementId": {
+          "description": "Output only. The unique identifier of the measurement.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "measurementType": {
+          "description": "Output only. The source type of the measurement.",
+          "enum": [
+            "MEASUREMENT_TYPE_UNSPECIFIED",
+            "REST_API",
+            "CAI",
+            "MULTI_ASSET",
+            "CUSTOM",
+            "MANUAL"
+          ],
+          "enumDescriptions": [
+            "Default value. This value is unused.",
+            "Sourced from REST API control evaluation.",
+            "Sourced from Cloud Asset Inventory compliance checks.",
+            "Sourced from multi-asset control evaluation.",
+            "Sourced from custom detector algorithm.",
+            "Sourced from manual audit guide."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "observationId": {
+          "description": "Output only. The unique identifier of the observation.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "resourceName": {
+          "description": "Output only. The name of the audited resource.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "resourceType": {
+          "description": "Output only. The type of the audited resource.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "reviewState": {
+          "description": "Output only. The review state of the observation.",
+          "enum": [
+            "REVIEW_STATE_UNSPECIFIED",
+            "REVIEW_STATE_REVIEWED",
+            "REVIEW_STATE_ERROR",
+            "REVIEW_STATE_MANUAL_REVIEW_NEEDED",
+            "REVIEW_STATE_NOT_SUPPORTED"
+          ],
+          "enumDescriptions": [
+            "Default value. This value is unused.",
+            "Evaluation or evidence gathering was completed.",
+            "An error was encountered during evaluation or evidence gathering.",
+            "Automated evaluation or evidence gathering isn't possible for this item, and you must complete a manual review.",
+            "A review isn't supported."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "serviceName": {
+          "description": "Output only. The name of the Google Cloud service that the audited resource belongs to.",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AuditObservationDetailList": {
+      "description": "A list of observation details that's exported to your Cloud Storage bucket as part of an audit report.",
+      "id": "AuditObservationDetailList",
+      "properties": {
+        "observationDetails": {
+          "description": "Output only. The observation details.",
+          "items": {
+            "$ref": "AuditObservationDetail"
+          },
+          "readOnly": true,
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "AuditParameter": {
+      "description": "A parameter of a cloud control, as a key-value pair. For example, `{\"name\": \"location\", \"parameter_value\": {\"string_value\": \"us-west1\"}}`.",
+      "id": "AuditParameter",
+      "properties": {
+        "name": {
+          "description": "Output only. The name or key of the parameter.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "parameterValue": {
+          "$ref": "AuditParameterValue",
+          "description": "Output only. The value of the parameter.",
+          "readOnly": true
+        }
+      },
+      "type": "object"
+    },
+    "AuditParameterValue": {
+      "description": "The value of a cloud control parameter.",
+      "id": "AuditParameterValue",
+      "properties": {
+        "boolValue": {
+          "description": "Output only. A boolean value.",
+          "readOnly": true,
+          "type": "boolean"
+        },
+        "numberValue": {
+          "description": "Output only. A numeric value.",
+          "format": "double",
+          "readOnly": true,
+          "type": "number"
+        },
+        "oneofValue": {
+          "$ref": "AuditParameter",
+          "description": "Output only. A nested parameter, used when the value is one of several named options.",
+          "readOnly": true
+        },
+        "stringListValue": {
+          "$ref": "AuditStringList",
+          "description": "Output only. A list of string values.",
+          "readOnly": true
+        },
+        "stringValue": {
+          "description": "Output only. A string value.",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "AuditReport": {
       "description": "An audit report.",
       "id": "AuditReport",
@@ -2000,7 +2449,7 @@
       "type": "object"
     },
     "AuditSchedule": {
-      "description": "An audit schedule, in one of the following formats: * `projects/{project}/locations/{location}/auditSchedules/{audit_schedule}` * `folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}`",
+      "description": "An audit schedule, in one of the following formats: * `projects/{project}/locations/{location}/auditSchedules/{audit_schedule}` * `folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}` * `organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule}`",
       "id": "AuditSchedule",
       "properties": {
         "complianceFramework": {
@@ -2123,6 +2572,21 @@
           "description": "Audit scope report content in byte format.",
           "format": "byte",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AuditStringList": {
+      "description": "A list of string values of a cloud control parameter.",
+      "id": "AuditStringList",
+      "properties": {
+        "values": {
+          "description": "Output only. The string values.",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true,
+          "type": "array"
         }
       },
       "type": "object"
@@ -2309,6 +2773,28 @@
       },
       "type": "object"
     },
+    "DownloadCertificationsRequest": {
+      "description": "The request message for DownloadCertifications.",
+      "id": "DownloadCertificationsRequest",
+      "properties": {
+        "certificationFramework": {
+          "description": "Required. The certification framework to download. Supported values: * `fedramp-20x-class-b` * `fedramp-cr26-google-services-certification-data` * `fedramp-cr26-workspace-certification-data` * `fedramp-cr26-emergency-test-files` Values are case-insensitive. Unsupported values return an `INVALID_ARGUMENT` error.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "DownloadCertificationsResponse": {
+      "description": "The response message for DownloadCertifications. The message includes the signed URI for the Cloud Storage bucket that the compliance documents are stored in.",
+      "id": "DownloadCertificationsResponse",
+      "properties": {
+        "signedUrl": {
+          "description": "The URL for the ZIP file that includes the compliance documents of the selected frameworks.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "EligibleDestination": {
       "description": "Details about the bucket where you want to upload the audit report.",
       "id": "EligibleDestination",
@@ -2358,6 +2844,76 @@
         },
         "name": {
           "description": "Identifier. Name of the enrollment, in one of the following formats: * `projects/{project}/locations/{location}/enrollments/{enrollment}` * `folders/{folder}/locations/{location}/enrollments/{enrollment}` * `organizations/{organization}/locations/{location}/enrollments/{enrollment}`",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "EvaluatedAssetTypeDetail": {
+      "description": "Evaluated asset details grouped by type.",
+      "id": "EvaluatedAssetTypeDetail",
+      "properties": {
+        "assetId": {
+          "description": "Output only. Unique identifier of the asset.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "assetType": {
+          "description": "Output only. Type of the asset (primary or secondary).",
+          "enum": [
+            "ASSET_TYPE_UNSPECIFIED",
+            "PRIMARY",
+            "SECONDARY"
+          ],
+          "enumDescriptions": [
+            "Default value. This value is unused.",
+            "Primary asset.",
+            "Secondary asset."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "evaluatedAttributeDetails": {
+          "description": "Output only. Details of the evaluated attributes of the resource.",
+          "items": {
+            "$ref": "EvaluatedAttributeDetail"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "filterExpression": {
+          "description": "Output only. Filter expression applied to the asset.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "resourceNames": {
+          "description": "Output only. Names of the resources.",
+          "items": {
+            "type": "string"
+          },
+          "readOnly": true,
+          "type": "array"
+        },
+        "resourceType": {
+          "description": "Output only. Type of the resource.",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "EvaluatedAttributeDetail": {
+      "description": "Details of an evaluated attribute of a resource.",
+      "id": "EvaluatedAttributeDetail",
+      "properties": {
+        "attributeId": {
+          "description": "Output only. Unique identifier of the attribute.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "auditedField": {
+          "description": "Output only. Name or hierarchy of the field that was audited.",
+          "readOnly": true,
           "type": "string"
         }
       },
