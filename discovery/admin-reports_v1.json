@@ -211,7 +211,7 @@
                 "The assignments application's activity reports return information about various types of assignments activity events.",
                 "The Cloud Search application's activity reports return information about various types of cloud_search activity events.",
                 "The Tasks application's activity reports return information about various types of Tasks activity events.",
-                "The Data Migration application's activity reports return information about various types of data migration activity events.",
+                "The Data Migration application's activity reports return information about various types of [Data Migration activity events](https://developers.google.com/workspace/admin/reports/v1/appendix/activity/data-migration).",
                 "The Meet Hardware application's activity reports return information about various types of Meet Hardware activity events.",
                 "The Directory Sync application's activity reports return information about various types of Directory Sync activity events.",
                 "The ldap application's activity reports return information about various types of ldap activity events.",
@@ -704,7 +704,7 @@
       }
     }
   },
-  "revision": "20260929",
+  "revision": "20261209",
   "rootUrl": "https://admin.googleapis.com/",
   "schemas": {
     "Activities": {

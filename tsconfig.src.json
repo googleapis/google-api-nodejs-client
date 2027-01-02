@@ -204,6 +204,9 @@
       "path": "./src/apis/businessprofileperformance/tsconfig.build.json"
     },
     {
+      "path": "./src/apis/businessprofilereviews/tsconfig.build.json"
+    },
+    {
       "path": "./src/apis/calendar/tsconfig.build.json"
     },
     {
@@ -985,6 +988,9 @@
     },
     {
       "path": "./src/apis/walletobjects/tsconfig.build.json"
+    },
+    {
+      "path": "./src/apis/weather/tsconfig.build.json"
     },
     {
       "path": "./src/apis/webcontentpublisher/tsconfig.build.json"

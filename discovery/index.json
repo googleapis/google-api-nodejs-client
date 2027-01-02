@@ -1246,21 +1246,6 @@
       "version": "v1"
     },
     {
-      "description": "",
-      "discoveryRestUrl": "https://blockchainnodeengine.googleapis.com/$discovery/rest?version=v1",
-      "documentationLink": "https://cloud.google.com/blockchain-node-engine",
-      "icons": {
-        "x16": "https://www.gstatic.com/images/branding/product/1x/googleg_16dp.png",
-        "x32": "https://www.gstatic.com/images/branding/product/1x/googleg_32dp.png"
-      },
-      "id": "blockchainnodeengine:v1",
-      "kind": "discovery#directoryItem",
-      "name": "blockchainnodeengine",
-      "preferred": true,
-      "title": "Blockchain Node Engine API",
-      "version": "v1"
-    },
-    {
       "description": "The Blogger API provides access to posts, comments and pages of a Blogger blog.",
       "discoveryRestUrl": "https://blogger.googleapis.com/$discovery/rest?version=v3",
       "documentationLink": "https://developers.google.com/blogger/docs/3.0/getting_started",
@@ -1304,6 +1289,21 @@
       "preferred": true,
       "title": "Business Profile Performance API",
       "version": "v1"
+    },
+    {
+      "description": "The Business Profile Reviews API provides access to the reviews of business locations on Google, their review summaries, and the owners' replies to reviews. Projects that have a quota of 0 after enabling the API need to request Business Profile API access at https://developers.google.com/my-business/content/prereqs#request-access.",
+      "discoveryRestUrl": "https://businessprofilereviews.googleapis.com/$discovery/rest?version=v1alpha",
+      "documentationLink": "https://developers.google.com/my-business/",
+      "icons": {
+        "x16": "https://www.gstatic.com/images/branding/product/1x/googleg_16dp.png",
+        "x32": "https://www.gstatic.com/images/branding/product/1x/googleg_32dp.png"
+      },
+      "id": "businessprofilereviews:v1alpha",
+      "kind": "discovery#directoryItem",
+      "name": "businessprofilereviews",
+      "preferred": true,
+      "title": "Business Profile Reviews API",
+      "version": "v1alpha"
     },
     {
       "description": "The Google Calendar API lets you manage your calendars and events.",
@@ -3650,7 +3650,7 @@
       "version": "v1"
     },
     {
-      "description": "This service provides an API for mobile app developers to request deletion of user's crash reports.",
+      "description": "Provides programmatic access to Firebase Crashlytics reports, issues, retained events, notes, alert policies, and user crash report deletion. Mirrors Firebase console operational views of up to 90 days of retention. For complete event-level exports and reconciliation, use the Crashlytics BigQuery export.",
       "discoveryRestUrl": "https://firebasecrashlytics.googleapis.com/$discovery/rest?version=v1alpha",
       "documentationLink": "https://firebase.google.com/docs/crashlytics",
       "icons": {
@@ -4805,7 +4805,7 @@
       "version": "v1"
     },
     {
-      "description": "Programmatically manage your Merchant Center Accounts.",
+      "description": "Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.",
       "discoveryRestUrl": "https://merchantapi.googleapis.com/$discovery/rest?version=accounts_v1",
       "documentationLink": "https://developers.google.com/merchant/api",
       "icons": {
@@ -4820,7 +4820,7 @@
       "version": "accounts_v1"
     },
     {
-      "description": "Programmatically manage your Merchant Center Accounts.",
+      "description": "Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.",
       "discoveryRestUrl": "https://merchantapi.googleapis.com/$discovery/rest?version=conversions_v1",
       "documentationLink": "https://developers.google.com/merchant/api",
       "icons": {
@@ -4835,7 +4835,7 @@
       "version": "conversions_v1"
     },
     {
-      "description": "Programmatically manage your Merchant Center Accounts.",
+      "description": "Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.",
       "discoveryRestUrl": "https://merchantapi.googleapis.com/$discovery/rest?version=datasources_v1",
       "documentationLink": "https://developers.google.com/merchant/api",
       "icons": {
@@ -4850,7 +4850,7 @@
       "version": "datasources_v1"
     },
     {
-      "description": "Programmatically manage your Merchant Center Accounts.",
+      "description": "Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.",
       "discoveryRestUrl": "https://merchantapi.googleapis.com/$discovery/rest?version=inventories_v1",
       "documentationLink": "https://developers.google.com/merchant/api",
       "icons": {
@@ -4865,7 +4865,7 @@
       "version": "inventories_v1"
     },
     {
-      "description": "Programmatically manage your Merchant Center Accounts.",
+      "description": "Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.",
       "discoveryRestUrl": "https://merchantapi.googleapis.com/$discovery/rest?version=issueresolution_v1",
       "documentationLink": "https://developers.google.com/merchant/api",
       "icons": {
@@ -4880,7 +4880,7 @@
       "version": "issueresolution_v1"
     },
     {
-      "description": "Programmatically manage your Merchant Center Accounts.",
+      "description": "Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.",
       "discoveryRestUrl": "https://merchantapi.googleapis.com/$discovery/rest?version=lfp_v1",
       "documentationLink": "https://developers.google.com/merchant/api",
       "icons": {
@@ -4895,7 +4895,7 @@
       "version": "lfp_v1"
     },
     {
-      "description": "Programmatically manage your Merchant Center Accounts.",
+      "description": "Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.",
       "discoveryRestUrl": "https://merchantapi.googleapis.com/$discovery/rest?version=loyaltycustomers_v1",
       "documentationLink": "https://developers.google.com/merchant/api",
       "icons": {
@@ -4910,7 +4910,7 @@
       "version": "loyaltycustomers_v1"
     },
     {
-      "description": "Programmatically manage your Merchant Center Accounts.",
+      "description": "Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.",
       "discoveryRestUrl": "https://merchantapi.googleapis.com/$discovery/rest?version=notifications_v1",
       "documentationLink": "https://developers.google.com/merchant/api",
       "icons": {
@@ -4925,7 +4925,7 @@
       "version": "notifications_v1"
     },
     {
-      "description": "Programmatically manage your Merchant Center Accounts.",
+      "description": "Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.",
       "discoveryRestUrl": "https://merchantapi.googleapis.com/$discovery/rest?version=ordertracking_v1",
       "documentationLink": "https://developers.google.com/merchant/api",
       "icons": {
@@ -4940,7 +4940,7 @@
       "version": "ordertracking_v1"
     },
     {
-      "description": "Programmatically manage your Merchant Center Accounts.",
+      "description": "Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.",
       "discoveryRestUrl": "https://merchantapi.googleapis.com/$discovery/rest?version=products_v1",
       "documentationLink": "https://developers.google.com/merchant/api",
       "icons": {
@@ -4955,7 +4955,7 @@
       "version": "products_v1"
     },
     {
-      "description": "Programmatically manage your Merchant Center Accounts.",
+      "description": "Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.",
       "discoveryRestUrl": "https://merchantapi.googleapis.com/$discovery/rest?version=promotions_v1",
       "documentationLink": "https://developers.google.com/merchant/api",
       "icons": {
@@ -4970,7 +4970,7 @@
       "version": "promotions_v1"
     },
     {
-      "description": "Programmatically manage your Merchant Center Accounts.",
+      "description": "Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.",
       "discoveryRestUrl": "https://merchantapi.googleapis.com/$discovery/rest?version=quota_v1",
       "documentationLink": "https://developers.google.com/merchant/api",
       "icons": {
@@ -4985,7 +4985,7 @@
       "version": "quota_v1"
     },
     {
-      "description": "Programmatically manage your Merchant Center Accounts.",
+      "description": "Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.",
       "discoveryRestUrl": "https://merchantapi.googleapis.com/$discovery/rest?version=reports_v1",
       "documentationLink": "https://developers.google.com/merchant/api",
       "icons": {
@@ -6921,7 +6921,7 @@
       "version": "v1"
     },
     {
-      "description": "Cloud SQL Admin API",
+      "description": "Cloud SQL Admin API.",
       "discoveryRestUrl": "https://sqladmin.googleapis.com/$discovery/rest?version=v1beta4",
       "documentationLink": "https://cloud.google.com/sql/docs",
       "icons": {
@@ -6936,7 +6936,7 @@
       "version": "v1beta4"
     },
     {
-      "description": "Cloud SQL Admin API",
+      "description": "Cloud SQL Admin API.",
       "discoveryRestUrl": "https://sqladmin.googleapis.com/$discovery/rest?version=v1",
       "documentationLink": "https://cloud.google.com/sql/docs",
       "icons": {
@@ -7518,6 +7518,21 @@
       "name": "walletobjects",
       "preferred": true,
       "title": "Google Wallet API",
+      "version": "v1"
+    },
+    {
+      "description": "weather.googleapis.com API.",
+      "discoveryRestUrl": "https://weather.googleapis.com/$discovery/rest?version=v1",
+      "documentationLink": "https://developers.google.com/maps/documentation/weather",
+      "icons": {
+        "x16": "https://www.gstatic.com/images/branding/product/1x/googleg_16dp.png",
+        "x32": "https://www.gstatic.com/images/branding/product/1x/googleg_32dp.png"
+      },
+      "id": "weather:v1",
+      "kind": "discovery#directoryItem",
+      "name": "weather",
+      "preferred": true,
+      "title": "Weather API",
       "version": "v1"
     },
     {
