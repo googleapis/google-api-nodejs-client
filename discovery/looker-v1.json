@@ -810,7 +810,7 @@
       }
     }
   },
-  "revision": "20261108",
+  "revision": "20261210",
   "rootUrl": "https://looker.googleapis.com/",
   "schemas": {
     "AdminSettings": {
@@ -1066,6 +1066,10 @@
       "description": "ExportMetadata represents the metadata of the exported artifacts. The metadata.json file in export artifact can be parsed as this message",
       "id": "ExportMetadata",
       "properties": {
+        "cloudSqlBackup": {
+          "description": "Cloud SQL backup resource name (`projects/{project}/backups/{backup}`) produced by GCP-native Cloud SQL export. When populated, logical MySQL dump files are omitted and Looker Core restores directly from this backup.",
+          "type": "string"
+        },
         "esaMigrationToken": {
           "description": "Opaque capability token for O2C Elite System Activity (ESA) direct dataset migration, encrypted by the exporter with the export encryption key (base64-encoded Cloud KMS ciphertext). It is minted by the exporter together with the cloned source dataset; Looker Core CLH decrypts it with the import's service account and presents the plaintext to Looker Original when the import requests access to that dataset.",
           "type": "string"
