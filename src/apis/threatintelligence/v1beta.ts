@@ -1668,6 +1668,19 @@ export namespace threatintelligence_v1beta {
     uri?: string | null;
   }
   /**
+   * Verified match against the organization profile.
+   */
+  export interface Schema$ProfileMatch {
+    /**
+     * Verbatim threat text that matched profile_entry.
+     */
+    postIndicator?: string | null;
+    /**
+     * Matched organization profile entry.
+     */
+    profileEntry?: string | null;
+  }
+  /**
    * Contains details about a public exploit.
    */
   export interface Schema$PublicExploit {
@@ -1725,6 +1738,10 @@ export namespace threatintelligence_v1beta {
      * Evidence supporting the verdict, including matched and unmatched items.
      */
     evidence?: Schema$Evidence;
+    /**
+     * Verified organization profile match.
+     */
+    profileMatch?: Schema$ProfileMatch;
     /**
      * Human-readable explanation from the matcher, detailing why a particular result is considered relevant or not relevant.
      */
