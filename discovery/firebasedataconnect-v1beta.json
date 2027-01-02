@@ -1019,7 +1019,7 @@
                         "firebasedataconnectTable": {
                           "description": "Required. The name of the table to delete from.",
                           "location": "path",
-                          "pattern": "^.*$",
+                          "pattern": "^[^/]+$",
                           "required": true,
                           "type": "string"
                         }
@@ -1052,7 +1052,7 @@
                         "firebasedataconnectTable": {
                           "description": "Required. The name of the table to insert into.",
                           "location": "path",
-                          "pattern": "^.*$",
+                          "pattern": "^[^/]+$",
                           "required": true,
                           "type": "string"
                         }
@@ -1088,7 +1088,7 @@
                         "firebasedataconnectTable": {
                           "description": "Required. The name of the table to select from.",
                           "location": "path",
-                          "pattern": "^.*$",
+                          "pattern": "^[^/]+$",
                           "required": true,
                           "type": "string"
                         }
@@ -1121,7 +1121,7 @@
                         "firebasedataconnectTable": {
                           "description": "Required. The name of the table to update.",
                           "location": "path",
-                          "pattern": "^.*$",
+                          "pattern": "^[^/]+$",
                           "required": true,
                           "type": "string"
                         }
@@ -1157,7 +1157,7 @@
                         "firebasedataconnectTable": {
                           "description": "Required. The name of the table to upsert into.",
                           "location": "path",
-                          "pattern": "^.*$",
+                          "pattern": "^[^/]+$",
                           "required": true,
                           "type": "string"
                         }
@@ -1190,7 +1190,7 @@
                             "firebasedataconnectFunction": {
                               "description": "Required. The name of the database function.",
                               "location": "path",
-                              "pattern": "^.*$",
+                              "pattern": "^[^/]+$",
                               "required": true,
                               "type": "string"
                             },
@@ -1226,7 +1226,7 @@
                             "firebasedataconnectFunction": {
                               "description": "Required. The name of the database function.",
                               "location": "path",
-                              "pattern": "^.*$",
+                              "pattern": "^[^/]+$",
                               "required": true,
                               "type": "string"
                             },
@@ -1502,9 +1502,37 @@
       }
     }
   },
-  "revision": "20261101",
+  "revision": "20261206",
   "rootUrl": "https://firebasedataconnect.googleapis.com/",
   "schemas": {
+    "AlloyDbInstance": {
+      "description": "Settings for AlloyDB instance configuration.",
+      "id": "AlloyDbInstance",
+      "properties": {
+        "edition": {
+          "description": "Output only. [Output only] The AlloyDB instance edition.",
+          "enum": [
+            "EDITION_UNSPECIFIED",
+            "EDITION_ENTERPRISE",
+            "EDITION_ENTERPRISE_PLUS",
+            "EDITION_DEVELOPER"
+          ],
+          "enumDescriptions": [
+            "Unspecified edition.",
+            "Enterprise edition.",
+            "Enterprise Plus edition.",
+            "Developer edition (includes AI Developer edition)."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "instance": {
+          "description": "Required. Name of the AlloyDB instance, in the format: ``` projects/{project}/locations/{location}/clusters/{cluster}/instances/{instance} ```",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "CancelOperationRequest": {
       "description": "The request message for Operations.CancelOperation.",
       "id": "CancelOperationRequest",
@@ -2458,6 +2486,10 @@
       "description": "Settings for PostgreSQL data source.",
       "id": "PostgreSql",
       "properties": {
+        "alloydb": {
+          "$ref": "AlloyDbInstance",
+          "description": "AlloyDB configurations."
+        },
         "cloudSql": {
           "$ref": "CloudSqlInstance",
           "description": "Cloud SQL configurations."
