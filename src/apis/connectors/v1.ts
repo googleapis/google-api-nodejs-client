@@ -595,7 +595,7 @@ export namespace connectors_v1 {
      */
     logConfig?: Schema$ConnectorsLogConfig;
     /**
-     * Output only. Resource name of the Connection. Format: projects/{project\}/locations/{location\}/connections/{connection\}
+     * Identifier. Resource name of the Connection. Format: projects/{project\}/locations/{location\}/connections/{connection\}
      */
     name?: string | null;
     /**
@@ -1357,7 +1357,7 @@ export namespace connectors_v1 {
      */
     labels?: {[key: string]: string} | null;
     /**
-     * Output only. Resource name of the Endpoint Attachment. Format: projects/{project\}/locations/{location\}/endpointAttachments/{endpoint_attachment\}
+     * Identifier. Resource name of the Endpoint Attachment. Format: projects/{project\}/locations/{location\}/endpointAttachments/{endpoint_attachment\}
      */
     name?: string | null;
     /**
@@ -3017,7 +3017,7 @@ export namespace connectors_v1 {
      */
     labels?: {[key: string]: string} | null;
     /**
-     * Output only. Resource name of the Managed Zone. Format: projects/{project\}/locations/global/managedZones/{managed_zone\}
+     * Identifier. Resource name of the Managed Zone. Format: projects/{project\}/locations/global/managedZones/{managed_zone\}
      */
     name?: string | null;
     /**
@@ -3567,7 +3567,7 @@ export namespace connectors_v1 {
      */
     encryptionConfig?: Schema$EncryptionConfig;
     /**
-     * Output only. Resource name of the Connection. Format: projects/{project\}/locations/{location\}/regionalSettings
+     * Identifier. Resource name of the Connection. Format: projects/{project\}/locations/{location\}/regionalSettings
      */
     name?: string | null;
     /**
@@ -4946,7 +4946,7 @@ export namespace connectors_v1 {
      *
      *   // Do the magic
      *   const res = await connectors.projects.locations.updateRegionalSettings({
-     *     // Output only. Resource name of the Connection. Format: projects/{project\}/locations/{location\}/regionalSettings
+     *     // Identifier. Resource name of the Connection. Format: projects/{project\}/locations/{location\}/regionalSettings
      *     name: 'projects/my-project/locations/my-location/regionalSettings',
      *     // Required. The list of fields to update.
      *     updateMask: 'placeholder-value',
@@ -5112,7 +5112,7 @@ export namespace connectors_v1 {
   }
   export interface Params$Resource$Projects$Locations$Updateregionalsettings extends StandardParameters {
     /**
-     * Output only. Resource name of the Connection. Format: projects/{project\}/locations/{location\}/regionalSettings
+     * Identifier. Resource name of the Connection. Format: projects/{project\}/locations/{location\}/regionalSettings
      */
     name?: string;
     /**
@@ -6740,7 +6740,7 @@ export namespace connectors_v1 {
      *
      *   // Do the magic
      *   const res = await connectors.projects.locations.connections.patch({
-     *     // Output only. Resource name of the Connection. Format: projects/{project\}/locations/{location\}/connections/{connection\}
+     *     // Identifier. Resource name of the Connection. Format: projects/{project\}/locations/{location\}/connections/{connection\}
      *     name: 'projects/my-project/locations/my-location/connections/my-connection',
      *     // Required. The list of fields to update. Fields are specified relative to the connection. A field will be overwritten if it is in the mask. The field mask must not be empty, and it must not contain fields that are immutable or only set by the server. You can modify only the fields listed below. To lock/unlock a connection: * `lock_config` To suspend/resume a connection: * `suspended` To update the connection details: * `description` * `labels` * `connector_version` * `config_variables` * `auth_config` * `destination_configs` * `node_config` * `log_config` * `ssl_config` * `eventing_enablement_type` * `eventing_config` * `auth_override_enabled` * `async_operations_enabled`
      *     updateMask: 'placeholder-value',
@@ -7750,7 +7750,7 @@ export namespace connectors_v1 {
   }
   export interface Params$Resource$Projects$Locations$Connections$Patch extends StandardParameters {
     /**
-     * Output only. Resource name of the Connection. Format: projects/{project\}/locations/{location\}/connections/{connection\}
+     * Identifier. Resource name of the Connection. Format: projects/{project\}/locations/{location\}/connections/{connection\}
      */
     name?: string;
     /**
@@ -12333,7 +12333,7 @@ export namespace connectors_v1 {
      *
      *   // Do the magic
      *   const res = await connectors.projects.locations.endpointAttachments.patch({
-     *     // Output only. Resource name of the Endpoint Attachment. Format: projects/{project\}/locations/{location\}/endpointAttachments/{endpoint_attachment\}
+     *     // Identifier. Resource name of the Endpoint Attachment. Format: projects/{project\}/locations/{location\}/endpointAttachments/{endpoint_attachment\}
      *     name: 'projects/my-project/locations/my-location/endpointAttachments/my-endpointAttachment',
      *     // Required. The list of fields to update. Fields are specified relative to the endpointAttachment. A field will be overwritten if it is in the mask. You can modify only the fields listed below. To update the endpointAttachment details: * `description` * `labels`
      *     updateMask: 'placeholder-value',
@@ -12518,7 +12518,7 @@ export namespace connectors_v1 {
   }
   export interface Params$Resource$Projects$Locations$Endpointattachments$Patch extends StandardParameters {
     /**
-     * Output only. Resource name of the Endpoint Attachment. Format: projects/{project\}/locations/{location\}/endpointAttachments/{endpoint_attachment\}
+     * Identifier. Resource name of the Endpoint Attachment. Format: projects/{project\}/locations/{location\}/endpointAttachments/{endpoint_attachment\}
      */
     name?: string;
     /**
@@ -13316,7 +13316,7 @@ export namespace connectors_v1 {
     }
 
     /**
-     * List CustomConnectorVersions in a given project
+     * List CustomConnectors in a given project
      * @example
      * ```js
      * // Before running the sample:
@@ -14847,7 +14847,7 @@ export namespace connectors_v1 {
      *
      *   // Do the magic
      *   const res = await connectors.projects.locations.global.managedZones.patch({
-     *     // Output only. Resource name of the Managed Zone. Format: projects/{project\}/locations/global/managedZones/{managed_zone\}
+     *     // Identifier. Resource name of the Managed Zone. Format: projects/{project\}/locations/global/managedZones/{managed_zone\}
      *     name: 'projects/my-project/locations/global/managedZones/my-managedZone',
      *     // Required. The list of fields to update. Fields are specified relative to the managedZone. A field will be overwritten if it is in the mask. You can modify only the fields listed below. To update the managedZone details: * `description` * `labels` * `target_project` * `target_network`
      *     updateMask: 'placeholder-value',
@@ -15027,7 +15027,7 @@ export namespace connectors_v1 {
   }
   export interface Params$Resource$Projects$Locations$Global$Managedzones$Patch extends StandardParameters {
     /**
-     * Output only. Resource name of the Managed Zone. Format: projects/{project\}/locations/global/managedZones/{managed_zone\}
+     * Identifier. Resource name of the Managed Zone. Format: projects/{project\}/locations/global/managedZones/{managed_zone\}
      */
     name?: string;
     /**
