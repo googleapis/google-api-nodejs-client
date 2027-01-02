@@ -500,7 +500,7 @@ export namespace dataproc_v1 {
      */
     labels?: {[key: string]: string} | null;
     /**
-     * Output only. The "resource name" of the autoscaling policy, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/regions/{region\}/autoscalingPolicies/{policy_id\} For projects.locations.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/locations/{location\}/autoscalingPolicies/{policy_id\}
+     * Identifier. The "resource name" of the autoscaling policy, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/regions/{region\}/autoscalingPolicies/{policy_id\} For projects.locations.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/locations/{location\}/autoscalingPolicies/{policy_id\}
      */
     name?: string | null;
     /**
@@ -610,7 +610,7 @@ export namespace dataproc_v1 {
      */
     labels?: {[key: string]: string} | null;
     /**
-     * Output only. The resource name of the batch.
+     * Identifier. The resource name of the batch.
      */
     name?: string | null;
     /**
@@ -1224,7 +1224,7 @@ export namespace dataproc_v1 {
      */
     authenticationConfig?: Schema$AuthenticationConfig;
     /**
-     * Optional. Applies to sessions only. The duration to keep the session alive while it's idling. Exceeding this threshold causes the session to terminate. This field cannot be set on a batch workload. Minimum value is 10 minutes; maximum value is 14 days (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). Defaults to 1 hour if not set. If both ttl and idle_ttl are specified for an interactive session, the conditions are treated as OR conditions: the workload will be terminated when it has been idle for idle_ttl or when ttl has been exceeded, whichever occurs first.
+     * Optional. Applies to sessions only. The duration to keep the session alive while it's idling. Exceeding this threshold causes the session to terminate. This field cannot be set on a batch workload. Minimum value is 10 minutes; maximum value is 14 days (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). Defaults to 1 hour if not set. For an interactive session, both ttl and idle_ttl (including their default values when omitted) apply as OR conditions: the workload will be terminated when it has been idle for idle_ttl or when ttl has been exceeded, whichever occurs first.
      */
     idleTtl?: string | null;
     /**
@@ -1256,7 +1256,7 @@ export namespace dataproc_v1 {
      */
     subnetworkUri?: string | null;
     /**
-     * Optional. The duration after which the workload will be terminated, specified as the JSON representation for Duration (https://protobuf.dev/programming-guides/proto3/#json). When the workload exceeds this duration, it will be unconditionally terminated without waiting for ongoing work to finish. If ttl is not specified for a batch workload, the workload will be allowed to run until it exits naturally (or run forever without exiting). If ttl is not specified for an interactive session, it defaults to 24 hours. If ttl is not specified for a batch that uses 2.1+ runtime version, it defaults to 4 hours. Minimum value is 10 minutes; maximum value is 14 days. If both ttl and idle_ttl are specified (for an interactive session), the conditions are treated as OR conditions: the workload will be terminated when it has been idle for idle_ttl or when ttl has been exceeded, whichever occurs first.
+     * Optional. The duration after which the workload will be terminated, measured from workload creation (including provisioning and any queue wait time), specified as the JSON representation for Duration (https://protobuf.dev/programming-guides/proto3/#json). When the workload exceeds this duration, it will be unconditionally terminated without waiting for ongoing work to finish. If ttl is not specified for an interactive session, it defaults to 1 hour for 4.0+ runtime versions, or 24 hours for earlier runtime versions. If ttl is not specified for a batch workload, it defaults to 1 hour for 4.0+ runtime versions, or 4 hours for earlier runtime versions (except Spark 1.0, 1.1, and 2.0 runtime versions, where the workload is allowed to run until it exits naturally, or run forever without exiting). Minimum value is 10 minutes; maximum value is 14 days. For an interactive session, both ttl and idle_ttl (including their default values when omitted) apply as OR conditions: the workload will be terminated when it has been idle for idle_ttl or when ttl has been exceeded, whichever occurs first.
      */
     ttl?: string | null;
   }
@@ -2278,6 +2278,43 @@ export namespace dataproc_v1 {
      * Optional. The software configuration for this Dataproc cluster running on Kubernetes.
      */
     kubernetesSoftwareConfig?: Schema$KubernetesSoftwareConfig;
+  }
+  /**
+   * Metadata describing the KubernetesJob operation.
+   */
+  export interface Schema$KubernetesJobOperationMetadata {
+    /**
+     * Output only. The time when the operation was created.
+     */
+    createTime?: string | null;
+    /**
+     * Output only. Short description of the operation.
+     */
+    description?: string | null;
+    /**
+     * Output only. The time when the operation finished.
+     */
+    doneTime?: string | null;
+    /**
+     * Output only. Name of the kubernetes job for the operation.
+     */
+    kubernetesJob?: string | null;
+    /**
+     * Output only. KubernetesJob UUID for the operation.
+     */
+    kubernetesJobUuid?: string | null;
+    /**
+     * Output only. Labels associated with the operation.
+     */
+    labels?: {[key: string]: string} | null;
+    /**
+     * Output only. The operation type.
+     */
+    operationType?: string | null;
+    /**
+     * Output only. Warnings encountered during operation execution.
+     */
+    warnings?: string[] | null;
   }
   /**
    * The software configuration for this Dataproc cluster running on Kubernetes.
@@ -5109,7 +5146,7 @@ export namespace dataproc_v1 {
      */
     labels?: {[key: string]: string} | null;
     /**
-     * Output only. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/regions/{region\}/workflowTemplates/{template_id\} For projects.locations.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/locations/{location\}/workflowTemplates/{template_id\}
+     * Identifier. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/regions/{region\}/workflowTemplates/{template_id\} For projects.locations.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/locations/{location\}/workflowTemplates/{template_id\}
      */
     name?: string | null;
     /**
@@ -6329,7 +6366,7 @@ export namespace dataproc_v1 {
      *
      *   // Do the magic
      *   const res = await dataproc.projects.locations.autoscalingPolicies.update({
-     *     // Output only. The "resource name" of the autoscaling policy, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/regions/{region\}/autoscalingPolicies/{policy_id\} For projects.locations.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/locations/{location\}/autoscalingPolicies/{policy_id\}
+     *     // Identifier. The "resource name" of the autoscaling policy, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/regions/{region\}/autoscalingPolicies/{policy_id\} For projects.locations.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/locations/{location\}/autoscalingPolicies/{policy_id\}
      *     name: 'projects/my-project/locations/my-location/autoscalingPolicies/my-autoscalingPolicie',
      *
      *     // Request body metadata
@@ -6526,7 +6563,7 @@ export namespace dataproc_v1 {
   }
   export interface Params$Resource$Projects$Locations$Autoscalingpolicies$Update extends StandardParameters {
     /**
-     * Output only. The "resource name" of the autoscaling policy, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/regions/{region\}/autoscalingPolicies/{policy_id\} For projects.locations.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/locations/{location\}/autoscalingPolicies/{policy_id\}
+     * Identifier. The "resource name" of the autoscaling policy, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/regions/{region\}/autoscalingPolicies/{policy_id\} For projects.locations.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/locations/{location\}/autoscalingPolicies/{policy_id\}
      */
     name?: string;
 
@@ -19540,7 +19577,7 @@ export namespace dataproc_v1 {
      *
      *   // Do the magic
      *   const res = await dataproc.projects.locations.workflowTemplates.update({
-     *     // Output only. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/regions/{region\}/workflowTemplates/{template_id\} For projects.locations.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/locations/{location\}/workflowTemplates/{template_id\}
+     *     // Identifier. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/regions/{region\}/workflowTemplates/{template_id\} For projects.locations.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/locations/{location\}/workflowTemplates/{template_id\}
      *     name: 'projects/my-project/locations/my-location/workflowTemplates/my-workflowTemplate',
      *
      *     // Request body metadata
@@ -19779,7 +19816,7 @@ export namespace dataproc_v1 {
   }
   export interface Params$Resource$Projects$Locations$Workflowtemplates$Update extends StandardParameters {
     /**
-     * Output only. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/regions/{region\}/workflowTemplates/{template_id\} For projects.locations.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/locations/{location\}/workflowTemplates/{template_id\}
+     * Identifier. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/regions/{region\}/workflowTemplates/{template_id\} For projects.locations.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/locations/{location\}/workflowTemplates/{template_id\}
      */
     name?: string;
 
@@ -20896,7 +20933,7 @@ export namespace dataproc_v1 {
      *
      *   // Do the magic
      *   const res = await dataproc.projects.regions.autoscalingPolicies.update({
-     *     // Output only. The "resource name" of the autoscaling policy, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/regions/{region\}/autoscalingPolicies/{policy_id\} For projects.locations.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/locations/{location\}/autoscalingPolicies/{policy_id\}
+     *     // Identifier. The "resource name" of the autoscaling policy, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/regions/{region\}/autoscalingPolicies/{policy_id\} For projects.locations.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/locations/{location\}/autoscalingPolicies/{policy_id\}
      *     name: 'projects/my-project/regions/my-region/autoscalingPolicies/my-autoscalingPolicie',
      *
      *     // Request body metadata
@@ -21093,7 +21130,7 @@ export namespace dataproc_v1 {
   }
   export interface Params$Resource$Projects$Regions$Autoscalingpolicies$Update extends StandardParameters {
     /**
-     * Output only. The "resource name" of the autoscaling policy, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/regions/{region\}/autoscalingPolicies/{policy_id\} For projects.locations.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/locations/{location\}/autoscalingPolicies/{policy_id\}
+     * Identifier. The "resource name" of the autoscaling policy, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/regions/{region\}/autoscalingPolicies/{policy_id\} For projects.locations.autoscalingPolicies, the resource name of the policy has the following format: projects/{project_id\}/locations/{location\}/autoscalingPolicies/{policy_id\}
      */
     name?: string;
 
@@ -28328,7 +28365,7 @@ export namespace dataproc_v1 {
      *
      *   // Do the magic
      *   const res = await dataproc.projects.regions.workflowTemplates.update({
-     *     // Output only. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/regions/{region\}/workflowTemplates/{template_id\} For projects.locations.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/locations/{location\}/workflowTemplates/{template_id\}
+     *     // Identifier. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/regions/{region\}/workflowTemplates/{template_id\} For projects.locations.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/locations/{location\}/workflowTemplates/{template_id\}
      *     name: 'projects/my-project/regions/my-region/workflowTemplates/my-workflowTemplate',
      *
      *     // Request body metadata
@@ -28567,7 +28604,7 @@ export namespace dataproc_v1 {
   }
   export interface Params$Resource$Projects$Regions$Workflowtemplates$Update extends StandardParameters {
     /**
-     * Output only. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/regions/{region\}/workflowTemplates/{template_id\} For projects.locations.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/locations/{location\}/workflowTemplates/{template_id\}
+     * Identifier. The resource name of the workflow template, as described in https://cloud.google.com/apis/design/resource_names. For projects.regions.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/regions/{region\}/workflowTemplates/{template_id\} For projects.locations.workflowTemplates, the resource name of the template has the following format: projects/{project_id\}/locations/{location\}/workflowTemplates/{template_id\}
      */
     name?: string;
 
