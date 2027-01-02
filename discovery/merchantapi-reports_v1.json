@@ -142,7 +142,7 @@
       }
     }
   },
-  "revision": "20261205",
+  "revision": "20261214",
   "rootUrl": "https://merchantapi.googleapis.com/",
   "schemas": {
     "BestSellersBrandView": {
@@ -1822,7 +1822,7 @@
       "id": "YoutubeCampaignProductsStatsView",
       "properties": {
         "campaignId": {
-          "description": "Required. The id of the campaign. Required filter in `WHERE` clause.",
+          "description": "Required. The id of the campaign. Required filter in `WHERE` clause. Cannot be selected.",
           "type": "string"
         },
         "channelTitle": {
@@ -1914,11 +1914,11 @@
       "id": "YoutubeCampaignVideosStatsView",
       "properties": {
         "campaignId": {
-          "description": "The ID of the campaign. Required filter in `WHERE` clause.",
+          "description": "The ID of the campaign. Required filter in `WHERE` clause. Cannot be selected.",
           "type": "string"
         },
         "channelId": {
-          "description": "The ID of the creator channel. Required filter in `WHERE` clause.",
+          "description": "The ID of the creator channel. Required filter in `WHERE` clause. Cannot be selected.",
           "type": "string"
         },
         "clicks": {
@@ -2209,6 +2209,11 @@
           "$ref": "Price",
           "description": "The gross sales amount, before refunds."
         },
+        "impressions": {
+          "description": "Optional. The number of product impressions, which is the number of times your tagged products were shown to viewers on the creator's YouTube content.",
+          "format": "int64",
+          "type": "string"
+        },
         "netSales": {
           "$ref": "Price",
           "description": "The net sales amount (includes both purchase and refunds)."
@@ -2240,7 +2245,7 @@
       "id": "YoutubeIndividualCampaignStatsView",
       "properties": {
         "campaignId": {
-          "description": "The ID of the campaign. **Condition on `campaign_id` is required in the `WHERE` clause.**",
+          "description": "The ID of the campaign. **Condition on `campaign_id` is required in the `WHERE` clause.** Cannot be selected.",
           "type": "string"
         },
         "channelAvatarUri": {
