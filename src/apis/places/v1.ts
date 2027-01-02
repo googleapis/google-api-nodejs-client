@@ -656,13 +656,17 @@ export namespace places_v1 {
      */
     curbsidePickup?: boolean | null;
     /**
-     * The hours of operation for the next seven days (including today) incorporating any special opening hours. The time period starts at midnight on the date of the request and ends at 11:59 pm six days later. If the actual opening hours are outside of this range, the opening hours will be truncated. For example, if a place is open from 10pm yesterday to 6am today, the opening hours will be truncated to 12am today to 6am today. This field includes the special_days subfield of all hours, set for dates that have exceptional hours.
+     * The hours of operation for the next seven days (including today) incorporating any special opening hours. The time period starts at midnight on the date of the request and ends at 11:59 pm six days later. If the actual opening hours are outside of this range, the opening hours will be truncated. For example, if a place is open from 10pm yesterday to 6am today, the opening hours will be truncated to 12am today to 6am today. This field includes the special_days subfield of all hours, set for dates that have exceptional hours. If the place is closed for the entire seven-day window (for example, due to special hours), `open_now` is `false`, `periods` is empty, `weekday_descriptions` lists all seven days as closed, and `next_open_time` is not set. If opening hours are unavailable for the place, `current_opening_hours` is not set.
      */
     currentOpeningHours?: Schema$GoogleMapsPlacesV1PlaceOpeningHours;
     /**
-     * Contains an array of entries for the next seven days including information about secondary hours of a business. Secondary hours are different from a business's main hours. For example, a restaurant can specify drive through hours or delivery hours as its secondary hours. This field populates the type subfield, which draws from a predefined list of opening hours types (such as DRIVE_THROUGH, PICKUP, or TAKEOUT) based on the types of the place. This field includes the special_days subfield of all hours, set for dates that have exceptional hours.
+     * Contains an array of entries for the next seven days including information about secondary hours of a business. Secondary hours are different from a business's main hours. For example, a restaurant can specify drive through hours or delivery hours as its secondary hours. This field populates the type subfield, which draws from a predefined list of opening hours types (such as DRIVE_THROUGH, PICKUP, or TAKEOUT) based on the types of the place. This field includes the special_days subfield of all hours, set for dates that have exceptional hours. If a secondary hours schedule is closed for the entire seven-day window (for example, due to special hours), `open_now` is `false`, `periods` is empty, `weekday_descriptions` lists all seven days as closed, and `next_open_time` is not set.
      */
     currentSecondaryOpeningHours?: Schema$GoogleMapsPlacesV1PlaceOpeningHours[];
+    /**
+     * Background color for icon_mask in dark mode in hex format, e.g. #F0B178.
+     */
+    darkIconBackgroundColor?: string | null;
     /**
      * Specifies if the business supports delivery.
      */
@@ -680,7 +684,7 @@ export namespace places_v1 {
      */
     editorialSummary?: Schema$GoogleTypeLocalizedText;
     /**
-     * Entrances for this destination.
+     * Entrances for this destination. Entrances are only populated for public places, such as businesses, venues, or multi-unit complexes associated with a point of interest. Entrances are not populated for private residences, such as single-family homes.
      */
     entrances?: Schema$GoogleMapsPlacesV1PlaceEntrance[];
     /**
@@ -832,7 +836,7 @@ export namespace places_v1 {
      */
     rating?: number | null;
     /**
-     * The regular hours are the hours of operation for a place on a typical schedule. Note that if a place is always open (24 hours), the `close` field will not be set. Clients can rely on always open (24 hours) being represented as an [`open`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Period) period containing [`day`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Point) with value `0`, [`hour`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Point) with value `0`, and [`minute`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Point) with value `0`.
+     * The regular hours are the hours of operation for a place on a typical schedule. Note that if a place is always open (24 hours), the `close` field will not be set. Clients can rely on always open (24 hours) being represented as an [`open`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Period) period containing [`day`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Point) with value `0`, [`hour`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Point) with value `0`, and [`minute`](https://developers.google.com/maps/documentation/places/web-service/reference/rest/v1/places#Point) with value `0`. Regular opening hours do not incorporate special opening hours. Use `current_opening_hours` for the seven-day schedule incorporating special opening hours.
      */
     regularOpeningHours?: Schema$GoogleMapsPlacesV1PlaceOpeningHours;
     /**
@@ -1052,7 +1056,7 @@ export namespace places_v1 {
     name?: string | null;
   }
   /**
-   * An entrance is a single latitude/longitude coordinate pair that defines the location of an entry and exit point for a place.
+   * An entrance is a single latitude/longitude coordinate pair that defines the location of a building entry point for a place. Entrances are only populated for public places, such as businesses, venues, or multi-unit complexes associated with a point of interest. Entrances are not populated for private residences, such as single-family homes.
    */
   export interface Schema$GoogleMapsPlacesV1PlaceEntrance {
     /**
@@ -2206,6 +2210,7 @@ export namespace places_v1 {
      *   //   "curbsidePickup": false,
      *   //   "currentOpeningHours": {},
      *   //   "currentSecondaryOpeningHours": [],
+     *   //   "darkIconBackgroundColor": "my_darkIconBackgroundColor",
      *   //   "delivery": false,
      *   //   "dineIn": false,
      *   //   "displayName": {},
