@@ -1388,7 +1388,7 @@ export namespace serviceusage_v1 {
      */
     createTime?: string | null;
     /**
-     * Enable rules define usable services, groups, and categories. There can currently be at most one `EnableRule`. This restriction will be lifted in later releases.
+     * Enable rules define usable services, groups, categories, and catalogs. There can currently be at most one `EnableRule`. This restriction will be lifted in later releases.
      */
     enableRules?: Schema$GoogleApiServiceusageV2alphaEnableRule[];
     /**
@@ -1405,9 +1405,13 @@ export namespace serviceusage_v1 {
     updateTime?: string | null;
   }
   /**
-   * The consumer policy rule that defines enabled services, groups, and categories.
+   * The consumer policy rule that defines enabled services, groups, categories, and catalogs.
    */
   export interface Schema$GoogleApiServiceusageV2alphaEnableRule {
+    /**
+     * The names of the catalogs that are enabled. Example: `catalogs/default-cloud-services`.
+     */
+    catalogs?: string[] | null;
     /**
      * The names of the services that are enabled. Example: `services/storage.googleapis.com`.
      */
