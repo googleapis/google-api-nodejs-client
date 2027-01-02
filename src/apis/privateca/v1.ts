@@ -875,6 +875,10 @@ export namespace privateca_v1 {
      * The resource name for an existing Cloud KMS CryptoKeyVersion in the format `projects/x/locations/x/keyRings/x/cryptoKeys/x/cryptoKeyVersions/x`. This option enables full flexibility in the key's capabilities and properties.
      */
     cloudKmsKeyVersion?: string | null;
+    /**
+     * Output only. The protection level of the CA's KMS key.
+     */
+    protectionLevel?: string | null;
   }
   /**
    * Response message for CertificateAuthorityService.ListCaPools.
@@ -1303,7 +1307,7 @@ export namespace privateca_v1 {
      */
     province?: string | null;
     /**
-     * This field can be used in place of the named subject fields.
+     * This field can be used in place of the named subject fields. Note: `rdn_sequence` is not supported with CEL expressions in CertificateIdentityConstraints or conditional IAM policies that inspect the certificate subject; requests that combine them will be rejected.
      */
     rdnSequence?: Schema$RelativeDistinguishedName[];
     /**
