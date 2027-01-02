@@ -2441,6 +2441,7 @@ export namespace dialogflow_v3 {
     freeFormSuggestion?: Schema$GoogleCloudDialogflowV2beta1FreeFormSuggestion;
     summarySuggestion?: Schema$GoogleCloudDialogflowV2beta1SummarySuggestion;
     toolCallInfo?: Schema$GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo[];
+    translationSuggestion?: Schema$GoogleCloudDialogflowV2beta1TranslationSuggestion;
   }
   export interface Schema$GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo {
     toolCall?: Schema$GoogleCloudDialogflowV2beta1ToolCall;
@@ -2870,6 +2871,12 @@ export namespace dialogflow_v3 {
     containEntities?: boolean | null;
     parts?: Schema$GoogleCloudDialogflowV2beta1AnnotatedMessagePart[];
   }
+  export interface Schema$GoogleCloudDialogflowV2beta1MessageEntry {
+    createTime?: string | null;
+    languageCode?: string | null;
+    role?: string | null;
+    text?: string | null;
+  }
   export interface Schema$GoogleCloudDialogflowV2beta1OriginalDetectIntentRequest {
     payload?: {[key: string]: any} | null;
     source?: string | null;
@@ -3059,6 +3066,10 @@ export namespace dialogflow_v3 {
     textUpdate?: string | null;
     toolCallInfo?: Schema$GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo;
   }
+  export interface Schema$GoogleCloudDialogflowV2beta1TranslationSuggestion {
+    originalMessage?: Schema$GoogleCloudDialogflowV2beta1MessageEntry;
+    translatedMessage?: Schema$GoogleCloudDialogflowV2beta1MessageEntry;
+  }
   export interface Schema$GoogleCloudDialogflowV2beta1WebhookRequest {
     alternativeQueryResults?: Schema$GoogleCloudDialogflowV2beta1QueryResult[];
     originalDetectIntentRequest?: Schema$GoogleCloudDialogflowV2beta1OriginalDetectIntentRequest;
@@ -3213,6 +3224,7 @@ export namespace dialogflow_v3 {
     freeFormSuggestion?: Schema$GoogleCloudDialogflowV2FreeFormSuggestion;
     summarySuggestion?: Schema$GoogleCloudDialogflowV2SummarySuggestion;
     toolCallInfo?: Schema$GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo[];
+    translationSuggestion?: Schema$GoogleCloudDialogflowV2TranslationSuggestion;
   }
   export interface Schema$GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo {
     toolCall?: Schema$GoogleCloudDialogflowV2ToolCall;
@@ -3576,6 +3588,12 @@ export namespace dialogflow_v3 {
     containEntities?: boolean | null;
     parts?: Schema$GoogleCloudDialogflowV2AnnotatedMessagePart[];
   }
+  export interface Schema$GoogleCloudDialogflowV2MessageEntry {
+    createTime?: string | null;
+    languageCode?: string | null;
+    role?: string | null;
+    text?: string | null;
+  }
   export interface Schema$GoogleCloudDialogflowV2OriginalDetectIntentRequest {
     payload?: {[key: string]: any} | null;
     source?: string | null;
@@ -3754,6 +3772,10 @@ export namespace dialogflow_v3 {
   export interface Schema$GoogleCloudDialogflowV2ToolCallSuggestion {
     textUpdate?: string | null;
     toolCallInfo?: Schema$GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo;
+  }
+  export interface Schema$GoogleCloudDialogflowV2TranslationSuggestion {
+    originalMessage?: Schema$GoogleCloudDialogflowV2MessageEntry;
+    translatedMessage?: Schema$GoogleCloudDialogflowV2MessageEntry;
   }
   export interface Schema$GoogleCloudDialogflowV2UndeployConversationModelOperationMetadata {
     conversationModel?: string | null;

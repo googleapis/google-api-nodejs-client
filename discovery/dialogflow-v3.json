@@ -5038,7 +5038,7 @@
       }
     }
   },
-  "revision": "20261106",
+  "revision": "20261213",
   "rootUrl": "https://dialogflow.googleapis.com/",
   "schemas": {
     "GoogleCloudDialogflowCxV3Action": {
@@ -14180,6 +14180,9 @@
             "$ref": "GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo"
           },
           "type": "array"
+        },
+        "translationSuggestion": {
+          "$ref": "GoogleCloudDialogflowV2TranslationSuggestion"
         }
       },
       "type": "object"
@@ -15662,6 +15665,37 @@
       },
       "type": "object"
     },
+    "GoogleCloudDialogflowV2MessageEntry": {
+      "id": "GoogleCloudDialogflowV2MessageEntry",
+      "properties": {
+        "createTime": {
+          "format": "google-datetime",
+          "type": "string"
+        },
+        "languageCode": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "ROLE_UNSPECIFIED",
+            "HUMAN_AGENT",
+            "AUTOMATED_AGENT",
+            "END_USER"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudDialogflowV2OriginalDetectIntentRequest": {
       "id": "GoogleCloudDialogflowV2OriginalDetectIntentRequest",
       "properties": {
@@ -16372,6 +16406,20 @@
         },
         "toolCallInfo": {
           "$ref": "GoogleCloudDialogflowV2GeneratorSuggestionToolCallInfo"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDialogflowV2TranslationSuggestion": {
+      "id": "GoogleCloudDialogflowV2TranslationSuggestion",
+      "properties": {
+        "originalMessage": {
+          "$ref": "GoogleCloudDialogflowV2MessageEntry",
+          "readOnly": true
+        },
+        "translatedMessage": {
+          "$ref": "GoogleCloudDialogflowV2MessageEntry",
+          "readOnly": true
         }
       },
       "type": "object"
@@ -17122,6 +17170,9 @@
             "$ref": "GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo"
           },
           "type": "array"
+        },
+        "translationSuggestion": {
+          "$ref": "GoogleCloudDialogflowV2beta1TranslationSuggestion"
         }
       },
       "type": "object"
@@ -18871,6 +18922,37 @@
       },
       "type": "object"
     },
+    "GoogleCloudDialogflowV2beta1MessageEntry": {
+      "id": "GoogleCloudDialogflowV2beta1MessageEntry",
+      "properties": {
+        "createTime": {
+          "format": "google-datetime",
+          "type": "string"
+        },
+        "languageCode": {
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "ROLE_UNSPECIFIED",
+            "HUMAN_AGENT",
+            "AUTOMATED_AGENT",
+            "END_USER"
+          ],
+          "enumDescriptions": [
+            "",
+            "",
+            "",
+            ""
+          ],
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "GoogleCloudDialogflowV2beta1OriginalDetectIntentRequest": {
       "id": "GoogleCloudDialogflowV2beta1OriginalDetectIntentRequest",
       "properties": {
@@ -19648,6 +19730,20 @@
         },
         "toolCallInfo": {
           "$ref": "GoogleCloudDialogflowV2beta1GeneratorSuggestionToolCallInfo"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudDialogflowV2beta1TranslationSuggestion": {
+      "id": "GoogleCloudDialogflowV2beta1TranslationSuggestion",
+      "properties": {
+        "originalMessage": {
+          "$ref": "GoogleCloudDialogflowV2beta1MessageEntry",
+          "readOnly": true
+        },
+        "translatedMessage": {
+          "$ref": "GoogleCloudDialogflowV2beta1MessageEntry",
+          "readOnly": true
         }
       },
       "type": "object"
