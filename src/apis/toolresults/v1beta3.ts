@@ -1176,7 +1176,7 @@ export namespace toolresults_v1beta3 {
    */
   export interface Schema$PublishXunitXmlFilesRequest {
     /**
-     * URI of the Xunit XML files to publish. The maximum size of the file this reference is pointing to is 50MB. Required.
+     * URI of the Xunit XML files to publish. The maximum size of the file this reference is pointing to is 50MB. The maximum number of files per request is 20. Required.
      */
     xunitXmlFiles?: Schema$FileReference[];
   }
