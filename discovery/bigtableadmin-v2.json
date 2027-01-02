@@ -1011,6 +1011,39 @@
                     "https://www.googleapis.com/auth/cloud-bigtable.admin.cluster",
                     "https://www.googleapis.com/auth/cloud-platform"
                   ]
+                },
+                "updateNodeScalingFactor": {
+                  "description": "Update a cluster's node scaling factor. This updates the cluster's `node_scaling_factor` to the requested value. Changing the node scaling factor adjusts the node count granularity requirements (e.g. node counts must be multiples of the target node scaling factor) when manually scaling or configuring autoscaling. See https://docs.cloud.google.com/bigtable/docs/scaling#node-scaling To qualify for a node scaling factor update: * For manually scaled clusters, `serve_nodes` must be a multiple of the target node scaling factor (e.g., an even node count when updating to `NODE_SCALING_FACTOR_2X`). * For autoscaled clusters, `min_serve_nodes` and `max_serve_nodes` in `cluster_config.cluster_autoscaling_config.autoscaling_limits` must be multiples of the target node scaling factor. If the current `serve_nodes` is not a multiple of the target node scaling factor, it is rounded up to the nearest multiple during the update. Note that node scaling factor updates are only supported for SSD clusters, and downgrading the node scaling factor is not supported.",
+                  "flatPath": "v2/projects/{projectsId}/instances/{instancesId}/clusters/{clustersId}:updateNodeScalingFactor",
+                  "httpMethod": "POST",
+                  "id": "bigtableadmin.projects.instances.clusters.updateNodeScalingFactor",
+                  "parameterOrder": [
+                    "name"
+                  ],
+                  "parameters": {
+                    "name": {
+                      "description": "Required. The unique name of the cluster to update. Values are of the form `projects/{project}/instances/{instance}/clusters/{cluster}`.",
+                      "location": "path",
+                      "pattern": "^projects/[^/]+/instances/[^/]+/clusters/[^/]+$",
+                      "required": true,
+                      "type": "string"
+                    }
+                  },
+                  "path": "v2/{+name}:updateNodeScalingFactor",
+                  "request": {
+                    "$ref": "UpdateNodeScalingFactorRequest"
+                  },
+                  "response": {
+                    "$ref": "Operation"
+                  },
+                  "scopes": [
+                    "https://www.googleapis.com/auth/bigtable.admin",
+                    "https://www.googleapis.com/auth/bigtable.admin.cluster",
+                    "https://www.googleapis.com/auth/bigtable.admin.instance",
+                    "https://www.googleapis.com/auth/cloud-bigtable.admin",
+                    "https://www.googleapis.com/auth/cloud-bigtable.admin.cluster",
+                    "https://www.googleapis.com/auth/cloud-platform"
+                  ]
                 }
               },
               "resources": {
@@ -3238,7 +3271,7 @@
       }
     }
   },
-  "revision": "20261204",
+  "revision": "20261212",
   "rootUrl": "https://bigtableadmin.googleapis.com/",
   "schemas": {
     "AppProfile": {
@@ -5687,8 +5720,17 @@
           "description": "Name of the backup from which to restore. Values are of the form `projects//instances//clusters//backups/`.",
           "type": "string"
         },
+        "table": {
+          "$ref": "Table",
+          "description": "Optional. Properties of the table to be restored. Only the fields specified in update_mask will be used to set the restored table's properties."
+        },
         "tableId": {
           "description": "Required. The id of the table to create and restore to. This table must not already exist. The `table_id` appended to `parent` forms the full table name of the form `projects//instances//tables/`.",
+          "type": "string"
+        },
+        "updateMask": {
+          "description": "Optional. The list of fields to set on the new table. A mask specifying which fields (e.g. `deletion_protection`) in the `table` field should be set. This mask is relative to the `table` field, not to the request message. The wildcard (*) path is currently not supported. Currently RestoreTable only supports the following fields for modification: * `deletion_protection`: Defaults to `false` if not set. * `automated_backup_policy`: Defaults to no automated backup policy if not set. Output-only fields in the mask will be ignored. If any other field not listed above is included in `update_mask`, it will result in an INVALID_ARGUMENT error.",
+          "format": "google-fieldmask",
           "type": "string"
         }
       },
@@ -5836,7 +5878,7 @@
         },
         "changeStreamConfig": {
           "$ref": "ChangeStreamConfig",
-          "description": "If specified, enable the change stream on this table. Otherwise, the change stream is disabled and the change stream is not retained."
+          "description": "If specified, enables the change stream on every cluster of this table with the given retention. If unset, no table-level change stream is configured."
         },
         "clusterStates": {
           "additionalProperties": {
@@ -5859,7 +5901,7 @@
         },
         "effectiveAutomatedBackupPolicy": {
           "$ref": "AutomatedBackupPolicy",
-          "description": "Output only. The effective automated backup policy applied to the table. This represents the policy actually in effect, which may be a system-default policy if the user has not explicitly configured one. Views: `SCHEMA_VIEW`, `FULL`.",
+          "description": "Output only. The effective automated backup policy applied to the table. This represents the policy actually in effect, which may be a system-default policy if the user has not explicitly configured one. If automated backups are disabled, only `disabled` is set to `true`. Views: `SCHEMA_VIEW`, `FULL`.",
           "readOnly": true
         },
         "granularity": {
@@ -6307,6 +6349,52 @@
         "updateMask": {
           "description": "Optional. The list of fields to update.",
           "format": "google-fieldmask",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UpdateNodeScalingFactorMetadata": {
+      "description": "The metadata for the LRO returned by UpdateNodeScalingFactor.",
+      "id": "UpdateNodeScalingFactorMetadata",
+      "properties": {
+        "finishTime": {
+          "description": "The time at which the operation failed or was completed successfully.",
+          "format": "google-datetime",
+          "type": "string"
+        },
+        "originalRequest": {
+          "$ref": "UpdateNodeScalingFactorRequest",
+          "description": "The original request for UpdateNodeScalingFactor."
+        },
+        "requestTime": {
+          "description": "The time at which the original request was received.",
+          "format": "google-datetime",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UpdateNodeScalingFactorRequest": {
+      "description": "Request message for BigtableInstanceAdmin.UpdateNodeScalingFactor.",
+      "id": "UpdateNodeScalingFactorRequest",
+      "properties": {
+        "name": {
+          "description": "Required. The unique name of the cluster to update. Values are of the form `projects/{project}/instances/{instance}/clusters/{cluster}`.",
+          "type": "string"
+        },
+        "nodeScalingFactor": {
+          "description": "Required. The node scaling factor to set for the cluster.",
+          "enum": [
+            "NODE_SCALING_FACTOR_UNSPECIFIED",
+            "NODE_SCALING_FACTOR_1X",
+            "NODE_SCALING_FACTOR_2X"
+          ],
+          "enumDescriptions": [
+            "No node scaling specified. Defaults to NODE_SCALING_FACTOR_1X.",
+            "The cluster is running with a scaling factor of 1.",
+            "The cluster is running with a scaling factor of 2. All node count values must be in increments of 2 with this scaling factor enabled, otherwise an INVALID_ARGUMENT error will be returned."
+          ],
           "type": "string"
         }
       },
