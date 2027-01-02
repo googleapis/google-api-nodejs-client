@@ -913,7 +913,7 @@
       }
     }
   },
-  "revision": "20260807",
+  "revision": "20261214",
   "rootUrl": "https://accessapproval.googleapis.com/",
   "schemas": {
     "AccessApprovalServiceAccount": {
@@ -939,6 +939,10 @@
           "description": "The asymmetric crypto key version to use for signing approval requests. Empty active_key_version indicates that a Google-managed key should be used for signing. This property will be ignored if set by an ancestor of this resource, and new non-empty values may not be set.",
           "type": "string"
         },
+        "agentApprovalPolicy": {
+          "$ref": "CustomerApprovalApprovalPolicy",
+          "description": "Optional. Optional policy configuration governing automated agent accesses. If no agent_approval_policy is configured anywhere in the resource hierarchy, effective_approval_policy is applied to automated agent accesses instead."
+        },
         "ancestorHasActiveKeyVersion": {
           "description": "Output only. This field is read only (not settable via UpdateAccessApprovalSettings method). If the field is true, that indicates that an ancestor of this Project or Folder has set active_key_version (this field will always be unset for the organization since organizations do not have ancestors).",
           "readOnly": true,
@@ -955,6 +959,11 @@
         "approvalPolicy": {
           "$ref": "CustomerApprovalApprovalPolicy",
           "description": "Optional. Policy configuration for Access Approval that sets the operating mode. The available policies are Transparency, Streamlined Support, and Approval Required."
+        },
+        "effectiveAgentApprovalPolicy": {
+          "$ref": "CustomerApprovalApprovalPolicy",
+          "description": "Output only. Effective policy applied for automated agent accesses, inclusive of inheritance. If no agent_approval_policy is configured anywhere in the resource hierarchy, this defaults to effective_approval_policy.",
+          "readOnly": true
         },
         "effectiveApprovalPolicy": {
           "$ref": "CustomerApprovalApprovalPolicy",
@@ -1111,6 +1120,26 @@
           "$ref": "AccessLocations",
           "description": "The locations for which approval is being requested."
         },
+        "requestedPermissionRules": {
+          "$ref": "DataAccessPermissionRules",
+          "description": "The set of data access permission rules (e.g., metadata/customer data read/write) that apply to the approval request."
+        },
+        "requestedPrincipalType": {
+          "description": "The type of principal initiating access.",
+          "enum": [
+            "PRINCIPAL_TYPE_UNSPECIFIED",
+            "PRINCIPAL_TYPE_EMPLOYEE",
+            "PRINCIPAL_TYPE_EMPLOYEE_AGENT",
+            "PRINCIPAL_TYPE_AGENT"
+          ],
+          "enumDescriptions": [
+            "Default value, do not use.",
+            "Direct access by a human employee.",
+            "AI agent acting with delegation on behalf of an employee.",
+            "Autonomous AI agent operating without direct human delegation."
+          ],
+          "type": "string"
+        },
         "requestedReason": {
           "$ref": "AccessReason",
           "description": "The access reason for which approval is being requested."
@@ -1134,6 +1163,10 @@
           "description": "The expiration time of this approval.",
           "format": "google-datetime",
           "type": "string"
+        },
+        "permissionRules": {
+          "$ref": "DataAccessPermissionRules",
+          "description": "Optional. The set of data access permission rules (e.g., metadata/customer data read/write) to apply to the approval."
         }
       },
       "type": "object"
@@ -1161,6 +1194,10 @@
           "format": "google-datetime",
           "type": "string"
         },
+        "permissionRules": {
+          "$ref": "DataAccessPermissionRules",
+          "description": "The set of data access permission rules (e.g., metadata/customer data read/write) that were approved."
+        },
         "policyApproved": {
           "description": "True when the request has been approved by the customer's defined policy.",
           "type": "boolean"
@@ -1187,6 +1224,54 @@
       "description": "Represents all the policies that can be set for Customer Approval.",
       "id": "CustomerApprovalApprovalPolicy",
       "properties": {
+        "configAndMetadataPermissionRule": {
+          "description": "Optional. Permission Rule tiers governing Config and Metadata access requests.",
+          "enum": [
+            "CONFIG_AND_METADATA_PERMISSION_RULE_UNSPECIFIED",
+            "CONFIG_AND_METADATA_PERMISSION_RULE_READ_AND_WRITE",
+            "CONFIG_AND_METADATA_PERMISSION_RULE_READ_ONLY",
+            "CONFIG_AND_METADATA_PERMISSION_RULE_INHERITED"
+          ],
+          "enumDescriptions": [
+            "Default value, defaults to CONFIG_AND_METADATA_PERMISSION_RULE_READ_AND_WRITE if not set. This value is not able to be configured by the user, do not use.",
+            "Both read and write accesses to config and metadata are eligible for policy auto-approval. This value is used if the rule is not set and there is no parent value to inherit.",
+            "Only read accesses to config and metadata are eligible for policy auto-approval. Write accesses require customer approval.",
+            "Defer configuration to parent settings. This value is used if the rule is not set and the parent has a value set to inherit."
+          ],
+          "type": "string"
+        },
+        "customerDataLogsPermissionRule": {
+          "description": "Optional. Controls whether Customer Data logs are governed by Metadata rules or Customer Data rules.",
+          "enum": [
+            "CUSTOMER_DATA_LOGS_PERMISSION_RULE_UNSPECIFIED",
+            "CUSTOMER_DATA_LOGS_PERMISSION_RULE_CUSTOMER_DATA",
+            "CUSTOMER_DATA_LOGS_PERMISSION_RULE_METADATA"
+          ],
+          "enumDescriptions": [
+            "Default value, defaults to CUSTOMER_DATA_LOGS_PERMISSION_RULE_METADATA if not set. This value is not able to be configured by the user, do not use.",
+            "Accesses to customer data logs are governed by the Customer Data rule (CustomerDataPermissionRule). In hierarchy evaluation, this is stricter than the Metadata rule.",
+            "Accesses to customer data logs are governed by the Config and Metadata rule (ConfigAndMetadataPermissionRule). This value is used if the rule is not set and there is no parent value to inherit."
+          ],
+          "type": "string"
+        },
+        "customerDataPermissionRule": {
+          "description": "Optional. Permission Rule tiers governing Customer Data access requests.",
+          "enum": [
+            "CUSTOMER_DATA_PERMISSION_RULE_UNSPECIFIED",
+            "CUSTOMER_DATA_PERMISSION_RULE_READ_AND_WRITE",
+            "CUSTOMER_DATA_PERMISSION_RULE_READ_ONLY",
+            "CUSTOMER_DATA_PERMISSION_RULE_NO_ACCESS",
+            "CUSTOMER_DATA_PERMISSION_RULE_INHERITED"
+          ],
+          "enumDescriptions": [
+            "Default value, defaults to CUSTOMER_DATA_PERMISSION_RULE_READ_AND_WRITE if not set. This value is not able to be configured by the user, do not use.",
+            "Both read and write accesses to customer data are eligible for policy auto-approval. This value is used if the rule is not set and there is no parent value to inherit.",
+            "Only read accesses to customer data are eligible for policy auto-approval. Write accesses require customer approval.",
+            "Accesses to customer data are not eligible for policy auto-approval. All customer data accesses require customer approval.",
+            "Defer configuration to parent settings. This value is used if the rule is not set and the parent has a value set to inherit."
+          ],
+          "type": "string"
+        },
         "justificationBasedApprovalPolicy": {
           "description": "Optional. Policy for approval based on the justification given.",
           "enum": [
@@ -1202,6 +1287,59 @@
             "Customer initiated support access reasons are pre-approved instantly. All other accesses require customer approval.",
             "All access approval requests require customer approval. This is the default value if the policy is not set.",
             "Defer configuration to parent settings. This is the default value if the policy is not set and the parent has a value set."
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "DataAccessPermissionRules": {
+      "description": "Rules defining data access permissions for an access ticket or request.",
+      "id": "DataAccessPermissionRules",
+      "properties": {
+        "customerDataLogsPermissionRule": {
+          "description": "Optional. Permission rule governing Customer Data Logs access requests.",
+          "enum": [
+            "CUSTOMER_DATA_LOGS_PERMISSION_RULE_UNSPECIFIED",
+            "CUSTOMER_DATA_LOGS_PERMISSION_RULE_CUSTOMER_DATA",
+            "CUSTOMER_DATA_LOGS_PERMISSION_RULE_METADATA"
+          ],
+          "enumDescriptions": [
+            "Default value, defaults to CUSTOMER_DATA_LOGS_PERMISSION_RULE_METADATA if not set. This value is not able to be configured by the user, do not use.",
+            "Accesses to customer data logs are governed by the Customer Data rule (CustomerDataPermissionRule). In hierarchy evaluation, this is stricter than the Metadata rule.",
+            "Accesses to customer data logs are governed by the Config and Metadata rule (ConfigAndMetadataPermissionRule). This value is used if the rule is not set and there is no parent value to inherit."
+          ],
+          "type": "string"
+        },
+        "customerDataRule": {
+          "description": "Optional. Permission rule for accessing customer data on an access ticket or request.",
+          "enum": [
+            "CUSTOMER_DATA_RULE_UNSPECIFIED",
+            "CUSTOMER_DATA_RULE_WRITE",
+            "CUSTOMER_DATA_RULE_READ",
+            "CUSTOMER_DATA_RULE_NONE"
+          ],
+          "enumDescriptions": [
+            "Default value, do not use.",
+            "Write (and read) access to customer data.",
+            "Read-only access to customer data.",
+            "No access to customer data."
+          ],
+          "type": "string"
+        },
+        "metadataRule": {
+          "description": "Optional. Permission rule for accessing config and metadata on an access ticket or request.",
+          "enum": [
+            "METADATA_RULE_UNSPECIFIED",
+            "METADATA_RULE_WRITE",
+            "METADATA_RULE_READ",
+            "METADATA_RULE_NONE"
+          ],
+          "enumDescriptions": [
+            "Default value, do not use.",
+            "Write (and read) access to config and metadata.",
+            "Read-only access to config and metadata.",
+            "No access to config and metadata."
           ],
           "type": "string"
         }
