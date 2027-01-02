@@ -49515,7 +49515,7 @@
       }
     }
   },
-  "revision": "20261130",
+  "revision": "20261210",
   "rootUrl": "https://compute.googleapis.com/",
   "schemas": {
     "AWSV4Signature": {
@@ -107464,7 +107464,7 @@
       "id": "SubnetworksScopedList",
       "properties": {
         "subnetworks": {
-          "description": "A list of subnetworks contained in this scope.",
+          "description": "A list of subnetworks contained in this scope. If there are no subnetworks\ncreated within the specified scope, then this field is not included in\nthe results.",
           "items": {
             "$ref": "Subnetwork"
           },
@@ -115628,15 +115628,16 @@
           "type": "boolean"
         },
         "identityType": {
+          "description": "The type of identity used by the instance. Supported values:\n\n* `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to\n  `SERVICE_ACCOUNT`.\n* `SERVICE_ACCOUNT`: The instance uses a service account as its default\n  identity.\n* `AGENT_IDENTITY`: The instance uses an agent identity as its default\n  identity.",
           "enum": [
             "AGENT_IDENTITY",
             "IDENTITY_TYPE_UNSPECIFIED",
             "SERVICE_ACCOUNT"
           ],
           "enumDescriptions": [
-            "",
-            "",
-            ""
+            "The instance uses an agent identity as its default identity.",
+            "Default value. Equivalent to `SERVICE_ACCOUNT`.",
+            "The instance uses a service account as its default identity."
           ],
           "type": "string"
         }

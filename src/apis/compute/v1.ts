@@ -33331,7 +33331,9 @@ export namespace compute_v1 {
   }
   export interface Schema$SubnetworksScopedList {
     /**
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      */
     subnetworks?: Schema$Subnetwork[];
     /**
@@ -37166,6 +37168,16 @@ export namespace compute_v1 {
   export interface Schema$WorkloadIdentityConfig {
     identity?: string | null;
     identityCertificateEnabled?: boolean | null;
+    /**
+     * The type of identity used by the instance. Supported values:
+     *
+     * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+     *   `SERVICE_ACCOUNT`.
+     * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+     *   identity.
+     * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+     *   identity.
+     */
     identityType?: string | null;
   }
   export interface Schema$XpnHostList {
