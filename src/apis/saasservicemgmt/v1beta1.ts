@@ -363,7 +363,7 @@ export namespace saasservicemgmt_v1beta1 {
    */
   export interface Schema$Flag {
     /**
-     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
      */
     annotations?: {[key: string]: string} | null;
     /**
@@ -432,7 +432,7 @@ export namespace saasservicemgmt_v1beta1 {
    */
   export interface Schema$FlagAttribute {
     /**
-     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
      */
     annotations?: {[key: string]: string} | null;
     /**
@@ -494,7 +494,7 @@ export namespace saasservicemgmt_v1beta1 {
      */
     allFlagsRelease?: boolean | null;
     /**
-     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
      */
     annotations?: {[key: string]: string} | null;
     /**
@@ -559,7 +559,7 @@ export namespace saasservicemgmt_v1beta1 {
    */
   export interface Schema$FlagRevision {
     /**
-     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
      */
     annotations?: {[key: string]: string} | null;
     /**
@@ -988,7 +988,7 @@ export namespace saasservicemgmt_v1beta1 {
    */
   export interface Schema$Release {
     /**
-     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
      */
     annotations?: {[key: string]: string} | null;
     /**
@@ -1058,7 +1058,7 @@ export namespace saasservicemgmt_v1beta1 {
    */
   export interface Schema$Rollout {
     /**
-     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
      */
     annotations?: {[key: string]: string} | null;
     /**
@@ -1094,7 +1094,7 @@ export namespace saasservicemgmt_v1beta1 {
      */
     labels?: {[key: string]: string} | null;
     /**
-     * Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project\}/locations/{location\}/rollout/{rollout_id\}"
+     * Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project\}/locations/{location\}/rollouts/{rollout_id\}"
      */
     name?: string | null;
     /**
@@ -1168,7 +1168,7 @@ export namespace saasservicemgmt_v1beta1 {
    */
   export interface Schema$RolloutKind {
     /**
-     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
      */
     annotations?: {[key: string]: string} | null;
     /**
@@ -1251,7 +1251,7 @@ export namespace saasservicemgmt_v1beta1 {
    */
   export interface Schema$Saas {
     /**
-     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
      */
     annotations?: {[key: string]: string} | null;
     /**
@@ -1368,7 +1368,7 @@ export namespace saasservicemgmt_v1beta1 {
    */
   export interface Schema$Tenant {
     /**
-     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
      */
     annotations?: {[key: string]: string} | null;
     /**
@@ -1426,7 +1426,7 @@ export namespace saasservicemgmt_v1beta1 {
    */
   export interface Schema$Unit {
     /**
-     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
      */
     annotations?: {[key: string]: string} | null;
     /**
@@ -1593,7 +1593,7 @@ export namespace saasservicemgmt_v1beta1 {
    */
   export interface Schema$UnitGroup {
     /**
-     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
      */
     annotations?: {[key: string]: string} | null;
     /**
@@ -1626,7 +1626,7 @@ export namespace saasservicemgmt_v1beta1 {
    */
   export interface Schema$UnitGroupOperation {
     /**
-     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
      */
     annotations?: {[key: string]: string} | null;
     /**
@@ -1663,7 +1663,7 @@ export namespace saasservicemgmt_v1beta1 {
    */
   export interface Schema$UnitKind {
     /**
-     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
      */
     annotations?: {[key: string]: string} | null;
     /**
@@ -1740,7 +1740,7 @@ export namespace saasservicemgmt_v1beta1 {
    */
   export interface Schema$UnitOperation {
     /**
-     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They are not queryable and should be preserved when modifying objects. More info: https://kubernetes.io/docs/user-guide/annotations
+     * Optional. Annotations is an unstructured key-value map stored with a resource that may be set by external tools to store and retrieve arbitrary metadata. They should be preserved when modifying objects. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
      */
     annotations?: {[key: string]: string} | null;
     /**
@@ -8424,7 +8424,7 @@ export namespace saasservicemgmt_v1beta1 {
      *
      *   // Do the magic
      *   const res = await saasservicemgmt.projects.locations.rollouts.patch({
-     *     // Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project\}/locations/{location\}/rollout/{rollout_id\}"
+     *     // Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project\}/locations/{location\}/rollouts/{rollout_id\}"
      *     name: 'projects/my-project/locations/my-location/rollouts/my-rollout',
      *     // An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
      *     requestId: 'placeholder-value',
@@ -8657,7 +8657,7 @@ export namespace saasservicemgmt_v1beta1 {
   }
   export interface Params$Resource$Projects$Locations$Rollouts$Patch extends StandardParameters {
     /**
-     * Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project\}/locations/{location\}/rollout/{rollout_id\}"
+     * Identifier. The resource name (full URI of the resource) following the standard naming scheme: "projects/{project\}/locations/{location\}/rollouts/{rollout_id\}"
      */
     name?: string;
     /**
