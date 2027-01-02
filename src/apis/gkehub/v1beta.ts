@@ -526,7 +526,7 @@ export namespace gkehub_v1beta {
      */
     mesh?: Schema$ServiceMeshMembershipSpec;
     /**
-     * Policy Controller spec.
+     * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. Policy Controller spec.
      */
     policycontroller?: Schema$PolicyControllerMembershipSpec;
   }
@@ -2355,7 +2355,7 @@ export namespace gkehub_v1beta {
      */
     origin?: Schema$Origin;
     /**
-     * Policy Controller spec.
+     * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. Policy Controller spec.
      */
     policycontroller?: Schema$PolicyControllerMembershipSpec;
   }
@@ -2388,7 +2388,7 @@ export namespace gkehub_v1beta {
      */
     metering?: Schema$MeteringMembershipState;
     /**
-     * Policycontroller-specific state.
+     * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. Policycontroller-specific state.
      */
     policycontroller?: Schema$PolicyControllerMembershipState;
     /**
@@ -2745,7 +2745,7 @@ export namespace gkehub_v1beta {
     referentialRulesEnabled?: boolean | null;
   }
   /**
-   * **Policy Controller**: Configuration for a single cluster. Intended to parallel the PolicyController CR.
+   * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller**: Configuration for a single cluster. Intended to parallel the PolicyController CR.
    */
   export interface Schema$PolicyControllerMembershipSpec {
     /**
@@ -2758,7 +2758,7 @@ export namespace gkehub_v1beta {
     version?: string | null;
   }
   /**
-   * **Policy Controller**: State for a single cluster.
+   * Deprecated: Use Kubernetes ValidatingAdmissionPolicies, Pod Security Admission, or self-managed OPA Gatekeeper instead. Policy Controller reaches end of support on December 31, 2027. For migration steps, see https://cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller. **Policy Controller**: State for a single cluster.
    */
   export interface Schema$PolicyControllerMembershipState {
     /**
@@ -3158,7 +3158,7 @@ export namespace gkehub_v1beta {
     targets?: Schema$RolloutTarget[];
   }
   /**
-   * RolloutSequence defines the desired order of upgrades. Next ID: 22
+   * RolloutSequence defines the desired order of upgrades.
    */
   export interface Schema$RolloutSequence {
     /**
