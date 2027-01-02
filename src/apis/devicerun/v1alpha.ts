@@ -266,6 +266,15 @@ export namespace devicerun_v1alpha {
     orientation?: string | null;
   }
   /**
+   * Collects performance metrics of an Android application from the device. Collected on physical Android devices only. While the run is in progress, the CPU usage and total memory usage of the monitored application are sampled at a regular interval of a few seconds. The samples are written to the `perfmonitor` directory of the execution output directory, as one gzipped JSON Lines file per series: /perfmonitor/cpu_total.jsonl.gz /perfmonitor/memory_total.jsonl.gz Both files are written by default. More series may be added in the future, so consumers must ignore files they do not know. Each file is newline-delimited JSON: every line is one independent, self-describing sample, which loads as is into tools such as BigQuery or pandas. A line looks like: {"type":"MEMORY","subType":"MEMORY_TOTAL","unit":"KIBIBYTE", "sampleTime":"2026-09-10T10:00:01.250Z","value":45210.0\} - `type`: the supertype of the metric, one of `CPU`, `MEMORY`. - `subType`: the series, one of `CPU_TOTAL`, `MEMORY_TOTAL`. - `unit`: the unit of `value`, `PERCENT` for CPU and `KIBIBYTE` for memory. - `sampleTime`: the time of the observation, an RFC 3339 UTC timestamp. - `value`: the observed value, a number. Fields may be added to a record in the future, so consumers must ignore fields they do not know. A file may contain no lines at all, for example when the application exited before the first sample was taken. An empty file means that no sample was collected, not that the run failed. Each record conforms to the JSON Schema at https://www.gstatic.com/devicerun/schemas/perf_metric_sample_v1.json.
+   */
+  export interface Schema$AndroidPerformanceMonitorDeviceAction {
+    /**
+     * Optional. The name of the Android package to monitor, for example "com.example.app". Optional. If it is not specified, the package of the application installed as the `target_app` of the `android_install_packages` device action of the same device is monitored. The request is rejected if neither this field nor that `target_app` is specified.
+     */
+    targetPackage?: string | null;
+  }
+  /**
    * Pulls directories and files from the device at the end of the run. Files will be copied to the '/artifacts' directory, with the absolute path structure preserved. Note that: 1. A clean device is provided for the run. 2. Any existing files in the output directory may be overwritten. 3. Pulling files is best effort. Will skip files if they don't exist on the device.
    */
   export interface Schema$AndroidPullFilesDeviceAction {
@@ -322,6 +331,19 @@ export namespace devicerun_v1alpha {
      * The requested sessions, in the same order as the `names` in the request.
      */
     sessions?: Schema$Session[];
+  }
+  /**
+   * The billing information of a session/job/execution, calculated in the same way as the device time reported to Cloud Billing.
+   */
+  export interface Schema$BillingReport {
+    /**
+     * Output only. The billable physical device time, accumulated across all physical devices. Each device is billed for at least the minimum billable time per execution.
+     */
+    physicalDeviceDuration?: string | null;
+    /**
+     * Output only. The billable virtual device time, accumulated across all virtual devices. Each device is billed for at least the minimum billable time per execution.
+     */
+    virtualDeviceDuration?: string | null;
   }
   /**
    * Request to cancel a session.
@@ -643,6 +665,10 @@ export namespace devicerun_v1alpha {
      */
     androidOrientation?: Schema$AndroidOrientationDeviceAction;
     /**
+     * Collects performance metrics of an Android application from the device.
+     */
+    androidPerformanceMonitor?: Schema$AndroidPerformanceMonitorDeviceAction;
+    /**
      * Pulls directories and files from the device at the end of the run.
      */
     androidPullFiles?: Schema$AndroidPullFilesDeviceAction;
@@ -714,6 +740,10 @@ export namespace devicerun_v1alpha {
    */
   export interface Schema$ExecutionReport {
     /**
+     * Output only. The billing report of the execution. Set once the session is done, unless the billing information is unavailable. The billable device time is zero if the execution failed due to an infrastructure error.
+     */
+    billingReport?: Schema$BillingReport;
+    /**
      * Output only. The display name of the execution, e.g. `execution-000` or `execution-001-rerun-000`, which is unique within the job. It is based on the shard index and the retry attempt of the execution, and is also the name of the execution directory in the output directory if set.
      */
     displayName?: string | null;
@@ -751,7 +781,7 @@ export namespace devicerun_v1alpha {
    */
   export interface Schema$GcsPath {
     /**
-     * Required. The Google Cloud Storage path of the file or directory. Format: `gs:///`.
+     * Required. The Google Cloud Storage path of the file or directory. Format: `gs:///`. The path must not contain `.` or `..` segments, e.g. `gs://my-bucket/a/../b.apk` is rejected.
      */
     path?: string | null;
   }
@@ -1002,6 +1032,10 @@ export namespace devicerun_v1alpha {
    * The runtime information and result report of a job.
    */
   export interface Schema$JobReport {
+    /**
+     * Output only. The billing report of the job, which aggregates the billing reports of all executions of the job. Set once the session is done, unless the billing information is unavailable.
+     */
+    billingReport?: Schema$BillingReport;
     /**
      * Output only. The display name of the job, which is unique within the session. It is the display_name set by users in the JobConfig, or `job-{index\}` (e.g. `job-000`) based on the position of the job in the session if it is not set.
      */
@@ -1283,6 +1317,10 @@ export namespace devicerun_v1alpha {
    */
   export interface Schema$SessionReport {
     /**
+     * Output only. The billing report of the session, which aggregates the billing reports of all jobs in the session. Set once the session is done, unless the billing information is unavailable.
+     */
+    billingReport?: Schema$BillingReport;
+    /**
      * Output only. The end time of the session.
      */
     endTime?: string | null;
@@ -1405,7 +1443,12 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform.readonly',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -1542,7 +1585,12 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform.readonly',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -1725,7 +1773,12 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform.readonly',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -1875,7 +1928,12 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform.readonly',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -2054,7 +2112,10 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -2194,7 +2255,10 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -2325,7 +2389,12 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform.readonly',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -2466,7 +2535,12 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform.readonly',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -2676,7 +2750,12 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform.readonly',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -2818,7 +2897,10 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -2962,7 +3044,10 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -3121,7 +3206,10 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -3264,7 +3352,12 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform.readonly',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -3402,7 +3495,12 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform.readonly',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -3646,7 +3744,12 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform.readonly',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -3788,7 +3891,12 @@ export namespace devicerun_v1alpha {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *       'https://www.googleapis.com/auth/cloud-platform.read-only',
+     *       'https://www.googleapis.com/auth/developer-device-platform',
+     *       'https://www.googleapis.com/auth/developer-device-platform.readonly',
+     *     ],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
