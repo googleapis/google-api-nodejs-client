@@ -4,9 +4,6 @@
       "scopes": {
         "https://www.googleapis.com/auth/colaboratory": {
           "description": "Read, write, and delete your Colab resources"
-        },
-        "https://www.googleapis.com/auth/colaboratory.readonly": {
-          "description": "Read-only access to your Colab resources"
         }
       }
     }
@@ -132,8 +129,7 @@
             "$ref": "Operation"
           },
           "scopes": [
-            "https://www.googleapis.com/auth/colaboratory",
-            "https://www.googleapis.com/auth/colaboratory.readonly"
+            "https://www.googleapis.com/auth/colaboratory"
           ]
         },
         "list": {
@@ -160,8 +156,7 @@
             "$ref": "ListOperationsResponse"
           },
           "scopes": [
-            "https://www.googleapis.com/auth/colaboratory",
-            "https://www.googleapis.com/auth/colaboratory.readonly"
+            "https://www.googleapis.com/auth/colaboratory"
           ]
         },
         "wait": {
@@ -192,14 +187,13 @@
             "$ref": "Operation"
           },
           "scopes": [
-            "https://www.googleapis.com/auth/colaboratory",
-            "https://www.googleapis.com/auth/colaboratory.readonly"
+            "https://www.googleapis.com/auth/colaboratory"
           ]
         }
       }
     }
   },
-  "revision": "20261102",
+  "revision": "20261216",
   "rootUrl": "https://colaboratory.googleapis.com/",
   "schemas": {
     "ErrorInfo": {

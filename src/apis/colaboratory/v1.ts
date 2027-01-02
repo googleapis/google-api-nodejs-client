@@ -225,10 +225,7 @@ export namespace colaboratory_v1 {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: [
-     *       'https://www.googleapis.com/auth/colaboratory',
-     *       'https://www.googleapis.com/auth/colaboratory.readonly',
-     *     ],
+     *     scopes: ['https://www.googleapis.com/auth/colaboratory'],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -364,10 +361,7 @@ export namespace colaboratory_v1 {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: [
-     *       'https://www.googleapis.com/auth/colaboratory',
-     *       'https://www.googleapis.com/auth/colaboratory.readonly',
-     *     ],
+     *     scopes: ['https://www.googleapis.com/auth/colaboratory'],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
@@ -504,10 +498,7 @@ export namespace colaboratory_v1 {
      * async function main() {
      *   const auth = new google.auth.GoogleAuth({
      *     // Scopes can be specified either as an array or as a single, space-delimited string.
-     *     scopes: [
-     *       'https://www.googleapis.com/auth/colaboratory',
-     *       'https://www.googleapis.com/auth/colaboratory.readonly',
-     *     ],
+     *     scopes: ['https://www.googleapis.com/auth/colaboratory'],
      *   });
      *
      *   // Acquire an auth client, and bind it to all future calls
