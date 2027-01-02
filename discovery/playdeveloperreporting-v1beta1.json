@@ -1118,7 +1118,7 @@
       }
     }
   },
-  "revision": "20261021",
+  "revision": "20261216",
   "rootUrl": "https://playdeveloperreporting.googleapis.com/",
   "schemas": {
     "ApiservingMcpMcpToolVisibility": {
@@ -1311,11 +1311,13 @@
       "id": "GooglePlayDeveloperReportingV1beta1DeviceId",
       "properties": {
         "buildBrand": {
-          "description": "Value of Build.BRAND.",
+          "description": "Output only. Value of Build.BRAND.",
+          "readOnly": true,
           "type": "string"
         },
         "buildDevice": {
-          "description": "Value of Build.DEVICE.",
+          "description": "Output only. Value of Build.DEVICE.",
+          "readOnly": true,
           "type": "string"
         }
       },
@@ -1327,14 +1329,17 @@
       "properties": {
         "deviceId": {
           "$ref": "GooglePlayDeveloperReportingV1beta1DeviceId",
-          "description": "Identifier of the device."
+          "description": "Output only. Identifier of the device.",
+          "readOnly": true
         },
         "deviceUri": {
-          "description": "Link to the device in Play Device Catalog.",
+          "description": "Output only. Link to the device in Play Device Catalog.",
+          "readOnly": true,
           "type": "string"
         },
         "marketingName": {
-          "description": "Display name of the device.",
+          "description": "Output only. Display name of the device.",
+          "readOnly": true,
           "type": "string"
         }
       },

@@ -12312,6 +12312,12 @@ export namespace compute_alpha {
      */
     networkingAutoConfiguration?: Schema$HaControllerNetworkingAutoConfiguration;
     /**
+     * Input only. Additional parameters passed with the request, but not persisted as part
+     * of the resource. Both `params: null` and `params: {\}` are treated
+     * identically as a no-op.
+     */
+    params?: Schema$HaControllerParams;
+    /**
      * Output only. [Output Only] URL of the region where the resource resides.
      * You must specify this field as part of the HTTP request URL.
      * It is not settable as a field in the request body.
@@ -12367,6 +12373,16 @@ export namespace compute_alpha {
      * naming consistent with NetworkInterface configuration on Instances.
      */
     stackType?: string | null;
+  }
+  /**
+   * Additional HA Controller params.
+   */
+  export interface Schema$HaControllerParams {
+    /**
+     * Specifies whether to automatically migrate all disks of an instance from
+     * zonal to regional before attempting to create the HaController.
+     */
+    migrateDisksToRegional?: boolean | null;
   }
   export interface Schema$HaControllersAggregatedList {
     etag?: string | null;
@@ -39550,7 +39566,9 @@ export namespace compute_alpha {
   }
   export interface Schema$SubnetworksScopedList {
     /**
-     * A list of subnetworks contained in this scope.
+     * A list of subnetworks contained in this scope. If there are no subnetworks
+     * created within the specified scope, then this field is not included in
+     * the results.
      */
     subnetworks?: Schema$Subnetwork[];
     /**
@@ -43837,6 +43855,16 @@ export namespace compute_alpha {
   export interface Schema$WorkloadIdentityConfig {
     identity?: string | null;
     identityCertificateEnabled?: boolean | null;
+    /**
+     * The type of identity used by the instance. Supported values:
+     *
+     * * `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to
+     *   `SERVICE_ACCOUNT`.
+     * * `SERVICE_ACCOUNT`: The instance uses a service account as its default
+     *   identity.
+     * * `AGENT_IDENTITY`: The instance uses an agent identity as its default
+     *   identity.
+     */
     identityType?: string | null;
   }
   export interface Schema$XpnHostList {
@@ -96682,6 +96710,7 @@ export namespace compute_alpha {
      *   //   "kind": "my_kind",
      *   //   "name": "my_name",
      *   //   "networkingAutoConfiguration": {},
+     *   //   "params": {},
      *   //   "region": "my_region",
      *   //   "selfLink": "my_selfLink",
      *   //   "selfLinkWithId": "my_selfLinkWithId",
@@ -96843,6 +96872,7 @@ export namespace compute_alpha {
      *       //   "kind": "my_kind",
      *       //   "name": "my_name",
      *       //   "networkingAutoConfiguration": {},
+     *       //   "params": {},
      *       //   "region": "my_region",
      *       //   "selfLink": "my_selfLink",
      *       //   "selfLinkWithId": "my_selfLinkWithId",
@@ -97291,6 +97321,7 @@ export namespace compute_alpha {
      *       //   "kind": "my_kind",
      *       //   "name": "my_name",
      *       //   "networkingAutoConfiguration": {},
+     *       //   "params": {},
      *       //   "region": "my_region",
      *       //   "selfLink": "my_selfLink",
      *       //   "selfLinkWithId": "my_selfLinkWithId",

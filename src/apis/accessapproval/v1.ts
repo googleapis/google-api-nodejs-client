@@ -150,6 +150,10 @@ export namespace accessapproval_v1 {
      */
     activeKeyVersion?: string | null;
     /**
+     * Optional. Optional policy configuration governing automated agent accesses. If no agent_approval_policy is configured anywhere in the resource hierarchy, effective_approval_policy is applied to automated agent accesses instead.
+     */
+    agentApprovalPolicy?: Schema$CustomerApprovalApprovalPolicy;
+    /**
      * Output only. This field is read only (not settable via UpdateAccessApprovalSettings method). If the field is true, that indicates that an ancestor of this Project or Folder has set active_key_version (this field will always be unset for the organization since organizations do not have ancestors).
      */
     ancestorHasActiveKeyVersion?: boolean | null;
@@ -161,6 +165,10 @@ export namespace accessapproval_v1 {
      * Optional. Policy configuration for Access Approval that sets the operating mode. The available policies are Transparency, Streamlined Support, and Approval Required.
      */
     approvalPolicy?: Schema$CustomerApprovalApprovalPolicy;
+    /**
+     * Output only. Effective policy applied for automated agent accesses, inclusive of inheritance. If no agent_approval_policy is configured anywhere in the resource hierarchy, this defaults to effective_approval_policy.
+     */
+    effectiveAgentApprovalPolicy?: Schema$CustomerApprovalApprovalPolicy;
     /**
      * Output only. Effective policy applied for Access Approval, inclusive of inheritance.
      */
@@ -262,6 +270,14 @@ export namespace accessapproval_v1 {
      */
     requestedLocations?: Schema$AccessLocations;
     /**
+     * The set of data access permission rules (e.g., metadata/customer data read/write) that apply to the approval request.
+     */
+    requestedPermissionRules?: Schema$DataAccessPermissionRules;
+    /**
+     * The type of principal initiating access.
+     */
+    requestedPrincipalType?: string | null;
+    /**
      * The access reason for which approval is being requested.
      */
     requestedReason?: Schema$AccessReason;
@@ -286,6 +302,10 @@ export namespace accessapproval_v1 {
      * The expiration time of this approval.
      */
     expireTime?: string | null;
+    /**
+     * Optional. The set of data access permission rules (e.g., metadata/customer data read/write) to apply to the approval.
+     */
+    permissionRules?: Schema$DataAccessPermissionRules;
   }
   /**
    * A decision that has been made to approve access to a resource.
@@ -307,6 +327,10 @@ export namespace accessapproval_v1 {
      * If set, denotes the timestamp at which the approval is invalidated.
      */
     invalidateTime?: string | null;
+    /**
+     * The set of data access permission rules (e.g., metadata/customer data read/write) that were approved.
+     */
+    permissionRules?: Schema$DataAccessPermissionRules;
     /**
      * True when the request has been approved by the customer's defined policy.
      */
@@ -330,9 +354,38 @@ export namespace accessapproval_v1 {
    */
   export interface Schema$CustomerApprovalApprovalPolicy {
     /**
+     * Optional. Permission Rule tiers governing Config and Metadata access requests.
+     */
+    configAndMetadataPermissionRule?: string | null;
+    /**
+     * Optional. Controls whether Customer Data logs are governed by Metadata rules or Customer Data rules.
+     */
+    customerDataLogsPermissionRule?: string | null;
+    /**
+     * Optional. Permission Rule tiers governing Customer Data access requests.
+     */
+    customerDataPermissionRule?: string | null;
+    /**
      * Optional. Policy for approval based on the justification given.
      */
     justificationBasedApprovalPolicy?: string | null;
+  }
+  /**
+   * Rules defining data access permissions for an access ticket or request.
+   */
+  export interface Schema$DataAccessPermissionRules {
+    /**
+     * Optional. Permission rule governing Customer Data Logs access requests.
+     */
+    customerDataLogsPermissionRule?: string | null;
+    /**
+     * Optional. Permission rule for accessing customer data on an access ticket or request.
+     */
+    customerDataRule?: string | null;
+    /**
+     * Optional. Permission rule for accessing config and metadata on an access ticket or request.
+     */
+    metadataRule?: string | null;
   }
   /**
    * Request to dismiss an approval request.
@@ -603,9 +656,11 @@ export namespace accessapproval_v1 {
      *   // Example response
      *   // {
      *   //   "activeKeyVersion": "my_activeKeyVersion",
+     *   //   "agentApprovalPolicy": {},
      *   //   "ancestorHasActiveKeyVersion": false,
      *   //   "ancestorsEnrolledServices": [],
      *   //   "approvalPolicy": {},
+     *   //   "effectiveAgentApprovalPolicy": {},
      *   //   "effectiveApprovalPolicy": {},
      *   //   "enrolledAncestor": false,
      *   //   "enrolledServices": [],
@@ -899,9 +954,11 @@ export namespace accessapproval_v1 {
      *       // request body parameters
      *       // {
      *       //   "activeKeyVersion": "my_activeKeyVersion",
+     *       //   "agentApprovalPolicy": {},
      *       //   "ancestorHasActiveKeyVersion": false,
      *       //   "ancestorsEnrolledServices": [],
      *       //   "approvalPolicy": {},
+     *       //   "effectiveAgentApprovalPolicy": {},
      *       //   "effectiveApprovalPolicy": {},
      *       //   "enrolledAncestor": false,
      *       //   "enrolledServices": [],
@@ -921,9 +978,11 @@ export namespace accessapproval_v1 {
      *   // Example response
      *   // {
      *   //   "activeKeyVersion": "my_activeKeyVersion",
+     *   //   "agentApprovalPolicy": {},
      *   //   "ancestorHasActiveKeyVersion": false,
      *   //   "ancestorsEnrolledServices": [],
      *   //   "approvalPolicy": {},
+     *   //   "effectiveAgentApprovalPolicy": {},
      *   //   "effectiveApprovalPolicy": {},
      *   //   "enrolledAncestor": false,
      *   //   "enrolledServices": [],
@@ -1113,7 +1172,8 @@ export namespace accessapproval_v1 {
      *     requestBody: {
      *       // request body parameters
      *       // {
-     *       //   "expireTime": "my_expireTime"
+     *       //   "expireTime": "my_expireTime",
+     *       //   "permissionRules": {}
      *       // }
      *     },
      *   });
@@ -1129,6 +1189,8 @@ export namespace accessapproval_v1 {
      *   //   "requestedDuration": "my_requestedDuration",
      *   //   "requestedExpiration": "my_requestedExpiration",
      *   //   "requestedLocations": {},
+     *   //   "requestedPermissionRules": {},
+     *   //   "requestedPrincipalType": "my_requestedPrincipalType",
      *   //   "requestedReason": {},
      *   //   "requestedResourceName": "my_requestedResourceName",
      *   //   "requestedResourceProperties": {}
@@ -1283,6 +1345,8 @@ export namespace accessapproval_v1 {
      *   //   "requestedDuration": "my_requestedDuration",
      *   //   "requestedExpiration": "my_requestedExpiration",
      *   //   "requestedLocations": {},
+     *   //   "requestedPermissionRules": {},
+     *   //   "requestedPrincipalType": "my_requestedPrincipalType",
      *   //   "requestedReason": {},
      *   //   "requestedResourceName": "my_requestedResourceName",
      *   //   "requestedResourceProperties": {}
@@ -1431,6 +1495,8 @@ export namespace accessapproval_v1 {
      *   //   "requestedDuration": "my_requestedDuration",
      *   //   "requestedExpiration": "my_requestedExpiration",
      *   //   "requestedLocations": {},
+     *   //   "requestedPermissionRules": {},
+     *   //   "requestedPrincipalType": "my_requestedPrincipalType",
      *   //   "requestedReason": {},
      *   //   "requestedResourceName": "my_requestedResourceName",
      *   //   "requestedResourceProperties": {}
@@ -1582,6 +1648,8 @@ export namespace accessapproval_v1 {
      *   //   "requestedDuration": "my_requestedDuration",
      *   //   "requestedExpiration": "my_requestedExpiration",
      *   //   "requestedLocations": {},
+     *   //   "requestedPermissionRules": {},
+     *   //   "requestedPrincipalType": "my_requestedPrincipalType",
      *   //   "requestedReason": {},
      *   //   "requestedResourceName": "my_requestedResourceName",
      *   //   "requestedResourceProperties": {}
@@ -2078,9 +2146,11 @@ export namespace accessapproval_v1 {
      *   // Example response
      *   // {
      *   //   "activeKeyVersion": "my_activeKeyVersion",
+     *   //   "agentApprovalPolicy": {},
      *   //   "ancestorHasActiveKeyVersion": false,
      *   //   "ancestorsEnrolledServices": [],
      *   //   "approvalPolicy": {},
+     *   //   "effectiveAgentApprovalPolicy": {},
      *   //   "effectiveApprovalPolicy": {},
      *   //   "enrolledAncestor": false,
      *   //   "enrolledServices": [],
@@ -2374,9 +2444,11 @@ export namespace accessapproval_v1 {
      *       // request body parameters
      *       // {
      *       //   "activeKeyVersion": "my_activeKeyVersion",
+     *       //   "agentApprovalPolicy": {},
      *       //   "ancestorHasActiveKeyVersion": false,
      *       //   "ancestorsEnrolledServices": [],
      *       //   "approvalPolicy": {},
+     *       //   "effectiveAgentApprovalPolicy": {},
      *       //   "effectiveApprovalPolicy": {},
      *       //   "enrolledAncestor": false,
      *       //   "enrolledServices": [],
@@ -2396,9 +2468,11 @@ export namespace accessapproval_v1 {
      *   // Example response
      *   // {
      *   //   "activeKeyVersion": "my_activeKeyVersion",
+     *   //   "agentApprovalPolicy": {},
      *   //   "ancestorHasActiveKeyVersion": false,
      *   //   "ancestorsEnrolledServices": [],
      *   //   "approvalPolicy": {},
+     *   //   "effectiveAgentApprovalPolicy": {},
      *   //   "effectiveApprovalPolicy": {},
      *   //   "enrolledAncestor": false,
      *   //   "enrolledServices": [],
@@ -2589,7 +2663,8 @@ export namespace accessapproval_v1 {
      *     requestBody: {
      *       // request body parameters
      *       // {
-     *       //   "expireTime": "my_expireTime"
+     *       //   "expireTime": "my_expireTime",
+     *       //   "permissionRules": {}
      *       // }
      *     },
      *   });
@@ -2605,6 +2680,8 @@ export namespace accessapproval_v1 {
      *   //   "requestedDuration": "my_requestedDuration",
      *   //   "requestedExpiration": "my_requestedExpiration",
      *   //   "requestedLocations": {},
+     *   //   "requestedPermissionRules": {},
+     *   //   "requestedPrincipalType": "my_requestedPrincipalType",
      *   //   "requestedReason": {},
      *   //   "requestedResourceName": "my_requestedResourceName",
      *   //   "requestedResourceProperties": {}
@@ -2759,6 +2836,8 @@ export namespace accessapproval_v1 {
      *   //   "requestedDuration": "my_requestedDuration",
      *   //   "requestedExpiration": "my_requestedExpiration",
      *   //   "requestedLocations": {},
+     *   //   "requestedPermissionRules": {},
+     *   //   "requestedPrincipalType": "my_requestedPrincipalType",
      *   //   "requestedReason": {},
      *   //   "requestedResourceName": "my_requestedResourceName",
      *   //   "requestedResourceProperties": {}
@@ -2907,6 +2986,8 @@ export namespace accessapproval_v1 {
      *   //   "requestedDuration": "my_requestedDuration",
      *   //   "requestedExpiration": "my_requestedExpiration",
      *   //   "requestedLocations": {},
+     *   //   "requestedPermissionRules": {},
+     *   //   "requestedPrincipalType": "my_requestedPrincipalType",
      *   //   "requestedReason": {},
      *   //   "requestedResourceName": "my_requestedResourceName",
      *   //   "requestedResourceProperties": {}
@@ -3058,6 +3139,8 @@ export namespace accessapproval_v1 {
      *   //   "requestedDuration": "my_requestedDuration",
      *   //   "requestedExpiration": "my_requestedExpiration",
      *   //   "requestedLocations": {},
+     *   //   "requestedPermissionRules": {},
+     *   //   "requestedPrincipalType": "my_requestedPrincipalType",
      *   //   "requestedReason": {},
      *   //   "requestedResourceName": "my_requestedResourceName",
      *   //   "requestedResourceProperties": {}
@@ -3554,9 +3637,11 @@ export namespace accessapproval_v1 {
      *   // Example response
      *   // {
      *   //   "activeKeyVersion": "my_activeKeyVersion",
+     *   //   "agentApprovalPolicy": {},
      *   //   "ancestorHasActiveKeyVersion": false,
      *   //   "ancestorsEnrolledServices": [],
      *   //   "approvalPolicy": {},
+     *   //   "effectiveAgentApprovalPolicy": {},
      *   //   "effectiveApprovalPolicy": {},
      *   //   "enrolledAncestor": false,
      *   //   "enrolledServices": [],
@@ -3850,9 +3935,11 @@ export namespace accessapproval_v1 {
      *       // request body parameters
      *       // {
      *       //   "activeKeyVersion": "my_activeKeyVersion",
+     *       //   "agentApprovalPolicy": {},
      *       //   "ancestorHasActiveKeyVersion": false,
      *       //   "ancestorsEnrolledServices": [],
      *       //   "approvalPolicy": {},
+     *       //   "effectiveAgentApprovalPolicy": {},
      *       //   "effectiveApprovalPolicy": {},
      *       //   "enrolledAncestor": false,
      *       //   "enrolledServices": [],
@@ -3872,9 +3959,11 @@ export namespace accessapproval_v1 {
      *   // Example response
      *   // {
      *   //   "activeKeyVersion": "my_activeKeyVersion",
+     *   //   "agentApprovalPolicy": {},
      *   //   "ancestorHasActiveKeyVersion": false,
      *   //   "ancestorsEnrolledServices": [],
      *   //   "approvalPolicy": {},
+     *   //   "effectiveAgentApprovalPolicy": {},
      *   //   "effectiveApprovalPolicy": {},
      *   //   "enrolledAncestor": false,
      *   //   "enrolledServices": [],
@@ -4064,7 +4153,8 @@ export namespace accessapproval_v1 {
      *     requestBody: {
      *       // request body parameters
      *       // {
-     *       //   "expireTime": "my_expireTime"
+     *       //   "expireTime": "my_expireTime",
+     *       //   "permissionRules": {}
      *       // }
      *     },
      *   });
@@ -4080,6 +4170,8 @@ export namespace accessapproval_v1 {
      *   //   "requestedDuration": "my_requestedDuration",
      *   //   "requestedExpiration": "my_requestedExpiration",
      *   //   "requestedLocations": {},
+     *   //   "requestedPermissionRules": {},
+     *   //   "requestedPrincipalType": "my_requestedPrincipalType",
      *   //   "requestedReason": {},
      *   //   "requestedResourceName": "my_requestedResourceName",
      *   //   "requestedResourceProperties": {}
@@ -4234,6 +4326,8 @@ export namespace accessapproval_v1 {
      *   //   "requestedDuration": "my_requestedDuration",
      *   //   "requestedExpiration": "my_requestedExpiration",
      *   //   "requestedLocations": {},
+     *   //   "requestedPermissionRules": {},
+     *   //   "requestedPrincipalType": "my_requestedPrincipalType",
      *   //   "requestedReason": {},
      *   //   "requestedResourceName": "my_requestedResourceName",
      *   //   "requestedResourceProperties": {}
@@ -4382,6 +4476,8 @@ export namespace accessapproval_v1 {
      *   //   "requestedDuration": "my_requestedDuration",
      *   //   "requestedExpiration": "my_requestedExpiration",
      *   //   "requestedLocations": {},
+     *   //   "requestedPermissionRules": {},
+     *   //   "requestedPrincipalType": "my_requestedPrincipalType",
      *   //   "requestedReason": {},
      *   //   "requestedResourceName": "my_requestedResourceName",
      *   //   "requestedResourceProperties": {}
@@ -4533,6 +4629,8 @@ export namespace accessapproval_v1 {
      *   //   "requestedDuration": "my_requestedDuration",
      *   //   "requestedExpiration": "my_requestedExpiration",
      *   //   "requestedLocations": {},
+     *   //   "requestedPermissionRules": {},
+     *   //   "requestedPrincipalType": "my_requestedPrincipalType",
      *   //   "requestedReason": {},
      *   //   "requestedResourceName": "my_requestedResourceName",
      *   //   "requestedResourceProperties": {}

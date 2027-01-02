@@ -58437,7 +58437,7 @@
       }
     }
   },
-  "revision": "20261130",
+  "revision": "20261210",
   "rootUrl": "https://compute.googleapis.com/",
   "schemas": {
     "AWSV4Signature": {
@@ -75723,6 +75723,10 @@
           "$ref": "HaControllerNetworkingAutoConfiguration",
           "description": "Basic networking configuration. Required backend services and forwarding\nrules will be automatically created with default parameters."
         },
+        "params": {
+          "$ref": "HaControllerParams",
+          "description": "Input only. Additional parameters passed with the request, but not persisted as part\nof the resource. Both `params: null` and `params: {}` are treated\nidentically as a no-op."
+        },
         "region": {
           "description": "Output only. [Output Only] URL of the region where the resource resides.\nYou must specify this field as part of the HTTP request URL.\nIt is not settable as a field in the request body.",
           "readOnly": true,
@@ -75821,6 +75825,17 @@
             "The HA Controller Networking Endpoint will only be assigned with IPv6\naddress."
           ],
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "HaControllerParams": {
+      "description": "Additional HA Controller params.",
+      "id": "HaControllerParams",
+      "properties": {
+        "migrateDisksToRegional": {
+          "description": "Specifies whether to automatically migrate all disks of an instance from\nzonal to regional before attempting to create the HaController.",
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -127629,7 +127644,7 @@
       "id": "SubnetworksScopedList",
       "properties": {
         "subnetworks": {
-          "description": "A list of subnetworks contained in this scope.",
+          "description": "A list of subnetworks contained in this scope. If there are no subnetworks\ncreated within the specified scope, then this field is not included in\nthe results.",
           "items": {
             "$ref": "Subnetwork"
           },
@@ -136560,15 +136575,16 @@
           "type": "boolean"
         },
         "identityType": {
+          "description": "The type of identity used by the instance. Supported values:\n\n* `IDENTITY_TYPE_UNSPECIFIED`: Default value. Equivalent to\n  `SERVICE_ACCOUNT`.\n* `SERVICE_ACCOUNT`: The instance uses a service account as its default\n  identity.\n* `AGENT_IDENTITY`: The instance uses an agent identity as its default\n  identity.",
           "enum": [
             "AGENT_IDENTITY",
             "IDENTITY_TYPE_UNSPECIFIED",
             "SERVICE_ACCOUNT"
           ],
           "enumDescriptions": [
-            "",
-            "",
-            ""
+            "The instance uses an agent identity as its default identity.",
+            "Default value. Equivalent to `SERVICE_ACCOUNT`.",
+            "The instance uses a service account as its default identity."
           ],
           "type": "string"
         }

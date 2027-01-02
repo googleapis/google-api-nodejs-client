@@ -4929,7 +4929,7 @@ export namespace health_v4beta {
      *
      *   // Do the magic
      *   const res = await health.shl.m.getShlManifest({
-     *     // Required. External ID mapping to a ShlSharedLinkCapabilityToken object See https://docs.google.com/document/d/1Pch20pxJHRbsaMxp0EYgs3ZU0Gu7QTUznk8LhvbQvfY/edit?tab=t.0#heading=h.17wg41voij6q
+     *     // Required. External ID mapping to a URL token that resolves to a SMART Health Link.
      *     externalShlId: 'placeholder-value',
      *
      *     // Request body metadata
@@ -5049,7 +5049,7 @@ export namespace health_v4beta {
 
   export interface Params$Resource$Shl$M$Getshlmanifest extends StandardParameters {
     /**
-     * Required. External ID mapping to a ShlSharedLinkCapabilityToken object See https://docs.google.com/document/d/1Pch20pxJHRbsaMxp0EYgs3ZU0Gu7QTUznk8LhvbQvfY/edit?tab=t.0#heading=h.17wg41voij6q
+     * Required. External ID mapping to a URL token that resolves to a SMART Health Link.
      */
     externalShlId?: string;
 
@@ -5096,7 +5096,7 @@ export namespace health_v4beta {
      *
      *   // Do the magic
      *   const res = await health.shl.r.get({
-     *     // Required. External ID mapping to a ShlSharedLinkCapabilityToken object See https://docs.google.com/document/d/1Pch20pxJHRbsaMxp0EYgs3ZU0Gu7QTUznk8LhvbQvfY/edit?tab=t.0#heading=h.17wg41voij6q
+     *     // Required. External ID mapping to a URL token that resolves to a SMART Health Link.
      *     externalShlId: 'placeholder-value',
      *     // Required. Encoded, encrypted message containing resource access details
      *     resourceToken: 'placeholder-value',
@@ -5206,7 +5206,7 @@ export namespace health_v4beta {
 
   export interface Params$Resource$Shl$R$Get extends StandardParameters {
     /**
-     * Required. External ID mapping to a ShlSharedLinkCapabilityToken object See https://docs.google.com/document/d/1Pch20pxJHRbsaMxp0EYgs3ZU0Gu7QTUznk8LhvbQvfY/edit?tab=t.0#heading=h.17wg41voij6q
+     * Required. External ID mapping to a URL token that resolves to a SMART Health Link.
      */
     externalShlId?: string;
     /**
@@ -5260,12 +5260,16 @@ export namespace health_v4beta {
      *       'https://www.googleapis.com/auth/googlehealth.mindfulness.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.nutrition.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.pregnancy.readonly',
+     *       'https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.profile.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.profile.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.settings.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.settings.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.sexual_health.readonly',
+     *       'https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.sleep.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.sleep.writeonly',
      *     ],
@@ -6227,7 +6231,9 @@ export namespace health_v4beta {
      *       'https://www.googleapis.com/auth/googlehealth.logged_symptoms.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.nutrition.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.sleep.writeonly',
      *     ],
      *   });
@@ -6383,7 +6389,9 @@ export namespace health_v4beta {
      *       'https://www.googleapis.com/auth/googlehealth.logged_symptoms.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.nutrition.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.sleep.writeonly',
      *     ],
      *   });
@@ -6596,8 +6604,12 @@ export namespace health_v4beta {
      *       'https://www.googleapis.com/auth/googlehealth.mindfulness.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.nutrition.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.pregnancy.readonly',
+     *       'https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.sexual_health.readonly',
+     *       'https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.sleep.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.sleep.writeonly',
      *     ],
@@ -6915,8 +6927,12 @@ export namespace health_v4beta {
      *       'https://www.googleapis.com/auth/googlehealth.mindfulness.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.nutrition.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.pregnancy.readonly',
+     *       'https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.sexual_health.readonly',
+     *       'https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.sleep.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.sleep.writeonly',
      *     ],
@@ -7115,8 +7131,12 @@ export namespace health_v4beta {
      *       'https://www.googleapis.com/auth/googlehealth.mindfulness.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.nutrition.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.pregnancy.readonly',
+     *       'https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.sexual_health.readonly',
+     *       'https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.sleep.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.sleep.writeonly',
      *     ],
@@ -7272,7 +7292,9 @@ export namespace health_v4beta {
      *       'https://www.googleapis.com/auth/googlehealth.logged_symptoms.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.nutrition.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.sleep.writeonly',
      *     ],
      *   });
@@ -7482,8 +7504,12 @@ export namespace health_v4beta {
      *       'https://www.googleapis.com/auth/googlehealth.mindfulness.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.nutrition.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.pregnancy.readonly',
+     *       'https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.sexual_health.readonly',
+     *       'https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.sleep.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.sleep.writeonly',
      *     ],
@@ -7649,8 +7675,12 @@ export namespace health_v4beta {
      *       'https://www.googleapis.com/auth/googlehealth.mindfulness.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.mindfulness.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.nutrition.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.pregnancy.readonly',
+     *       'https://www.googleapis.com/auth/googlehealth.pregnancy.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.reproductive_health.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.reproductive_health.writeonly',
+     *       'https://www.googleapis.com/auth/googlehealth.sexual_health.readonly',
+     *       'https://www.googleapis.com/auth/googlehealth.sexual_health.writeonly',
      *       'https://www.googleapis.com/auth/googlehealth.sleep.readonly',
      *       'https://www.googleapis.com/auth/googlehealth.sleep.writeonly',
      *     ],

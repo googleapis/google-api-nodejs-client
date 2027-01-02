@@ -1616,7 +1616,7 @@
       }
     }
   },
-  "revision": "20260529",
+  "revision": "20261209",
   "rootUrl": "https://privateca.googleapis.com/",
   "schemas": {
     "AccessUrls": {
@@ -1943,7 +1943,7 @@
           "enumDescriptions": [
             "Not specified.",
             "The default mode used in most cases. Indicates that the certificate's Subject and/or SubjectAltNames are specified in the certificate request. This mode requires the caller to have the `privateca.certificates.create` permission.",
-            "A mode used to get an accurate representation of the Subject field's distinguished name. Indicates that the certificate's Subject and/or SubjectAltNames are specified in the certificate request. When parsing a PEM CSR this mode will maintain the sequence of RDNs found in the CSR's subject field in the issued Certificate. This mode requires the caller to have the `privateca.certificates.create` permission.",
+            "A mode used to get an accurate representation of the Subject field's distinguished name. Indicates that the certificate's Subject and/or SubjectAltNames are specified in the certificate request. When parsing a PEM CSR this mode will maintain the sequence of RDNs found in the CSR's subject field in the issued Certificate. This mode requires the caller to have the `privateca.certificates.create` permission. Note: `RDN_SEQUENCE` is not supported with CEL expressions in CertificateIdentityConstraints or conditional IAM policies that inspect the certificate subject; requests that combine them will be rejected.",
             "A mode reserved for special cases. Indicates that the certificate should have one SPIFFE SubjectAltNames set by the service based on the caller's identity. This mode will ignore any explicitly specified Subject and/or SubjectAltNames in the certificate request. This mode requires the caller to have the `privateca.certificates.createForSelf` permission."
           ],
           "type": "string"
@@ -2707,6 +2707,25 @@
         "cloudKmsKeyVersion": {
           "description": "The resource name for an existing Cloud KMS CryptoKeyVersion in the format `projects/*/locations/*/keyRings/*/cryptoKeys/*/cryptoKeyVersions/*`. This option enables full flexibility in the key's capabilities and properties.",
           "type": "string"
+        },
+        "protectionLevel": {
+          "description": "Output only. The protection level of the CA's KMS key.",
+          "enum": [
+            "PROTECTION_LEVEL_UNSPECIFIED",
+            "SOFTWARE",
+            "HSM",
+            "EXTERNAL",
+            "EXTERNAL_VPC"
+          ],
+          "enumDescriptions": [
+            "Not specified.",
+            "Crypto operations are performed in software.",
+            "Crypto operations are performed in a Hardware Security Module.",
+            "Crypto operations are performed by an external key manager.",
+            "Crypto operations are performed in an EKM-over-VPC backend."
+          ],
+          "readOnly": true,
+          "type": "string"
         }
       },
       "type": "object"
@@ -3381,7 +3400,7 @@
           "type": "string"
         },
         "rdnSequence": {
-          "description": "This field can be used in place of the named subject fields.",
+          "description": "This field can be used in place of the named subject fields. Note: `rdn_sequence` is not supported with CEL expressions in CertificateIdentityConstraints or conditional IAM policies that inspect the certificate subject; requests that combine them will be rejected.",
           "items": {
             "$ref": "RelativeDistinguishedName"
           },

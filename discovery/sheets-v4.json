@@ -892,7 +892,7 @@
       }
     }
   },
-  "revision": "20261202",
+  "revision": "20261215",
   "rootUrl": "https://sheets.googleapis.com/",
   "schemas": {
     "AddBandingRequest": {
@@ -2200,6 +2200,10 @@
       "description": "A condition that can evaluate to true or false. BooleanConditions are used by conditional formatting, data validation, and the criteria in filters.",
       "id": "BooleanCondition",
       "properties": {
+        "allowMultipleSelections": {
+          "description": "Optional. Whether multiple selections are allowed. Supported for data validation ONE_OF_LIST and ONE_OF_RANGE conditions with chip custom UI mode.",
+          "type": "boolean"
+        },
         "type": {
           "description": "The type of condition.",
           "enum": [
@@ -3244,6 +3248,10 @@
       "description": "The value of the condition.",
       "id": "ConditionValue",
       "properties": {
+        "dropdownStyle": {
+          "$ref": "DropdownStyle",
+          "description": "Optional. The dropdown styling to use for the value. Supported for data validation ONE_OF_LIST condition."
+        },
         "relativeDate": {
           "description": "A relative date (based on the current date). Valid only if the type is DATE_BEFORE, DATE_AFTER, DATE_ON_OR_BEFORE or DATE_ON_OR_AFTER. Relative dates are not supported in data validation. They are supported only in conditional formatting and conditional filters.",
           "enum": [
@@ -3990,6 +3998,20 @@
           "$ref": "BooleanCondition",
           "description": "The condition that data in the cell must match."
         },
+        "customUiMode": {
+          "description": "Optional. The custom UI mode to use for dropdowns. Will only be used if show_custom_ui is true.",
+          "enum": [
+            "CUSTOM_UI_MODE_UNSPECIFIED",
+            "ARROW",
+            "CHIP"
+          ],
+          "enumDescriptions": [
+            "By default will render as dropdown arrows.",
+            "Arrow dropdown.",
+            "Chip dropdown."
+          ],
+          "type": "string"
+        },
         "inputMessage": {
           "description": "A message to show the user when adding data to the cell.",
           "type": "string"
@@ -4561,6 +4583,21 @@
         "position": {
           "$ref": "EmbeddedObjectPosition",
           "description": "The position of the drawing. Note that drawing can be positioned only on existing sheet. Also, width and height of drawing can be automatically adjusted to keep it within permitted limits."
+        }
+      },
+      "type": "object"
+    },
+    "DropdownStyle": {
+      "description": "Styling for dropdowns.",
+      "id": "DropdownStyle",
+      "properties": {
+        "backgroundColorStyle": {
+          "$ref": "ColorStyle",
+          "description": "Optional. Background color of the dropdown."
+        },
+        "foregroundColorStyle": {
+          "$ref": "ColorStyle",
+          "description": "Optional. Text color of the dropdown."
         }
       },
       "type": "object"

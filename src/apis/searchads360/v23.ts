@@ -3597,6 +3597,14 @@ export namespace searchads360_v23 {
      */
     absoluteTopImpressionPercentage?: number | null;
     /**
+     * All average cart size is the average number of products in each order attributed to your ads. Includes the amount from the average_cart_size metric, plus avg. cart size from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allAverageCartSize?: number | null;
+    /**
+     * All average order value is the average revenue you made per order attributed to your ads. Includes the amount from the average_order_value metric, plus avg. order value from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allAverageOrderValueMicros?: string | null;
+    /**
      * The total number of conversions. This includes all conversions regardless of the value of include_in_conversions_metric.
      */
     allConversions?: number | null;
@@ -3620,6 +3628,34 @@ export namespace searchads360_v23 {
      * The value of all conversions from interactions divided by the total number of interactions.
      */
     allConversionsFromInteractionsValuePerInteraction?: number | null;
+    /**
+     * Number of call button clicks on any location surface after a chargeable ad event (click or impression). This measure is coming from Asset based location.
+     */
+    allConversionsFromLocationAssetClickToCall?: number | null;
+    /**
+     * Number of driving directions clicks on any location surface after a chargeable ad event (click or impression). This measure is coming from Asset based location.
+     */
+    allConversionsFromLocationAssetDirections?: number | null;
+    /**
+     * Number of menu link clicks on any location surface after a chargeable ad event (click or impression). This measure is coming from Asset based location.
+     */
+    allConversionsFromLocationAssetMenu?: number | null;
+    /**
+     * Number of order clicks on any location surface after a chargeable ad event (click or impression). This measure is coming from Asset based location.
+     */
+    allConversionsFromLocationAssetOrder?: number | null;
+    /**
+     * Number of other types of local action clicks on any location surface after a chargeable ad event (click or impression). This measure is coming from Asset based location.
+     */
+    allConversionsFromLocationAssetOtherEngagement?: number | null;
+    /**
+     * Estimated number of visits to the business after a chargeable ad event (click or impression). This measure is coming from Asset based location.
+     */
+    allConversionsFromLocationAssetStoreVisits?: number | null;
+    /**
+     * Number of website URL clicks on any location surface after a chargeable ad event (click or impression). This measure is coming from Asset based location.
+     */
+    allConversionsFromLocationAssetWebsite?: number | null;
     /**
      * The number of times people clicked a link to view a business's menu after clicking an ad. This metric applies to feed items only.
      */
@@ -3653,7 +3689,67 @@ export namespace searchads360_v23 {
      */
     allConversionsValuePerCost?: number | null;
     /**
-     * Average cart size is the average number of products in each order attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Average cart size is the total number of products sold divided by the total number of orders you received. Example: You received 2 orders, the first included 3 products and the second included 2. The average cart size is 2.5 products = (3+2)/2. This metric is only available if you report conversions with cart data.
+     * All cost of goods sold is the total cost of the products you sold in orders attributed to your ads. Includes the amount from the cost_of_goods_sold_micros metric, plus cost of goods sold from all conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allCostOfGoodsSoldMicros?: string | null;
+    /**
+     * All cross-sell cost of goods sold is the total cost of products sold as a result of advertising a different product. Includes the amount from the client_account_cross_sell_cost_of_goods_sold_micros metric, plus cross-sell cost of goods sold from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allCrossSellCostOfGoodsSoldMicros?: string | null;
+    /**
+     * All cross-sell gross profit is the profit you made from products sold as a result of advertising a different product, minus cost of goods sold (COGS). Includes the amount from the client_account_cross_sell_gross_profit_micros metric, plus cross-sell gross profit from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allCrossSellGrossProfitMicros?: string | null;
+    /**
+     * All cross-sell revenue is the total amount you made from products sold as a result of advertising a different product. Includes the amount from the client_account_cross_sell_revenue_micros metric, plus cross-sell revenue from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allCrossSellRevenueMicros?: string | null;
+    /**
+     * All cross-sell units sold is the total number of products sold as a result of advertising a different product. Includes the amount shown in the client_account_cross_sell_units_sold metric, plus cross-sell units sold from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allCrossSellUnitsSold?: number | null;
+    /**
+     * All gross profit margin is the percentage gross profit you made from orders attributed to your ads, after taking out the cost of goods sold (COGS). This value is between 0.0 and 1.0, where 1.0 means 100%. Includes the amount from the gross_profit_margin metric, plus gross profit margin across all conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allGrossProfitMargin?: number | null;
+    /**
+     * All gross profit is the total profit made from orders attributed to your ads minus the cost of goods sold (COGS). Includes the amount from the gross_profit_micros metric, plus gross profit from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allGrossProfitMicros?: string | null;
+    /**
+     * All lead cost of goods sold is the total cost of products sold as a result of advertising the same product. Includes the amount shown in the client_account_lead_cost_of_goods_sold_micros metric, plus lead cost of goods sold from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allLeadCostOfGoodsSoldMicros?: string | null;
+    /**
+     * All lead gross profit is the profit you made from products sold as a result of advertising the same product, minus cost of goods sold (COGS). Includes the amount from the client_account_lead_gross_profit_micros metric, plus lead gross profit from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allLeadGrossProfitMicros?: string | null;
+    /**
+     * All lead revenue is the total amount you made from products sold as a result of advertising the same product. Includes the amount shown in the client_account_lead_revenue_micros metric, plus lead revenue from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allLeadRevenueMicros?: string | null;
+    /**
+     * All lead units sold is the total number of products sold as a result of advertising the same product. Includes the amount shown in the client_account_lead_units_sold metric, plus lead units sold from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allLeadUnitsSold?: number | null;
+    /**
+     * All orders is total number of purchase conversions attributed to your ads. Includes the amount from the orders metric, plus orders from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allOrders?: number | null;
+    /**
+     * All revenue is the total you made from orders attributed to your ads. Includes the amount from the revenue_micros metric, plus revenue from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allRevenueMicros?: string | null;
+    /**
+     * All units sold is the total number of products sold from orders attributed to your ads. Includes the amount from the units_sold metric, plus units sold from all your conversion actions, even if your campaigns are not actively optimizing towards them. It's calculated using product info from cart data to give more detail than conversion value alone. In Search Ads 360, this includes both client account conversions and Search Ads 360 conversions.
+     */
+    allUnitsSold?: number | null;
+    /**
+     * The conversion value rule adjustment from all conversions in all conversion categories.
+     */
+    allValueAdjustment?: number | null;
+    /**
+     * Average cart size is the average number of products in each order attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Average cart size is the total number of products sold divided by the total number of orders you received. Example: You received 2 orders, the first included 3 products and the second included 2. The average cart size is 2.5 products = (3+2)/2. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_average_cart_size`.
      */
     averageCartSize?: number | null;
     /**
@@ -3669,11 +3765,11 @@ export namespace searchads360_v23 {
      */
     averageCpm?: number | null;
     /**
-     * The average number of times a unique user saw your ad during the requested time period. This metric cannot be aggregated, and can only be requested for date ranges of 92 days or less. This metric is available for following campaign types - Display, Video, Discovery and App.
+     * The average number of times a unique user saw your ad during the requested time period. This metric cannot be aggregated, and can only be requested for date ranges of 92 days or less. Data is only available for the last 3 years.
      */
     averageImpressionFrequencyPerUser?: number | null;
     /**
-     * Average order value is the average revenue you made per order attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Average order value is the total revenue from your orders divided by the total number of orders. Example: You received 3 orders which made $10, $15 and $20 worth of revenue. The average order value is $15 = ($10 + $15 + $20)/3. This metric is only available if you report conversions with cart data.
+     * Average order value is the average revenue you made per order attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Average order value is the total revenue from your orders divided by the total number of orders. Example: You received 3 orders which made $10, $15 and $20 worth of revenue. The average order value is $15 = ($10 + $15 + $20)/3. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_average_order_value_micros`.
      */
     averageOrderValueMicros?: string | null;
     /**
@@ -3681,13 +3777,37 @@ export namespace searchads360_v23 {
      */
     averageQualityScore?: number | null;
     /**
+     * The average Target CPA, or unset if not available (for example, for campaigns that had traffic from portfolio bidding strategies or non-tCPA).
+     */
+    averageTargetCpaMicros?: string | null;
+    /**
+     * The average Target ROAS, or unset if not available (for example, for campaigns that had traffic from portfolio bidding strategies or non-tROAS).
+     */
+    averageTargetRoas?: number | null;
+    /**
+     * An indication of how other advertisers are bidding on similar products.
+     */
+    benchmarkAverageMaxCpc?: number | null;
+    /**
+     * An indication on how other advertisers' Shopping ads for similar products are performing based on the frequency with which people who see their ad click on it.
+     */
+    benchmarkCtr?: number | null;
+    /**
      * The number of clicks.
      */
     clicks?: string | null;
     /**
+     * Unique query intent cluster count for clicks.
+     */
+    clicksUniqueQueryClusters?: string | null;
+    /**
      * The number of client account conversions. This only includes conversion actions which `include_in_client_account_conversions_metric` attribute is set to `true`. If you use conversion-based bidding, your bid strategies will optimize for these conversions.
      */
     clientAccountConversions?: number | null;
+    /**
+     * Unique query intent cluster count for client account conversions.
+     */
+    clientAccountConversionsUniqueQueryClusters?: string | null;
     /**
      * The value of client account conversions. This only includes conversion actions which `include_in_client_account_conversions_metric` attribute is set to `true`. If you use conversion-based bidding, your bid strategies will optimize for these conversions.
      */
@@ -3709,6 +3829,18 @@ export namespace searchads360_v23 {
      */
     clientAccountCrossSellUnitsSold?: number | null;
     /**
+     * Shows how your historic client account conversions data would look under the attribution model you've currently selected. This only includes conversion actions which include_in_client_account_conversions_metric attribute is set to true. If you use conversion-based bidding, your bid strategies will optimize for these conversions.
+     */
+    clientAccountCurrentModelAttributedConversions?: number | null;
+    /**
+     * The value of client account current model attributed conversions. This only includes conversion actions which include_in_client_account_conversions_metric attribute is set to true. If you use conversion-based bidding, your bid strategies will optimize for these conversions.
+     */
+    clientAccountCurrentModelAttributedConversionsValue?: number | null;
+    /**
+     * The value of client account current model attributed conversions divided by the cost of ad interactions. This only includes conversion actions which include_in_client_account_conversions_metric attribute is set to true. If you use conversion-based bidding, your bid strategies will optimize for these conversions.
+     */
+    clientAccountCurrentModelAttributedConversionsValuePerCost?: number | null;
+    /**
      * Client account lead cost of goods sold (COGS) is the total cost of products sold as a result of advertising the same product. How it works: You report conversions with cart data for completed purchases on your website. If the ad that was interacted with has an associated product (see Shopping Ads) then this product is considered the advertised product. Any product included in the order the customer places is a sold product. If the advertised and sold products match, then the cost of these goods is counted under lead cost of goods sold. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The lead cost of goods sold for this order is $3. This metric is only available if you report conversions with cart data. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause).
      */
     clientAccountLeadCostOfGoodsSoldMicros?: string | null;
@@ -3725,11 +3857,40 @@ export namespace searchads360_v23 {
      */
     clientAccountLeadUnitsSold?: number | null;
     /**
+     * The amount of business visits attributed by the last click model. This metric only includes client account conversions.
+     */
+    clientAccountStoreVisitsLastClickModelAttributedConversions?: number | null;
+    /**
+     * The conversion value rule adjustment from client account conversions in all conversion categories.
+     */
+    clientAccountValueAdjustment?: number | null;
+    /**
+     * The value of client account current model attributed conversions divided by the number of the conversions. This only includes conversion actions for which the `include_in_client_account_conversions_metric` attribute is set to `true`. If you use conversion-based bidding, your bid strategies will optimize for these conversions.
+     */
+    clientAccountValuePerCurrentModelAttributedConversion?: number | null;
+    /**
      * The total number of view-through conversions. These happen when a customer sees an image or rich media ad, then later completes a conversion on your site without interacting with (for example, clicking on) another ad.
      */
     clientAccountViewThroughConversions?: string | null;
     /**
-     * The estimated percent of times that your ad was eligible to show on the Display Network but didn't because your budget was too low. Note: Content budget lost impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001.
+     * Number of driving directions clicks on any location surface after an impression. This measure is coming from Asset based location. This metric only includes client account conversions.
+     */
+    clientAccountViewThroughConversionsFromLocationAssetDirections?:
+      number | null;
+    /**
+     * Number of menu link clicks on any location surface after an impression. This measure is coming from Asset based location. This metric only includes client account conversions.
+     */
+    clientAccountViewThroughConversionsFromLocationAssetMenu?: number | null;
+    /**
+     * Number of order clicks on any location surface after an impression. This measure is coming from Asset based location. This metric only includes client account conversions.
+     */
+    clientAccountViewThroughConversionsFromLocationAssetOrder?: number | null;
+    /**
+     * Number of website URL clicks on any location surface after an impression. This measure is coming from Asset based location. This metric only includes client account conversions.
+     */
+    clientAccountViewThroughConversionsFromLocationAssetWebsite?: number | null;
+    /**
+     * The estimated percentage of times that your ad was eligible to show on the Display Network but didn't because your budget was too low. Note: Content budget lost impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001.
      */
     contentBudgetLostImpressionShare?: number | null;
     /**
@@ -3744,6 +3905,14 @@ export namespace searchads360_v23 {
      * The conversion custom metrics.
      */
     conversionCustomMetrics?: Schema$GoogleAdsSearchads360V23Common__Value[];
+    /**
+     * The date of the most recent conversion for this conversion action. The date is in the customer's time zone.
+     */
+    conversionLastConversionDate?: string | null;
+    /**
+     * The last date/time a conversion tag for this conversion action successfully fired and was seen by Google Ads. This firing event may not have been the result of an attributable conversion (for example, because the tag was fired from a browser that did not previously click an ad from an appropriate advertiser). The date/time is in the customer's time zone. In Search Ads 360, this only reflects Google Ads conversion tags, not Floodlight tags.
+     */
+    conversionLastReceivedRequestDateTime?: string | null;
     /**
      * The number of conversions. This only includes conversion actions which include_in_conversions_metric attribute is set to true. If you use conversion-based bidding, your bid strategies will optimize for these conversions.
      */
@@ -3777,7 +3946,7 @@ export namespace searchads360_v23 {
      */
     costMicros?: string | null;
     /**
-     * Cost of goods sold (COGS) is the total cost of the products you sold in orders attributed to your ads. How it works: You can add a cost of goods sold value to every product in Merchant Center. If you report conversions with cart data, the products you sold are matched with their cost of goods sold value and this can be used to calculate the gross profit you made on each order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The cost of goods sold for this order is $8 = $3 + $5. This metric is only available if you report conversions with cart data.
+     * Cost of goods sold (COGS) is the total cost of the products you sold in orders attributed to your ads. How it works: You can add a cost of goods sold value to every product in Merchant Center. If you report conversions with cart data, the products you sold are matched with their cost of goods sold value and this can be used to calculate the gross profit you made on each order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The cost of goods sold for this order is $8 = $3 + $5. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_cost_of_goods_sold_micros`.
      */
     costOfGoodsSoldMicros?: string | null;
     /**
@@ -3829,6 +3998,10 @@ export namespace searchads360_v23 {
      */
     ctr?: number | null;
     /**
+     * Number of impressions in which the business location was shown or the location was used for targeting. This measure is coming from Asset based location.
+     */
+    eligibleImpressionsFromLocationAssetStoreReach?: string | null;
+    /**
      * The percentage of clicks that have been filtered out of your total number of clicks (filtered + non-filtered clicks) due to being general invalid clicks. These are clicks Google considers illegitimate that are detected through routine means of filtration (that is, known invalid data-center traffic, bots and spiders or other crawlers, irregular patterns, etc). You're not charged for them, and they don't affect your account statistics. See [Filtering invalid traffic to ensure quality](https://support.google.com/campaignmanager/answer/6076504).
      */
     generalInvalidClickRate?: number | null;
@@ -3837,11 +4010,11 @@ export namespace searchads360_v23 {
      */
     generalInvalidClicks?: string | null;
     /**
-     * Gross profit margin is the percentage gross profit you made from orders attributed to your ads, after taking out the cost of goods sold (COGS). How it works: You report conversions with cart data for completed purchases on your website. Gross profit margin is the gross profit you made divided by your total revenue and multiplied by 100%. Gross profit margin calculations only include products that have a cost of goods sold value in Merchant Center. Example: Someone bought a hat and a shirt in an order on your website. The hat is priced $10 and has a cost of goods sold value of $3. The shirt is priced $20 but has no cost of goods sold value. Gross profit margin for this order will only take into account the hat because it has a cost of goods sold value, so it's 70% = ($10 - $3)/$10 x 100%. This metric is only available if you report conversions with cart data.
+     * Gross profit margin is the percentage gross profit you made from orders attributed to your ads, after taking out the cost of goods sold (COGS). How it works: You report conversions with cart data for completed purchases on your website. Gross profit margin is the gross profit you made divided by your total revenue and multiplied by 100%. Gross profit margin calculations only include products that have a cost of goods sold value in Merchant Center. Example: Someone bought a hat and a shirt in an order on your website. The hat is priced $10 and has a cost of goods sold value of $3. The shirt is priced $20 but has no cost of goods sold value. Gross profit margin for this order will only take into account the hat because it has a cost of goods sold value, so it's 70% = ($10 - $3)/$10 x 100%. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`.
      */
     grossProfitMargin?: number | null;
     /**
-     * Gross profit is the profit you made from orders attributed to your ads minus the cost of goods sold (COGS). How it works: Gross profit is the revenue you made from sales attributed to your ads minus cost of goods sold. Gross profit calculations only include products that have a cost of goods sold value in Merchant Center. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The hat is priced $10 and the shirt is priced $20. The hat has a cost of goods sold value of $3, but the shirt has no cost of goods sold value. Gross profit for this order will only take into account the hat, so it's $7 = $10 - $3. This metric is only available if you report conversions with cart data.
+     * Gross profit is the profit you made from orders attributed to your ads minus the cost of goods sold (COGS). How it works: Gross profit is the revenue you made from sales attributed to your ads minus cost of goods sold. Gross profit calculations only include products that have a cost of goods sold value in Merchant Center. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The hat is priced $10 and the shirt is priced $20. The hat has a cost of goods sold value of $3, but the shirt has no cost of goods sold value. Gross profit for this order will only take into account the hat, so it's $7 = $10 - $3. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_gross_profit_micros`.
      */
     grossProfitMicros?: string | null;
     /**
@@ -3864,6 +4037,10 @@ export namespace searchads360_v23 {
      * Count of how often your ad has appeared on a search results page or website on the Google Network.
      */
     impressions?: string | null;
+    /**
+     * Unique query intent cluster count for impressions.
+     */
+    impressionsUniqueQueryClusters?: string | null;
     /**
      * The types of payable and free interactions.
      */
@@ -3905,27 +4082,67 @@ export namespace searchads360_v23 {
      */
     mobileFriendlyClicksPercentage?: number | null;
     /**
-     * Orders is the total number of purchase conversions you received attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. If a conversion is attributed to previous interactions with your ads (clicks for text or Shopping ads, views for video ads etc.) it's counted as an order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order on your website. Even though they bought 2 products, this would count as 1 order. This metric is only available if you report conversions with cart data.
+     * Orders is the total number of purchase conversions you received attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. If a conversion is attributed to previous interactions with your ads (clicks for text or Shopping ads, views for video ads etc.) it's counted as an order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order on your website. Even though they bought 2 products, this would count as 1 order. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_orders`.
      */
     orders?: number | null;
+    /**
+     * Number of offline phone calls.
+     */
+    phoneCalls?: string | null;
+    /**
+     * Number of offline phone impressions.
+     */
+    phoneImpressions?: string | null;
+    /**
+     * Number of phone calls received (`phone_calls`) divided by the number of times your phone number is shown (`phone_impressions`).
+     */
+    phoneThroughRate?: number | null;
     /**
      * The raw event conversion metrics.
      */
     rawEventConversionMetrics?: Schema$GoogleAdsSearchads360V23Common__Value[];
     /**
-     * Revenue is the total amount you made from orders attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Revenue is the total value of all the orders you received attributed to your ads, minus any discount. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The hat is priced $10 and the shirt is priced $20. The entire order has a $5 discount. The revenue from this order is $25 = ($10 + $20) - $5. This metric is only available if you report conversions with cart data.
+     * Revenue is the total amount you made from orders attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Revenue is the total value of all the orders you received attributed to your ads, minus any discount. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The hat is priced $10 and the shirt is priced $20. The entire order has a $5 discount. The revenue from this order is $25 = ($10 + $20) - $5. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_revenue_micros`.
      */
     revenueMicros?: string | null;
     /**
-     * The percentage of the customer's Shopping or Search ad impressions that are shown in the most prominent Shopping position. See [About top and absolute top metrics](https://support.google.com/sa360/answer/9566729) for details. Any value below 0.1 is reported as 0.0999.
+     * The percentage of the customer's Shopping or Search ad impressions that are shown in the absolute top position (Position 1). See [About top and absolute top metrics](https://support.google.com/sa360/answer/9566729) for details. Any value below 0.1 is reported as 0.0999.
      */
     searchAbsoluteTopImpressionShare?: number | null;
     /**
-     * The number estimating how often your ad wasn't the very first ad among the top ads in the search results due to a low budget. Note: Search budget lost absolute top impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001.
+     * Search Ads 360 average cart size is the average number of products in each order attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Average cart size is the total number of products sold divided by the total number of orders you received. Example: You received 2 orders, the first included 3 products and the second included 2. The average cart size is 2.5 products = (3+2)/2. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `average_cart_size`.
+     */
+    searchAds360AverageCartSize?: number | null;
+    /**
+     * Search Ads 360 average order value is the average revenue you made per order attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Average order value is the total revenue from your orders divided by the total number of orders. Example: You received 3 orders which made $10, $15 and $20 worth of revenue. The average order value is $15 = ($10 + $15 + $20)/3. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `average_order_value_micros`. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause).
+     */
+    searchAds360AverageOrderValueMicros?: string | null;
+    /**
+     * Search Ads 360 cost of goods sold (COGS) is the total cost of the products you sold in orders attributed to your ads. How it works: You can add a cost of goods sold value to every product in Merchant Center. If you report conversions with cart data, the products you sold are matched with their cost of goods sold value and this can be used to calculate the gross profit you made on each order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt. The hat has a cost of goods sold value of $3, the shirt has a cost of goods sold value of $5. The cost of goods sold for this order is $8 = $3 + $5. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `cost_of_goods_sold_micros`. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause).
+     */
+    searchAds360CostOfGoodsSoldMicros?: string | null;
+    /**
+     * Search Ads 360 gross profit is the profit you made from orders attributed to your ads minus the cost of goods sold (COGS). How it works: Gross profit is the revenue you made from sales attributed to your ads minus cost of goods sold. Gross profit calculations only include products that have a cost of goods sold value in Merchant Center. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The hat is priced $10 and the shirt is priced $20. The hat has a cost of goods sold value of $3, but the shirt has no cost of goods sold value. Gross profit for this order will only take into account the hat, so it's $7 = $10 - $3. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `gross_profit_micros`. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause).
+     */
+    searchAds360GrossProfitMicros?: string | null;
+    /**
+     * Search Ads 360 orders is the total number of purchase conversions you received attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. If a conversion is attributed to previous interactions with your ads (clicks for text or Shopping ads, views for video ads etc.) it's counted as an order. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order on your website. Even though they bought 2 products, this would count as 1 order. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `orders`.
+     */
+    searchAds360Orders?: number | null;
+    /**
+     * Search Ads 360 revenue is the total amount you made from orders attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Revenue is the total value of all the orders you received attributed to your ads, minus any discount. Example: Someone clicked on a Shopping ad for a hat then bought the same hat and a shirt in an order from your website. The hat is priced $10 and the shirt is priced $20. The entire order has a $5 discount. The revenue from this order is $25 = ($10 + $20) - $5. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `revenue_micros`. This metric is a monetary value and returned in the customer's currency by default. See the `metrics_currency` parameter at [PARAMETERS clause](https://developers.google.com/search-ads/reporting/query/query-structure#parameters_clause).
+     */
+    searchAds360RevenueMicros?: string | null;
+    /**
+     * Search Ads 360 units sold is the total number of products sold from orders attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Units sold is the total number of products sold from all orders attributed to your ads. Example: Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and a jacket. The units sold in this order is 3. This metric is only available if you report conversions with cart data. This metric only includes conversion actions whose `include_in_conversions_metric` attribute is set to `true`. For client account conversions, use `units_sold`.
+     */
+    searchAds360UnitsSold?: number | null;
+    /**
+     * The estimated percentage of times your ad wasn't the very first ad among the top ads in the search results due to a low budget. Note: Search budget lost absolute top impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001.
      */
     searchBudgetLostAbsoluteTopImpressionShare?: number | null;
     /**
-     * The estimated percent of times that your ad was eligible to show on the Search Network but didn't because your budget was too low. Note: Search budget lost impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001.
+     * The estimated percentage of times that your ad was eligible to show on the Search Network but didn't because your budget was too low. Note: Search budget lost impression share is reported in the range of 0 to 0.9. Any value above 0.9 is reported as 0.9001.
      */
     searchBudgetLostImpressionShare?: number | null;
     /**
@@ -3957,21 +4174,29 @@ export namespace searchads360_v23 {
      */
     searchRankLostTopImpressionShare?: number | null;
     /**
-     * The impressions you've received among the top ads compared to the estimated number of impressions you were eligible to receive among the top ads. Note: Search top impression share is reported in the range of 0.1 to 1. Any value below 0.1 is reported as 0.0999. Top ads are generally above the top organic results, although they may show below the top organic results on certain queries.
+     * The impressions you've received among the top ads compared to the estimated number of impressions you were eligible to receive among the top ads. Note: Search top impression share is reported in the range of 0.1 to 1. Any value below 0.1 is reported as 0.0999. Top ads are typically above the top organic results, although they may show below the top organic results on certain queries.
      */
     searchTopImpressionShare?: number | null;
     /**
-     * The percent of your ad impressions that are shown adjacent to the top organic search results.
+     * A measure of how quickly your page loads after clicks on your mobile ads. The score is a range from 1 to 10, 10 being the fastest.
+     */
+    speedScore?: string | null;
+    /**
+     * The percentage of your ad impressions that are shown adjacent to the top organic search results.
      */
     topImpressionPercentage?: number | null;
     /**
-     * The number of unique users who saw your ad during the requested time period. This metric cannot be aggregated, and can only be requested for date ranges of 92 days or less. This metric is available for following campaign types - Display, Video, Discovery and App.
+     * The number of unique users who saw your ad during the requested time period. This metric cannot be aggregated, and can only be requested for date ranges of 92 days or less. Data is only available for the last 3 years.
      */
     uniqueUsers?: string | null;
     /**
-     * Units sold is the total number of products sold from orders attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Units sold is the total number of products sold from all orders attributed to your ads. Example: Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and a jacket. The units sold in this order is 3. This metric is only available if you report conversions with cart data.
+     * Units sold is the total number of products sold from orders attributed to your ads. How it works: You report conversions with cart data for completed purchases on your website. Units sold is the total number of products sold from all orders attributed to your ads. Example: Someone clicked on a Shopping ad for a hat then bought the same hat, a shirt and a jacket. The units sold in this order is 3. This metric is only available if you report conversions with cart data. This metric only includes client account conversion actions whose `include_in_client_account_conversions_metric` attribute is set to `true`. For Search Ads 360 conversions, use `search_ads360_units_sold`.
      */
     unitsSold?: number | null;
+    /**
+     * The percentage of ad clicks to Accelerated Mobile Pages (AMP) landing pages that reach a valid AMP page.
+     */
+    validAcceleratedMobilePagesClicksPercentage?: number | null;
     /**
      * The value of all conversions divided by the number of all conversions.
      */
@@ -4876,6 +5101,10 @@ export namespace searchads360_v23 {
    */
   export interface Schema$GoogleAdsSearchads360V23Common__Segments {
     /**
+     * Ad Destination type.
+     */
+    adDestinationType?: string | null;
+    /**
      * Ad Format type.
      */
     adFormatType?: string | null;
@@ -4884,9 +5113,21 @@ export namespace searchads360_v23 {
      */
     adNetworkType?: string | null;
     /**
+     * Indicates whether an ad is using product data from a Google Merchant Center feed. This segment is only available for PMax campaigns and will not return data when any other campaign type is selected.
+     */
+    adUsingProductData?: boolean | null;
+    /**
+     * Indicates whether an ad is using a video asset. This segment is only available for PMax campaigns and will not return data when any other campaign type is selected.
+     */
+    adUsingVideo?: boolean | null;
+    /**
      * Only used with CustomerAsset, CampaignAsset and AdGroupAsset metrics. Indicates whether the interaction metrics occurred on the asset itself or a different asset or ad unit. Interactions (for example, clicks) are counted across all the parts of the served ad (for example, Ad itself and other components like Sitelinks) when they are served together. When interaction_on_this_asset is true, it means the interactions are on this specific asset and when interaction_on_this_asset is false, it means the interactions is not on this specific asset but on other parts of the served ad this asset is served with.
      */
     assetInteractionTarget?: Schema$GoogleAdsSearchads360V23Common__AssetInteractionTarget;
+    /**
+     * Click type.
+     */
+    clickType?: string | null;
     /**
      * Resource name of the conversion action.
      */
@@ -4916,6 +5157,14 @@ export namespace searchads360_v23 {
      */
     device?: string | null;
     /**
+     * Resource name of the geo target constant that represents an airport.
+     */
+    geoTargetAirport?: string | null;
+    /**
+     * Resource name of the geo target constant that represents a canton.
+     */
+    geoTargetCanton?: string | null;
+    /**
      * Resource name of the geo target constant that represents a city.
      */
     geoTargetCity?: string | null;
@@ -4924,17 +5173,37 @@ export namespace searchads360_v23 {
      */
     geoTargetCountry?: string | null;
     /**
+     * Resource name of the geo target constant that represents a county.
+     */
+    geoTargetCounty?: string | null;
+    /**
+     * Resource name of the geo target constant that represents a district.
+     */
+    geoTargetDistrict?: string | null;
+    /**
      * Resource name of the geo target constant that represents a metro.
      */
     geoTargetMetro?: string | null;
+    /**
+     * Resource name of the geo target constant that represents the most specific location.
+     */
+    geoTargetMostSpecificLocation?: string | null;
     /**
      * Resource name of the geo target constant that represents a postal code.
      */
     geoTargetPostalCode?: string | null;
     /**
+     * Resource name of the geo target constant that represents a province.
+     */
+    geoTargetProvince?: string | null;
+    /**
      * Resource name of the geo target constant that represents a region.
      */
     geoTargetRegion?: string | null;
+    /**
+     * Resource name of the geo target constant that represents a state.
+     */
+    geoTargetState?: string | null;
     /**
      * Hour of day as a number between 0 and 23, inclusive.
      */
@@ -4944,6 +5213,10 @@ export namespace searchads360_v23 {
      */
     keyword?: Schema$GoogleAdsSearchads360V23Common__Keyword;
     /**
+     * The match type of the keyword that triggered the ad. This segment is for use with keyword_view. For other resources, use search_term_match_type. While match_type is filtered to Broad, Exact, Phrase and Ai Max, search_term_match_type includes variants like Near Exact, Near Phrase.
+     */
+    matchType?: string | null;
+    /**
      * Mobile device platform to which metrics apply.
      */
     mobileDevicePlatform?: string | null;
@@ -4951,6 +5224,14 @@ export namespace searchads360_v23 {
      * Month as represented by the date of the first day of a month. Formatted as yyyy-MM-dd.
      */
     month?: string | null;
+    /**
+     * Month of the year, for example, January.
+     */
+    monthOfYear?: string | null;
+    /**
+     * Aggregator ID of the product.
+     */
+    productAggregatorId?: string | null;
     /**
      * Bidding category (level 1) of the product.
      */
@@ -5012,6 +5293,10 @@ export namespace searchads360_v23 {
      */
     productCustomAttribute4?: string | null;
     /**
+     * Feed label of the product.
+     */
+    productFeedLabel?: string | null;
+    /**
      * Item ID of the product.
      */
     productItemId?: string | null;
@@ -5019,6 +5304,10 @@ export namespace searchads360_v23 {
      * Resource name of the language constant for the language of the product.
      */
     productLanguage?: string | null;
+    /**
+     * Merchant ID of the product.
+     */
+    productMerchantId?: string | null;
     /**
      * Bidding category (level 1) of the product sold.
      */
@@ -5132,6 +5421,14 @@ export namespace searchads360_v23 {
      */
     rawEventConversionDimensions?: Schema$GoogleAdsSearchads360V23Common__Value[];
     /**
+     * Match type of the keyword that triggered the ad.
+     */
+    searchTermMatchType?: string | null;
+    /**
+     * Position of the ad.
+     */
+    slot?: string | null;
+    /**
      * The display names of participants in an event listing, like performers, speakers, or teams.
      */
     verticalAdsEventParticipantDisplayNames?: string | null;
@@ -5175,6 +5472,10 @@ export namespace searchads360_v23 {
      * Type of vertical ad, such as Vacation Rentals, Car Rentals, or Events, used to categorize and segment data in the context of Vertical Ads.
      */
     verticalAdsVertical?: string | null;
+    /**
+     * Resource name of the ad group criterion that represents webpage criterion.
+     */
+    webpage?: string | null;
     /**
      * Week as defined as Monday through Sunday, and represented by the date of Monday. Formatted as yyyy-MM-dd.
      */
@@ -14237,19 +14538,19 @@ export namespace searchads360_v23 {
     dataPartnerId?: string | null;
   }
   /**
-   * A detail content suitability placement view.
+   * A view for reviewing content suitability across specific placements where your ads showed, aggregated at the detail level (specific webpage URLs, mobile applications, and YouTube videos). This view returns impressions only. Unlike `detail_placement_view`, it is designed for brand safety and content suitability review and includes both targetable and non-targetable placements where your ads served, such as websites on the Search Partners Network and adjacent organic videos on feed surfaces like YouTube Shorts (where both the preceding and following videos may be reported). Offers a more granular breakdown compared to `group_content_suitability_placement_view`, which aggregates placements at the domain and YouTube channel level. Low-traffic placements that do not meet minimum impression or interaction thresholds may be excluded.
    */
   export interface Schema$GoogleAdsSearchads360V23Resources__DetailContentSuitabilityPlacementView {
     /**
-     * Output only. The display name is URL for websites, YouTube video name for YouTube videos, and translated mobile app name for mobile apps.
+     * Output only. The human-readable display name of the placement: webpage URL for websites (for example, `http://www.example.com/page`), video title for YouTube videos (for example, `My Video Title`), or localized app name for mobile applications (for example, `Example App`).
      */
     displayName?: string | null;
     /**
-     * Output only. The automatic placement string at detail level, for example. website url, mobile application id, or a YouTube video id.
+     * Output only. The detail-level placement identifier: webpage URL for websites (for example, `http://www.example.com/page`), mobile application ID for mobile apps (for example, `mobileapp::2-com.example.app`), or YouTube video ID for YouTube videos (for example, `wtLJPvx7-ys`).
      */
     placement?: string | null;
     /**
-     * Output only. Represents the type of the placement, for example, Website, YouTubeVideo and MobileApplication.
+     * Output only. The type of the placement, such as `WEBSITE`, `YOUTUBE_VIDEO`, or `MOBILE_APPLICATION`.
      */
     placementType?: string | null;
     /**
@@ -14257,7 +14558,7 @@ export namespace searchads360_v23 {
      */
     resourceName?: string | null;
     /**
-     * Output only. URL of the placement, for example, website, link to the mobile application in app store, or a YouTube video URL.
+     * Output only. URL of the placement. This is a historical reporting field and does not indicate a targeting rule or guarantee that ads will serve on this URL in the future. Examples: webpage URL for websites (for example, `http://www.example.com/page`), app store link for mobile apps (for example, `https://play.google.com/store/apps/details?id=com.example.app` or `https://itunes.apple.com/us/app/id123456789`), or YouTube video URL for YouTube videos (for example, `youtube.com/video/wtLJPvx7-ys`).
      */
     targetUrl?: string | null;
   }
@@ -14692,19 +14993,19 @@ export namespace searchads360_v23 {
     verificationStatus?: string | null;
   }
   /**
-   * A group content suitability placement view.
+   * A view for reviewing content suitability across placements where your ads showed, aggregated at the group level (website domains, mobile applications, and YouTube channels). This view returns impressions only. Unlike `group_placement_view`, it is designed for brand safety and content suitability review and includes both targetable and non-targetable placements where your ads served, such as website domains on the Search Partners Network and channels of adjacent organic videos on feed surfaces like YouTube Shorts (where both the preceding and following placements may be reported). For a more granular breakdown by specific webpage URLs and YouTube videos, use `detail_content_suitability_placement_view`. Low-traffic placements that do not meet minimum impression or interaction thresholds may be excluded.
    */
   export interface Schema$GoogleAdsSearchads360V23Resources__GroupContentSuitabilityPlacementView {
     /**
-     * Output only. The display name is URL for websites, YouTube video name for YouTube videos, and translated mobile app name for mobile apps.
+     * Output only. The human-readable display name of the placement: domain name for websites (for example, `example.com`), channel name for YouTube channels (for example, `My Channel Name`), or localized app name for mobile applications (for example, `Example App`).
      */
     displayName?: string | null;
     /**
-     * Output only. The automatic placement string at group level, for example. website url, mobile application id, or a YouTube video id.
+     * Output only. The group-level placement identifier: website domain for websites (for example, `example.com`), mobile application ID for mobile apps (for example, `mobileapp::2-com.example.app`), or YouTube channel ID for YouTube channels (for example, `UCL8ZULXASCc1I_oaOT0NaOQ`).
      */
     placement?: string | null;
     /**
-     * Output only. Represents the type of the placement, for example, Website, YouTubeVideo and MobileApplication.
+     * Output only. The type of the placement, such as `WEBSITE`, `YOUTUBE_CHANNEL`, or `MOBILE_APPLICATION`.
      */
     placementType?: string | null;
     /**
@@ -14712,7 +15013,7 @@ export namespace searchads360_v23 {
      */
     resourceName?: string | null;
     /**
-     * Output only. URL of the placement, for example, website, link to the mobile application in app store, or a YouTube video URL.
+     * Output only. URL of the placement. This is a historical reporting field and does not indicate a targeting rule or guarantee that ads will serve on this URL in the future. Examples: website domain for websites (for example, `example.com`), app store link for mobile apps (for example, `https://play.google.com/store/apps/details?id=com.example.app` or `https://itunes.apple.com/us/app/id123456789`), or YouTube channel URL for YouTube channels (for example, `youtube.com/channel/UCL8ZULXASCc1I_oaOT0NaOQ`).
      */
     targetUrl?: string | null;
   }
@@ -24161,6 +24462,1146 @@ export namespace searchads360_v23 {
      * FieldMask that determines which resource fields are modified in an update.
      */
     updateMask?: string | null;
+  }
+  /**
+   * Indicates that a resource's ability to serve in a particular country is constrained.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Common_PolicyTopicConstraint_CountryConstraint {
+    /**
+     * Geo target constant resource name of the country in which serving is constrained.
+     */
+    countryCriterion?: string | null;
+  }
+  /**
+   * A list of countries where a resource's serving is constrained.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Common_PolicyTopicConstraint_CountryConstraintList {
+    /**
+     * Countries in which serving is restricted.
+     */
+    countries?: Schema$GoogleAdsSearchads360V26Common_PolicyTopicConstraint_CountryConstraint[];
+    /**
+     * Total number of countries targeted by the resource.
+     */
+    totalTargetedCountries?: number | null;
+  }
+  /**
+   * Indicates that a policy topic was constrained due to disapproval of the website for reseller purposes.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Common_PolicyTopicConstraint_ResellerConstraint {}
+  /**
+   * Evidence of mismatches between the URLs of a resource.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Common_PolicyTopicEvidence_DestinationMismatch {
+    /**
+     * The set of URLs that did not match each other.
+     */
+    urlTypes?: string[] | null;
+  }
+  /**
+   * Evidence details when the destination is returning an HTTP error code or isn't functional in all locations for commonly used devices.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Common_PolicyTopicEvidence_DestinationNotWorking {
+    /**
+     * The type of device that failed to load the URL.
+     */
+    device?: string | null;
+    /**
+     * The type of DNS error.
+     */
+    dnsErrorType?: string | null;
+    /**
+     * The full URL that didn't work.
+     */
+    expandedUrl?: string | null;
+    /**
+     * The HTTP error code.
+     */
+    httpErrorCode?: string | null;
+    /**
+     * The time the URL was last checked. The format is "YYYY-MM-DD HH:MM:SS". Examples: "2018-03-05 09:15:00" or "2018-02-01 14:34:30"
+     */
+    lastCheckedDateTime?: string | null;
+  }
+  /**
+   * A list of strings found in a destination page that caused a policy finding.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Common_PolicyTopicEvidence_DestinationTextList {
+    /**
+     * List of text found in the resource's destination page.
+     */
+    destinationTexts?: string[] | null;
+  }
+  /**
+   * A list of fragments of text that violated a policy.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Common_PolicyTopicEvidence_TextList {
+    /**
+     * The fragments of text from the resource that caused the policy finding.
+     */
+    texts?: string[] | null;
+  }
+  /**
+   * A list of websites that caused a policy finding. Used for ONE_WEBSITE_PER_AD_GROUP policy topic, for example. In case there are more than five websites, only the top five (those that appear in resources the most) will be listed here.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Common_PolicyTopicEvidence_WebsiteList {
+    /**
+     * Websites that caused the policy finding.
+     */
+    websites?: string[] | null;
+  }
+  /**
+   * Describes the effect on serving that a policy topic entry will have.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Common__PolicyTopicConstraint {
+    /**
+     * Countries where the resource's domain is not covered by the certificates associated with it.
+     */
+    certificateDomainMismatchInCountryList?: Schema$GoogleAdsSearchads360V26Common_PolicyTopicConstraint_CountryConstraintList;
+    /**
+     * Countries where a certificate is required for serving.
+     */
+    certificateMissingInCountryList?: Schema$GoogleAdsSearchads360V26Common_PolicyTopicConstraint_CountryConstraintList;
+    /**
+     * Countries where the resource cannot serve.
+     */
+    countryConstraintList?: Schema$GoogleAdsSearchads360V26Common_PolicyTopicConstraint_CountryConstraintList;
+    /**
+     * Reseller constraint.
+     */
+    resellerConstraint?: Schema$GoogleAdsSearchads360V26Common_PolicyTopicConstraint_ResellerConstraint;
+  }
+  /**
+   * Policy finding attached to a resource (for example, alcohol policy associated with a site that sells alcohol). Each PolicyTopicEntry has a topic that indicates the specific ads policy the entry is about and a type to indicate the effect that the entry will have on serving. It may optionally have one or more evidences that indicate the reason for the finding. It may also optionally have one or more constraints that provide details about how serving may be restricted.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Common__PolicyTopicEntry {
+    /**
+     * Indicates how serving of this resource may be affected (for example, not serving in a country).
+     */
+    constraints?: Schema$GoogleAdsSearchads360V26Common__PolicyTopicConstraint[];
+    /**
+     * Additional information that explains policy finding (for example, the brand name for a trademark finding).
+     */
+    evidences?: Schema$GoogleAdsSearchads360V26Common__PolicyTopicEvidence[];
+    /**
+     * Policy topic this finding refers to. For example, "ALCOHOL", "TRADEMARKS_IN_AD_TEXT", or "DESTINATION_NOT_WORKING". The set of possible policy topics is not fixed for a particular API version and may change at any time.
+     */
+    topic?: string | null;
+    /**
+     * Describes the negative or positive effect this policy will have on serving.
+     */
+    type?: string | null;
+  }
+  /**
+   * Additional information that explains a policy finding.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Common__PolicyTopicEvidence {
+    /**
+     * Mismatch between the destinations of a resource's URLs.
+     */
+    destinationMismatch?: Schema$GoogleAdsSearchads360V26Common_PolicyTopicEvidence_DestinationMismatch;
+    /**
+     * Details when the destination is returning an HTTP error code or isn't functional in all locations for commonly used devices.
+     */
+    destinationNotWorking?: Schema$GoogleAdsSearchads360V26Common_PolicyTopicEvidence_DestinationNotWorking;
+    /**
+     * The text in the destination of the resource that is causing a policy finding.
+     */
+    destinationTextList?: Schema$GoogleAdsSearchads360V26Common_PolicyTopicEvidence_DestinationTextList;
+    /**
+     * The language the resource was detected to be written in. This is an IETF language tag such as "en-US".
+     */
+    languageCode?: string | null;
+    /**
+     * List of evidence found in the text of a resource.
+     */
+    textList?: Schema$GoogleAdsSearchads360V26Common_PolicyTopicEvidence_TextList;
+    /**
+     * List of websites linked with this resource.
+     */
+    websiteList?: Schema$GoogleAdsSearchads360V26Common_PolicyTopicEvidence_WebsiteList;
+  }
+  /**
+   * Key of the violation. The key is used for referring to a violation when filing an exemption request.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Common__PolicyViolationKey {
+    /**
+     * Unique ID of the violated policy.
+     */
+    policyName?: string | null;
+    /**
+     * The text that violates the policy if specified. Otherwise, refers to the policy in general (for example, when requesting to be exempt from the whole policy). If not specified for criterion exemptions, the whole policy is implied. Must be specified for ad exemptions.
+     */
+    violatingText?: string | null;
+  }
+  /**
+   * A generic data container.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Common__Value {
+    /**
+     * A boolean.
+     */
+    booleanValue?: boolean | null;
+    /**
+     * A double.
+     */
+    doubleValue?: number | null;
+    /**
+     * A float.
+     */
+    floatValue?: number | null;
+    /**
+     * An int64.
+     */
+    int64Value?: string | null;
+    /**
+     * A string.
+     */
+    stringValue?: string | null;
+  }
+  /**
+   * A part of a field path.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Errors_ErrorLocation_FieldPathElement {
+    /**
+     * The name of a field or a oneof
+     */
+    fieldName?: string | null;
+    /**
+     * If field_name is a repeated field, this is the element that failed
+     */
+    index?: number | null;
+  }
+  /**
+   * Error details for a budget below per-day minimum error.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Errors__BudgetPerDayMinimumErrorDetails {
+    /**
+     * The minimum budget required by the campaign per day, in micros of the advertiser currency. Applies to both daily and custom budgets.
+     */
+    budgetPerDayMinimumMicros?: string | null;
+    /**
+     * The advertiser's currency, represented as a three-letter ISO 4217 currency code (such as "USD").
+     */
+    currencyCode?: string | null;
+    /**
+     * The budget amount value that was rejected as too low, in micros of the advertiser currency. Only set if this error is caused by the amount field value.
+     */
+    failedBudgetAmountMicros?: string | null;
+    /**
+     * The budget total_amount value that was rejected as too low, in micros of the advertiser currency. Only set if this error is caused by the total_amount field value.
+     */
+    failedBudgetTotalAmountMicros?: string | null;
+    /**
+     * The minimum value for the budget's amount field required by the campaign, in micros of the advertiser currency. Only set if this error is caused by the amount field value.
+     */
+    minimumBudgetAmountMicros?: string | null;
+    /**
+     * The minimum value for the budget's total_amount field required by the campaign given its configured start and end time, in micros of the advertiser currency. Only set if this error is caused by the total_amount field value.
+     */
+    minimumBudgetTotalAmountMicros?: string | null;
+  }
+  /**
+   * The error reason represented by type and enum.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Errors__ErrorCode {
+    /**
+     * The reasons for the access invitation error
+     */
+    accessInvitationError?: string | null;
+    /**
+     * The reasons for account budget proposal errors.
+     */
+    accountBudgetProposalError?: string | null;
+    /**
+     * The reasons for the account link status change error
+     */
+    accountLinkError?: string | null;
+    /**
+     * An error with a Tangle Action.
+     */
+    actionError?: string | null;
+    /**
+     * The reasons for the ad customizer error
+     */
+    adCustomizerError?: string | null;
+    /**
+     * An error with an Ad Group Ad mutate.
+     */
+    adError?: string | null;
+    /**
+     * The reasons for the ad group ad error
+     */
+    adGroupAdError?: string | null;
+    /**
+     * The reasons for the ad group bid modifier error
+     */
+    adGroupBidModifierError?: string | null;
+    /**
+     * The reasons for the ad group criterion customizer error.
+     */
+    adGroupCriterionCustomizerError?: string | null;
+    /**
+     * Indicates failure to properly authenticate user.
+     */
+    adGroupCriterionError?: string | null;
+    /**
+     * The reasons for the ad group customizer error.
+     */
+    adGroupCustomizerError?: string | null;
+    /**
+     * An error with an Ad Group mutate.
+     */
+    adGroupError?: string | null;
+    /**
+     * The reasons for the ad group feed error
+     */
+    adGroupFeedError?: string | null;
+    /**
+     * The reasons for the ad parameter error
+     */
+    adParameterError?: string | null;
+    /**
+     * The reasons for the ad sharing error
+     */
+    adSharingError?: string | null;
+    /**
+     * The reasons for the adx error
+     */
+    adxError?: string | null;
+    /**
+     * The reasons for the asset error
+     */
+    assetError?: string | null;
+    /**
+     * The reasons for the GenAI asset generation error.
+     */
+    assetGenerationError?: string | null;
+    /**
+     * The reasons for the asset group asset error
+     */
+    assetGroupAssetError?: string | null;
+    /**
+     * The reasons for the asset group error
+     */
+    assetGroupError?: string | null;
+    /**
+     * The reasons for the asset group listing group filter error
+     */
+    assetGroupListingGroupFilterError?: string | null;
+    /**
+     * The reasons for the asset group hint error
+     */
+    assetGroupSignalError?: string | null;
+    /**
+     * The reasons for the asset link error
+     */
+    assetLinkError?: string | null;
+    /**
+     * The reasons for the asset set asset error
+     */
+    assetSetAssetError?: string | null;
+    /**
+     * The reasons for the asset set error
+     */
+    assetSetError?: string | null;
+    /**
+     * The reasons for the asset set link error
+     */
+    assetSetLinkError?: string | null;
+    /**
+     * The reasons for the audience error
+     */
+    audienceError?: string | null;
+    /**
+     * The reasons for the Audience Insights error
+     */
+    audienceInsightsError?: string | null;
+    /**
+     * Indicates failure to properly authenticate user.
+     */
+    authenticationError?: string | null;
+    /**
+     * An error encountered when trying to authorize a user.
+     */
+    authorizationError?: string | null;
+    /**
+     * The reasons for error in text customization removal action.
+     */
+    automaticallyCreatedAssetRemovalError?: string | null;
+    /**
+     * The reasons for the batch job error
+     */
+    batchJobError?: string | null;
+    /**
+     * The reasons for the Benchmarks error.
+     */
+    benchmarksError?: string | null;
+    /**
+     * The reasons for the bidding errors
+     */
+    biddingError?: string | null;
+    /**
+     * An error with a Bidding Strategy mutate.
+     */
+    biddingStrategyError?: string | null;
+    /**
+     * The reasons for the billing setup error
+     */
+    billingSetupError?: string | null;
+    /**
+     * The reasons for the brand guidelines migration error.
+     */
+    brandGuidelinesMigrationError?: string | null;
+    /**
+     * The reasons for the business profile sync error
+     */
+    businessProfileLocationSyncError?: string | null;
+    /**
+     * An error with a Campaign Budget mutate.
+     */
+    campaignBudgetError?: string | null;
+    /**
+     * The reasons for the campaign conversion goal error
+     */
+    campaignConversionGoalError?: string | null;
+    /**
+     * The reasons for the campaign criterion error
+     */
+    campaignCriterionError?: string | null;
+    /**
+     * The reasons for the campaign customizer error.
+     */
+    campaignCustomizerError?: string | null;
+    /**
+     * The reasons for the campaign draft error
+     */
+    campaignDraftError?: string | null;
+    /**
+     * An error with a Campaign mutate.
+     */
+    campaignError?: string | null;
+    /**
+     * The reasons for the campaign experiment error
+     */
+    campaignExperimentError?: string | null;
+    /**
+     * The reasons for the campaign feed error
+     */
+    campaignFeedError?: string | null;
+    /**
+     * The reasons for the campaign goal config error.
+     */
+    campaignGoalConfigError?: string | null;
+    /**
+     * The reasons for the campaign shared set error
+     */
+    campaignSharedSetError?: string | null;
+    /**
+     * The reasons for the change event error
+     */
+    changeEventError?: string | null;
+    /**
+     * The reasons for the change status error
+     */
+    changeStatusError?: string | null;
+    /**
+     * The reasons for the click view error
+     */
+    clickViewError?: string | null;
+    /**
+     * The reasons for the collection size error
+     */
+    collectionSizeError?: string | null;
+    /**
+     * The reasons for the Content Creator Insights error.
+     */
+    contentCreatorInsightsError?: string | null;
+    /**
+     * The reasons for the context error
+     */
+    contextError?: string | null;
+    /**
+     * The reasons for the conversion action error
+     */
+    conversionActionError?: string | null;
+    /**
+     * The reasons for the conversion adjustment upload error
+     */
+    conversionAdjustmentUploadError?: string | null;
+    /**
+     * The reasons for the conversion custom variable error
+     */
+    conversionCustomVariableError?: string | null;
+    /**
+     * The reasons for the conversion goal campaign config error
+     */
+    conversionGoalCampaignConfigError?: string | null;
+    /**
+     * The reasons for the conversion upload error
+     */
+    conversionUploadError?: string | null;
+    /**
+     * The reasons for the conversion value rule error
+     */
+    conversionValueRuleError?: string | null;
+    /**
+     * The reasons for the conversion value rule set error
+     */
+    conversionValueRuleSetError?: string | null;
+    /**
+     * The reasons for the country code error
+     */
+    countryCodeError?: string | null;
+    /**
+     * The reasons for the criterion error
+     */
+    criterionError?: string | null;
+    /**
+     * The reasons for the currency code error
+     */
+    currencyCodeError?: string | null;
+    /**
+     * The reasons for the currency errors.
+     */
+    currencyError?: string | null;
+    /**
+     * The reasons for the custom audience error
+     */
+    customAudienceError?: string | null;
+    /**
+     * The reasons for the custom column error
+     */
+    customColumnError?: string | null;
+    /**
+     * The reasons for the custom conversion goal error
+     */
+    customConversionGoalError?: string | null;
+    /**
+     * The reasons for the customer client link error
+     */
+    customerClientLinkError?: string | null;
+    /**
+     * The reasons for the customer customizer error.
+     */
+    customerCustomizerError?: string | null;
+    /**
+     * The reasons for the customer error
+     */
+    customerError?: string | null;
+    /**
+     * The reasons for the customer feed error
+     */
+    customerFeedError?: string | null;
+    /**
+     * The reasons for the customer manager link error
+     */
+    customerManagerLinkError?: string | null;
+    /**
+     * The reasons for the customer SK Ad network conversion value schema error
+     */
+    customerSkAdNetworkConversionValueSchemaError?: string | null;
+    /**
+     * The reasons for the customer user access mutate error
+     */
+    customerUserAccessError?: string | null;
+    /**
+     * The reasons for the custom interest error
+     */
+    customInterestError?: string | null;
+    /**
+     * The reasons for the customizer attribute error.
+     */
+    customizerAttributeError?: string | null;
+    /**
+     * The reasons for the database error.
+     */
+    databaseError?: string | null;
+    /**
+     * The reasons for the data link error
+     */
+    dataLinkError?: string | null;
+    /**
+     * The reasons for the date error
+     */
+    dateError?: string | null;
+    /**
+     * The reasons for the date range error
+     */
+    dateRangeError?: string | null;
+    /**
+     * The reasons for the distinct error
+     */
+    distinctError?: string | null;
+    /**
+     * The reason for enum error.
+     */
+    enumError?: string | null;
+    /**
+     * The reasons for the experiment arm error
+     */
+    experimentArmError?: string | null;
+    /**
+     * The reasons for the experiment error
+     */
+    experimentError?: string | null;
+    /**
+     * The reasons for the extension feed item error
+     */
+    extensionFeedItemError?: string | null;
+    /**
+     * The reasons for the extension setting error
+     */
+    extensionSettingError?: string | null;
+    /**
+     * The reasons for the feed attribute reference error
+     */
+    feedAttributeReferenceError?: string | null;
+    /**
+     * The reasons for the feed error
+     */
+    feedError?: string | null;
+    /**
+     * The reasons for the feed item error
+     */
+    feedItemError?: string | null;
+    /**
+     * The reasons for the feed item set error
+     */
+    feedItemSetError?: string | null;
+    /**
+     * The reasons for the feed item set link error
+     */
+    feedItemSetLinkError?: string | null;
+    /**
+     * The reasons for the feed item target error
+     */
+    feedItemTargetError?: string | null;
+    /**
+     * The reasons for the feed item validation error
+     */
+    feedItemValidationError?: string | null;
+    /**
+     * The reasons for the feed mapping error
+     */
+    feedMappingError?: string | null;
+    /**
+     * The reasons for the field error
+     */
+    fieldError?: string | null;
+    /**
+     * An error with a field mask
+     */
+    fieldMaskError?: string | null;
+    /**
+     * The reasons for the final url expansion asset view error
+     */
+    finalUrlExpansionAssetViewError?: string | null;
+    /**
+     * The reasons for the function error
+     */
+    functionError?: string | null;
+    /**
+     * The reasons for the function parsing error
+     */
+    functionParsingError?: string | null;
+    /**
+     * The reasons for the geo target constant suggestion error.
+     */
+    geoTargetConstantSuggestionError?: string | null;
+    /**
+     * The reasons for the goal error.
+     */
+    goalError?: string | null;
+    /**
+     * The reasons for the header error.
+     */
+    headerError?: string | null;
+    /**
+     * The reasons for an identity verification error.
+     */
+    identityVerificationError?: string | null;
+    /**
+     * The reasons for the id error
+     */
+    idError?: string | null;
+    /**
+     * The reasons for the image error
+     */
+    imageError?: string | null;
+    /**
+     * The reasons for the incentive error
+     */
+    incentiveError?: string | null;
+    /**
+     * An unexpected server-side error.
+     */
+    internalError?: string | null;
+    /**
+     * The reasons for invalid parameter errors.
+     */
+    invalidParameterError?: string | null;
+    /**
+     * The reasons for the invoice error
+     */
+    invoiceError?: string | null;
+    /**
+     * The reason for keyword plan ad group error.
+     */
+    keywordPlanAdGroupError?: string | null;
+    /**
+     * The reason for keyword plan ad group keyword error.
+     */
+    keywordPlanAdGroupKeywordError?: string | null;
+    /**
+     * The reason for keyword plan campaign error.
+     */
+    keywordPlanCampaignError?: string | null;
+    /**
+     * The reason for keyword plan campaign keyword error.
+     */
+    keywordPlanCampaignKeywordError?: string | null;
+    /**
+     * The reason for keyword plan error.
+     */
+    keywordPlanError?: string | null;
+    /**
+     * The reason for keyword idea error.
+     */
+    keywordPlanIdeaError?: string | null;
+    /**
+     * The reason for the label error.
+     */
+    labelError?: string | null;
+    /**
+     * The reasons for the language code error
+     */
+    languageCodeError?: string | null;
+    /**
+     * An error with a list operation.
+     */
+    listOperationError?: string | null;
+    /**
+     * The reasons for the manager link error
+     */
+    managerLinkError?: string | null;
+    /**
+     * The reasons for the media bundle error
+     */
+    mediaBundleError?: string | null;
+    /**
+     * The reasons for the media file error
+     */
+    mediaFileError?: string | null;
+    /**
+     * The reasons for media uploading errors.
+     */
+    mediaUploadError?: string | null;
+    /**
+     * Container for enum describing possible merchant center errors.
+     */
+    merchantCenterError?: string | null;
+    /**
+     * The reasons for the multiplier error
+     */
+    multiplierError?: string | null;
+    /**
+     * An error with a mutate
+     */
+    mutateError?: string | null;
+    /**
+     * The reasons for the new resource creation error
+     */
+    newResourceCreationError?: string | null;
+    /**
+     * The reasons for the not allowlisted error
+     */
+    notAllowlistedError?: string | null;
+    /**
+     * The reasons for the not empty error
+     */
+    notEmptyError?: string | null;
+    /**
+     * The reasons for the null error
+     */
+    nullError?: string | null;
+    /**
+     * The reasons for the offline user data job error.
+     */
+    offlineUserDataJobError?: string | null;
+    /**
+     * The reasons for the operation access denied error
+     */
+    operationAccessDeniedError?: string | null;
+    /**
+     * The reasons for the operator error
+     */
+    operatorError?: string | null;
+    /**
+     * The reasons for the mutate job error
+     */
+    partialFailureError?: string | null;
+    /**
+     * The reasons for errors in payments accounts service
+     */
+    paymentsAccountError?: string | null;
+    /**
+     * The reasons for the policy finding error.
+     */
+    policyFindingError?: string | null;
+    /**
+     * The reasons for the policy validation parameter error
+     */
+    policyValidationParameterError?: string | null;
+    /**
+     * The reasons for the policy violation error
+     */
+    policyViolationError?: string | null;
+    /**
+     * The reasons for the product link error
+     */
+    productLinkError?: string | null;
+    /**
+     * The reasons for the product link invitation error
+     */
+    productLinkInvitationError?: string | null;
+    /**
+     * An error with the query
+     */
+    queryError?: string | null;
+    /**
+     * An error with the amount of quota remaining.
+     */
+    quotaError?: string | null;
+    /**
+     * The reasons for the range error
+     */
+    rangeError?: string | null;
+    /**
+     * The reasons for the reach plan error
+     */
+    reachPlanError?: string | null;
+    /**
+     * The reasons for error in applying a recommendation
+     */
+    recommendationError?: string | null;
+    /**
+     * The reasons for the recommendation subscription error.
+     */
+    recommendationSubscriptionError?: string | null;
+    /**
+     * The reasons for the region code error
+     */
+    regionCodeError?: string | null;
+    /**
+     * An error caused by the request
+     */
+    requestError?: string | null;
+    /**
+     * The reasons for the resource access denied error
+     */
+    resourceAccessDeniedError?: string | null;
+    /**
+     * The reasons for the resource count limit exceeded error
+     */
+    resourceCountLimitExceededError?: string | null;
+    /**
+     * The reasons for the Search term insight error
+     */
+    searchTermInsightError?: string | null;
+    /**
+     * The reasons for the setting error
+     */
+    settingError?: string | null;
+    /**
+     * The reasons for the shareable preview error.
+     */
+    shareablePreviewError?: string | null;
+    /**
+     * The reasons for the shared criterion error
+     */
+    sharedCriterionError?: string | null;
+    /**
+     * The reasons for the shared set error
+     */
+    sharedSetError?: string | null;
+    /**
+     * The reasons for error in querying shopping product.
+     */
+    shoppingProductError?: string | null;
+    /**
+     * The reasons for the size limit error
+     */
+    sizeLimitError?: string | null;
+    /**
+     * The reasons for the Smart campaign error
+     */
+    smartCampaignError?: string | null;
+    /**
+     * The reasons for the string format error
+     */
+    stringFormatError?: string | null;
+    /**
+     * The reasons for the string length error
+     */
+    stringLengthError?: string | null;
+    /**
+     * The reasons for the third party app analytics link mutate error
+     */
+    thirdPartyAppAnalyticsLinkError?: string | null;
+    /**
+     * The reasons for the time zone error
+     */
+    timeZoneError?: string | null;
+    /**
+     * An error with a URL field mutate.
+     */
+    urlFieldError?: string | null;
+    /**
+     * The reasons for the user data error.
+     */
+    userDataError?: string | null;
+    /**
+     * The reasons for a user list customer type error.
+     */
+    userListCustomerTypeError?: string | null;
+    /**
+     * The reasons for the user list error
+     */
+    userListError?: string | null;
+    /**
+     * An error with a Video Campaign mutate.
+     */
+    videoCampaignError?: string | null;
+    /**
+     * The reasons for YouTube video registration errors.
+     */
+    youtubeVideoRegistrationError?: string | null;
+  }
+  /**
+   * Additional error details.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Errors__ErrorDetails {
+    /**
+     * Details for a budget below per-day minimum error.
+     */
+    budgetPerDayMinimumErrorDetails?: Schema$GoogleAdsSearchads360V26Errors__BudgetPerDayMinimumErrorDetails;
+    /**
+     * Details for an incompatible customer lifecycle optimization goals error.
+     */
+    incompatibleCloGoalErrorDetails?: Schema$GoogleAdsSearchads360V26Errors__IncompatibleCloGoalsErrorDetails;
+    /**
+     * Describes policy violation findings.
+     */
+    policyFindingDetails?: Schema$GoogleAdsSearchads360V26Errors__PolicyFindingDetails;
+    /**
+     * Describes an ad policy violation.
+     */
+    policyViolationDetails?: Schema$GoogleAdsSearchads360V26Errors__PolicyViolationDetails;
+    /**
+     * Details on the quota error, including the scope (account or developer), the rate bucket name and the retry delay.
+     */
+    quotaErrorDetails?: Schema$GoogleAdsSearchads360V26Errors__QuotaErrorDetails;
+    /**
+     * Details for a resource count limit exceeded error.
+     */
+    resourceCountDetails?: Schema$GoogleAdsSearchads360V26Errors__ResourceCountDetails;
+    /**
+     * The error code that should have been returned, but wasn't. This is used when the error code is not published in the client specified version.
+     */
+    unpublishedErrorCode?: string | null;
+  }
+  /**
+   * Describes the part of the request proto that caused the error.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Errors__ErrorLocation {
+    /**
+     * A field path that indicates which field was invalid in the request.
+     */
+    fieldPathElements?: Schema$GoogleAdsSearchads360V26Errors_ErrorLocation_FieldPathElement[];
+  }
+  /**
+   * Details for incompatible customer lifecycle optimization goals error.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Errors__IncompatibleCloGoalsErrorDetails {
+    /**
+     * The first incompatible customer lifecycle optimization goal sub type.
+     */
+    cloGoalSubType1?: string | null;
+    /**
+     * The second incompatible customer lifecycle optimization goal sub type.
+     */
+    cloGoalSubType2?: string | null;
+  }
+  /**
+   * Error returned as part of a mutate response. This error indicates one or more policy findings in the fields of a resource.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Errors__PolicyFindingDetails {
+    /**
+     * The list of policy topics for the resource. Contains the PROHIBITED or FULLY_LIMITED policy topic entries that prevented the resource from being saved (among any other entries the resource may also have).
+     */
+    policyTopicEntries?: Schema$GoogleAdsSearchads360V26Common__PolicyTopicEntry[];
+  }
+  /**
+   * Error returned as part of a mutate response. This error indicates single policy violation by some text in one of the fields.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Errors__PolicyViolationDetails {
+    /**
+     * Human readable description of policy violation.
+     */
+    externalPolicyDescription?: string | null;
+    /**
+     * Human readable name of the policy.
+     */
+    externalPolicyName?: string | null;
+    /**
+     * Whether user can file an exemption request for this violation.
+     */
+    isExemptible?: boolean | null;
+    /**
+     * Unique identifier for this violation. If policy is exemptible, this key may be used to request exemption.
+     */
+    key?: Schema$GoogleAdsSearchads360V26Common__PolicyViolationKey;
+  }
+  /**
+   * Additional quota error details when there is QuotaError.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Errors__QuotaErrorDetails {
+    /**
+     * The high level description of the quota bucket. Examples are "Get requests for standard access" or "Requests per account".
+     */
+    rateName?: string | null;
+    /**
+     * The rate scope of the quota limit.
+     */
+    rateScope?: string | null;
+    /**
+     * Backoff period that customers should wait before sending next request.
+     */
+    retryDelay?: string | null;
+  }
+  /**
+   * Error details returned when an resource count limit was exceeded.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Errors__ResourceCountDetails {
+    /**
+     * The ID of the resource whose limit was exceeded. External customer ID if the limit is for a customer.
+     */
+    enclosingId?: string | null;
+    /**
+     * The name of the resource ( etc.) whose limit was exceeded.
+     */
+    enclosingResource?: string | null;
+    /**
+     * The count of existing entities.
+     */
+    existingCount?: number | null;
+    /**
+     * The limit which was exceeded.
+     */
+    limit?: number | null;
+    /**
+     * The resource limit type which was exceeded.
+     */
+    limitType?: string | null;
+  }
+  /**
+   * Search Ads 360-specific error.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Errors__SearchAds360Error {
+    /**
+     * Additional error details, which are returned by certain error codes. Most error codes do not include details.
+     */
+    details?: Schema$GoogleAdsSearchads360V26Errors__ErrorDetails;
+    /**
+     * An enum value that indicates which error occurred.
+     */
+    errorCode?: Schema$GoogleAdsSearchads360V26Errors__ErrorCode;
+    /**
+     * Describes the part of the request proto that caused the error.
+     */
+    location?: Schema$GoogleAdsSearchads360V26Errors__ErrorLocation;
+    /**
+     * A human-readable description of the error.
+     */
+    message?: string | null;
+    /**
+     * The value that triggered the error.
+     */
+    trigger?: Schema$GoogleAdsSearchads360V26Common__Value;
+  }
+  /**
+   * Describes how a Search Ads 360 API call failed. It's returned inside google.rpc.Status.details when a call fails.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Errors__SearchAds360Failure {
+    /**
+     * The list of errors that occurred.
+     */
+    errors?: Schema$GoogleAdsSearchads360V26Errors__SearchAds360Error[];
+    /**
+     * The unique ID of the request that is used for debugging purposes.
+     */
+    requestId?: string | null;
+  }
+  /**
+   * Additional information about the batch job. This message is also used as metadata returned in batch job Long Running Operations.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Resources_BatchJob_BatchJobMetadata {
+    /**
+     * Output only. The time when this batch job was completed. Formatted as yyyy-MM-dd HH:mm:ss. Example: "2018-03-05 09:16:00"
+     */
+    completionDateTime?: string | null;
+    /**
+     * Output only. The time when this batch job was created. Formatted as yyyy-mm-dd hh:mm:ss. Example: "2018-03-05 09:15:00"
+     */
+    creationDateTime?: string | null;
+    /**
+     * Output only. The fraction (between 0.0 and 1.0) of mutates that have been processed. This is empty if the job hasn't started running yet.
+     */
+    estimatedCompletionRatio?: number | null;
+    /**
+     * Output only. The number of mutate operations executed by the batch job. Present only if the job has started running.
+     */
+    executedOperationCount?: string | null;
+    /**
+     * Immutable. The approximate upper bound for how long a batch job can be executed, in seconds. If the job runs more than the given upper bound, the job will be canceled.
+     */
+    executionLimitSeconds?: number | null;
+    /**
+     * Output only. The number of mutate operations in the batch job.
+     */
+    operationCount?: string | null;
+    /**
+     * Output only. The time when this batch job started running. Formatted as yyyy-mm-dd hh:mm:ss. Example: "2018-03-05 09:15:30"
+     */
+    startDateTime?: string | null;
+  }
+  /**
+   * Metadata of offline user data job.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Resources__OfflineUserDataJobMetadata {
+    /**
+     * Output only. Match rate of the Customer Match user list upload. Describes the estimated match rate when the status of the job is "RUNNING" and final match rate when the final match rate is available after the status of the job is "SUCCESS/FAILED".
+     */
+    matchRateRange?: string | null;
+  }
+  /**
+   * The metadata of the promoted experiment.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Services__PromoteExperimentMetadata {
+    /**
+     * Required. The promoted experiment.
+     */
+    experiment?: string | null;
+  }
+  /**
+   * The metadata of the scheduled experiment.
+   */
+  export interface Schema$GoogleAdsSearchads360V26Services__ScheduleExperimentMetadata {
+    /**
+     * Required. The scheduled experiment.
+     */
+    experiment?: string | null;
   }
   /**
    * This resource represents a long-running operation that is the result of a network API call.

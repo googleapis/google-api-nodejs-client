@@ -949,6 +949,10 @@ export namespace cloudidentity_v1 {
    */
   export interface Schema$GoogleAppsCloudidentityDevicesV1SignoutDeviceUserMetadata {}
   /**
+   * Response message for signing out of the device.
+   */
+  export interface Schema$GoogleAppsCloudidentityDevicesV1SignoutDeviceUserResponse {}
+  /**
    * Metadata for UpdateClientState LRO.
    */
   export interface Schema$GoogleAppsCloudidentityDevicesV1UpdateClientStateMetadata {}
@@ -13014,6 +13018,8 @@ export namespace cloudidentity_v1 {
      *     pageSize: 'placeholder-value',
      *     // Optional. The pagination token received from a prior call to PoliciesService.ListPolicies to retrieve the next page of results. When paginating, all other parameters provided to `ListPoliciesRequest` must match the call that provided the page token.
      *     pageToken: 'placeholder-value',
+     *     // Optional. Whether to return only the policies that the caller has access to. If `true`, the response contains only those policies, which can be all or a subset of the customer's policies. If `false`, the request fails with a `PERMISSION_DENIED` error when the caller doesn't have access to all of the requested policies. Default: `false`.
+     *     returnAccessibleResources: 'placeholder-value',
      *   });
      *   console.log(res.data);
      *
@@ -13298,6 +13304,10 @@ export namespace cloudidentity_v1 {
      * Optional. The pagination token received from a prior call to PoliciesService.ListPolicies to retrieve the next page of results. When paginating, all other parameters provided to `ListPoliciesRequest` must match the call that provided the page token.
      */
     pageToken?: string;
+    /**
+     * Optional. Whether to return only the policies that the caller has access to. If `true`, the response contains only those policies, which can be all or a subset of the customer's policies. If `false`, the request fails with a `PERMISSION_DENIED` error when the caller doesn't have access to all of the requested policies. Default: `false`.
+     */
+    returnAccessibleResources?: boolean;
   }
   export interface Params$Resource$Policies$Patch extends StandardParameters {
     /**

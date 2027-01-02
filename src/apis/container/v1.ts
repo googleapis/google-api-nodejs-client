@@ -906,7 +906,7 @@ export namespace container_v1 {
      */
     initialClusterVersion?: string | null;
     /**
-     * The number of nodes to create in this cluster. You must ensure that your Compute Engine [resource quota](https://cloud.google.com/compute/quotas) is sufficient for this number of instances. You must also have available firewall and routes quota. For requests, this field should only be used in lieu of a "node_pool" object, since this configuration (along with the "node_config") will be used to create a "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. This field is deprecated, use node_pool.initial_node_count instead.
+     * The number of nodes to create in this cluster. You must ensure that your Compute Engine [resource quota](https://cloud.google.com/compute/quotas) is sufficient for this number of instances. You must also have available firewall and routes quota. For requests, this field should only be used in lieu of a "node_pool" object, since this configuration (along with the "node_config") will be used to create a "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. If this field is unset or 0 and no "node_pool" is specified, the cluster is created without any node pool on GKE versions that support it. On earlier versions, the request is rejected with an INVALID_ARGUMENT error. This field is deprecated, use node_pool.initial_node_count instead.
      */
     initialNodeCount?: number | null;
     /**
@@ -990,7 +990,7 @@ export namespace container_v1 {
      */
     networkPolicy?: Schema$NetworkPolicy;
     /**
-     * Parameters used in creating the cluster's nodes. For requests, this field should only be used in lieu of a "node_pool" object, since this configuration (along with the "initial_node_count") will be used to create a "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. For responses, this field will be populated with the node configuration of the first node pool. (For configuration of each node pool, see `node_pool.config`) If unspecified, the defaults are used. This field is deprecated, use node_pool.config instead.
+     * Parameters used in creating the cluster's nodes. For requests, this field should only be used in lieu of a "node_pool" object, since this configuration (along with the "initial_node_count") will be used to create a "NodePool" object with an auto-generated name. Do not use this and a node_pool at the same time. If no node pool is created (see "initial_node_count"), this field is ignored. For responses, this field will be populated with the node configuration of the first node pool, and is unset if the cluster has no node pools. (For configuration of each node pool, see `node_pool.config`) If unspecified, the defaults are used. This field is deprecated, use node_pool.config instead.
      */
     nodeConfig?: Schema$NodeConfig;
     /**
@@ -1010,7 +1010,7 @@ export namespace container_v1 {
      */
     nodePoolDefaults?: Schema$NodePoolDefaults;
     /**
-     * The node pools associated with this cluster. This field should not be set if "node_config" or "initial_node_count" are specified.
+     * The node pools associated with this cluster. This field should not be set if "node_config" or "initial_node_count" are specified. This list can be empty, for example for a cluster created without a node pool (see "initial_node_count").
      */
     nodePools?: Schema$NodePool[];
     /**
@@ -1154,6 +1154,10 @@ export namespace container_v1 {
      * Contains global constraints regarding minimum and maximum amount of resources in the cluster.
      */
     resourceLimits?: Schema$ResourceLimit[];
+    /**
+     * Optional. Configuration for scale-to-zero.
+     */
+    scaleToZeroConfig?: Schema$ScaleToZeroConfig;
   }
   /**
    * Configuration of network bandwidth tiers
@@ -1314,6 +1318,10 @@ export namespace container_v1 {
      */
     desiredGcfsConfig?: Schema$GcfsConfig;
     /**
+     * Optional. The desired Granular NAT configuration for the cluster.
+     */
+    desiredGranularNatConfig?: Schema$GranularNATConfig;
+    /**
      * The desired Identity Service component configuration.
      */
     desiredIdentityServiceConfig?: Schema$IdentityServiceConfig;
@@ -1389,6 +1397,10 @@ export namespace container_v1 {
      * The desired network performance config.
      */
     desiredNetworkPerformanceConfig?: Schema$ClusterNetworkPerformanceConfig;
+    /**
+     * Optional. The desired network suite tier for the cluster.
+     */
+    desiredNetworkSuite?: string | null;
     /**
      * The desired network tier configuration for the cluster.
      */
@@ -1865,6 +1877,10 @@ export namespace container_v1 {
    * DefaultComputeClassConfig defines default compute class configuration.
    */
   export interface Schema$DefaultComputeClassConfig {
+    /**
+     * Optional. Name of the default compute class.
+     */
+    computeClass?: string | null;
     /**
      * Enables default compute class.
      */
@@ -2371,6 +2387,15 @@ export namespace container_v1 {
      * The max number of containers that can share a physical GPU.
      */
     maxSharedClientsPerGpu?: string | null;
+  }
+  /**
+   * GranularNATConfig contains the configuration of Granular NAT for the cluster.
+   */
+  export interface Schema$GranularNATConfig {
+    /**
+     * Optional. Enables Granular NAT for this cluster if true.
+     */
+    enabled?: boolean | null;
   }
   /**
    * Configuration for the High Scale Checkpointing.
@@ -3193,6 +3218,10 @@ export namespace container_v1 {
      */
     gatewayApiConfig?: Schema$GatewayAPIConfig;
     /**
+     * Optional. Configuration of Granular NAT for this cluster.
+     */
+    granularNatConfig?: Schema$GranularNATConfig;
+    /**
      * Specify the details of in-transit encryption. Now named inter-node transparent encryption.
      */
     inTransitEncryptionConfig?: string | null;
@@ -3204,6 +3233,10 @@ export namespace container_v1 {
      * Network bandwidth tier configuration.
      */
     networkPerformanceConfig?: Schema$ClusterNetworkPerformanceConfig;
+    /**
+     * Optional. The network suite tier for this cluster.
+     */
+    networkSuite?: string | null;
     /**
      * The desired state of IPv6 connectivity to Google Services. By default, no private IPv6 access to or from Google Services (all access will be via IPv4)
      */
@@ -4632,6 +4665,19 @@ export namespace container_v1 {
     type?: string | null;
   }
   /**
+   * ScaleToZeroConfig contains configuration for cluster scale-to-zero.
+   */
+  export interface Schema$ScaleToZeroConfig {
+    /**
+     * Optional. Delay before cluster is scaled down to 0 nodes by Cluster Autoscaler. Must be between `0` seconds and `3` hours, inclusive. Default value is `3` hours. On Standard clusters, `delay` can only be set when `enabled` is `true`.
+     */
+    delay?: string | null;
+    /**
+     * Optional. Specifies whether Cluster Autoscaler should scale down the cluster to 0 nodes when there are no non-system workloads running. Defaults to `false` on Standard clusters. On Autopilot clusters, scale-to-zero is always enabled and `enabled` can't be set to `false`.
+     */
+    enabled?: boolean | null;
+  }
+  /**
    * Configuration for scheduled upgrades on the cluster.
    */
   export interface Schema$ScheduleUpgradeConfig {
@@ -5871,9 +5917,17 @@ export namespace container_v1 {
      */
     apiKeySecretUri?: string | null;
     /**
+     * Output only. The image tag GKE runs for the Wiz Sensor: "v1" when `image_tag` is unset, otherwise `image_tag`, unless a pinned version is below GKE's minimum supported sensor version, in which case it is that minimum.
+     */
+    effectiveImageTag?: string | null;
+    /**
      * Optional. Whether the Wiz Sensor add-on is enabled for this cluster.
      */
     enabled?: boolean | null;
+    /**
+     * Optional. The Wiz Sensor image tag to run. Use "v1" or "v1-prev" to follow Wiz's auto-update tags, or a sensor version such as "1.0.12603" to pin the sensor to that release. If unset, the sensor runs the "v1" tag; GKE doesn't fill in this field. If a pinned version is below GKE's minimum supported sensor version, GKE runs the minimum instead and reports it in `effective_image_tag`.
+     */
+    imageTag?: string | null;
     /**
      * Optional. The GCP Secret Manager URI for the Wiz proxy configuration. Format: "projects/{project_id\}/secrets/{secret_name\}/versions/{version\}" or Format: "projects/{project_id\}/locations/{location_id\}/secrets/{secret_name\}/versions/{version\}"
      */
@@ -5882,6 +5936,10 @@ export namespace container_v1 {
      * Optional. The GCP Secret Manager URI for the Wiz registry secret. Format: "projects/{project_id\}/secrets/{secret_name\}/versions/{version\}" or Format: "projects/{project_id\}/locations/{location_id\}/secrets/{secret_name\}/versions/{version\}"
      */
     registrySecretUri?: string | null;
+    /**
+     * Optional. When true, the Wiz Sensor DaemonSet runs with the system-node-critical priority class, so it can preempt lower-priority pods to get scheduled and is among the last pods evicted under node pressure. Defaults to false.
+     */
+    systemCriticalPriorityEnabled?: boolean | null;
   }
   /**
    * Configuration for the use of Kubernetes Service Accounts in IAM policies.

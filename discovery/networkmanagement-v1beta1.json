@@ -1237,7 +1237,7 @@
       }
     }
   },
-  "revision": "20261202",
+  "revision": "20261213",
   "rootUrl": "https://networkmanagement.googleapis.com/",
   "schemas": {
     "AbortInfo": {
@@ -1756,7 +1756,8 @@
             "GFE_PROXY_OR_HEALTH_CHECK_PROBER",
             "CLOUD_DNS",
             "PRIVATE_GOOGLE_ACCESS",
-            "SERVERLESS_VPC_ACCESS"
+            "SERVERLESS_VPC_ACCESS",
+            "CHROME_ENTERPRISE_PREMIUM"
           ],
           "enumDescriptions": [
             "Unspecified Google Service.",
@@ -1764,7 +1765,8 @@
             "One of two services sharing IP ranges: * Load Balancer proxy * Centralized Health Check prober https://cloud.google.com/load-balancing/docs/firewall-rules",
             "Connectivity from Cloud DNS to forwarding targets or alternate name servers that use private routing. https://cloud.google.com/dns/docs/zones/forwarding-zones#firewall-rules https://cloud.google.com/dns/docs/policies#firewall-rules",
             "private.googleapis.com and restricted.googleapis.com",
-            "Google API via Private Service Connect. https://cloud.google.com/vpc/docs/configure-private-service-connect-apis Google API via Serverless VPC Access. https://cloud.google.com/vpc/docs/serverless-vpc-access"
+            "Google API via Private Service Connect. https://cloud.google.com/vpc/docs/configure-private-service-connect-apis Google API via Serverless VPC Access. https://cloud.google.com/vpc/docs/serverless-vpc-access",
+            "Chrome Enterprise Premium secure gateway. https://cloud.google.com/vpc/docs/routes#cep-secure-gateway"
           ],
           "type": "string"
         },
@@ -1940,6 +1942,7 @@
             "REDIS_INSTANCE_NOT_RUNNING",
             "REDIS_CLUSTER_NOT_RUNNING",
             "TRAFFIC_TYPE_BLOCKED",
+            "SMTP_EGRESS_BLOCKED",
             "GKE_MASTER_UNAUTHORIZED_ACCESS",
             "CLOUD_SQL_INSTANCE_UNAUTHORIZED_ACCESS",
             "DROPPED_INSIDE_GKE_SERVICE",
@@ -2046,7 +2049,7 @@
             "Forwarding rule does not have backends configured.",
             "Firewalls block the health check probes to the backends and cause the backends to be unavailable for traffic from the load balancer. For more details, see [Health check firewall rules](https://cloud.google.com/load-balancing/docs/health-checks#firewall_rules).",
             "Firewalls block health check probes to the Envoy proxies that power this load balancer.",
-            "Matching ingress firewall rules by network tags for packets sent via serverless VPC direct egress is unsupported. Behavior is undefined. https://cloud.google.com/run/docs/configuring/vpc-direct-vpc#limitations",
+            "Matching ingress firewall rules by network tags or service accounts for packets sent via serverless VPC direct egress is unsupported. Behavior is undefined. https://cloud.google.com/run/docs/configuring/vpc-direct-vpc#limitations",
             "Packet is sent from or to a Compute Engine instance that is not in a running state.",
             "Packet sent from or to a GKE cluster that is not in running state.",
             "Packet sent from or to a GKE Pod that is not in running state.",
@@ -2054,6 +2057,7 @@
             "Packet sent from or to a Redis Instance that is not in running state.",
             "Packet sent from or to a Redis Cluster that is not in running state.",
             "The type of traffic is blocked and the user cannot configure a firewall rule to enable it. See [Always blocked traffic](https://cloud.google.com/vpc/docs/firewalls#blockedtraffic) for more details.",
+            "Egress SMTP traffic (TCP port 25) to external IP addresses via the default internet gateway is blocked. See [Blocked and limited traffic](https://cloud.google.com/firewall/docs/firewalls#blockedtraffic) for more details.",
             "Access to Google Kubernetes Engine cluster master's endpoint is not authorized. See [Access to the cluster endpoints](https://cloud.google.com/kubernetes-engine/docs/how-to/private-clusters#access_to_the_cluster_endpoints) for more details.",
             "Access to the Cloud SQL instance endpoint is not authorized. See [Authorizing with authorized networks](https://cloud.google.com/sql/docs/mysql/authorize-networks) for more details.",
             "Packet was dropped inside Google Kubernetes Engine Service.",
@@ -2921,7 +2925,8 @@
             "GOOGLE_API",
             "GOOGLE_API_PSC",
             "GOOGLE_API_VPC_SC",
-            "SERVERLESS_VPC_ACCESS"
+            "SERVERLESS_VPC_ACCESS",
+            "CHROME_ENTERPRISE_PREMIUM"
           ],
           "enumDescriptions": [
             "Unspecified Google Service.",
@@ -2931,7 +2936,8 @@
             "private.googleapis.com and restricted.googleapis.com",
             "Google API via Private Service Connect. https://cloud.google.com/vpc/docs/configure-private-service-connect-apis",
             "Google API via VPC Service Controls. https://cloud.google.com/vpc/docs/configure-private-service-connect-apis",
-            "Google API via Serverless VPC Access. https://cloud.google.com/vpc/docs/serverless-vpc-access"
+            "Google API via Serverless VPC Access. https://cloud.google.com/vpc/docs/serverless-vpc-access",
+            "Chrome Enterprise Premium secure gateway. https://cloud.google.com/vpc/docs/routes#cep-secure-gateway"
           ],
           "type": "string"
         },

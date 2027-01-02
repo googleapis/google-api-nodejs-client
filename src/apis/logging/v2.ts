@@ -1055,7 +1055,7 @@ export namespace logging_v2 {
      */
     lifecycleState?: string | null;
     /**
-     * Optional. Whether the bucket is locked.The retention period on a locked bucket cannot be changed. Locked buckets may only be deleted if they are empty.
+     * Optional. Whether the bucket is locked.The retention period on a locked bucket cannot be changed. Locked buckets cannot be deleted.
      */
     locked?: boolean | null;
     /**
@@ -1360,7 +1360,7 @@ export namespace logging_v2 {
      */
     description?: string | null;
     /**
-     * Output only. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope
+     * Identifier. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope
      */
     name?: string | null;
     /**
@@ -1467,7 +1467,7 @@ export namespace logging_v2 {
      */
     filter?: string | null;
     /**
-     * Output only. The resource name of the view.For example:projects/my-project/locations/global/buckets/my-bucket/views/my-view
+     * Identifier. The resource name of the view.For example:projects/my-project/locations/global/buckets/my-bucket/views/my-view
      */
     name?: string | null;
     /**
@@ -16599,7 +16599,7 @@ export namespace logging_v2 {
      *
      *   // Do the magic
      *   const res = await logging.folders.locations.logScopes.patch({
-     *     // Output only. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope
+     *     // Identifier. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope
      *     name: 'folders/my-folder/locations/my-location/logScopes/my-logScope',
      *     // Optional. Field mask that specifies the fields in log_scope that need an update. A field will be overwritten if, and only if, it is in the update mask. name and output only fields cannot be updated.For a detailed FieldMask definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.FieldMaskFor example: updateMask=description
      *     updateMask: 'placeholder-value',
@@ -16763,7 +16763,7 @@ export namespace logging_v2 {
   }
   export interface Params$Resource$Folders$Locations$Logscopes$Patch extends StandardParameters {
     /**
-     * Output only. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope
+     * Identifier. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope
      */
     name?: string;
     /**
@@ -30105,7 +30105,7 @@ export namespace logging_v2 {
      *
      *   // Do the magic
      *   const res = await logging.organizations.locations.logScopes.patch({
-     *     // Output only. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope
+     *     // Identifier. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope
      *     name: 'organizations/my-organization/locations/my-location/logScopes/my-logScope',
      *     // Optional. Field mask that specifies the fields in log_scope that need an update. A field will be overwritten if, and only if, it is in the update mask. name and output only fields cannot be updated.For a detailed FieldMask definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.FieldMaskFor example: updateMask=description
      *     updateMask: 'placeholder-value',
@@ -30269,7 +30269,7 @@ export namespace logging_v2 {
   }
   export interface Params$Resource$Organizations$Locations$Logscopes$Patch extends StandardParameters {
     /**
-     * Output only. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope
+     * Identifier. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope
      */
     name?: string;
     /**
@@ -38687,7 +38687,7 @@ export namespace logging_v2 {
      *
      *   // Do the magic
      *   const res = await logging.projects.locations.logScopes.patch({
-     *     // Output only. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope
+     *     // Identifier. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope
      *     name: 'projects/my-project/locations/my-location/logScopes/my-logScope',
      *     // Optional. Field mask that specifies the fields in log_scope that need an update. A field will be overwritten if, and only if, it is in the update mask. name and output only fields cannot be updated.For a detailed FieldMask definition, see https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#google.protobuf.FieldMaskFor example: updateMask=description
      *     updateMask: 'placeholder-value',
@@ -38851,7 +38851,7 @@ export namespace logging_v2 {
   }
   export interface Params$Resource$Projects$Locations$Logscopes$Patch extends StandardParameters {
     /**
-     * Output only. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope
+     * Identifier. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope
      */
     name?: string;
     /**

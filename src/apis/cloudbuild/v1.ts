@@ -627,6 +627,10 @@ export namespace cloudbuild_v1 {
      */
     machineType?: string | null;
     /**
+     * Optional. Custom build metrics configuration.
+     */
+    metrics?: Schema$Metrics;
+    /**
      * Optional. Specification for execution on a `WorkerPool`. See [running builds in a private pool](https://cloud.google.com/build/docs/private-pools/run-builds-in-private-pool) for more information.
      */
     pool?: Schema$PoolOption;
@@ -1617,6 +1621,15 @@ export namespace cloudbuild_v1 {
      * Maven `version` value used when uploading the artifact to Artifact Registry.
      */
     version?: string | null;
+  }
+  /**
+   * Configuration for custom build metrics.
+   */
+  export interface Schema$Metrics {
+    /**
+     * Optional. Configures the rate at which metrics are sampled during a build. Valid values are between 5s to 60s.
+     */
+    samplingInterval?: string | null;
   }
   /**
    * Defines the network configuration for the pool.

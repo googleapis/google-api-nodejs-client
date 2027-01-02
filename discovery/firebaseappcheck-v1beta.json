@@ -1932,7 +1932,7 @@
       }
     }
   },
-  "revision": "20261202",
+  "revision": "20261210",
   "rootUrl": "https://firebaseappcheck.googleapis.com/",
   "schemas": {
     "GoogleFirebaseAppcheckV1betaAppAttestConfig": {
@@ -1950,6 +1950,12 @@
         "tokenTtl": {
           "description": "Specifies the duration for which App Check tokens exchanged from App Attest artifacts will be valid. If unset, a default value of 1 hour is assumed. Must be between 30 minutes and 7 days, inclusive.",
           "format": "google-duration",
+          "type": "string"
+        },
+        "updateTime": {
+          "description": "Output only. Timestamp when this App Attest configuration object was most recently updated.",
+          "format": "google-datetime",
+          "readOnly": true,
           "type": "string"
         }
       },

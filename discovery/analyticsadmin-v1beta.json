@@ -1788,7 +1788,7 @@
       }
     }
   },
-  "revision": "20261102",
+  "revision": "20261213",
   "rootUrl": "https://analyticsadmin.googleapis.com/",
   "schemas": {
     "GoogleAnalyticsAdminV1betaAccessBetweenFilter": {
@@ -3467,7 +3467,7 @@
           "type": "array"
         },
         "actorEmail": {
-          "description": "Optional. If set, only return changes if they are made by a user in this list.",
+          "description": "Optional. If set, only return changes if they are made by a user in this list. At most 100 email addresses can be specified.",
           "items": {
             "type": "string"
           },

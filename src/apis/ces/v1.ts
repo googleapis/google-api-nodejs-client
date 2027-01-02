@@ -1394,7 +1394,7 @@ export namespace ces_v1 {
    */
   export interface Schema$CodeBlock {
     /**
-     * Required. Python code which will be invoked in tool fake mode. Expected Python function signature - To catch all tool calls: def fake_tool_call(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -\> Optional[dict[str, Any]]: To catch a specific tool call: def fake_{tool_id\}(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -\> Optional[dict[str, Any]]: If the function returns None, the real tool will be invoked instead.
+     * Required. Python code which will be invoked in tool fake mode. Expected Python function signature - To catch all tool calls: def fake_tool_call(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -\> Optional[dict[str, Any]]: To catch a specific tool call: def fake_{tool_id\}(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -\> Optional[dict[str, Any]]: If the function returns None, an empty dictionary ({\}) will be returned.
      */
     pythonCode?: string | null;
   }
@@ -1921,11 +1921,11 @@ export namespace ces_v1 {
      */
     instagramCredentials?: Schema$InstagramCredentials;
     /**
-     * Optional. The modality of the deployment. Note: Deployment-level modality override is gated behind an allowlist. Contact the CXAS team to enable this field.
+     * Optional. The modality of the deployment.
      */
     modality?: string | null;
     /**
-     * Optional. Model settings for the deployment. Overrides model settings configured at the app/agent levels. Note: Deployment-level model settings override is gated behind an allowlist. Contact the CXAS team to enable this field.
+     * Optional. Model settings for the deployment. Overrides model settings configured at the app/agent levels.
      */
     modelSettings?: Schema$ModelSettings;
     /**
@@ -5225,6 +5225,10 @@ export namespace ces_v1 {
      */
     respondImmediately?: Schema$TriggerActionRespondImmediately;
     /**
+     * Optional. Set session variables. Can be combined with an action in the `action` oneof. Unlike the other actions, on its own it doesn't stop or replace the agent's response: the flagged response is still delivered. Only supported for Agent Supervisor guardrails.
+     */
+    setVariables?: Schema$TriggerActionSetVariables;
+    /**
      * Optional. Transfer the conversation to a different agent.
      */
     transferAgent?: Schema$TriggerActionTransferAgent;
@@ -5259,6 +5263,15 @@ export namespace ces_v1 {
      * Required. Text for the agent to respond with.
      */
     text?: string | null;
+  }
+  /**
+   * Sets session variables when the guardrail is triggered. Unlike the other actions, it doesn't stop or replace the agent's response: the flagged response is still delivered. Only supported for Agent Supervisor guardrails.
+   */
+  export interface Schema$TriggerActionSetVariables {
+    /**
+     * Required. The session variables to set, as a map from variable name to value. Existing variables with the same name are overwritten.
+     */
+    variables?: {[key: string]: any} | null;
   }
   /**
    * The agent will transfer the conversation to a different agent.

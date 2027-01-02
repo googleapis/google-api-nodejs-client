@@ -569,7 +569,7 @@ export namespace networkmanagement_v1 {
      */
     metadata?: string | null;
     /**
-     * Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA.
+     * Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).
      */
     metadataFields?: string[] | null;
     /**
@@ -981,6 +981,27 @@ export namespace networkmanagement_v1 {
      * URI of a GKE Pod. For Pods in regional Clusters, the URI format is: `projects/{project\}/locations/{location\}/clusters/{cluster\}/k8s/namespaces/{namespace\}/pods/{pod\}` For Pods in zonal Clusters, the URI format is: `projects/{project\}/zones/{zone\}/clusters/{cluster\}/k8s/namespaces/{namespace\}/pods/{pod\}`
      */
     podUri?: string | null;
+  }
+  /**
+   * For display only. Metadata associated with ARRIVE_AT_GOOGLE_MANAGED_SERVICE state.
+   */
+  export interface Schema$GoogleManagedServiceInfo {
+    /**
+     * IP address of the Google-managed service endpoint (if relevant).
+     */
+    ipAddress?: string | null;
+    /**
+     * URI of the Google-managed service endpoint network (if relevant). Format: `projects/{project\}/global/networks/{network\}`
+     */
+    networkUri?: string | null;
+    /**
+     * Type of a Google-managed service.
+     */
+    serviceType?: string | null;
+    /**
+     * URI of the Google-managed service. For example: * `"projects/{project\}/instances/{instance\}"` (Cloud SQL) * `"projects/{project\}/locations/{location\}/instances/{instance\}"` (Redis Instance)
+     */
+    serviceUri?: string | null;
   }
   /**
    * For display only. Details of a Google Service sending packets to a VPC network. Although the source IP might be a publicly routable address, some Google Services use special routes within Google production infrastructure to reach Compute Engine Instances. https://cloud.google.com/vpc/docs/routes#special_return_paths
@@ -2346,6 +2367,10 @@ export namespace networkmanagement_v1 {
      */
     gkePod?: Schema$GkePodInfo;
     /**
+     * Display information of a Google-managed service.
+     */
+    googleManagedService?: Schema$GoogleManagedServiceInfo;
+    /**
      * Display information of a Google service
      */
     googleService?: Schema$GoogleServiceInfo;
@@ -2557,7 +2582,7 @@ export namespace networkmanagement_v1 {
      */
     metadata?: string | null;
     /**
-     * Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA.
+     * Optional. Custom metadata fields to include in the reported VPC flow logs. Can only be specified if "metadata" was set to CUSTOM_METADATA. If empty when "metadata" is CUSTOM_METADATA, only base fields are exported (matching EXCLUDE_ALL_METADATA).
      */
     metadataFields?: string[] | null;
     /**
@@ -8070,7 +8095,7 @@ export namespace networkmanagement_v1 {
      *         // Required. Parent value for DownloadInstallScriptRequest. Format: projects/{project\}/locations/{location\}/networkMonitoringProviders/{network_monitoring_provider\}
      *         parent:
      *           'projects/my-project/locations/my-location/networkMonitoringProviders/my-networkMonitoringProvider',
-     *         // Optional. For Google Cloud MPs, this field indicates whether the Monitoring Point is deployed in a Private Service Connect deployment. Not used for non-Google Cloud MPs.
+     *         // Optional. Whether the MonitoringPoint connects to the provider through private connectivity, such as Private Service Connect. If `true`, the package for a `GCE_VM`, `AZURE_VM`, or `AWS_EC2` MonitoringPoint uses the private endpoints of the provider; otherwise, it uses the public endpoints. Not used for other types.
      *         privateConnectivityEnabled: 'placeholder-value',
      *         // Required. DNS server.
      *         'staticIpAddress.dnsServerAddress': 'placeholder-value',
@@ -8202,7 +8227,7 @@ export namespace networkmanagement_v1 {
     }
 
     /**
-     * Downloads an install script for a specific Container MonitoringPoint.
+     * Downloads an install script for recreating a specific MonitoringPoint with the same GUID. The returned file depends on how the MonitoringPoint is deployed: * Docker or Podman container: a tar.gz file with Docker Compose files. * Helm: a tar.gz file with Helm chart values files. * Compute Engine VM: a zip file with a Terraform package. * Azure VM: a zip file with an Azure Bicep package (default) or a Terraform package. * AWS EC2 instance: a zip file with an AWS CloudFormation package (default) or a Terraform package. A MonitoringPoint whose `deployment_type` is `DOCKER`, `PODMAN`, or `HELM` gets a container or Helm package, even if it runs in a cloud. Otherwise, `host.cloud_provider` (`GCP`, `Azure`, or `AWS`) determines whether it is a Compute Engine VM, Azure VM, or AWS EC2 instance. Other MonitoringPoints can't be recreated. Only MonitoringPoints whose `connection_status` isn't `ONLINE` can be recreated; otherwise, the request fails with `FAILED_PRECONDITION`. Before you deploy the recreated package, delete or stop the original container or Helm release, or delete the original VM, so that only one deployment connects with the GUID. The package of a Compute Engine VM, Azure VM, or AWS EC2 instance names its cloud resources after the hostname, which can't change.
      * @example
      * ```js
      * // Before running the sample:
@@ -8234,10 +8259,14 @@ export namespace networkmanagement_v1 {
      *   const res =
      *     await networkmanagement.projects.locations.networkMonitoringProviders.monitoringPoints.downloadRecreateInstallScript(
      *       {
-     *         // Optional. The hostname of the MonitoringPoint, e.g. "test-vm"
+     *         // Optional. Specifies the deployment type for recreating a Compute Engine VM, Azure VM, or AWS EC2 instance. Supported values: `TERRAFORM` for Compute Engine VMs; `BICEP` or `TERRAFORM` for Azure VMs; and `CLOUD_FORMATION` or `TERRAFORM` for AWS EC2 instances. If unspecified, defaults to `TERRAFORM`, `BICEP`, and `CLOUD_FORMATION`, respectively. Must be unspecified for container and Helm MonitoringPoints.
+     *         cloudDeploymentType: 'placeholder-value',
+     *         // Optional. The hostname for the recreated MonitoringPoint, for example `test-vm`. * Container or Helm MonitoringPoint: it keeps the existing hostname unless you set a new one. A new hostname must contain only ASCII letters, digits, and hyphens, and start with a letter or digit. It's required if the existing hostname can't be used in the package. * Compute Engine VM, Azure VM, or AWS EC2 instance: it always keeps the existing hostname, like its GUID. A different hostname fails with `INVALID_ARGUMENT`.
      *         hostname: 'placeholder-value',
      *         // Required. Resource name of the MonitoringPoint. Format: projects/{project\}/locations/{location\}/networkMonitoringProviders/{network_monitoring_provider\}/monitoringPoints/{monitoring_point\}
      *         name: 'projects/my-project/locations/my-location/networkMonitoringProviders/my-networkMonitoringProvider/monitoringPoints/my-monitoringPoint',
+     *         // Optional. Whether the MonitoringPoint connects to the provider through private connectivity, such as Private Service Connect. If `true`, the package for a Compute Engine VM, Azure VM, or AWS EC2 instance uses the private endpoints of the provider; otherwise, it uses the public endpoints. It isn't taken from the existing MonitoringPoint, so set it again if that MonitoringPoint uses private connectivity. Ignored for container and Helm MonitoringPoints, whose packages have files for both the public and the private endpoints.
+     *         privateConnectivityEnabled: 'placeholder-value',
      *       },
      *     );
      *   console.log(res.data);
@@ -8831,7 +8860,7 @@ export namespace networkmanagement_v1 {
      */
     parent?: string;
     /**
-     * Optional. For Google Cloud MPs, this field indicates whether the Monitoring Point is deployed in a Private Service Connect deployment. Not used for non-Google Cloud MPs.
+     * Optional. Whether the MonitoringPoint connects to the provider through private connectivity, such as Private Service Connect. If `true`, the package for a `GCE_VM`, `AZURE_VM`, or `AWS_EC2` MonitoringPoint uses the private endpoints of the provider; otherwise, it uses the public endpoints. Not used for other types.
      */
     privateConnectivityEnabled?: boolean;
     /**
@@ -8877,13 +8906,21 @@ export namespace networkmanagement_v1 {
   }
   export interface Params$Resource$Projects$Locations$Networkmonitoringproviders$Monitoringpoints$Downloadrecreateinstallscript extends StandardParameters {
     /**
-     * Optional. The hostname of the MonitoringPoint, e.g. "test-vm"
+     * Optional. Specifies the deployment type for recreating a Compute Engine VM, Azure VM, or AWS EC2 instance. Supported values: `TERRAFORM` for Compute Engine VMs; `BICEP` or `TERRAFORM` for Azure VMs; and `CLOUD_FORMATION` or `TERRAFORM` for AWS EC2 instances. If unspecified, defaults to `TERRAFORM`, `BICEP`, and `CLOUD_FORMATION`, respectively. Must be unspecified for container and Helm MonitoringPoints.
+     */
+    cloudDeploymentType?: string;
+    /**
+     * Optional. The hostname for the recreated MonitoringPoint, for example `test-vm`. * Container or Helm MonitoringPoint: it keeps the existing hostname unless you set a new one. A new hostname must contain only ASCII letters, digits, and hyphens, and start with a letter or digit. It's required if the existing hostname can't be used in the package. * Compute Engine VM, Azure VM, or AWS EC2 instance: it always keeps the existing hostname, like its GUID. A different hostname fails with `INVALID_ARGUMENT`.
      */
     hostname?: string;
     /**
      * Required. Resource name of the MonitoringPoint. Format: projects/{project\}/locations/{location\}/networkMonitoringProviders/{network_monitoring_provider\}/monitoringPoints/{monitoring_point\}
      */
     name?: string;
+    /**
+     * Optional. Whether the MonitoringPoint connects to the provider through private connectivity, such as Private Service Connect. If `true`, the package for a Compute Engine VM, Azure VM, or AWS EC2 instance uses the private endpoints of the provider; otherwise, it uses the public endpoints. It isn't taken from the existing MonitoringPoint, so set it again if that MonitoringPoint uses private connectivity. Ignored for container and Helm MonitoringPoints, whose packages have files for both the public and the private endpoints.
+     */
+    privateConnectivityEnabled?: boolean;
   }
   export interface Params$Resource$Projects$Locations$Networkmonitoringproviders$Monitoringpoints$Downloadserverconnectconfig extends StandardParameters {
     /**

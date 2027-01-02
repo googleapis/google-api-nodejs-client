@@ -318,7 +318,7 @@ export namespace keep_v1 {
      */
     list?: Schema$ListContent;
     /**
-     * Used if this section's content is a block of text. The length of the text content must be less than 20,000 characters.
+     * Used if this section's content is a block of text. The length of the text content must be less than 20,000 characters when creating a note.
      */
     text?: Schema$TextContent;
   }

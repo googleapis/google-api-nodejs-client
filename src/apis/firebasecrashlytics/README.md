@@ -2,7 +2,7 @@
 
 # firebasecrashlytics
 
-> This service provides an API for mobile app developers to request deletion of user&#39;s crash reports.
+> Provides programmatic access to Firebase Crashlytics reports, issues, retained events, notes, alert policies, and user crash report deletion. Mirrors Firebase console operational views of up to 90 days of retention. For complete event-level exports and reconciliation, use the Crashlytics BigQuery export.
 
 ## Installation
 

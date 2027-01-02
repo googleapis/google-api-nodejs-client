@@ -1655,7 +1655,7 @@
       }
     }
   },
-  "revision": "20250130",
+  "revision": "20261203",
   "rootUrl": "https://identitytoolkit.googleapis.com/",
   "schemas": {
     "GoogleCloudIdentitytoolkitAdminV2AllowByDefault": {
@@ -2646,7 +2646,7 @@
       "id": "GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig",
       "properties": {
         "emailPasswordEnforcementState": {
-          "description": "The reCAPTCHA config for email/password provider, containing the enforcement status. The email/password provider contains all email related user flows protected by reCAPTCHA.",
+          "description": "The reCAPTCHA config for email/password provider, containing the enforcement status. The email/password provider contains all email related user flows protected by reCAPTCHA. Supports `OFF`, `AUDIT`, and `ENFORCE`.",
           "enum": [
             "RECAPTCHA_PROVIDER_ENFORCEMENT_STATE_UNSPECIFIED",
             "OFF",
@@ -2656,7 +2656,7 @@
           "enumDescriptions": [
             "Enforcement state has not been set.",
             "Unenforced.",
-            "reCAPTCHA assessment is created, result is not used to enforce.",
+            "reCAPTCHA assessment is created, result is not used to enforce. Supported for email/password provider only.",
             "reCAPTCHA assessment is created, result is used to enforce."
           ],
           "type": "string"
@@ -2669,7 +2669,7 @@
           "type": "array"
         },
         "phoneEnforcementState": {
-          "description": "The reCAPTCHA config for phone provider, containing the enforcement status. The phone provider contains all SMS related user flows protected by reCAPTCHA.",
+          "description": "The reCAPTCHA config for phone provider, containing the enforcement status. The phone provider contains all SMS related user flows protected by reCAPTCHA. Supports `OFF` and `ENFORCE`.",
           "enum": [
             "RECAPTCHA_PROVIDER_ENFORCEMENT_STATE_UNSPECIFIED",
             "OFF",
@@ -2679,7 +2679,7 @@
           "enumDescriptions": [
             "Enforcement state has not been set.",
             "Unenforced.",
-            "reCAPTCHA assessment is created, result is not used to enforce.",
+            "reCAPTCHA assessment is created, result is not used to enforce. Supported for email/password provider only.",
             "reCAPTCHA assessment is created, result is used to enforce."
           ],
           "type": "string"
@@ -2692,7 +2692,7 @@
           "type": "array"
         },
         "tollFraudManagedRules": {
-          "description": "The managed rules for the authentication action based on reCAPTCHA toll fraud risk scores. Toll fraud managed rules will only take effect when the phone_enforcement_state is AUDIT or ENFORCE and use_sms_toll_fraud_protection is true.",
+          "description": "The managed rules for the authentication action based on reCAPTCHA toll fraud risk scores. Toll fraud managed rules will only take effect when the phone_enforcement_state is ENFORCE and use_sms_toll_fraud_protection is true.",
           "items": {
             "$ref": "GoogleCloudIdentitytoolkitAdminV2RecaptchaTollFraudManagedRule"
           },
@@ -2703,11 +2703,11 @@
           "type": "boolean"
         },
         "useSmsBotScore": {
-          "description": "Whether to use the rCE bot score for reCAPTCHA phone provider. Can only be true when the phone_enforcement_state is AUDIT or ENFORCE.",
+          "description": "Whether to use the rCE bot score for reCAPTCHA phone provider. Can only be true when the phone_enforcement_state is ENFORCE.",
           "type": "boolean"
         },
         "useSmsTollFraudProtection": {
-          "description": "Whether to use the rCE sms toll fraud protection risk score for reCAPTCHA phone provider. Can only be true when the phone_enforcement_state is AUDIT or ENFORCE.",
+          "description": "Whether to use the rCE sms toll fraud protection risk score for reCAPTCHA phone provider. Can only be true when the phone_enforcement_state is ENFORCE.",
           "type": "boolean"
         }
       },

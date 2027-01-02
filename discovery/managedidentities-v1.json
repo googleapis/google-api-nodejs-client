@@ -978,7 +978,7 @@
                           ],
                           "parameters": {
                             "name": {
-                              "description": "Output only. The unique name of the Backup in the form of `projects/{project_id}/locations/global/domains/{domain_name}/backups/{name}`",
+                              "description": "Identifier. The unique name of the Backup in the form of `projects/{project_id}/locations/global/domains/{domain_name}/backups/{name}`",
                               "location": "path",
                               "pattern": "^projects/[^/]+/locations/global/domains/[^/]+/backups/[^/]+$",
                               "required": true,
@@ -1437,7 +1437,7 @@
                       ],
                       "parameters": {
                         "name": {
-                          "description": "Output only. Unique name of the peering in this scope including projects and location using the form: `projects/{project_id}/locations/global/peerings/{peering_id}`.",
+                          "description": "Identifier. Unique name of the peering in this scope including projects and location using the form: `projects/{project_id}/locations/global/peerings/{peering_id}`.",
                           "location": "path",
                           "pattern": "^projects/[^/]+/locations/global/peerings/[^/]+$",
                           "required": true,
@@ -1526,7 +1526,7 @@
       }
     }
   },
-  "revision": "20260424",
+  "revision": "20261215",
   "rootUrl": "https://managedidentities.googleapis.com/",
   "schemas": {
     "AttachTrustRequest": {
@@ -1558,8 +1558,7 @@
           "type": "object"
         },
         "name": {
-          "description": "Output only. The unique name of the Backup in the form of `projects/{project_id}/locations/global/domains/{domain_name}/backups/{name}`",
-          "readOnly": true,
+          "description": "Identifier. The unique name of the Backup in the form of `projects/{project_id}/locations/global/domains/{domain_name}/backups/{name}`",
           "type": "string"
         },
         "state": {
@@ -2802,8 +2801,7 @@
           "type": "object"
         },
         "name": {
-          "description": "Output only. Unique name of the peering in this scope including projects and location using the form: `projects/{project_id}/locations/global/peerings/{peering_id}`.",
-          "readOnly": true,
+          "description": "Identifier. Unique name of the peering in this scope including projects and location using the form: `projects/{project_id}/locations/global/peerings/{peering_id}`.",
           "type": "string"
         },
         "state": {

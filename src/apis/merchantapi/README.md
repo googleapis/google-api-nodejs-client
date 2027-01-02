@@ -2,7 +2,7 @@
 
 # merchantapi
 
-> Programmatically manage your Merchant Center Accounts.
+> Merchant API is the primary way merchants and partners send product, inventory, and pricing updates to Merchant Center. Its suite of specialized sub-APIs helps merchants grow across Google with promotions, loyalty, order tracking, issue resolution, and competitive insights.
 
 ## Support status
 **Note**: Google provides multiple libraries for this service. This library is in

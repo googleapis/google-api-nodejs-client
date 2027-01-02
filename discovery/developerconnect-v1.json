@@ -2387,7 +2387,7 @@
       }
     }
   },
-  "revision": "20261202",
+  "revision": "20261216",
   "rootUrl": "https://developerconnect.googleapis.com/",
   "schemas": {
     "AccountConnector": {
@@ -3252,6 +3252,10 @@
           "description": "Relative path to the file in the repository.",
           "type": "string"
         },
+        "previousPath": {
+          "description": "The previous path of the file. Only populated when `status` is \"RENAMED\".",
+          "type": "string"
+        },
         "status": {
           "description": "Status of change: \"ADDED\", \"MODIFIED\", \"REMOVED\", \"RENAMED\".",
           "type": "string"
@@ -4083,7 +4087,7 @@
       "properties": {
         "pullRequest": {
           "$ref": "PullRequest",
-          "description": "Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref."
+          "description": "Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref, source_branch_deletion_policy."
         }
       },
       "type": "object"
@@ -4307,6 +4311,11 @@
           "description": "Required. The name of the target (base) branch that the changes are merged into.",
           "type": "string"
         },
+        "baseSha": {
+          "description": "Output only. The base commit SHA. For GitHub and GitHub Enterprise, this is the tip of the base branch recorded on the pull request. For GitLab and GitLab Enterprise, this is the merge-base commit and may be empty in list responses or while diff references are still being computed.",
+          "readOnly": true,
+          "type": "string"
+        },
         "body": {
           "description": "Optional. The body description of the PR.",
           "type": "string"
@@ -4329,8 +4338,18 @@
           "readOnly": true,
           "type": "string"
         },
+        "draft": {
+          "description": "Output only. Whether the Pull Request is a draft. Ignored by `OpenGitRepositoryLinkPullRequest`.",
+          "readOnly": true,
+          "type": "boolean"
+        },
         "headRef": {
           "description": "Required. The name of the source (head) branch that contains the changes.",
+          "type": "string"
+        },
+        "headSha": {
+          "description": "Output only. The commit SHA of the head (source) branch tip.",
+          "readOnly": true,
           "type": "string"
         },
         "htmlUrl": {
@@ -4363,6 +4382,20 @@
             "The mergeability state is currently being computed asynchronously by the upstream SCM provider."
           ],
           "readOnly": true,
+          "type": "string"
+        },
+        "sourceBranchDeletionPolicy": {
+          "description": "Optional. Policy for deleting the source branch when the Pull Request is merged. Currently supported only for GitLab and GitLab Enterprise; ignored when opening a Pull Request on other providers, and left `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` in responses when not populated by the provider. If `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` when opening a Pull Request, the upstream repository's default setting is used.",
+          "enum": [
+            "SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED",
+            "DELETE_ON_MERGE",
+            "KEEP_ON_MERGE"
+          ],
+          "enumDescriptions": [
+            "Default value. Uses the upstream repository's default setting.",
+            "Delete the source branch when the pull request is merged.",
+            "Keep the source branch when the pull request is merged."
+          ],
           "type": "string"
         },
         "state": {

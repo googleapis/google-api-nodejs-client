@@ -5146,7 +5146,7 @@
       }
     }
   },
-  "revision": "20261102",
+  "revision": "20261213",
   "rootUrl": "https://analyticsadmin.googleapis.com/",
   "schemas": {
     "GoogleAnalyticsAdminV1alphaAccessBetweenFilter": {
@@ -5822,6 +5822,10 @@
           "$ref": "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterBetweenFilter",
           "description": "A filter for numeric or date values between certain values on a dimension or metric."
         },
+        "emptyFilter": {
+          "$ref": "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter",
+          "description": "A filter for empty values such as `(not set)` and `\"\"` values."
+        },
         "fieldName": {
           "description": "Required. Immutable. The dimension name or metric name to filter. If the field name refers to a custom dimension or metric, a scope prefix will be added to the front of the custom dimensions or metric name. For more on scope prefixes or custom dimensions/metrics, reference the [Google Analytics Data API documentation] (https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema#custom_dimensions).",
           "type": "string"
@@ -5859,6 +5863,12 @@
           "description": "Required. Ends with this number, inclusive."
         }
       },
+      "type": "object"
+    },
+    "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter": {
+      "description": "A filter for empty values. Matches dimension values that are `\"\"` or `(not set)`.",
+      "id": "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterEmptyFilter",
+      "properties": {},
       "type": "object"
     },
     "GoogleAnalyticsAdminV1alphaAudienceDimensionOrMetricFilterInListFilter": {
@@ -7531,6 +7541,10 @@
       "description": "A specific filter for a single dimension",
       "id": "GoogleAnalyticsAdminV1alphaExpandedDataSetFilter",
       "properties": {
+        "emptyFilter": {
+          "$ref": "GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter",
+          "description": "A filter for empty values such as `(not set)` and `\"\"` values."
+        },
         "fieldName": {
           "description": "Required. The dimension name to filter.",
           "type": "string"
@@ -7544,6 +7558,12 @@
           "description": "A filter for a string-type dimension that matches a particular pattern."
         }
       },
+      "type": "object"
+    },
+    "GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter": {
+      "description": "A filter for empty values. Matches dimension values that are `\"\"` or `(not set)`.",
+      "id": "GoogleAnalyticsAdminV1alphaExpandedDataSetFilterEmptyFilter",
+      "properties": {},
       "type": "object"
     },
     "GoogleAnalyticsAdminV1alphaExpandedDataSetFilterExpression": {
@@ -9085,7 +9105,7 @@
           "type": "array"
         },
         "actorEmail": {
-          "description": "Optional. If set, only return changes if they are made by a user in this list.",
+          "description": "Optional. If set, only return changes if they are made by a user in this list. At most 100 email addresses can be specified.",
           "items": {
             "type": "string"
           },

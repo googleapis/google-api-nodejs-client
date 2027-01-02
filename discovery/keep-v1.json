@@ -314,7 +314,7 @@
       }
     }
   },
-  "revision": "20250318",
+  "revision": "20261209",
   "rootUrl": "https://keep.googleapis.com/",
   "schemas": {
     "Attachment": {
@@ -588,7 +588,7 @@
         },
         "text": {
           "$ref": "TextContent",
-          "description": "Used if this section's content is a block of text. The length of the text content must be less than 20,000 characters."
+          "description": "Used if this section's content is a block of text. The length of the text content must be less than 20,000 characters when creating a note."
         }
       },
       "type": "object"

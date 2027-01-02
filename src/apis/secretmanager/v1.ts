@@ -695,7 +695,7 @@ export namespace secretmanager_v1 {
      */
     labels?: {[key: string]: string} | null;
     /**
-     * Output only. The resource name of the Secret in the format `projects/x/secrets/x`.
+     * Identifier. The resource name of the Secret in the format `projects/x/secrets/x`.
      */
     name?: string | null;
     /**
@@ -3758,7 +3758,7 @@ export namespace secretmanager_v1 {
      *
      *   // Do the magic
      *   const res = await secretmanager.projects.locations.secrets.patch({
-     *     // Output only. The resource name of the Secret in the format `projects/x/secrets/x`.
+     *     // Identifier. The resource name of the Secret in the format `projects/x/secrets/x`.
      *     name: 'projects/my-project/locations/my-location/secrets/my-secret',
      *     // Required. Specifies the fields to be updated.
      *     updateMask: 'placeholder-value',
@@ -4440,7 +4440,7 @@ export namespace secretmanager_v1 {
   }
   export interface Params$Resource$Projects$Locations$Secrets$Patch extends StandardParameters {
     /**
-     * Output only. The resource name of the Secret in the format `projects/x/secrets/x`.
+     * Identifier. The resource name of the Secret in the format `projects/x/secrets/x`.
      */
     name?: string;
     /**
@@ -6553,7 +6553,7 @@ export namespace secretmanager_v1 {
      *
      *   // Do the magic
      *   const res = await secretmanager.projects.secrets.patch({
-     *     // Output only. The resource name of the Secret in the format `projects/x/secrets/x`.
+     *     // Identifier. The resource name of the Secret in the format `projects/x/secrets/x`.
      *     name: 'projects/my-project/secrets/my-secret',
      *     // Required. Specifies the fields to be updated.
      *     updateMask: 'placeholder-value',
@@ -7232,7 +7232,7 @@ export namespace secretmanager_v1 {
   }
   export interface Params$Resource$Projects$Secrets$Patch extends StandardParameters {
     /**
-     * Output only. The resource name of the Secret in the format `projects/x/secrets/x`.
+     * Identifier. The resource name of the Secret in the format `projects/x/secrets/x`.
      */
     name?: string;
     /**

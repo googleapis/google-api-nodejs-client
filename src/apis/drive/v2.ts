@@ -1262,12 +1262,13 @@ export namespace drive_v2 {
      */
     sharingUser?: Schema$User;
     /**
-     * Shortcut file details. Only populated for shortcut files, which have the mimeType field set to `application/vnd.google-apps.shortcut`. Can only be set on `files.insert` requests.
+     * Shortcut file details. Only populated for shortcut files, which have the mimeType field set to `application/vnd.google-apps.shortcut` or `application/vnd.google-apps.external-shortcut`. Can only be set on `files.insert` requests for `application/vnd.google-apps.shortcut`.
      */
     shortcutDetails?: {
       targetId?: string;
       targetMimeType?: string;
       targetResourceKey?: string;
+      targetUrl?: string;
     } | null;
     /**
      * Output only. The list of spaces which contain the file. Supported values are `drive`, `appDataFolder` and `photos`.

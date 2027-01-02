@@ -791,6 +791,10 @@ export namespace developerconnect_v1 {
      */
     path?: string | null;
     /**
+     * The previous path of the file. Only populated when `status` is "RENAMED".
+     */
+    previousPath?: string | null;
+    /**
      * Status of change: "ADDED", "MODIFIED", "REMOVED", "RENAMED".
      */
     status?: string | null;
@@ -1385,7 +1389,7 @@ export namespace developerconnect_v1 {
    */
   export interface Schema$OpenGitRepositoryLinkPullRequestRequest {
     /**
-     * Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref.
+     * Required. The Pull Request details to open. Input fields used: title, body, head_ref, base_ref, source_branch_deletion_policy.
      */
     pullRequest?: Schema$PullRequest;
   }
@@ -1540,6 +1544,10 @@ export namespace developerconnect_v1 {
      */
     baseRef?: string | null;
     /**
+     * Output only. The base commit SHA. For GitHub and GitHub Enterprise, this is the tip of the base branch recorded on the pull request. For GitLab and GitLab Enterprise, this is the merge-base commit and may be empty in list responses or while diff references are still being computed.
+     */
+    baseSha?: string | null;
+    /**
      * Optional. The body description of the PR.
      */
     body?: string | null;
@@ -1556,9 +1564,17 @@ export namespace developerconnect_v1 {
      */
     declineTime?: string | null;
     /**
+     * Output only. Whether the Pull Request is a draft. Ignored by `OpenGitRepositoryLinkPullRequest`.
+     */
+    draft?: boolean | null;
+    /**
      * Required. The name of the source (head) branch that contains the changes.
      */
     headRef?: string | null;
+    /**
+     * Output only. The commit SHA of the head (source) branch tip.
+     */
+    headSha?: string | null;
     /**
      * Output only. The HTML URL of the pull request on the SCM provider.
      */
@@ -1575,6 +1591,10 @@ export namespace developerconnect_v1 {
      * Output only. When the PR was merged.
      */
     mergeTime?: string | null;
+    /**
+     * Optional. Policy for deleting the source branch when the Pull Request is merged. Currently supported only for GitLab and GitLab Enterprise; ignored when opening a Pull Request on other providers, and left `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` in responses when not populated by the provider. If `SOURCE_BRANCH_DELETION_POLICY_UNSPECIFIED` when opening a Pull Request, the upstream repository's default setting is used.
+     */
+    sourceBranchDeletionPolicy?: string | null;
     /**
      * Output only. The current state of the PR.
      */
@@ -7308,15 +7328,19 @@ export namespace developerconnect_v1 {
      *   // {
      *   //   "author": "my_author",
      *   //   "baseRef": "my_baseRef",
+     *   //   "baseSha": "my_baseSha",
      *   //   "body": "my_body",
      *   //   "closeTime": "my_closeTime",
      *   //   "createTime": "my_createTime",
      *   //   "declineTime": "my_declineTime",
+     *   //   "draft": false,
      *   //   "headRef": "my_headRef",
+     *   //   "headSha": "my_headSha",
      *   //   "htmlUrl": "my_htmlUrl",
      *   //   "id": "my_id",
      *   //   "mergeTime": "my_mergeTime",
      *   //   "mergeability": "my_mergeability",
+     *   //   "sourceBranchDeletionPolicy": "my_sourceBranchDeletionPolicy",
      *   //   "state": "my_state",
      *   //   "title": "my_title",
      *   //   "updateTime": "my_updateTime"
@@ -8262,15 +8286,19 @@ export namespace developerconnect_v1 {
      *   // {
      *   //   "author": "my_author",
      *   //   "baseRef": "my_baseRef",
+     *   //   "baseSha": "my_baseSha",
      *   //   "body": "my_body",
      *   //   "closeTime": "my_closeTime",
      *   //   "createTime": "my_createTime",
      *   //   "declineTime": "my_declineTime",
+     *   //   "draft": false,
      *   //   "headRef": "my_headRef",
+     *   //   "headSha": "my_headSha",
      *   //   "htmlUrl": "my_htmlUrl",
      *   //   "id": "my_id",
      *   //   "mergeTime": "my_mergeTime",
      *   //   "mergeability": "my_mergeability",
+     *   //   "sourceBranchDeletionPolicy": "my_sourceBranchDeletionPolicy",
      *   //   "state": "my_state",
      *   //   "title": "my_title",
      *   //   "updateTime": "my_updateTime"
@@ -8428,15 +8456,19 @@ export namespace developerconnect_v1 {
      *   // {
      *   //   "author": "my_author",
      *   //   "baseRef": "my_baseRef",
+     *   //   "baseSha": "my_baseSha",
      *   //   "body": "my_body",
      *   //   "closeTime": "my_closeTime",
      *   //   "createTime": "my_createTime",
      *   //   "declineTime": "my_declineTime",
+     *   //   "draft": false,
      *   //   "headRef": "my_headRef",
+     *   //   "headSha": "my_headSha",
      *   //   "htmlUrl": "my_htmlUrl",
      *   //   "id": "my_id",
      *   //   "mergeTime": "my_mergeTime",
      *   //   "mergeability": "my_mergeability",
+     *   //   "sourceBranchDeletionPolicy": "my_sourceBranchDeletionPolicy",
      *   //   "state": "my_state",
      *   //   "title": "my_title",
      *   //   "updateTime": "my_updateTime"

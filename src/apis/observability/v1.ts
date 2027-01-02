@@ -510,7 +510,7 @@ export namespace observability_v1 {
     updateTime?: string | null;
   }
   /**
-   * Request for reprovisioning a bucket, replaces configuration with that of the configured Observability settings.
+   * Request for reprovisioning a bucket. Replaces the bucket's storage location and CMEK configuration with the configured default `Settings`.
    */
   export interface Schema$ReprovisionBucketRequest {}
   /**
@@ -4399,7 +4399,7 @@ export namespace observability_v1 {
     }
 
     /**
-     * Initiates reprovisioning of a bucket. This is allowed only a single time for a bucket and results in data loss. Subsequent calls to this method for the same bucket will result in a FAILED_PRECONDITION (400 Bad Request) error.
+     * Initiates reprovisioning of a `_Trace` observability bucket to match the configured default `Settings` (storage location and Cloud KMS key) for the project, folder, or organization. Use this method to satisfy data residency or CMEK requirements, such as retroactively appling CMEK or changing a bucket's storage location. To update only a bucket's `display_name`, `description`, or existing `cmek_settings.kms_key`, use `UpdateBucket`. Reprovisioning is an asynchronous, long-running operation that typically takes several hours to complete. Limitations: * **Single-use:** Allowed at most once per bucket. Subsequent calls for the same bucket fail with `FAILED_PRECONDITION` (400 Bad Request). * **`_Trace` buckets only:** Only buckets named `_Trace` are eligible. * **Configuration change required:** Default `Settings` must exist and require changing the bucket's location or upgrading from Google-default encryption to CMEK. Replacing CMEK with Google-default encryption is not supported. * **Permanent data loss:** All data stored in the bucket before reprovisioning is initiated is permanently deleted and cannot be recovered. * **Impact on links:** Changing the bucket's location deletes existing `Link` resources and linked BigQuery datasets, which must be recreated. * **Irreversible:** A reprovisioning operation cannot be cancelled or undone; cancellation requests are ignored. * **Queries during operation:** Query behavior is undefined while reprovisioning is in progress.
      * @example
      * ```js
      * // Before running the sample:
@@ -6864,6 +6864,8 @@ export namespace observability_v1 {
      *
      *   // Do the magic
      *   const res = await observability.projects.locations.reports.delete({
+     *     // Optional. If set to true, the Cloud Scheduler job referenced by the report's `scheduling_job` field is also deleted. If false (the default) and the report has a `scheduling_job`, the request fails with `FAILED_PRECONDITION`.
+     *     force: 'placeholder-value',
      *     // Required. The resource name of the report to delete. Format: projects/{project\}/locations/{location\}/reports/{REPORT_ID\}
      *     name: 'projects/my-project/locations/my-location/reports/my-report',
      *   });
@@ -7585,6 +7587,10 @@ export namespace observability_v1 {
     requestBody?: Schema$Report;
   }
   export interface Params$Resource$Projects$Locations$Reports$Delete extends StandardParameters {
+    /**
+     * Optional. If set to true, the Cloud Scheduler job referenced by the report's `scheduling_job` field is also deleted. If false (the default) and the report has a `scheduling_job`, the request fails with `FAILED_PRECONDITION`.
+     */
+    force?: boolean;
     /**
      * Required. The resource name of the report to delete. Format: projects/{project\}/locations/{location\}/reports/{REPORT_ID\}
      */

@@ -2071,6 +2071,10 @@ export namespace spanner_v1 {
      * Available scans based on the list query parameters.
      */
     scans?: Schema$Scan[];
+    /**
+     * Unordered list. Locations that could not be reached. Populated when the request sets `return_partial_success` to true.
+     */
+    unreachable?: string[] | null;
   }
   /**
    * The response for ListSessions.
@@ -19533,6 +19537,8 @@ export namespace spanner_v1 {
      *     pageToken: 'placeholder-value',
      *     // Required. The unique name of the parent resource, specific to the Database service implementing this interface.
      *     parent: 'scans',
+     *     // Optional. If true, allow partial responses for requests that span multiple locations. Otherwise, if one of the locations is unavailable, the request fails.
+     *     returnPartialSuccess: 'placeholder-value',
      *     // Specifies which parts of the Scan should be returned in the response. Note, only the SUMMARY view (the default) is currently supported for ListScans.
      *     view: 'placeholder-value',
      *   });
@@ -19541,7 +19547,8 @@ export namespace spanner_v1 {
      *   // Example response
      *   // {
      *   //   "nextPageToken": "my_nextPageToken",
-     *   //   "scans": []
+     *   //   "scans": [],
+     *   //   "unreachable": []
      *   // }
      * }
      *
@@ -19654,6 +19661,10 @@ export namespace spanner_v1 {
      * Required. The unique name of the parent resource, specific to the Database service implementing this interface.
      */
     parent?: string;
+    /**
+     * Optional. If true, allow partial responses for requests that span multiple locations. Otherwise, if one of the locations is unavailable, the request fails.
+     */
+    returnPartialSuccess?: boolean;
     /**
      * Specifies which parts of the Scan should be returned in the response. Note, only the SUMMARY view (the default) is currently supported for ListScans.
      */

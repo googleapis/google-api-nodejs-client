@@ -206,7 +206,7 @@
       }
     }
   },
-  "revision": "20261119",
+  "revision": "20261210",
   "rootUrl": "https://firebaseml.googleapis.com/",
   "schemas": {
     "Date": {
@@ -331,6 +331,10 @@
       "description": "The transcription of an audio part. For multi-speaker audio, each speaker segment is a separate `Part` with its own `AudioTranscription` carrying the `speaker_label`.",
       "id": "GoogleCloudAiplatformV1beta1AudioTranscription",
       "properties": {
+        "languageCode": {
+          "description": "Optional. Represents the [IETF BCP-47](https://en.wikipedia.org/wiki/IETF_language_tag) language code of the detected language for this audio segment (e.g. \"en\", \"es\"). Populated automatically in `VERBATIM` transcription mode.",
+          "type": "string"
+        },
         "speakerLabel": {
           "description": "Optional. A label identifying the speaker of this audio segment (e.g. `spk_1`, `spk_2`). Present when `diarization` is set.",
           "type": "string"
@@ -1196,6 +1200,22 @@
         },
         "description": {
           "description": "Optional. Description and purpose of the function. Model uses it to decide how and whether to call the function.",
+          "type": "string"
+        },
+        "interimResponse": {
+          "description": "Optional. Specifies whether the model gives an interim response before calling this function. This is a hint to the model, so the behavior is best effort. This field is currently only supported by the BidiGenerateContent method.",
+          "enum": [
+            "INTERIM_RESPONSE_UNSPECIFIED",
+            "AUTO",
+            "ENABLED",
+            "DISABLED"
+          ],
+          "enumDescriptions": [
+            "Defaults to `AUTO`.",
+            "Uses the model's default behavior.",
+            "The model gives an interim response before calling the function.",
+            "The model calls the function without an interim response."
+          ],
           "type": "string"
         },
         "name": {
@@ -2295,7 +2315,23 @@
       "id": "GoogleCloudAiplatformV1beta1ImageConfig",
       "properties": {
         "aspectRatio": {
-          "description": "Optional. The desired aspect ratio for the generated images. The following aspect ratios are supported: \"1:1\" \"2:3\", \"3:2\" \"3:4\", \"4:3\" \"4:5\", \"5:4\" \"9:16\", \"16:9\" \"21:9\"",
+          "description": "Optional. The desired aspect ratio for the generated images. Supported aspect ratios depend on the model and include: \"1:1\" \"1:4\", \"4:1\" \"1:8\", \"8:1\" \"2:3\", \"3:2\" \"3:4\", \"4:3\" \"4:5\", \"5:4\" \"9:16\", \"16:9\" \"21:9\" Cannot be specified when `image_size` is set to custom pixel dimensions.",
+          "type": "string"
+        },
+        "background": {
+          "description": "Optional. Background transparency mode for generated images.",
+          "enum": [
+            "BACKGROUND_UNSPECIFIED",
+            "AUTO",
+            "TRANSPARENT",
+            "OPAQUE"
+          ],
+          "enumDescriptions": [
+            "Default value. Treated as `AUTO`.",
+            "The model automatically decides whether the background is transparent or opaque based on the prompt. Supported when the output MIME type is `image/png`, `image/jpeg`, or unset (when unset, transparent images are returned as `image/png` and opaque images as `image/jpeg`).",
+            "Generates an image with a transparent background. Supported when the output MIME type is `image/png` or unset (unset returns `image/png`); fails with `INVALID_ARGUMENT` when the output MIME type is `image/jpeg`.",
+            "Generates an image with an opaque background."
+          ],
           "type": "string"
         },
         "imageOutputOptions": {
@@ -2303,7 +2339,7 @@
           "description": "Optional. The image output format for generated images."
         },
         "imageSize": {
-          "description": "Optional. Specifies the size of generated images. Supported values are `1K`, `2K`, `4K`. If not specified, the model will use default value `1K`.",
+          "description": "Optional. Specifies the size of generated images. Supported values depend on the model and include `512`, `1K`, `2K`, `4K`, `8K`, or custom pixel dimensions in `x` format (for example, `1024x1024`). Custom pixel dimensions cannot be combined with `aspect_ratio`. If not specified, the model uses its default size.",
           "type": "string"
         },
         "personGeneration": {
@@ -2335,6 +2371,20 @@
             "Prevents the model from generating images of prominent people."
           ],
           "type": "string"
+        },
+        "task": {
+          "description": "Optional. Optional image task. If not set, the model decides what to do from the prompt and input images.",
+          "enum": [
+            "TASK_UNSPECIFIED",
+            "UPSCALE",
+            "SVG_LAYERING"
+          ],
+          "enumDescriptions": [
+            "The model decides what to do from the prompt and input images.",
+            "Upscales the input images to `image_size` without changing their content. Returns one image per input image, in input order.",
+            "Generates an image as separate SVG layers."
+          ],
+          "type": "string"
         }
       },
       "type": "object"
@@ -2350,6 +2400,27 @@
         },
         "mimeType": {
           "description": "Optional. The image format that the output should be saved as.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "GoogleCloudAiplatformV1beta1ImageMetadata": {
+      "description": "Metadata describing how the model uses an input image.",
+      "id": "GoogleCloudAiplatformV1beta1ImageMetadata",
+      "properties": {
+        "referenceType": {
+          "description": "Optional. How the model uses this image.",
+          "enum": [
+            "REFERENCE_TYPE_UNSPECIFIED",
+            "BASE_IMAGE",
+            "MASK"
+          ],
+          "enumDescriptions": [
+            "Default value. No masked-editing role is assigned to the image.",
+            "The image to edit; the mask is applied to it. At most one per turn. If no image is marked, the model selects the image to edit.",
+            "A mask over the base image. White pixels mark the area to edit. Exactly one per masked edit; must match the base image's size."
+          ],
           "type": "string"
         }
       },
@@ -2433,11 +2504,13 @@
           "description": "Optional. The MIME type of the image output.",
           "enum": [
             "MIME_TYPE_UNSPECIFIED",
-            "IMAGE_JPEG"
+            "IMAGE_JPEG",
+            "IMAGE_PNG"
           ],
           "enumDescriptions": [
             "Default value. This value is unused.",
-            "JPEG image format."
+            "JPEG image format.",
+            "PNG image format."
           ],
           "type": "string"
         }
@@ -2597,6 +2670,10 @@
           "$ref": "GoogleCloudAiplatformV1beta1FunctionResponse",
           "description": "Optional. The result of a function call. This is used to provide the model with the result of a function call that it predicted."
         },
+        "imageMetadata": {
+          "$ref": "GoogleCloudAiplatformV1beta1ImageMetadata",
+          "description": "Optional. Metadata describing how the model uses an input image. Only valid on parts that contain an image."
+        },
         "inlineData": {
           "$ref": "GoogleCloudAiplatformV1beta1Blob",
           "description": "Optional. The inline data content of the part. This can be used to include images, audio, or video in a request."
@@ -2646,7 +2723,7 @@
         },
         "toolResponse": {
           "$ref": "GoogleCloudAiplatformV1beta1PartToolResponse",
-          "description": "Optional. The output from a server-side `ToolCall` execution. This field is populated by the client with the results of executing the corresponding `ToolCall`."
+          "description": "Optional. The output from a server-side `ToolCall` execution. The server populates this field with the results of executing the corresponding `ToolCall`. The client should pass this message back to the API in a subsequent turn along with the corresponding `ToolCall`."
         },
         "videoMetadata": {
           "$ref": "GoogleCloudAiplatformV1beta1VideoMetadata",

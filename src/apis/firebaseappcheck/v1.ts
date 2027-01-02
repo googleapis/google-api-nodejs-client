@@ -144,6 +144,10 @@ export namespace firebaseappcheck_v1 {
      * Specifies the duration for which App Check tokens exchanged from App Attest artifacts will be valid. If unset, a default value of 1 hour is assumed. Must be between 30 minutes and 7 days, inclusive.
      */
     tokenTtl?: string | null;
+    /**
+     * Output only. Timestamp when this App Attest configuration object was most recently updated.
+     */
+    updateTime?: string | null;
   }
   /**
    * Encapsulates an *App Check token*, which are used to access backend services protected by App Check.
@@ -3764,7 +3768,8 @@ export namespace firebaseappcheck_v1 {
      *   // {
      *   //   "etag": "my_etag",
      *   //   "name": "my_name",
-     *   //   "tokenTtl": "my_tokenTtl"
+     *   //   "tokenTtl": "my_tokenTtl",
+     *   //   "updateTime": "my_updateTime"
      *   // }
      * }
      *
@@ -3916,7 +3921,8 @@ export namespace firebaseappcheck_v1 {
      *       // {
      *       //   "etag": "my_etag",
      *       //   "name": "my_name",
-     *       //   "tokenTtl": "my_tokenTtl"
+     *       //   "tokenTtl": "my_tokenTtl",
+     *       //   "updateTime": "my_updateTime"
      *       // }
      *     },
      *   });
@@ -3926,7 +3932,8 @@ export namespace firebaseappcheck_v1 {
      *   // {
      *   //   "etag": "my_etag",
      *   //   "name": "my_name",
-     *   //   "tokenTtl": "my_tokenTtl"
+     *   //   "tokenTtl": "my_tokenTtl",
+     *   //   "updateTime": "my_updateTime"
      *   // }
      * }
      *
