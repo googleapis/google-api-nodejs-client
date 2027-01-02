@@ -279,11 +279,11 @@ export namespace playdeveloperreporting_v1beta1 {
    */
   export interface Schema$GooglePlayDeveloperReportingV1beta1DeviceId {
     /**
-     * Value of Build.BRAND.
+     * Output only. Value of Build.BRAND.
      */
     buildBrand?: string | null;
     /**
-     * Value of Build.DEVICE.
+     * Output only. Value of Build.DEVICE.
      */
     buildDevice?: string | null;
   }
@@ -292,15 +292,15 @@ export namespace playdeveloperreporting_v1beta1 {
    */
   export interface Schema$GooglePlayDeveloperReportingV1beta1DeviceModelSummary {
     /**
-     * Identifier of the device.
+     * Output only. Identifier of the device.
      */
     deviceId?: Schema$GooglePlayDeveloperReportingV1beta1DeviceId;
     /**
-     * Link to the device in Play Device Catalog.
+     * Output only. Link to the device in Play Device Catalog.
      */
     deviceUri?: string | null;
     /**
-     * Display name of the device.
+     * Output only. Display name of the device.
      */
     marketingName?: string | null;
   }
