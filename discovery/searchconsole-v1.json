@@ -400,7 +400,7 @@
       }
     }
   },
-  "revision": "20261115",
+  "revision": "20261208",
   "rootUrl": "https://searchconsole.googleapis.com/",
   "schemas": {
     "AmpInspectionResult": {
@@ -1166,6 +1166,35 @@
       },
       "type": "object"
     },
+    "ScPlatformProperty": {
+      "description": "Information about a platform property.",
+      "id": "ScPlatformProperty",
+      "properties": {
+        "handle": {
+          "description": "The profile handle. May be unset.",
+          "type": "string"
+        },
+        "platform": {
+          "description": "The content platform.",
+          "enum": [
+            "PLATFORM_UNSPECIFIED",
+            "YOUTUBE",
+            "INSTAGRAM",
+            "TIKTOK",
+            "X"
+          ],
+          "enumDescriptions": [
+            "The platform is unknown.",
+            "YouTube.",
+            "Instagram.",
+            "TikTok.",
+            "X (formerly Twitter)."
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "SearchAnalyticsQueryRequest": {
       "id": "SearchAnalyticsQueryRequest",
       "properties": {
@@ -1243,6 +1272,20 @@
           "description": "[Optional; Default is 1000] The maximum number of rows to return. Must be a number from 1 to 25,000 (inclusive).",
           "format": "int32",
           "type": "integer"
+        },
+        "scope": {
+          "description": "Optional. [Optional] The performance scope within the requested `type`: overall performance (default), or performance in generative AI features only.",
+          "enum": [
+            "SCOPE_UNSPECIFIED",
+            "OVERALL",
+            "GENERATIVE_AI"
+          ],
+          "enumDescriptions": [
+            "Default value, should not be used.",
+            "Overall performance, including generative AI.",
+            "Performance in generative AI features only."
+          ],
+          "type": "string"
         },
         "searchType": {
           "description": "[Optional; Default is \\\"web\\\"] The search type to filter for.",
@@ -1438,6 +1481,10 @@
             "Unverified user has no access to site's data."
           ],
           "type": "string"
+        },
+        "platformProperty": {
+          "$ref": "ScPlatformProperty",
+          "description": "Set for platform properties (site URLs starting with `sc-creator-profile:`)."
         },
         "siteUrl": {
           "description": "The URL of the site.",
