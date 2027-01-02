@@ -15,7 +15,7 @@
   "baseUrl": "https://sqladmin.googleapis.com/",
   "batchPath": "batch",
   "canonicalName": "SQL Admin",
-  "description": "Cloud SQL Admin API",
+  "description": "Cloud SQL Admin API.",
   "discoveryVersion": "v1",
   "documentationLink": "https://cloud.google.com/sql/docs",
   "endpoints": [
@@ -248,6 +248,11 @@
       "description": "Regional Endpoint",
       "endpointUrl": "https://sqladmin.us-south1.rep.googleapis.com/",
       "location": "us-south1"
+    },
+    {
+      "description": "Regional Endpoint",
+      "endpointUrl": "https://sqladmin.us-central6.rep.googleapis.com/",
+      "location": "us-central6"
     }
   ],
   "fullyEncodeReservedExpansion": true,
@@ -951,6 +956,123 @@
           "path": "sql/v1beta4/locations/{location}/dns/{dnsName}:resolveConnectSettings",
           "response": {
             "$ref": "ConnectSettings"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/sqlservice.admin"
+          ]
+        }
+      }
+    },
+    "customerManagedCertificates": {
+      "methods": {
+        "delete": {
+          "description": "Delete customer managed certificate bundle for an existing Cloud SQL instance.",
+          "flatPath": "sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}",
+          "httpMethod": "DELETE",
+          "id": "sql.customerManagedCertificates.delete",
+          "parameterOrder": [
+            "project",
+            "instance",
+            "certificateBundle"
+          ],
+          "parameters": {
+            "certificateBundle": {
+              "description": "Required. Name tag of the customer managed certificate bundle to delete. It must be alphanumeric and have a maximum length of 10 characters.",
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "instance": {
+              "description": "Required. Cloud SQL instance ID. This does not include the project ID.",
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "project": {
+              "description": "Required. Project ID of the project that contains the instance.",
+              "location": "path",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "path": "sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}",
+          "response": {
+            "$ref": "Operation"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/sqlservice.admin"
+          ]
+        },
+        "list": {
+          "description": "List all customer managed certificate bundles for an existing Cloud SQL instance.",
+          "flatPath": "sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates",
+          "httpMethod": "GET",
+          "id": "sql.customerManagedCertificates.list",
+          "parameterOrder": [
+            "project",
+            "instance"
+          ],
+          "parameters": {
+            "instance": {
+              "description": "Required. Cloud SQL instance ID. This does not include the project ID.",
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "project": {
+              "description": "Required. Project ID of the project that contains the instance.",
+              "location": "path",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "path": "sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates",
+          "response": {
+            "$ref": "ListCustomerManagedCertificatesResponse"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/sqlservice.admin"
+          ]
+        },
+        "update": {
+          "description": "Upload and update customer managed certificate bundle for an existing Cloud SQL instance.",
+          "flatPath": "sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}",
+          "httpMethod": "PATCH",
+          "id": "sql.customerManagedCertificates.update",
+          "parameterOrder": [
+            "project",
+            "instance",
+            "certificateBundle"
+          ],
+          "parameters": {
+            "certificateBundle": {
+              "description": "Required. Name tag of the customer managed certificate bundle to update. It must be alphanumeric and have a maximum length of 10 characters.",
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "instance": {
+              "description": "Required. Cloud SQL instance ID. This does not include the project ID.",
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "project": {
+              "description": "Required. Project ID of the project that contains the instance.",
+              "location": "path",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "path": "sql/v1beta4/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}",
+          "request": {
+            "$ref": "UpdateCustomerManagedCertificateRequest"
+          },
+          "response": {
+            "$ref": "Operation"
           },
           "scopes": [
             "https://www.googleapis.com/auth/cloud-platform",
@@ -1789,6 +1911,46 @@
             "https://www.googleapis.com/auth/sqlservice.admin"
           ]
         },
+        "executeSqlReadOnly": {
+          "description": "Execute SQL statements in read-only mode.",
+          "flatPath": "sql/v1beta4/projects/{project}/instances/{instance}/executeSqlReadOnly",
+          "httpMethod": "POST",
+          "id": "sql.instances.executeSqlReadOnly",
+          "parameterOrder": [
+            "project",
+            "instance"
+          ],
+          "parameters": {
+            "instance": {
+              "description": "Required. Database instance ID. This does not include the project ID.",
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "location": {
+              "description": "Optional. Region of the Cloud SQL instance.",
+              "location": "query",
+              "type": "string"
+            },
+            "project": {
+              "description": "Required. Project ID of the project that contains the instance.",
+              "location": "path",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "path": "sql/v1beta4/projects/{project}/instances/{instance}/executeSqlReadOnly",
+          "request": {
+            "$ref": "ExecuteSqlReadOnlyPayload"
+          },
+          "response": {
+            "$ref": "SqlInstancesExecuteSqlReadOnlyResponse"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/sqlservice.admin"
+          ]
+        },
         "export": {
           "description": "Exports data from a Cloud SQL instance to a Cloud Storage bucket as a SQL dump or CSV file.",
           "flatPath": "sql/v1beta4/projects/{project}/instances/{instance}/export",
@@ -2467,6 +2629,43 @@
             "https://www.googleapis.com/auth/sqlservice.admin"
           ]
         },
+        "start": {
+          "description": "Starts a Cloud SQL instance.",
+          "flatPath": "sql/v1beta4/projects/{project}/instances/{instance}:start",
+          "httpMethod": "POST",
+          "id": "sql.instances.start",
+          "parameterOrder": [
+            "project",
+            "instance"
+          ],
+          "parameters": {
+            "instance": {
+              "description": "Required. Cloud SQL instance ID. This does not include the project ID.",
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "location": {
+              "description": "Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the region is determined from the instance.",
+              "location": "query",
+              "type": "string"
+            },
+            "project": {
+              "description": "Required. Project ID of the project that contains the instance to be started.",
+              "location": "path",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "path": "sql/v1beta4/projects/{project}/instances/{instance}:start",
+          "response": {
+            "$ref": "Operation"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/sqlservice.admin"
+          ]
+        },
         "startReplica": {
           "description": "Starts the replication in the read replica instance.",
           "flatPath": "sql/v1beta4/projects/{project}/instances/{instance}/startReplica",
@@ -2496,6 +2695,43 @@
             }
           },
           "path": "sql/v1beta4/projects/{project}/instances/{instance}/startReplica",
+          "response": {
+            "$ref": "Operation"
+          },
+          "scopes": [
+            "https://www.googleapis.com/auth/cloud-platform",
+            "https://www.googleapis.com/auth/sqlservice.admin"
+          ]
+        },
+        "stop": {
+          "description": "Stops a Cloud SQL instance.",
+          "flatPath": "sql/v1beta4/projects/{project}/instances/{instance}:stop",
+          "httpMethod": "POST",
+          "id": "sql.instances.stop",
+          "parameterOrder": [
+            "project",
+            "instance"
+          ],
+          "parameters": {
+            "instance": {
+              "description": "Required. Cloud SQL instance ID. This does not include the project ID.",
+              "location": "path",
+              "required": true,
+              "type": "string"
+            },
+            "location": {
+              "description": "Optional. The region of the Cloud SQL instance, for example `us-central1`. If omitted, the region is determined from the instance.",
+              "location": "query",
+              "type": "string"
+            },
+            "project": {
+              "description": "Required. Project ID of the project that contains the instance to be stopped.",
+              "location": "path",
+              "required": true,
+              "type": "string"
+            }
+          },
+          "path": "sql/v1beta4/projects/{project}/instances/{instance}:stop",
           "response": {
             "$ref": "Operation"
           },
@@ -2905,6 +3141,41 @@
               "path": "sql/v1beta4/projects/{project}/instances/{instance}/performDiskShrink",
               "request": {
                 "$ref": "PerformDiskShrinkContext"
+              },
+              "response": {
+                "$ref": "Operation"
+              },
+              "scopes": [
+                "https://www.googleapis.com/auth/cloud-platform",
+                "https://www.googleapis.com/auth/sqlservice.admin"
+              ]
+            },
+            "reconcileNetworking": {
+              "description": "Repairs and recreates networking resources for a Cloud SQL instance. For Private Service Connect (PSC), this operation recreates PSC DNS write endpoints on specified VPC networks and reconciles Private Service Connect connectivity infrastructure for the instance.",
+              "flatPath": "sql/v1beta4/projects/{project}/instances/{instance}:reconcileNetworking",
+              "httpMethod": "POST",
+              "id": "sql.projects.instances.reconcileNetworking",
+              "parameterOrder": [
+                "project",
+                "instance"
+              ],
+              "parameters": {
+                "instance": {
+                  "description": "Required. Cloud SQL instance ID.",
+                  "location": "path",
+                  "required": true,
+                  "type": "string"
+                },
+                "project": {
+                  "description": "Required. Project ID of the project that contains the instance.",
+                  "location": "path",
+                  "required": true,
+                  "type": "string"
+                }
+              },
+              "path": "sql/v1beta4/projects/{project}/instances/{instance}:reconcileNetworking",
+              "request": {
+                "$ref": "SqlInstancesReconcileNetworkingRequest"
               },
               "response": {
                 "$ref": "Operation"
@@ -3714,7 +3985,7 @@
       }
     }
   },
-  "revision": "20261018",
+  "revision": "20261210",
   "rootUrl": "https://sqladmin.googleapis.com/",
   "schemas": {
     "AclEntry": {
@@ -3806,6 +4077,28 @@
         "region": {
           "description": "The region name for REGION_UNREACHABLE warning.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "AutoReencryptConfig": {
+      "description": "Configuration for automatic CMEK re-encryption when the primary version of the instance's Cloud KMS key rotates.",
+      "id": "AutoReencryptConfig",
+      "properties": {
+        "resources": {
+          "description": "Optional. The resources to re-encrypt automatically when the key rotates. An empty list disables automatic re-encryption. Duplicates are rejected. Order is not significant.",
+          "items": {
+            "enum": [
+              "RESOURCE_UNSPECIFIED",
+              "INSTANCE"
+            ],
+            "enumDescriptions": [
+              "Must not be used. Requests that include this value are rejected.",
+              "The instance's disks and replication-log storage."
+            ],
+            "type": "string"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -5268,6 +5561,91 @@
       },
       "type": "object"
     },
+    "CustomerManagedCertificate": {
+      "description": "A single certificate or key in a customer managed certificate bundle.",
+      "id": "CustomerManagedCertificate",
+      "properties": {
+        "certificateType": {
+          "description": "Required. The certificate type.",
+          "enum": [
+            "CERTIFICATE_TYPE_UNSPECIFIED",
+            "CERTIFICATE_TYPE_PEER_SERVER_CA",
+            "CERTIFICATE_TYPE_PEER_CLIENT_KEY",
+            "CERTIFICATE_TYPE_PEER_CLIENT_CERTIFICATE"
+          ],
+          "enumDescriptions": [
+            "Unspecified certificate type.",
+            "The x509 PEM-encoded certificate of the CA that signed the source database server's certificate.",
+            "The unencrypted PKCS#1 or PKCS#8 PEM-encoded private key associated with the Client Certificate.",
+            "The x509 PEM-encoded certificate used by the client to authenticate against the source database server."
+          ],
+          "type": "string"
+        },
+        "content": {
+          "description": "Required. Input only. The PEM-encoded certificate or key content in base64 format.",
+          "format": "byte",
+          "type": "string"
+        },
+        "filePath": {
+          "description": "Output only. File path of the PEM-encoded certificate or key content.",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CustomerManagedCertificateConfig": {
+      "description": "Customer managed certificate SSL configuration.",
+      "id": "CustomerManagedCertificateConfig",
+      "properties": {
+        "bundle": {
+          "description": "Output only. The name of the customer managed certificate configuration. This name will be used to identify a certificate bundle.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "customerManagedCertificates": {
+          "description": "Required. The server CA certificate, client key and client certificate.",
+          "items": {
+            "$ref": "CustomerManagedCertificate"
+          },
+          "type": "array"
+        },
+        "intent": {
+          "description": "Required. The intent for this customer managed certificate configuration.",
+          "enum": [
+            "INTENT_UNSPECIFIED",
+            "PG_LOGICAL",
+            "NATIVE_REPLICATION"
+          ],
+          "enumDescriptions": [
+            "Unspecified intent.",
+            "Configures customer-managed certificates for pg_logical extension to achieve mTLS authentication.",
+            "Configures customer-managed certificates for built-in PostgreSQL native replication to achieve mTLS authentication. Supported for Cloud SQL for PostgreSQL 10 and later."
+          ],
+          "type": "string"
+        },
+        "primaryDnsRecord": {
+          "$ref": "DNSEntry",
+          "description": "DNS name associated with the primary instance in a replication topology. This is needed to insert a DNS entry in a replica VM."
+        }
+      },
+      "type": "object"
+    },
+    "DNSEntry": {
+      "description": "DNS Entry for the primary instance in a replication topology.",
+      "id": "DNSEntry",
+      "properties": {
+        "dns": {
+          "description": "Required. The DNS name.",
+          "type": "string"
+        },
+        "ipv4Address": {
+          "description": "Required. The IP address.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "DataCacheConfig": {
       "description": "Data cache configurations.",
       "id": "DataCacheConfig",
@@ -5886,6 +6264,16 @@
           "readOnly": true,
           "type": "array"
         },
+        "workloadCaptureConfig": {
+          "$ref": "WorkloadCaptureConfig",
+          "description": "Output only. The workload capture configuration for this instance. This field is set only when an active workload capture is present on the instance.",
+          "readOnly": true
+        },
+        "workloadReplayConfig": {
+          "$ref": "WorkloadReplayConfig",
+          "description": "Output only. The workload replay configuration for this instance. This field is set only for workload replay instances.",
+          "readOnly": true
+        },
         "writeEndpoint": {
           "description": "Output only. The dns name of the primary instance in a replication group.",
           "readOnly": true,
@@ -6102,6 +6490,10 @@
       "description": "Disk encryption configuration for an instance.",
       "id": "DiskEncryptionConfiguration",
       "properties": {
+        "autoReencryptConfig": {
+          "$ref": "AutoReencryptConfig",
+          "description": "Optional. Automatic CMEK re-encryption configuration. If not set on create, the server applies the default (`[INSTANCE]` for CMEK instances). If not set on update, the current value is kept. Set it with an empty `resources` list to opt out."
+        },
         "cmekSourceLogEncryptionEnforced": {
           "description": "Optional. Whether to enforce CMEK log encryption at source. When enforced, transaction logs are encrypted prior to being uploaded to Cloud Storage. If not enforced, then CMEK logs are encrypted by the Cloud Storage service.",
           "type": "boolean"
@@ -6229,6 +6621,38 @@
             "Throw an error if the result exceeds 10 MB or if only a partial result can be retrieved. Don't return the result.",
             "Return a truncated result and set `partial_result` to true if the result exceeds 10 MB or if only a partial result can be retrieved due to error. Don't throw an error."
           ],
+          "type": "string"
+        },
+        "passwordSecretVersion": {
+          "description": "Optional. The resource name of the Secret Manager secret holding the password for the user to log into the database. The secret should be created using the regional endpoint (for API) or from the Regional Secrets page (for UI), and stored in the same region as the Cloud SQL instance. The expected resource name format is `projects/{project}/locations/{location}/secrets/{secret}/versions/{secret_version}`. This field is used together with the `user` field. The secret resource name will not be stored.",
+          "type": "string"
+        },
+        "rowLimit": {
+          "description": "Optional. The maximum number of rows returned per SQL statement.",
+          "format": "int64",
+          "type": "string"
+        },
+        "sqlStatement": {
+          "description": "Required. SQL statements to run on the database. It can be a single statement or a sequence of statements separated by semicolons.",
+          "type": "string"
+        },
+        "user": {
+          "description": "Optional. The name of an existing database user to connect to the database. When `auto_iam_authn` is set to true, this field is ignored and the API caller's IAM user is used.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ExecuteSqlReadOnlyPayload": {
+      "description": "The request payload used to execute SQL statements in read-only mode.",
+      "id": "ExecuteSqlReadOnlyPayload",
+      "properties": {
+        "autoIamAuthn": {
+          "description": "Optional. When set to true, the API caller identity associated with the request is used for database authentication. The API caller must be an IAM user in the database.",
+          "type": "boolean"
+        },
+        "database": {
+          "description": "Optional. Name of the database on which the statement will be executed. For Postgres and SQL Server it's required, for MySQL it's optional.",
           "type": "string"
         },
         "passwordSecretVersion": {
@@ -6836,7 +7260,7 @@
           "type": "string"
         },
         "validDuration": {
-          "description": "Optional. If set, it will contain the cert valid duration.",
+          "description": "Optional. The valid duration of the certificate. The maximum duration is 25 hours.",
           "format": "google-duration",
           "type": "string"
         }
@@ -7039,6 +7463,64 @@
         "uri": {
           "description": "Path to the import file in Cloud Storage, in the form `gs://bucketName/fileName`. Compressed gzip files (.gz) are supported when `fileType` is `SQL`. The instance must have write permissions to the bucket and read access to the file.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "InitialUser": {
+      "description": "Configuration for an IAM user created during instance creation.",
+      "id": "InitialUser",
+      "properties": {
+        "name": {
+          "description": "Required. The name of the user in the Cloud SQL instance.",
+          "type": "string"
+        },
+        "roles": {
+          "description": "Optional. The database roles to be assigned to the user. If empty, will grant role `cloudsqlsuperuser`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "type": {
+          "description": "Required. The user type. Cannot be BUILT_IN.",
+          "enum": [
+            "BUILT_IN",
+            "CLOUD_IAM_USER",
+            "CLOUD_IAM_SERVICE_ACCOUNT",
+            "CLOUD_IAM_GROUP",
+            "CLOUD_IAM_GROUP_USER",
+            "CLOUD_IAM_GROUP_SERVICE_ACCOUNT",
+            "CLOUD_IAM_WORKFORCE_IDENTITY",
+            "ENTRAID_USER",
+            "ACTIVE_DIRECTORY_USER"
+          ],
+          "enumDescriptions": [
+            "The database's built-in user type. Not supported for initial user creation.",
+            "Cloud IAM user. MySQL will truncate the @ and domain when it stores the user.",
+            "Cloud IAM service account. For PostgreSQL, omit the .gserviceaccount.com suffix. MySQL will truncate the @ and domain when it stores the user.",
+            "Cloud IAM group.",
+            "Login for a user that belongs to the Cloud IAM group. Not supported for initial user creation.",
+            "Login for a service account that belongs to the Cloud IAM group. Not supported for initial user creation.",
+            "Cloud IAM workforce identity.",
+            "Microsoft Entra ID user. Not supported for initial user creation.",
+            "Active Directory user. Not supported for initial user creation."
+          ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "InitialUsersConfig": {
+      "description": "Configuration for users created during instance creation.",
+      "id": "InitialUsersConfig",
+      "properties": {
+        "initialUsers": {
+          "description": "Optional. List of IAM users to be created during instance creation. A maximum of 5 users are allowed.",
+          "items": {
+            "$ref": "InitialUser"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -7421,7 +7903,7 @@
           "type": "boolean"
         },
         "privateNetwork": {
-          "description": "The resource link for the VPC network from which the Cloud SQL instance is accessible for private IP. For example, `/projects/myProject/global/networks/default`. This setting can be updated, but it cannot be removed after it is set.",
+          "description": "The resource name for the VPC network that your Cloud SQL instance uses for private IP connectivity. For example: `projects/myProject/global/networks/default`. After you set this field, you can update it, but you can't remove it.",
           "type": "string"
         },
         "pscConfig": {
@@ -7558,6 +8040,20 @@
         "nextPageToken": {
           "description": "A token to retrieve the next page of results, or empty if there are no more results.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "ListCustomerManagedCertificatesResponse": {
+      "description": "Response message for SqlSslCertsService.ListCustomerManagedCertificates.",
+      "id": "ListCustomerManagedCertificatesResponse",
+      "properties": {
+        "customerManagedCertificates": {
+          "description": "Required. List of customer managed SSL configurations for the instance. Note: Sensitive private keys (e.g., PEER_CLIENT_KEY) are redacted in this response.",
+          "items": {
+            "$ref": "CustomerManagedCertificateConfig"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -7924,7 +8420,8 @@
             "SWITCHOVER_BLUE_GREEN_DEPLOYMENT",
             "DELETE_BLUE_GREEN_DEPLOYMENT",
             "SETUP_MIGRATION",
-            "AGENT_SEND_MESSAGE"
+            "AGENT_SEND_MESSAGE",
+            "RECONCILE_NETWORKING"
           ],
           "enumDeprecated": [
             false,
@@ -7975,6 +8472,7 @@
             false,
             false,
             true,
+            false,
             false,
             false,
             false,
@@ -8044,7 +8542,8 @@
             "Switches over a Blue-Green deployment.",
             "Deletes a Blue-Green deployment.",
             "This operation type represents individual steps in a multi-step setup migration workflow: including configuration, replication, switchover/back, and data reseeding, as defined by operation's intent.",
-            "Sends a message to a Cloud SQL agent."
+            "Sends a message to a Cloud SQL agent.",
+            "Reconciles network infrastructure (e.g. Private Service Connect, Automated DNS Records)."
           ],
           "type": "string"
         },
@@ -8406,7 +8905,7 @@
           "type": "string"
         },
         "privateNetwork": {
-          "description": "Optional. The resource link for the VPC network from which the Cloud SQL instance is accessible for private IP. For example, `/projects/myProject/global/networks/default`.",
+          "description": "Optional. The resource name for the VPC network that your Cloud SQL instance uses for private IP connectivity. For example: `projects/myProject/global/networks/default`.",
           "type": "string"
         },
         "region": {
@@ -8868,6 +9367,24 @@
       },
       "type": "object"
     },
+    "PscDnsReconcileNetworkingRequest": {
+      "description": "Request parameters specific to PSC DNS networking reconciliation.",
+      "id": "PscDnsReconcileNetworkingRequest",
+      "properties": {
+        "force": {
+          "description": "Optional. Set `true` to force the reset and reapplication of Private Service Connect connectivity infrastructure if standard reconciliation does not resolve automated DNS issues. This operation might cause a brief disruption in network connectivity for connected VPC networks while settings are reapplied. Use this option only when standard reconciliation fails to resolve networking issues (for example, if connectivity resources are stuck in an updating or creating state).",
+          "type": "boolean"
+        },
+        "networks": {
+          "description": "Optional. List of specific consumer VPC networks to reconcile. They must be specified as full resource names (e.g., \"projects/my-consumer-project/global/networks/prod-vpc\"). If empty, recreates Write Endpoints for all the consumer networks associated with this instance.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "QueryResult": {
       "description": "QueryResult contains the result of executing a single SQL statement.",
       "id": "QueryResult",
@@ -9191,6 +9708,20 @@
           "description": "The name of server Instance collation.",
           "type": "string"
         },
+        "connectTunnelAccess": {
+          "description": "Optional. Controls whether to allow connecting to the instance using the managed connect tunnel. When `ENABLED`, authorized users can connect to the instance through the managed connect tunnel. When `DISABLED` (the default), connections through the managed connect tunnel are rejected.",
+          "enum": [
+            "CONNECT_TUNNEL_ACCESS_UNSPECIFIED",
+            "DISABLED",
+            "ENABLED"
+          ],
+          "enumDescriptions": [
+            "Unspecified, effectively the same as `DISABLED`.",
+            "Disallow connecting to the instance using the managed connect tunnel.",
+            "Allow connecting to the instance using the managed connect tunnel. This allows authorized users to connect to the instance through the managed connect tunnel without configuring network peering or authorized networks."
+          ],
+          "type": "string"
+        },
         "connectionPoolConfig": {
           "$ref": "ConnectionPoolConfig",
           "description": "Optional. The managed connection pooling configuration for the instance."
@@ -9326,6 +9857,10 @@
           "$ref": "FinalBackupConfig",
           "description": "Optional. The final backup configuration for the instance."
         },
+        "initialUsersConfig": {
+          "$ref": "InitialUsersConfig",
+          "description": "Optional. Input only. Users to be created on the instance during instance creation."
+        },
         "insightsConfig": {
           "$ref": "InsightsConfig",
           "description": "Insights configuration, for now relevant only for Postgres."
@@ -9346,9 +9881,29 @@
           "$ref": "MaintenanceWindow",
           "description": "The maintenance window for this instance. This specifies when the instance can be restarted for maintenance purposes."
         },
+        "msdtcEnabled": {
+          "description": "Optional. Whether Microsoft Distributed Transaction Coordinator (MSDTC) is enabled for the instance. MSDTC is supported only for Cloud SQL for SQL Server instances that use private services access, with public IP and Private Service Connect disabled.",
+          "type": "boolean"
+        },
+        "msdtcRpcAuthMode": {
+          "description": "Optional. The RPC authentication mode for Microsoft Distributed Transaction Coordinator (MSDTC). Takes effect only when `msdtc_enabled` is `true`.",
+          "enum": [
+            "MSDTC_RPC_AUTH_MODE_UNSPECIFIED",
+            "ALLOW_ONLY_SECURE_RPC_CALLS",
+            "FALLBACK_TO_UNSECURE_RPC_IF_NECESSARY",
+            "TURN_OFF_RPC_SECURITY"
+          ],
+          "enumDescriptions": [
+            "Unspecified RPC authentication mode.",
+            "Allows only mutually authenticated RPC calls. The caller and the receiver each verify the other's identity, typically with Active Directory machine accounts and Kerberos service principal names (SPNs). This is equivalent to the Mutual Authentication Required setting for MSDTC on Windows.",
+            "Authenticates the caller to the receiver, but the receiver doesn't authenticate itself back to the caller. This is equivalent to the Incoming Caller Authentication Required setting for MSDTC on Windows.",
+            "Turns off RPC authentication. MSDTC accepts RPC calls without verifying the identity of the caller, so any client that can reach the instance can send MSDTC RPC calls to it. Use this mode only on a trusted network, and use VPC firewall rules to limit which clients can reach TCP ports 135 and 51999 on the instance. This is equivalent to the No Authentication Required setting for MSDTC on Windows."
+          ],
+          "type": "string"
+        },
         "passwordValidationPolicy": {
           "$ref": "PasswordValidationPolicy",
-          "description": "The local user password validation policy of the instance for PostgreSQL and MySQL."
+          "description": "The local user password validation policy of the instance for PostgreSQL and MySQL. For SQL Server, see `sql_server_password_validation_policy`."
         },
         "performanceCaptureConfig": {
           "$ref": "PerformanceCaptureConfig",
@@ -9404,6 +9959,10 @@
         "sqlServerAuditConfig": {
           "$ref": "SqlServerAuditConfig",
           "description": "SQL Server specific audit configuration."
+        },
+        "sqlServerPasswordValidationPolicy": {
+          "$ref": "SqlServerPasswordValidationPolicy",
+          "description": "Optional. Instance-level password validation policy configuration for SQL Server local logins."
         },
         "storageAutoResize": {
           "description": "Configuration to increase storage size automatically. The default value is true.",
@@ -9730,6 +10289,35 @@
       },
       "type": "object"
     },
+    "SqlInstancesExecuteSqlReadOnlyResponse": {
+      "description": "Execute SQL statements response. Execute SQL statements in read-only mode response.",
+      "id": "SqlInstancesExecuteSqlReadOnlyResponse",
+      "properties": {
+        "messages": {
+          "description": "A list of notices and warnings generated during query execution. For PostgreSQL, this includes all notices and warnings. For MySQL, this includes warnings generated by the last executed statement. To retrieve all warnings for a multi-statement query, `SHOW WARNINGS` must be executed after each statement.",
+          "items": {
+            "$ref": "Message"
+          },
+          "type": "array"
+        },
+        "metadata": {
+          "$ref": "Metadata",
+          "description": "The additional metadata information regarding the execution of the SQL statements."
+        },
+        "results": {
+          "description": "The list of results after executing all the SQL statements.",
+          "items": {
+            "$ref": "QueryResult"
+          },
+          "type": "array"
+        },
+        "status": {
+          "$ref": "Status",
+          "description": "Contains the error from the database if the SQL execution failed."
+        }
+      },
+      "type": "object"
+    },
     "SqlInstancesExecuteSqlResponse": {
       "id": "SqlInstancesExecuteSqlResponse",
       "properties": {
@@ -9795,6 +10383,21 @@
           "description": "Timestamp, identifies the latest recovery time of the source instance.",
           "format": "google-datetime",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "SqlInstancesReconcileNetworkingRequest": {
+      "description": "Request message for SqlInstancesService.ReconcileNetworking.",
+      "id": "SqlInstancesReconcileNetworkingRequest",
+      "properties": {
+        "location": {
+          "description": "Optional. Region of the Cloud SQL instance.",
+          "type": "string"
+        },
+        "pscDns": {
+          "$ref": "PscDnsReconcileNetworkingRequest",
+          "description": "Request to recreate Private Service Connect DNS write endpoints and reconcile Private Service Connect connectivity infrastructure for the instance."
         }
       },
       "type": "object"
@@ -10108,6 +10711,37 @@
       },
       "type": "object"
     },
+    "SqlServerPasswordValidationPolicy": {
+      "description": "Represents instance-level password validation policy configurations for SQL Server local logins.",
+      "id": "SqlServerPasswordValidationPolicy",
+      "properties": {
+        "enablePasswordPolicy": {
+          "description": "Optional. Enables password policy enforcement for SQL Server logins created via Cloud SQL APIs. When set to `true`, Cloud SQL enforces default password policy rules when creating or altering logins via the Control Plane: - Minimum length of 8 characters (can be overridden by `password_minimum_length`). - Character complexity (password must contain characters from at least 3 of 4 categories: uppercase, lowercase, numbers, and special characters). - Password must not contain the SQL Server login name. Setting this flag to `true` also allows configuring custom password policy rules on the instance (such as history length, minimum age, and maximum age). Note: Password policies are already enforced by default for logins created directly within SQL Server T-SQL. Setting this flag to `true` will also enable password policy enforcement for logins created via Cloud SQL APIs.",
+          "type": "boolean"
+        },
+        "passwordHistoryLength": {
+          "description": "Optional. Specifies the number of previously used passwords that cannot be reused when creating or updating a password for a local login. Allowed values range from 1 to 24. If set to `null`, password history validation is disabled for the instance. Requires `enable_password_policy` to be `true`.",
+          "format": "int32",
+          "type": "integer"
+        },
+        "passwordMaximumAge": {
+          "description": "Optional. Specifies the maximum duration that a password remains valid before it expires for a local login. Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported). If set to `null`, password expiration validation is disabled for the instance. Requires `enable_password_policy` to be `true`.",
+          "format": "google-duration",
+          "type": "string"
+        },
+        "passwordMinimumAge": {
+          "description": "Optional. Specifies the minimum duration that must pass before a password can be changed for a local login. Allowed values range from 1 to 999 days (must be a whole number of days; sub-day values are not supported). If set to `null`, minimum age validation is disabled for the instance. Requires `enable_password_policy` to be `true`.",
+          "format": "google-duration",
+          "type": "string"
+        },
+        "passwordMinimumLength": {
+          "description": "Optional. Specifies the minimum number of characters required for passwords on local logins. Allowed values range from 8 to 14 for SQL Server 2022, and 8 to 128 for SQL Server 2025. If unspecified, defaults to 8. Requires `enable_password_policy` to be `true`.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "SqlServerUserDetails": {
       "description": "Represents a Sql Server user on the Cloud SQL instance.",
       "id": "SqlServerUserDetails",
@@ -10116,12 +10750,31 @@
           "description": "Indicates if the user has been disabled.",
           "type": "boolean"
         },
+        "passwordPolicy": {
+          "$ref": "SqlServerUserPasswordPolicy",
+          "description": "Optional. Lists the password policy boolean flags for this user. This includes flags to enable or disable password policy and password expiration rules configured on the Cloud SQL for SQL Server instance."
+        },
         "serverRoles": {
           "description": "Indicates the server roles for this user.",
           "items": {
             "type": "string"
           },
           "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "SqlServerUserPasswordPolicy": {
+      "description": "Represents password policy boolean flags for a SQL Server login that control whether instance-level password policy and expiration rules apply to this user.",
+      "id": "SqlServerUserPasswordPolicy",
+      "properties": {
+        "checkExpiry": {
+          "description": "Optional. Indicates whether the SQL Server `CHECK_EXPIRATION` policy is enforced for this login. If set to `true`, the login follows the password expiration rules configured on the instance, and the password periodically expires, requiring the user to change it to maintain access. If set to `false`, expiration rules are ignored for this login.",
+          "type": "boolean"
+        },
+        "checkPolicy": {
+          "description": "Optional. Indicates whether the SQL Server `CHECK_POLICY` policy is enforced for this login. If set to `true`, the login follows the custom password policy configured on the instance (or the default policy if no custom policy is configured). If set to `false`, password policy rules are ignored for this login.",
+          "type": "boolean"
         }
       },
       "type": "object"
@@ -10299,6 +10952,11 @@
       "properties": {
         "replayInstance": {
           "description": "Required. The name of the Cloud SQL instance where the captured workload (SQL queries) is being executed, excluding the project ID (for example, `my-replay-instance`). The instance name must start with a lowercase letter and contain only lowercase letters, numbers, and hyphens. The combined length of `project-ID:instance-name` must be 98 characters or less.",
+          "type": "string"
+        },
+        "sourceInstance": {
+          "description": "Output only. The name of the source Cloud SQL instance where the workload was captured, excluding the project ID (for example, `my-source-instance`).",
+          "readOnly": true,
           "type": "string"
         },
         "workloadId": {
@@ -10479,6 +11137,26 @@
       },
       "type": "object"
     },
+    "UpdateCustomerManagedCertificateRequest": {
+      "description": "Request message for SqlSslCertsService.UpdateCustomerManagedCertificate.",
+      "id": "UpdateCustomerManagedCertificateRequest",
+      "properties": {
+        "allowMissing": {
+          "description": "Optional. If set to true, and the customer managed certificate bundle configuration is not found, a new customer managed certificate bundle configuration will be created. In this situation, `update_mask` is ignored.",
+          "type": "boolean"
+        },
+        "customerManagedCertificateConfig": {
+          "$ref": "CustomerManagedCertificateConfig",
+          "description": "Required. The customer managed certificate bundle SSL configuration to update."
+        },
+        "updateMask": {
+          "description": "Optional. The list of fields to be updated.",
+          "format": "google-fieldmask",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "User": {
       "description": "A Cloud SQL user resource.",
       "id": "User",
@@ -10576,7 +11254,8 @@
             "CLOUD_IAM_GROUP_USER",
             "CLOUD_IAM_GROUP_SERVICE_ACCOUNT",
             "CLOUD_IAM_WORKFORCE_IDENTITY",
-            "ENTRAID_USER"
+            "ENTRAID_USER",
+            "ACTIVE_DIRECTORY_USER"
           ],
           "enumDescriptions": [
             "The database's built-in user type.",
@@ -10586,7 +11265,8 @@
             "Read-only. Login for a user that belongs to the Cloud IAM group.",
             "Read-only. Login for a service account that belongs to the Cloud IAM group.",
             "Cloud IAM workforce identity managed by Workforce Identity Federation.",
-            "Microsoft Entra ID user."
+            "Microsoft Entra ID user.",
+            "Active Directory user."
           ],
           "type": "string"
         }
@@ -10670,9 +11350,30 @@
           "readOnly": true,
           "type": "string"
         },
+        "captureMode": {
+          "description": "Output only. The capture mode of the workload capture.",
+          "enum": [
+            "WORKLOAD_CAPTURE_MODE_UNSPECIFIED",
+            "CAPTURE_ONLY",
+            "CAPTURE_AND_LIVE_REPLAY"
+          ],
+          "enumDescriptions": [
+            "Default value. This value is unused.",
+            "Records and stores the workload without live replay.",
+            "Records the workload and simultaneously replays it on a live replay instance."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
         "endTime": {
           "description": "Output only. The end time of the workload capture.",
           "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        },
+        "maxCaptureDuration": {
+          "description": "Output only. The maximum duration for this workload capture.",
+          "format": "google-duration",
           "readOnly": true,
           "type": "string"
         },
@@ -10713,6 +11414,86 @@
             "Workload capture completed successfully. This state is set when the user explicitly stops the capture.",
             "Workload capture failed.",
             "Workload capture was terminated automatically. This state is set when Cloud SQL automatically stops the capture due to a conflicting operation or when the maximum duration is reached."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "workloadId": {
+          "description": "Output only. The ID of the captured workload.",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "WorkloadCaptureConfig": {
+      "description": "The workload capture configuration for a Cloud SQL primary instance.",
+      "id": "WorkloadCaptureConfig",
+      "properties": {
+        "backupId": {
+          "description": "Output only. The base backup ID associated with the workload capture.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "captureMode": {
+          "description": "Output only. The mode of the workload capture.",
+          "enum": [
+            "CAPTURE_MODE_UNSPECIFIED",
+            "CAPTURE_ONLY",
+            "CAPTURE_AND_LIVE_REPLAY"
+          ],
+          "enumDescriptions": [
+            "Default value. This value is unused.",
+            "Captures the workload on the primary instance without live replay.",
+            "Captures the workload and simultaneously replays it on a live replay instance."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "endTime": {
+          "description": "Output only. The end time of the workload capture. This field is unset while the capture is running.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        },
+        "maxCaptureDuration": {
+          "description": "Output only. The maximum duration for this workload capture.",
+          "format": "google-duration",
+          "readOnly": true,
+          "type": "string"
+        },
+        "replayInstance": {
+          "description": "Output only. The name of the replay instance, excluding the project ID, if live replay is enabled.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "retentionDays": {
+          "description": "Output only. The retention period in days for the captured workload.",
+          "format": "int32",
+          "readOnly": true,
+          "type": "integer"
+        },
+        "startTime": {
+          "description": "Output only. The start time of the workload capture.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        },
+        "state": {
+          "description": "Output only. The state of the workload capture.",
+          "enum": [
+            "STATE_UNSPECIFIED",
+            "RUNNING",
+            "COMPLETED",
+            "FAILED",
+            "TERMINATED"
+          ],
+          "enumDescriptions": [
+            "Default value. This value is unused.",
+            "Workload capture is currently running.",
+            "Workload capture completed successfully. Cloud SQL sets this state when you explicitly stop the capture.",
+            "Workload capture failed.",
+            "Workload capture was terminated automatically. Cloud SQL sets this state when it automatically stops the capture because of a conflicting operation or because the capture reached its maximum duration."
           ],
           "readOnly": true,
           "type": "string"
@@ -10783,6 +11564,69 @@
         "stopWorkloadCaptureContext": {
           "$ref": "StopWorkloadCaptureContext",
           "description": "Optional. Contains details about the stop workload capture operation."
+        }
+      },
+      "type": "object"
+    },
+    "WorkloadReplayConfig": {
+      "description": "The workload replay configuration for a Cloud SQL replay instance.",
+      "id": "WorkloadReplayConfig",
+      "properties": {
+        "endTime": {
+          "description": "Output only. The end time of the workload replay. This field is unset while the replay is running.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        },
+        "replayMode": {
+          "description": "Output only. The mode of the workload replay.",
+          "enum": [
+            "REPLAY_MODE_UNSPECIFIED",
+            "LIVE",
+            "OFFLINE"
+          ],
+          "enumDescriptions": [
+            "Default value. This value is unused.",
+            "Live workload replay mode.",
+            "Offline (delayed) workload replay mode."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "sourceInstance": {
+          "description": "Output only. The name of the source instance, excluding the project ID, where the workload was captured.",
+          "readOnly": true,
+          "type": "string"
+        },
+        "startTime": {
+          "description": "Output only. The start time of the workload replay.",
+          "format": "google-datetime",
+          "readOnly": true,
+          "type": "string"
+        },
+        "state": {
+          "description": "Output only. The state of the workload replay.",
+          "enum": [
+            "STATE_UNSPECIFIED",
+            "RUNNING",
+            "COMPLETED",
+            "FAILED",
+            "TERMINATED"
+          ],
+          "enumDescriptions": [
+            "Default value. This value is unused.",
+            "Workload replay is currently running.",
+            "Workload replay completed successfully. Cloud SQL sets this state when all captured workload files finish replaying or when you explicitly stop the replay.",
+            "Workload replay failed.",
+            "Workload replay was terminated automatically. Cloud SQL sets this state when it automatically stops the replay because of a conflicting operation."
+          ],
+          "readOnly": true,
+          "type": "string"
+        },
+        "workloadId": {
+          "description": "Output only. The ID of the captured workload being replayed.",
+          "readOnly": true,
+          "type": "string"
         }
       },
       "type": "object"

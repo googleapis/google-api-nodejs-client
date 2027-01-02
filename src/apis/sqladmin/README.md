@@ -2,7 +2,7 @@
 
 # sqladmin
 
-> Cloud SQL Admin API
+> Cloud SQL Admin API.
 
 ## Support status
 **Note**: Google provides multiple libraries for this service. This library is in
