@@ -1434,11 +1434,11 @@ export namespace file_v1beta1 {
    */
   export interface Schema$VolumePool {
     /**
-     * Optional. The number of active volumes. Default: 100.
+     * Optional. The number of active volumes in the pool. Must be positive if set. Default: 100. Note: The pool's total provisioned IOPS (`active_volume_count * active_volume_iops`) must be at least 3,000.
      */
     activeVolumeCount?: number | null;
     /**
-     * Optional. The number of IOPs provisioned per active volume.
+     * Optional. The number of IOPS provisioned per active volume. Must be between 500 and 10,000 if set. Default: 500. Note: The pool's total provisioned IOPS (`active_volume_count * active_volume_iops`) must be at least 3,000.
      */
     activeVolumeIops?: number | null;
     /**
