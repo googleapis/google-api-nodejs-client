@@ -756,7 +756,7 @@ export namespace contactcenteraiplatform_v1alpha1 {
      */
     ssoUri?: string | null;
     /**
-     * Email address of the first admin users.
+     * Deprecated: Use `ContactCenter.user_email` instead. Email address of the first admin users.
      */
     userEmail?: string | null;
   }
