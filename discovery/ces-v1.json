@@ -2692,7 +2692,7 @@
       }
     }
   },
-  "revision": "20261204",
+  "revision": "20261214",
   "rootUrl": "https://ces.googleapis.com/",
   "schemas": {
     "Action": {
@@ -4442,7 +4442,7 @@
       "id": "CodeBlock",
       "properties": {
         "pythonCode": {
-          "description": "Required. Python code which will be invoked in tool fake mode. Expected Python function signature - To catch all tool calls: def fake_tool_call(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -> Optional[dict[str, Any]]: To catch a specific tool call: def fake_{tool_id}(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -> Optional[dict[str, Any]]: If the function returns None, the real tool will be invoked instead.",
+          "description": "Required. Python code which will be invoked in tool fake mode. Expected Python function signature - To catch all tool calls: def fake_tool_call(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -> Optional[dict[str, Any]]: To catch a specific tool call: def fake_{tool_id}(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -> Optional[dict[str, Any]]: If the function returns None, an empty dictionary ({}) will be returned.",
           "type": "string"
         }
       },
@@ -5239,7 +5239,7 @@
           "description": "Optional. Input only. Ephemeral Instagram credentials required when configuring a Instagram channel profile."
         },
         "modality": {
-          "description": "Optional. The modality of the deployment. Note: Deployment-level modality override is gated behind an allowlist. Contact the CXAS team to enable this field.",
+          "description": "Optional. The modality of the deployment.",
           "enum": [
             "MODALITY_UNSPECIFIED",
             "MODALITY_TEXT",
@@ -5256,7 +5256,7 @@
         },
         "modelSettings": {
           "$ref": "ModelSettings",
-          "description": "Optional. Model settings for the deployment. Overrides model settings configured at the app/agent levels. Note: Deployment-level model settings override is gated behind an allowlist. Contact the CXAS team to enable this field."
+          "description": "Optional. Model settings for the deployment. Overrides model settings configured at the app/agent levels."
         },
         "name": {
           "description": "Identifier. The resource name of the deployment. Format: `projects/{project}/locations/{location}/apps/{app}/deployments/{deployment}`",
@@ -9761,6 +9761,10 @@
           "$ref": "TriggerActionRespondImmediately",
           "description": "Optional. Immediately respond with a preconfigured response."
         },
+        "setVariables": {
+          "$ref": "TriggerActionSetVariables",
+          "description": "Optional. Set session variables. Can be combined with an action in the `action` oneof. Unlike the other actions, on its own it doesn't stop or replace the agent's response: the flagged response is still delivered. Only supported for Agent Supervisor guardrails."
+        },
         "transferAgent": {
           "$ref": "TriggerActionTransferAgent",
           "description": "Optional. Transfer the conversation to a different agent."
@@ -9804,6 +9808,21 @@
         "text": {
           "description": "Required. Text for the agent to respond with.",
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "TriggerActionSetVariables": {
+      "description": "Sets session variables when the guardrail is triggered. Unlike the other actions, it doesn't stop or replace the agent's response: the flagged response is still delivered. Only supported for Agent Supervisor guardrails.",
+      "id": "TriggerActionSetVariables",
+      "properties": {
+        "variables": {
+          "additionalProperties": {
+            "description": "Properties of the object.",
+            "type": "any"
+          },
+          "description": "Required. The session variables to set, as a map from variable name to value. Existing variables with the same name are overwritten.",
+          "type": "object"
         }
       },
       "type": "object"

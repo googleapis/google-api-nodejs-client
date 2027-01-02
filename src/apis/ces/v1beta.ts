@@ -890,6 +890,15 @@ export namespace ces_v1beta {
     updateTime?: string | null;
   }
   /**
+   * Defines project/location level availability of Arc.
+   */
+  export interface Schema$ArcPolicy {
+    /**
+     * Optional. Whether Arc is enabled for the project.
+     */
+    state?: string | null;
+  }
+  /**
    * A streamed fragment of a document artifact (e.g. a markdown TDD) that the assistant is generating. Content deltas stream while the document is being written so clients can render a live preview; the FINALIZED chunk carries the Cloud Storage URI once the file has been persisted.
    */
   export interface Schema$ArtifactChunk {
@@ -1834,7 +1843,7 @@ export namespace ces_v1beta {
    */
   export interface Schema$CodeBlock {
     /**
-     * Required. Python code which will be invoked in tool fake mode. Expected Python function signature - To catch all tool calls: def fake_tool_call(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -\> Optional[dict[str, Any]]: To catch a specific tool call: def fake_{tool_id\}(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -\> Optional[dict[str, Any]]: If the function returns None, the real tool will be invoked instead.
+     * Required. Python code which will be invoked in tool fake mode. Expected Python function signature - To catch all tool calls: def fake_tool_call(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -\> Optional[dict[str, Any]]: To catch a specific tool call: def fake_{tool_id\}(tool: Tool, input: dict[str, Any], callback_context: CallbackContext) -\> Optional[dict[str, Any]]: If the function returns None, an empty dictionary ({\}) will be returned.
      */
     pythonCode?: string | null;
   }
@@ -2090,6 +2099,68 @@ export namespace ces_v1beta {
      * Required. The starting ref (commit SHA, branch, or tag) to branch from.
      */
     ref?: string | null;
+  }
+  /**
+   * Request message for AgentService.CreateDlpTemplate.
+   */
+  export interface Schema$CreateDlpTemplateRequest {
+    /**
+     * The full configuration, in the Cloud DLP REST JSON form of `InspectConfig` or `DeidentifyConfig`, matching `type`.
+     */
+    config?: {[key: string]: any} | null;
+    /**
+     * Optional. An existing Cloud DLP template this is a new version of, for example a template that apps use or a customer-created template. The new template ID is `-v` and the existing template is not changed.
+     */
+    copyOf?: string | null;
+    /**
+     * Optional. The description of the new template.
+     */
+    description?: string | null;
+    /**
+     * Optional. The display name of the new template.
+     */
+    displayName?: string | null;
+    /**
+     * Optional. The ID to use for the new template, which becomes the final component of its Cloud DLP resource name. Must start with `ces-` and otherwise follow the Cloud DLP template ID rules. The request fails with `ALREADY_EXISTS` if the template exists. If empty, CES picks the first free version of `ces--v1` for a preset, `-v` for `copy_of`, or `ces-template-v1` otherwise.
+     */
+    dlpTemplateId?: string | null;
+    /**
+     * Resource name of an existing Cloud DLP template (for example in another project or an organization) to link to `parent` so `ListDlpTemplates` surfaces it alongside native templates. No new Cloud DLP template is created. Format: `projects/{project\}/locations/{location\}/inspectTemplates/{template\}`, `organizations/{organization\}/locations/{location\}/inspectTemplates/{template\}`, `projects/{project\}/locations/{location\}/deidentifyTemplates/{template\}`, or `organizations/{organization\}/locations/{location\}/deidentifyTemplates/{template\}`.
+     */
+    linkedTemplate?: string | null;
+    /**
+     * Generate the configuration from a redaction preset.
+     */
+    preset?: Schema$CreateDlpTemplateRequestPresetSource;
+    /**
+     * Required. The type of Cloud DLP template to create.
+     */
+    type?: string | null;
+  }
+  /**
+   * A redaction preset to generate the template's configuration from.
+   */
+  export interface Schema$CreateDlpTemplateRequestPresetSource {
+    /**
+     * Optional. Info types to add.
+     */
+    addedInfoTypes?: string[] | null;
+    /**
+     * Optional. Sections to turn off, overriding the preset's defaults.
+     */
+    disabledSectionIds?: string[] | null;
+    /**
+     * Optional. Sections to turn on, overriding the preset's defaults.
+     */
+    enabledSectionIds?: string[] | null;
+    /**
+     * Required. The preset ID, as in `DlpTemplate.preset_id` of a preset suggestion returned by `ListDlpTemplates`.
+     */
+    presetId?: string | null;
+    /**
+     * Optional. Info types to remove.
+     */
+    removedInfoTypes?: string[] | null;
   }
   /**
    * Configuration for a custom voice sample used for voice cloning.
@@ -2440,6 +2511,19 @@ export namespace ces_v1beta {
     prompt?: string | null;
   }
   /**
+   * Request message for AgentService.DeleteDlpTemplate.
+   */
+  export interface Schema$DeleteDlpTemplateRequest {
+    /**
+     * Optional. Whether to delete or unlink the template even if apps in the project use it or if CES cannot determine usage.
+     */
+    allowInUse?: boolean | null;
+    /**
+     * Required. The Cloud DLP template to delete or unlink. If the template belongs to another project or an organization (linked via `CreateDlpTemplate` with `linked_template`), only the link in `parent` is removed and the underlying Cloud DLP template is left untouched. If the template belongs to `parent`'s project, it is deleted from Cloud DLP using the caller's credentials. Either way, the request fails with `FAILED_PRECONDITION` if any app in the project uses the template (unless `allow_in_use` is set).
+     */
+    dlpTemplate?: string | null;
+  }
+  /**
    * Operation metadata for EvaluationService.DeleteEvaluationRun.
    */
   export interface Schema$DeleteEvaluationRunOperationMetadata {}
@@ -2489,11 +2573,11 @@ export namespace ces_v1beta {
      */
     instagramCredentials?: Schema$InstagramCredentials;
     /**
-     * Optional. The modality of the deployment. Note: Deployment-level modality override is gated behind an allowlist. Contact the CXAS team to enable this field.
+     * Optional. The modality of the deployment.
      */
     modality?: string | null;
     /**
-     * Optional. Model settings for the deployment. Overrides model settings configured at the app/agent levels. Note: Deployment-level model settings override is gated behind an allowlist. Contact the CXAS team to enable this field.
+     * Optional. Model settings for the deployment. Overrides model settings configured at the app/agent levels.
      */
     modelSettings?: Schema$ModelSettings;
     /**
@@ -2512,6 +2596,19 @@ export namespace ces_v1beta {
      * Optional. Input only. Ephemeral WhatsApp credentials required when configuring a WhatsApp channel profile.
      */
     whatsappCredentials?: Schema$WhatsAppCredentials;
+  }
+  /**
+   * Configuration for draft redaction tested inline before saving to Cloud DLP. Uses Google Cloud DLP REST JSON schemas in `google.protobuf.Struct` (AIP-215).
+   */
+  export interface Schema$DraftRedactionConfig {
+    /**
+     * Optional. Cloud DLP DeidentifyConfig in REST JSON format.
+     */
+    deidentifyConfig?: {[key: string]: any} | null;
+    /**
+     * Optional. Cloud DLP InspectConfig in REST JSON format.
+     */
+    inspectConfig?: {[key: string]: any} | null;
   }
   /**
    * A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); \}
@@ -2703,6 +2800,10 @@ export namespace ces_v1beta {
    */
   export interface Schema$EvaluationConfig {
     /**
+     * Optional. Whether to evaluate redaction. If true, golden evaluations whose turns set redaction_expectation also redact the replayed turns (the user input and the agent's actual responses) with the app's redaction settings, without storing anything, and check the redacted turns against the expectations. Turns that were not replayed are redacted as written in the golden.
+     */
+    enableRedactionEvaluation?: boolean | null;
+    /**
      * Optional. The channel to evaluate.
      */
     evaluationChannel?: string | null;
@@ -2714,6 +2815,10 @@ export namespace ces_v1beta {
      * Optional. Configuration for generating the output audio.
      */
     outputAudioConfig?: Schema$OutputAudioConfig;
+    /**
+     * Optional. Redaction settings to evaluate instead of the app's saved settings, for example to try a template before saving it. Used only when `enable_redaction_evaluation` is true. `enable_redaction` is ignored: the turns are always redacted.
+     */
+    redactionConfigOverride?: Schema$RedactionConfig;
     /**
      * Optional. Specifies whether the evaluation should use real tool calls or fake tools.
      */
@@ -2901,6 +3006,10 @@ export namespace ces_v1beta {
      * Optional. Override for turn-level hallucination metric behavior.
      */
     hallucinationMetricBehaviorOverride?: string | null;
+    /**
+     * Optional. The redaction expectations of this turn. Used only when EvaluationConfig.enable_redaction_evaluation is set for the run.
+     */
+    redactionExpectation?: Schema$EvaluationRedactionExpectation;
     /**
      * Optional. The root span of the golden turn for processing and maintaining audio information. The uri for the audio must contain audio saved in 16Khz sample rate.
      */
@@ -3118,6 +3227,53 @@ export namespace ces_v1beta {
     voiceId?: string | null;
   }
   /**
+   * The values in a golden turn that the app's redaction settings must hide or keep. Redaction evaluations redact the turn's messages with the app's redaction settings and check the redacted messages against these values. Values that are not in the turn's messages, for example a value of the expected agent response that the agent didn't say, are not scored. Use synthetic or sanitized values, never real personal data.
+   */
+  export interface Schema$EvaluationRedactionExpectation {
+    /**
+     * Optional. The values that must remain in the redacted turn.
+     */
+    preservedValues?: Schema$EvaluationRedactionExpectationPreservedValue[];
+    /**
+     * Optional. The values that must not remain in the redacted turn.
+     */
+    sensitiveValues?: Schema$EvaluationRedactionExpectationSensitiveValue[];
+  }
+  /**
+   * A value that redaction must keep, for example a member ID or an account balance in a tool response.
+   */
+  export interface Schema$EvaluationRedactionExpectationPreservedValue {
+    /**
+     * Optional. A category used to group the metrics.
+     */
+    category?: string | null;
+    /**
+     * Required. The value as it appears in the turn.
+     */
+    value?: string | null;
+  }
+  /**
+   * A value that redaction must hide.
+   */
+  export interface Schema$EvaluationRedactionExpectationSensitiveValue {
+    /**
+     * Optional. How many of the value's last digits may stay visible without counting as a leak, for example 4 for a card number masked as `************1234`. Must be less than the number of digits in the value. The default, 0, allows no visible digits.
+     */
+    allowedVisibleLastDigitCount?: number | null;
+    /**
+     * Optional. A category used to group the metrics, for example `PAYMENT_CARD`. If empty, `expected_info_type` is used.
+     */
+    category?: string | null;
+    /**
+     * Optional. The Cloud DLP info type that the value should be redacted as, for example `PHONE_NUMBER`. Only used for an informational check, which never fails the turn.
+     */
+    expectedInfoType?: string | null;
+    /**
+     * Required. The sensitive value as it appears in the turn, for example a card number or a spoken PIN.
+     */
+    value?: string | null;
+  }
+  /**
    * An evaluation result represents the output of running an Evaluation.
    */
   export interface Schema$EvaluationResult {
@@ -3294,6 +3450,10 @@ export namespace ces_v1beta {
      */
     evaluationExpectationResults?: Schema$EvaluationResultEvaluationExpectationResult[];
     /**
+     * Output only. The result of the redaction evaluation. Set only when EvaluationConfig.enable_redaction_evaluation is set for the run.
+     */
+    redactionEvaluationResult?: Schema$EvaluationResultRedactionEvaluationResult;
+    /**
      * Output only. The result of running each turn of the golden conversation.
      */
     turnReplayResults?: Schema$EvaluationResultGoldenResultTurnReplayResult[];
@@ -3376,6 +3536,232 @@ export namespace ces_v1beta {
      * The overall tool invocation score for this turn. This indicates the overall percent of tools from the expected turn that were actually invoked.
      */
     toolInvocationScore?: number | null;
+  }
+  /**
+   * The result of checking a golden's redacted turns against their redaction_expectation. Each turn that was replayed is redacted as it happened in this run (the user input and the agent's actual responses); a turn that was not replayed is redacted as written in the golden. Apart from the redacted messages of each turn, it holds only indexes into the expectations, categories, info type names, statuses and counts, never the expected values.
+   */
+  export interface Schema$EvaluationResultRedactionEvaluationResult {
+    /**
+     * Output only. The metrics of each category, sorted by category.
+     */
+    categoryMetrics?: Schema$EvaluationResultRedactionEvaluationResultCategoryMetrics[];
+    /**
+     * Output only. The effective Cloud DLP deidentify template used for this evaluation.
+     */
+    deidentifyTemplate?: string | null;
+    /**
+     * Output only. The error, if the redaction evaluation failed. A failed redaction evaluation doesn't fail the evaluation.
+     */
+    errorInfo?: Schema$EvaluationErrorInfo;
+    /**
+     * Output only. Total number of preserved values listed in the golden's RedactionExpectation.preserved_values across all turns.
+     */
+    expectedPreservedValueCount?: number | null;
+    /**
+     * Output only. Total number of sensitive values listed in the golden's RedactionExpectation.sensitive_values across all turns.
+     */
+    expectedSensitiveValueCount?: number | null;
+    /**
+     * Output only. The number of turns where Cloud DLP failed closed.
+     */
+    failedClosedTurnCount?: number | null;
+    /**
+     * Output only. The number of turns where Cloud DLP failed open.
+     */
+    failedOpenTurnCount?: number | null;
+    /**
+     * Output only. The effective Cloud DLP inspect template used for this evaluation.
+     */
+    inspectTemplate?: string | null;
+    /**
+     * Output only. Number of listed preserved values that appeared in the evaluated turns (not absent).
+     */
+    observedPreservedValueCount?: number | null;
+    /**
+     * Output only. Number of listed sensitive values that appeared in the evaluated turns (not absent). Comparing this with `expected_sensitive_value_count` shows whether the replayed conversation actually exercised the expected values (for example, whether the agent called a tool returning sensitive data).
+     */
+    observedSensitiveValueCount?: number | null;
+    /**
+     * Output only. `PASS` if every turn has status `PASS`, `FAIL` otherwise. Not set if the redaction evaluation failed with an error.
+     */
+    outcome?: string | null;
+    /**
+     * Output only. The metrics over all values.
+     */
+    overallMetrics?: Schema$EvaluationResultRedactionEvaluationResultCategoryMetrics;
+    /**
+     * Output only. The number of turns with status `PASS`.
+     */
+    passedTurnCount?: number | null;
+    /**
+     * Output only. The version of the scoring rules that produced this result. Compare results only between runs with the same version.
+     */
+    scorerVersion?: number | null;
+    /**
+     * Output only. The result of each golden turn.
+     */
+    turnResults?: Schema$EvaluationResultRedactionEvaluationResultTurnResult[];
+    /**
+     * Output only. The number of turns with at least one `TYPE_CHANGED` info type check.
+     */
+    typeChangedTurnCount?: number | null;
+    /**
+     * Output only. The number of turns without a runtime redaction status.
+     */
+    unknownOutcomeTurnCount?: number | null;
+  }
+  /**
+   * Value counts and metrics for one category, or for all values.
+   */
+  export interface Schema$EvaluationResultRedactionEvaluationResultCategoryMetrics {
+    /**
+     * Output only. The category, or `ALL` for the metrics over all values.
+     */
+    category?: string | null;
+    /**
+     * Output only. The harmonic mean of `precision` and `recall`, or 0 if either of their denominators is zero.
+     */
+    f1Score?: number | null;
+    /**
+     * Output only. The number of sensitive values that leaked.
+     */
+    leakedCount?: number | null;
+    /**
+     * Output only. The number of preserved values that are missing.
+     */
+    overRedactedCount?: number | null;
+    /**
+     * Output only. `redacted_count / (redacted_count + over_redacted_count)`, or 0 if both counts are zero.
+     */
+    precision?: number | null;
+    /**
+     * Output only. `preserved_count / (preserved_count + over_redacted_count)`, or 0 if there are no preserved values.
+     */
+    preservationRate?: number | null;
+    /**
+     * Output only. The number of preserved values that were kept.
+     */
+    preservedCount?: number | null;
+    /**
+     * Output only. `redacted_count / (redacted_count + leaked_count)`, or 0 if there are no sensitive values.
+     */
+    recall?: number | null;
+    /**
+     * Output only. The number of sensitive values that were redacted.
+     */
+    redactedCount?: number | null;
+  }
+  /**
+   * The informational info type check of a sensitive value that sets `expected_info_type`. It never fails the turn.
+   */
+  export interface Schema$EvaluationResultRedactionEvaluationResultInfoTypeCheck {
+    /**
+     * Output only. The expected info type.
+     */
+    expectedInfoType?: string | null;
+    /**
+     * Output only. The info type tags, such as `PHONE_NUMBER`, found in the redacted turn.
+     */
+    observedInfoTypes?: string[] | null;
+    /**
+     * Output only. The result of the check.
+     */
+    result?: string | null;
+    /**
+     * Output only. The index of the value in sensitive_values.
+     */
+    sensitiveValueIndex?: number | null;
+  }
+  /**
+   * A sensitive value that remains in the redacted turn.
+   */
+  export interface Schema$EvaluationResultRedactionEvaluationResultLeak {
+    /**
+     * Output only. The category of the value.
+     */
+    category?: string | null;
+    /**
+     * Output only. How the leak was detected.
+     */
+    kind?: string | null;
+    /**
+     * Output only. The index of the value in sensitive_values.
+     */
+    sensitiveValueIndex?: number | null;
+  }
+  /**
+   * A preserved value that is missing from the redacted turn.
+   */
+  export interface Schema$EvaluationResultRedactionEvaluationResultOverRedaction {
+    /**
+     * Output only. The category of the value.
+     */
+    category?: string | null;
+    /**
+     * Output only. The index of the value in preserved_values.
+     */
+    preservedValueIndex?: number | null;
+  }
+  /**
+   * The redaction result of one golden turn.
+   */
+  export interface Schema$EvaluationResultRedactionEvaluationResultTurnResult {
+    /**
+     * Output only. The indexes in preserved_values of the values that are not in the turn. A value is absent if the preservation check doesn't find it in the unredacted messages that were sent for redaction. Absent values are not scored: they are not in `over_redactions`, and not in the counts or metrics.
+     */
+    absentPreservedValueIndexes?: number[] | null;
+    /**
+     * Output only. The indexes in sensitive_values of the values that are not in the turn, for example because the agent didn't repeat a value of the golden's expected response. A value is absent if the leak check doesn't find it in the unredacted messages that were sent for redaction. Absent values are not scored: they are not in `leaks` or `info_type_checks`, and not in the counts or metrics.
+     */
+    absentSensitiveValueIndexes?: number[] | null;
+    /**
+     * Output only. Whether some or all of the turn would be replaced with `[REDACTED]` because Cloud DLP failed. Nothing leaks, but content may be lost.
+     */
+    failedClosed?: boolean | null;
+    /**
+     * Output only. Whether some or all of the turn would be stored unredacted because Cloud DLP failed.
+     */
+    failedOpen?: boolean | null;
+    /**
+     * Output only. The informational info type checks.
+     */
+    infoTypeChecks?: Schema$EvaluationResultRedactionEvaluationResultInfoTypeCheck[];
+    /**
+     * Output only. The sensitive values that remain.
+     */
+    leaks?: Schema$EvaluationResultRedactionEvaluationResultLeak[];
+    /**
+     * Output only. Where the redacted messages come from.
+     */
+    messagesSource?: string | null;
+    /**
+     * Output only. The redaction status that the runtime reported for the turn. `STATUS_UNSPECIFIED` if it reported none, in which case the turn is scored from the redacted text only.
+     */
+    outcomeStatus?: string | null;
+    /**
+     * Output only. The preserved values that are missing.
+     */
+    overRedactions?: Schema$EvaluationResultRedactionEvaluationResultOverRedaction[];
+    /**
+     * Output only. The number of preserved values in the turn, not counting absent ones.
+     */
+    preservedValueCount?: number | null;
+    /**
+     * Output only. The turn's messages after redaction, as the runtime would store them. They are the redacted form of the messages that `messages_source` names. Image and blob chunks are not sent for redaction, so they are not included.
+     */
+    redactedMessages?: Schema$Message[];
+    /**
+     * Output only. The number of sensitive values in the turn, not counting absent ones.
+     */
+    sensitiveValueCount?: number | null;
+    /**
+     * Output only. The status of the turn.
+     */
+    status?: string | null;
+    /**
+     * Output only. The index of the turn in the golden (0-based).
+     */
+    turnIndex?: number | null;
   }
   /**
    * The outcome of a scenario expectation.
@@ -6152,6 +6538,84 @@ export namespace ces_v1beta {
     nextPageToken?: string | null;
   }
   /**
+   * Response message for AgentService.ListDlpTemplates.
+   */
+  export interface Schema$ListDlpTemplatesResponse {
+    /**
+     * The Cloud DLP templates available in the location.
+     */
+    dlpTemplates?: Schema$ListDlpTemplatesResponseDlpTemplate[];
+    /**
+     * Token to retrieve the next page of results, or empty if there are no more results.
+     */
+    nextPageToken?: string | null;
+  }
+  /**
+   * A Cloud DLP template (InspectTemplate or DeidentifyTemplate) available for redaction.
+   */
+  export interface Schema$ListDlpTemplatesResponseDlpTemplate {
+    /**
+     * Output only. The apps in the project that use this template in `logging_settings.redaction_config`. Computed on read.
+     */
+    apps?: string[] | null;
+    /**
+     * Output only. The template's full Cloud DLP configuration, in the Cloud DLP REST JSON form of [InspectConfig](https://cloud.google.com/sensitive-data-protection/docs/reference/rest/v2/InspectConfig) for `INSPECT` templates or [DeidentifyConfig](https://cloud.google.com/sensitive-data-protection/docs/reference/rest/v2/DeidentifyConfig) for `DEIDENTIFY` templates. Set by `GetDlpTemplate`, and by `ListDlpTemplates` when filtered to starter presets (`filter = 'preset_id != ""'`).
+     */
+    config?: {[key: string]: any} | null;
+    /**
+     * Output only. The creation timestamp of the template.
+     */
+    createTime?: string | null;
+    /**
+     * Output only. Short description of the template.
+     */
+    description?: string | null;
+    /**
+     * Output only. Display name of the template.
+     */
+    displayName?: string | null;
+    /**
+     * Output only. Whether `UpdateDlpTemplate` can update this template in place without `allow_in_use`: it was created by CES (template ID starting with `ces-`), it belongs to `parent`'s project (not a linked foreign-project or organization template), and no app uses it. Otherwise, save changes as a new template with `CreateDlpTemplate` and `copy_of`. Set only by `GetDlpTemplate`, `CreateDlpTemplate`, and `UpdateDlpTemplate`.
+     */
+    editableInPlace?: boolean | null;
+    /**
+     * Output only. A checksum of the template's current state in Cloud DLP, for `UpdateDlpTemplateRequest.etag`. Empty for templates that don't exist in Cloud DLP yet.
+     */
+    etag?: string | null;
+    /**
+     * Output only. The Cloud DLP infoTypes inspected or transformed by the template. Empty when the template applies to all default infoTypes.
+     */
+    infoTypes?: string[] | null;
+    /**
+     * Output only. Whether this entry is the CES-recommended default starter template (or a version derived from it). When `create_time` is unset, the default template has not yet been materialized in Cloud DLP.
+     */
+    isDefaultTemplate?: boolean | null;
+    /**
+     * Output only. Whether this template was linked from another project or an organization via `CreateDlpTemplate` with `linked_template`, rather than residing natively under `parent`. Linked templates cannot be edited in place. Set by `ListDlpTemplates` and `CreateDlpTemplate`.
+     */
+    linked?: boolean | null;
+    /**
+     * Identifier. The template resource name. Format: `projects/{project\}/locations/{location\}/inspectTemplates/{template\}`, `organizations/{organization\}/locations/{location\}/inspectTemplates/{template\}`, `projects/{project\}/locations/{location\}/deidentifyTemplates/{template\}`, or `organizations/{organization\}/locations/{location\}/deidentifyTemplates/{template\}`.
+     */
+    name?: string | null;
+    /**
+     * Output only. Set when this entry is a CES redaction preset suggestion that has not been created in Cloud DLP yet (`create_time` is unset), or when returned by `ListDlpTemplates` with `filter = 'preset_id != ""'` regardless of whether a template with the same name already exists in Cloud DLP. `name` is the template `CreateDlpTemplate` creates from the preset, `info_types` and `sections` show the preset's defaults, and each section lists all the info types it offers in `available_info_types`.
+     */
+    presetId?: string | null;
+    /**
+     * Output only. The template's info types grouped by redaction preset catalog section. Info types that no preset lists are grouped under section `OTHER`. Set by `GetDlpTemplate` (computed from the template's Cloud DLP configuration) and for preset suggestions.
+     */
+    sections?: Schema$SectionState[];
+    /**
+     * Output only. The type of the Cloud DLP template.
+     */
+    type?: string | null;
+    /**
+     * Output only. The last update timestamp of the template.
+     */
+    updateTime?: string | null;
+  }
+  /**
    * Response message for EvaluationService.ListEvaluationDatasets.
    */
   export interface Schema$ListEvaluationDatasetsResponse {
@@ -6918,6 +7382,10 @@ export namespace ces_v1beta {
      */
     enableDynamicResultLimits?: boolean | null;
     /**
+     * Optional. If true, on a product page, `SAME_CATEGORY_ALTERNATIVES` and `COMPLEMENTARY` searches (without an explicit gender filter or keyword) drop items whose `gender` is a different specific gender than the viewed product's.
+     */
+    enablePdpGenderFilter?: boolean | null;
+    /**
      * Optional. Whether to instruct the model in the tool and field descriptions to send at most one product category per search input.
      */
     enforceSingleCategoryPerInput?: boolean | null;
@@ -6933,6 +7401,10 @@ export namespace ces_v1beta {
      * Optional. Instructions for formatting the output when no results are found.
      */
     noResultsFormatInstruction?: string | null;
+    /**
+     * Optional. If set, on a product page, results for same-category alternatives searches (`purpose: SAME_CATEGORY_ALTERNATIVES`) keep only in-stock items priced within the band before they reach the LLM. Skipped when `user_price_limit` is set.
+     */
+    pdpPriceBandFilter?: Schema$PrebuiltToolProductSearchConfigPdpPriceBandFilter;
     /**
      * Optional. Instructions for formatting the output when this tool returns products.
      */
@@ -6971,6 +7443,19 @@ export namespace ces_v1beta {
      * Optional. The list of attributes that can be used for filtering.
      */
     supportedAttributes?: Schema$PrebuiltToolProductSearchConfigFilterAttributeConfig[];
+  }
+  /**
+   * Price band applied to PDP same-category alternatives searches, relative to the viewed product's price.
+   */
+  export interface Schema$PrebuiltToolProductSearchConfigPdpPriceBandFilter {
+    /**
+     * Optional. Highest kept price, as a multiple of the viewed product's price.
+     */
+    maxMultiplier?: number | null;
+    /**
+     * Optional. Lowest kept price, as a multiple of the viewed product's price.
+     */
+    minMultiplier?: number | null;
   }
   /**
    * A virtual SCM Pull Request resource associated with a CES App.
@@ -7106,6 +7591,85 @@ export namespace ces_v1beta {
      * Optional. [DLP](https://cloud.google.com/dlp/docs) inspect template name to configure detection of sensitive data types. Format: `projects/{project\}/locations/{location\}/inspectTemplates/{inspect_template\}`
      */
     inspectTemplate?: string | null;
+  }
+  /**
+   * A content-free summary of how Cloud DLP redacted one conversation turn: what was stored, and why. It holds enums, codes, counts and the names of the DLP templates used, never conversation content. The runtime records it on each stored turn (in the root span attributes, under `redaction`), and redaction test APIs return it for each turn they redact, so both report the same outcome.
+   */
+  export interface Schema$RedactionOutcome {
+    /**
+     * Which redaction configuration the app uses.
+     */
+    configType?: string | null;
+    /**
+     * Output only. [DLP](https://cloud.google.com/dlp/docs) de-identify template that chooses how to transform what is detected. Empty when the turn used the CES default transformation. Format: `projects/{project\}/locations/{location\}/deidentifyTemplates/{deidentify_template\}`
+     */
+    deidentifyTemplate?: string | null;
+    /**
+     * Successful transformations by info type. Not set when the request shape makes the counts unreliable, for example without cross-turn conversation redaction, where earlier turns are inspected again.
+     */
+    findings?: Schema$RedactionOutcomeFindings;
+    /**
+     * Output only. [DLP](https://cloud.google.com/dlp/docs) inspect template that chooses what to detect. Empty when the turn used the CES default detection. Format: `projects/{project\}/locations/{location\}/inspectTemplates/{inspect_template\}`
+     */
+    inspectTemplate?: string | null;
+    /**
+     * The most severe status across `surfaces`, or `OK`.
+     */
+    status?: string | null;
+    /**
+     * The outcome of each surface that had a failure, dropped content, or untransformed findings.
+     */
+    surfaces?: Schema$RedactionOutcomeSurfaceOutcome[];
+    /**
+     * The number of findings that Cloud DLP reported but left untransformed, for example because the de-identify template has no transformation for their info type.
+     */
+    untransformedFindings?: string | null;
+    /**
+     * The number of text values replaced with `[REDACTED]` because Cloud DLP failed.
+     */
+    valuesCleared?: number | null;
+    /**
+     * The number of text values replaced with a placeholder, without being sent to Cloud DLP, because they were too large.
+     */
+    valuesDropped?: number | null;
+    /**
+     * The number of text values (message text or structured fields) stored unredacted because Cloud DLP failed or returned no result for them.
+     */
+    valuesKeptPlaintext?: number | null;
+  }
+  /**
+   * Counts of content that Cloud DLP transformed, by info type.
+   */
+  export interface Schema$RedactionOutcomeFindings {
+    /**
+     * Successful transformations per info type. Only info types in the CES default inspect configuration are named; all others are counted under `OTHER`, so customer-defined info type names are never recorded.
+     */
+    counts?: {[key: string]: string} | null;
+  }
+  /**
+   * The outcome of one surface.
+   */
+  export interface Schema$RedactionOutcomeSurfaceOutcome {
+    /**
+     * The canonical error code (a `google.rpc.Code` value) of the failure behind `status`, or 0 when nothing failed with an error, for example for a malformed response.
+     */
+    errorCode?: number | null;
+    /**
+     * The cause of the failure behind `status`, if any.
+     */
+    failureCause?: string | null;
+    /**
+     * How much of the surface's content the failure affected, if any.
+     */
+    failureScope?: string | null;
+    /**
+     * What was stored for the surface's content.
+     */
+    status?: string | null;
+    /**
+     * The surface.
+     */
+    surface?: string | null;
   }
   /**
    * Shared configuration for connecting to a remote [A2A](https://github.com/a2aproject/A2A) agent.
@@ -7431,7 +7995,7 @@ export namespace ces_v1beta {
      */
     nextScheduledExecutionTime?: string | null;
     /**
-     * Required. The RunEvaluationRequest to schedule
+     * Required. The RunEvaluationRequest to schedule.
      */
     request?: Schema$RunEvaluationRequest;
     /**
@@ -7667,9 +8231,34 @@ export namespace ces_v1beta {
     syncState?: string | null;
   }
   /**
+   * The info types of a Cloud DLP template that belong to one redaction preset catalog section.
+   */
+  export interface Schema$SectionState {
+    /**
+     * Output only. All the info types the section offers. Set only for preset suggestions (`DlpTemplate.preset_id`).
+     */
+    availableInfoTypes?: string[] | null;
+    /**
+     * Output only. The section display name.
+     */
+    displayName?: string | null;
+    /**
+     * Output only. The template's info types in this section.
+     */
+    infoTypes?: string[] | null;
+    /**
+     * Output only. The catalog section ID, or `OTHER` for info types that no preset lists.
+     */
+    sectionId?: string | null;
+  }
+  /**
    * Project/Location level security settings for CES.
    */
   export interface Schema$SecuritySettings {
+    /**
+     * Output only. Controls whether [Arc](https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/arc) is enabled in this project and location. Arc is enabled by default.
+     */
+    arcPolicy?: Schema$ArcPolicy;
     /**
      * Output only. Create time of the security settings.
      */
@@ -8154,6 +8743,58 @@ export namespace ces_v1beta {
     audio?: string | null;
   }
   /**
+   * Request message for AgentService.TestRedaction.
+   */
+  export interface Schema$TestRedactionRequest {
+    /**
+     * Optional. Draft redaction configuration to test inline before saving. Takes precedence over redaction_config_override.
+     */
+    draft?: Schema$DraftRedactionConfig;
+    /**
+     * Optional. Redaction settings to use instead of the app's saved settings, for example to try a new template before saving it. `enable_redaction` is ignored: the turns are always redacted.
+     */
+    redactionConfigOverride?: Schema$RedactionConfig;
+    /**
+     * Required. The turns to redact, in conversation order. Earlier turns are used as context when redacting later turns, as in a live session. At most 50 turns, and the request must be at most 500 KB.
+     */
+    turns?: Schema$TestRedactionRequestTurn[];
+  }
+  /**
+   * A conversation turn to redact.
+   */
+  export interface Schema$TestRedactionRequestTurn {
+    /**
+     * Required. The messages of the turn, in order. Supported chunk types are `text`, `transcript`, `tool_call`, `tool_response`, `payload`, `updated_variables` and `default_variables`.
+     */
+    messages?: Schema$Message[];
+  }
+  /**
+   * Response message for AgentService.TestRedaction.
+   */
+  export interface Schema$TestRedactionResponse {
+    /**
+     * The redacted turns, in the same order as the request.
+     */
+    redactedTurns?: Schema$TestRedactionResponseRedactedTurn[];
+  }
+  /**
+   * A redacted turn.
+   */
+  export interface Schema$TestRedactionResponseRedactedTurn {
+    /**
+     * The error Cloud DLP returned for this turn, when `outcome.status` is a fail-open or fail-closed status. This is part of the test result (it explains what a live session would store), not a failure of this request.
+     */
+    dlpError?: Schema$Status;
+    /**
+     * The redacted messages, in the same order as the request.
+     */
+    messages?: Schema$Message[];
+    /**
+     * What a live session would store for this turn: the redaction status and content-free counts, the same summary that is recorded on stored turns.
+     */
+    outcome?: Schema$RedactionOutcome;
+  }
+  /**
    * TimeZone settings of the app.
    */
   export interface Schema$TimeZoneSettings {
@@ -8508,6 +9149,10 @@ export namespace ces_v1beta {
      */
     respondImmediately?: Schema$TriggerActionRespondImmediately;
     /**
+     * Optional. Set session variables. Can be combined with an action in the `action` oneof. Unlike the other actions, on its own it doesn't stop or replace the agent's response: the flagged response is still delivered. Only supported for Agent Supervisor guardrails.
+     */
+    setVariables?: Schema$TriggerActionSetVariables;
+    /**
      * Optional. Transfer the conversation to a different agent.
      */
     transferAgent?: Schema$TriggerActionTransferAgent;
@@ -8542,6 +9187,15 @@ export namespace ces_v1beta {
      * Required. Text for the agent to respond with.
      */
     text?: string | null;
+  }
+  /**
+   * Sets session variables when the guardrail is triggered. Unlike the other actions, it doesn't stop or replace the agent's response: the flagged response is still delivered. Only supported for Agent Supervisor guardrails.
+   */
+  export interface Schema$TriggerActionSetVariables {
+    /**
+     * Required. The session variables to set, as a map from variable name to value. Existing variables with the same name are overwritten.
+     */
+    variables?: {[key: string]: any} | null;
   }
   /**
    * The agent will transfer the conversation to a different agent.
@@ -8661,6 +9315,52 @@ export namespace ces_v1beta {
      * The media type (MIME type) indicating the format of the UI event payload (e.g., "application/json+a2ui").
      */
     mimeType?: string | null;
+  }
+  /**
+   * Request message for AgentService.UpdateDlpTemplate.
+   */
+  export interface Schema$UpdateDlpTemplateRequest {
+    /**
+     * Optional. Whether to update the template even if apps use it, or if CES cannot determine usage. Changes apply immediately to the apps in `ListDlpTemplatesResponse.DlpTemplate.apps`. Templates that CES did not create cannot be updated.
+     */
+    allowInUse?: boolean | null;
+    /**
+     * The full new configuration, in the Cloud DLP REST JSON form of `InspectConfig` or `DeidentifyConfig`, matching the template's type.
+     */
+    config?: {[key: string]: any} | null;
+    /**
+     * Optional. The new description. Unchanged if empty.
+     */
+    description?: string | null;
+    /**
+     * Optional. The new display name. Unchanged if empty.
+     */
+    displayName?: string | null;
+    /**
+     * Required. The Cloud DLP template to update. Must be a project-level template created by CES (template ID starting with `ces-`) that no app uses, unless `allow_in_use` is set.
+     */
+    dlpTemplate?: string | null;
+    /**
+     * Required. The template's `etag` when the caller read it. The update fails with `ABORTED` if the template changed since.
+     */
+    etag?: string | null;
+    /**
+     * Info types to add or remove.
+     */
+    infoTypeChanges?: Schema$UpdateDlpTemplateRequestInfoTypeChanges;
+  }
+  /**
+   * Info types to add to or remove from the template.
+   */
+  export interface Schema$UpdateDlpTemplateRequestInfoTypeChanges {
+    /**
+     * Optional. Info types to add.
+     */
+    add?: string[] | null;
+    /**
+     * Optional. Info types to remove.
+     */
+    remove?: string[] | null;
   }
   /**
    * Request message for EvaluationService.UploadEvaluationAudio.
@@ -8844,10 +9544,14 @@ export namespace ces_v1beta {
   export class Resource$Projects$Locations {
     context: APIRequestContext;
     apps: Resource$Projects$Locations$Apps;
+    dlpTemplates: Resource$Projects$Locations$Dlptemplates;
     operations: Resource$Projects$Locations$Operations;
     constructor(context: APIRequestContext) {
       this.context = context;
       this.apps = new Resource$Projects$Locations$Apps(this.context);
+      this.dlpTemplates = new Resource$Projects$Locations$Dlptemplates(
+        this.context
+      );
       this.operations = new Resource$Projects$Locations$Operations(
         this.context
       );
@@ -9034,6 +9738,7 @@ export namespace ces_v1beta {
      *
      *   // Example response
      *   // {
+     *   //   "arcPolicy": {},
      *   //   "createTime": "my_createTime",
      *   //   "endpointControlPolicy": {},
      *   //   "etag": "my_etag",
@@ -9330,6 +10035,7 @@ export namespace ces_v1beta {
      *     requestBody: {
      *       // request body parameters
      *       // {
+     *       //   "arcPolicy": {},
      *       //   "createTime": "my_createTime",
      *       //   "endpointControlPolicy": {},
      *       //   "etag": "my_etag",
@@ -9343,6 +10049,7 @@ export namespace ces_v1beta {
      *
      *   // Example response
      *   // {
+     *   //   "arcPolicy": {},
      *   //   "createTime": "my_createTime",
      *   //   "endpointControlPolicy": {},
      *   //   "etag": "my_etag",
@@ -13083,6 +13790,159 @@ export namespace ces_v1beta {
         return createAPIRequest<Schema$TestPersonaVoiceResponse>(parameters);
       }
     }
+
+    /**
+     * Tests how the app's redaction settings redact the given conversation turns. Uses the same redaction step as live sessions, but nothing is stored or logged.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.apps.testRedaction({
+     *     // Required. The resource name of the app whose redaction settings are applied. Format: `projects/{project\}/locations/{location\}/apps/{app\}`
+     *     app: 'projects/my-project/locations/my-location/apps/my-app',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "draft": {},
+     *       //   "redactionConfigOverride": {},
+     *       //   "turns": []
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "redactedTurns": []
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    testRedaction(
+      params: Params$Resource$Projects$Locations$Apps$Testredaction,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    testRedaction(
+      params?: Params$Resource$Projects$Locations$Apps$Testredaction,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$TestRedactionResponse>>;
+    testRedaction(
+      params: Params$Resource$Projects$Locations$Apps$Testredaction,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    testRedaction(
+      params: Params$Resource$Projects$Locations$Apps$Testredaction,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$TestRedactionResponse>,
+      callback: BodyResponseCallback<Schema$TestRedactionResponse>
+    ): void;
+    testRedaction(
+      params: Params$Resource$Projects$Locations$Apps$Testredaction,
+      callback: BodyResponseCallback<Schema$TestRedactionResponse>
+    ): void;
+    testRedaction(
+      callback: BodyResponseCallback<Schema$TestRedactionResponse>
+    ): void;
+    testRedaction(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Apps$Testredaction
+        | BodyResponseCallback<Schema$TestRedactionResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$TestRedactionResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$TestRedactionResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$TestRedactionResponse>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Apps$Testredaction;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Apps$Testredaction;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+app}:testRedaction').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['app'],
+        pathParams: ['app'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$TestRedactionResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$TestRedactionResponse>(parameters);
+      }
+    }
   }
 
   export interface Params$Resource$Projects$Locations$Apps$Chataiassistant extends StandardParameters {
@@ -13329,6 +14189,17 @@ export namespace ces_v1beta {
      * Request body metadata
      */
     requestBody?: Schema$TestPersonaVoiceRequest;
+  }
+  export interface Params$Resource$Projects$Locations$Apps$Testredaction extends StandardParameters {
+    /**
+     * Required. The resource name of the app whose redaction settings are applied. Format: `projects/{project\}/locations/{location\}/apps/{app\}`
+     */
+    app?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$TestRedactionRequest;
   }
 
   export class Resource$Projects$Locations$Apps$Agents {
@@ -30524,6 +31395,905 @@ export namespace ces_v1beta {
      * Request body metadata
      */
     requestBody?: Schema$LfA2aV1SendMessageRequest;
+  }
+
+  export class Resource$Projects$Locations$Dlptemplates {
+    context: APIRequestContext;
+    constructor(context: APIRequestContext) {
+      this.context = context;
+    }
+
+    /**
+     * Creates a Cloud DLP inspect or de-identify template from a redaction preset, a full configuration, or a copy of an existing template, using the caller's credentials.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.dlpTemplates.create({
+     *     // Required. The location the template is used in. Format: `projects/{project\}/locations/{location\}`.
+     *     parent: 'projects/my-project/locations/my-location',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "config": {},
+     *       //   "copyOf": "my_copyOf",
+     *       //   "description": "my_description",
+     *       //   "displayName": "my_displayName",
+     *       //   "dlpTemplateId": "my_dlpTemplateId",
+     *       //   "linkedTemplate": "my_linkedTemplate",
+     *       //   "preset": {},
+     *       //   "type": "my_type"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "apps": [],
+     *   //   "config": {},
+     *   //   "createTime": "my_createTime",
+     *   //   "description": "my_description",
+     *   //   "displayName": "my_displayName",
+     *   //   "editableInPlace": false,
+     *   //   "etag": "my_etag",
+     *   //   "infoTypes": [],
+     *   //   "isDefaultTemplate": false,
+     *   //   "linked": false,
+     *   //   "name": "my_name",
+     *   //   "presetId": "my_presetId",
+     *   //   "sections": [],
+     *   //   "type": "my_type",
+     *   //   "updateTime": "my_updateTime"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    create(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Create,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    create(
+      params?: Params$Resource$Projects$Locations$Dlptemplates$Create,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$ListDlpTemplatesResponseDlpTemplate>
+    >;
+    create(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Create,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    create(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Create,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>,
+      callback: BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+    ): void;
+    create(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Create,
+      callback: BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+    ): void;
+    create(
+      callback: BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+    ): void;
+    create(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Dlptemplates$Create
+        | BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$ListDlpTemplatesResponseDlpTemplate>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Dlptemplates$Create;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Dlptemplates$Create;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+parent}/dlpTemplates').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ListDlpTemplatesResponseDlpTemplate>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ListDlpTemplatesResponseDlpTemplate>(
+          parameters
+        );
+      }
+    }
+
+    /**
+     * Deletes a project-local Cloud DLP template using the caller's credentials, or unlinks a cross-project or organization template previously linked via `CreateDlpTemplate`.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.dlpTemplates.delete({
+     *     // Required. The location the template is used in. Format: `projects/{project\}/locations/{location\}`.
+     *     parent: 'projects/my-project/locations/my-location',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "allowInUse": false,
+     *       //   "dlpTemplate": "my_dlpTemplate"
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {}
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    delete(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Delete,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    delete(
+      params?: Params$Resource$Projects$Locations$Dlptemplates$Delete,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$Empty>>;
+    delete(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Delete,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    delete(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Delete,
+      options: MethodOptions | BodyResponseCallback<Schema$Empty>,
+      callback: BodyResponseCallback<Schema$Empty>
+    ): void;
+    delete(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Delete,
+      callback: BodyResponseCallback<Schema$Empty>
+    ): void;
+    delete(callback: BodyResponseCallback<Schema$Empty>): void;
+    delete(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Dlptemplates$Delete
+        | BodyResponseCallback<Schema$Empty>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$Empty>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        BodyResponseCallback<Schema$Empty> | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$Empty>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Dlptemplates$Delete;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Dlptemplates$Delete;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+parent}/dlpTemplates:delete').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$Empty>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$Empty>(parameters);
+      }
+    }
+
+    /**
+     * Gets a Cloud DLP inspect or de-identify template, including its full configuration, using the caller's credentials.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.dlpTemplates.getLookup({
+     *     // Required. The Cloud DLP template resource name, in the Cloud DLP location compatible with `parent`. Format: `projects/{project\}/locations/{location\}/inspectTemplates/{template\}`, `organizations/{organization\}/locations/{location\}/inspectTemplates/{template\}`, `projects/{project\}/locations/{location\}/deidentifyTemplates/{template\}`, or `organizations/{organization\}/locations/{location\}/deidentifyTemplates/{template\}`.
+     *     dlpTemplate: 'placeholder-value',
+     *     // Required. The location the template is used in. Format: `projects/{project\}/locations/{location\}`.
+     *     parent: 'projects/my-project/locations/my-location',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "apps": [],
+     *   //   "config": {},
+     *   //   "createTime": "my_createTime",
+     *   //   "description": "my_description",
+     *   //   "displayName": "my_displayName",
+     *   //   "editableInPlace": false,
+     *   //   "etag": "my_etag",
+     *   //   "infoTypes": [],
+     *   //   "isDefaultTemplate": false,
+     *   //   "linked": false,
+     *   //   "name": "my_name",
+     *   //   "presetId": "my_presetId",
+     *   //   "sections": [],
+     *   //   "type": "my_type",
+     *   //   "updateTime": "my_updateTime"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    getLookup(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Getlookup,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    getLookup(
+      params?: Params$Resource$Projects$Locations$Dlptemplates$Getlookup,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$ListDlpTemplatesResponseDlpTemplate>
+    >;
+    getLookup(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Getlookup,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    getLookup(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Getlookup,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>,
+      callback: BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+    ): void;
+    getLookup(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Getlookup,
+      callback: BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+    ): void;
+    getLookup(
+      callback: BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+    ): void;
+    getLookup(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Dlptemplates$Getlookup
+        | BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$ListDlpTemplatesResponseDlpTemplate>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Dlptemplates$Getlookup;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params =
+          {} as Params$Resource$Projects$Locations$Dlptemplates$Getlookup;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+parent}/dlpTemplates:lookup').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ListDlpTemplatesResponseDlpTemplate>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ListDlpTemplatesResponseDlpTemplate>(
+          parameters
+        );
+      }
+    }
+
+    /**
+     * Lists the Cloud DLP inspect and de-identify templates available for redaction in the location.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.dlpTemplates.list({
+     *     // Optional. Filter to be applied when listing the templates. See https://google.aip.dev/160 for more details. Currently supports `preset_id != ""` to return built-in regionalized CES redaction starter presets (with their full Cloud DLP `config` populated, regardless of whether templates with the same default names have already been created in Cloud DLP). Unsupported non-empty filters fail with `INVALID_ARGUMENT`.
+     *     filter: 'placeholder-value',
+     *     // Optional. Organization ID (`{organization\}`) to list organization-level Cloud DLP templates under `organizations/{organization\}/locations/{location\}` instead of project-level templates.
+     *     organizationId: 'placeholder-value',
+     *     // Optional. The maximum number of templates to return. The service may return fewer than this value. If unspecified, at most 50 templates will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.
+     *     pageSize: 'placeholder-value',
+     *     // Optional. The `next_page_token` value returned from a previous `ListDlpTemplates` call.
+     *     pageToken: 'placeholder-value',
+     *     // Required. The location to list Cloud DLP templates for. Format: `projects/{project\}/locations/{location\}`.
+     *     parent: 'projects/my-project/locations/my-location',
+     *     // Optional. Filter by Cloud DLP template type. If unspecified, both inspect and de-identify templates are returned.
+     *     type: 'placeholder-value',
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "dlpTemplates": [],
+     *   //   "nextPageToken": "my_nextPageToken"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    list(
+      params: Params$Resource$Projects$Locations$Dlptemplates$List,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    list(
+      params?: Params$Resource$Projects$Locations$Dlptemplates$List,
+      options?: MethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Schema$ListDlpTemplatesResponse>>;
+    list(
+      params: Params$Resource$Projects$Locations$Dlptemplates$List,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    list(
+      params: Params$Resource$Projects$Locations$Dlptemplates$List,
+      options:
+        MethodOptions | BodyResponseCallback<Schema$ListDlpTemplatesResponse>,
+      callback: BodyResponseCallback<Schema$ListDlpTemplatesResponse>
+    ): void;
+    list(
+      params: Params$Resource$Projects$Locations$Dlptemplates$List,
+      callback: BodyResponseCallback<Schema$ListDlpTemplatesResponse>
+    ): void;
+    list(callback: BodyResponseCallback<Schema$ListDlpTemplatesResponse>): void;
+    list(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Dlptemplates$List
+        | BodyResponseCallback<Schema$ListDlpTemplatesResponse>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ListDlpTemplatesResponse>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ListDlpTemplatesResponse>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<GaxiosResponseWithHTTP2<Schema$ListDlpTemplatesResponse>>
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Dlptemplates$List;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Dlptemplates$List;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+parent}/dlpTemplates').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'GET',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ListDlpTemplatesResponse>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ListDlpTemplatesResponse>(parameters);
+      }
+    }
+
+    /**
+     * Updates a Cloud DLP template in place, using the caller's credentials. Only project-level templates created by CES that no app uses can be updated; otherwise use `CreateDlpTemplate` with `copy_of`.
+     * @example
+     * ```js
+     * // Before running the sample:
+     * // - Enable the API at:
+     * //   https://console.developers.google.com/apis/api/ces.googleapis.com
+     * // - Login into gcloud by running:
+     * //   ```sh
+     * //   $ gcloud auth application-default login
+     * //   ```
+     * // - Install the npm module by running:
+     * //   ```sh
+     * //   $ npm install googleapis
+     * //   ```
+     *
+     * const {google} = require('googleapis');
+     * const ces = google.ces('v1beta');
+     *
+     * async function main() {
+     *   const auth = new google.auth.GoogleAuth({
+     *     // Scopes can be specified either as an array or as a single, space-delimited string.
+     *     scopes: [
+     *       'https://www.googleapis.com/auth/ces',
+     *       'https://www.googleapis.com/auth/cloud-platform',
+     *     ],
+     *   });
+     *
+     *   // Acquire an auth client, and bind it to all future calls
+     *   const authClient = await auth.getClient();
+     *   google.options({auth: authClient});
+     *
+     *   // Do the magic
+     *   const res = await ces.projects.locations.dlpTemplates.update({
+     *     // Required. The location the template is used in. Format: `projects/{project\}/locations/{location\}`.
+     *     parent: 'projects/my-project/locations/my-location',
+     *
+     *     // Request body metadata
+     *     requestBody: {
+     *       // request body parameters
+     *       // {
+     *       //   "allowInUse": false,
+     *       //   "config": {},
+     *       //   "description": "my_description",
+     *       //   "displayName": "my_displayName",
+     *       //   "dlpTemplate": "my_dlpTemplate",
+     *       //   "etag": "my_etag",
+     *       //   "infoTypeChanges": {}
+     *       // }
+     *     },
+     *   });
+     *   console.log(res.data);
+     *
+     *   // Example response
+     *   // {
+     *   //   "apps": [],
+     *   //   "config": {},
+     *   //   "createTime": "my_createTime",
+     *   //   "description": "my_description",
+     *   //   "displayName": "my_displayName",
+     *   //   "editableInPlace": false,
+     *   //   "etag": "my_etag",
+     *   //   "infoTypes": [],
+     *   //   "isDefaultTemplate": false,
+     *   //   "linked": false,
+     *   //   "name": "my_name",
+     *   //   "presetId": "my_presetId",
+     *   //   "sections": [],
+     *   //   "type": "my_type",
+     *   //   "updateTime": "my_updateTime"
+     *   // }
+     * }
+     *
+     * main().catch(e => {
+     *   console.error(e);
+     *   throw e;
+     * });
+     *
+     * ```
+     *
+     * @param params - Parameters for request
+     * @param options - Optionally override request options, such as `url`, `method`, and `encoding`.
+     * @param callback - Optional callback that handles the response.
+     * @returns A promise if used with async/await, or void if used with a callback.
+     */
+    update(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Update,
+      options: StreamMethodOptions
+    ): Promise<GaxiosResponseWithHTTP2<Readable>>;
+    update(
+      params?: Params$Resource$Projects$Locations$Dlptemplates$Update,
+      options?: MethodOptions
+    ): Promise<
+      GaxiosResponseWithHTTP2<Schema$ListDlpTemplatesResponseDlpTemplate>
+    >;
+    update(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Update,
+      options: StreamMethodOptions | BodyResponseCallback<Readable>,
+      callback: BodyResponseCallback<Readable>
+    ): void;
+    update(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Update,
+      options:
+        | MethodOptions
+        | BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>,
+      callback: BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+    ): void;
+    update(
+      params: Params$Resource$Projects$Locations$Dlptemplates$Update,
+      callback: BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+    ): void;
+    update(
+      callback: BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+    ): void;
+    update(
+      paramsOrCallback?:
+        | Params$Resource$Projects$Locations$Dlptemplates$Update
+        | BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+        | BodyResponseCallback<Readable>,
+      optionsOrCallback?:
+        | MethodOptions
+        | StreamMethodOptions
+        | BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+        | BodyResponseCallback<Readable>,
+      callback?:
+        | BodyResponseCallback<Schema$ListDlpTemplatesResponseDlpTemplate>
+        | BodyResponseCallback<Readable>
+    ):
+      | void
+      | Promise<
+          GaxiosResponseWithHTTP2<Schema$ListDlpTemplatesResponseDlpTemplate>
+        >
+      | Promise<GaxiosResponseWithHTTP2<Readable>> {
+      let params = (paramsOrCallback ||
+        {}) as Params$Resource$Projects$Locations$Dlptemplates$Update;
+      let options = (optionsOrCallback || {}) as MethodOptions;
+
+      if (typeof paramsOrCallback === 'function') {
+        callback = paramsOrCallback;
+        params = {} as Params$Resource$Projects$Locations$Dlptemplates$Update;
+        options = {};
+      }
+
+      if (typeof optionsOrCallback === 'function') {
+        callback = optionsOrCallback;
+        options = {};
+      }
+
+      const rootUrl = options.rootUrl || 'https://ces.googleapis.com/';
+      const parameters = {
+        options: Object.assign(
+          {
+            url: (rootUrl + '/v1beta/{+parent}/dlpTemplates:update').replace(
+              /([^:]\/)\/+/g,
+              '$1'
+            ),
+            method: 'POST',
+            apiVersion: '',
+          },
+          options
+        ),
+        params,
+        requiredParams: ['parent'],
+        pathParams: ['parent'],
+        context: this.context,
+      };
+      if (callback) {
+        createAPIRequest<Schema$ListDlpTemplatesResponseDlpTemplate>(
+          parameters,
+          callback as BodyResponseCallback<unknown>
+        );
+      } else {
+        return createAPIRequest<Schema$ListDlpTemplatesResponseDlpTemplate>(
+          parameters
+        );
+      }
+    }
+  }
+
+  export interface Params$Resource$Projects$Locations$Dlptemplates$Create extends StandardParameters {
+    /**
+     * Required. The location the template is used in. Format: `projects/{project\}/locations/{location\}`.
+     */
+    parent?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$CreateDlpTemplateRequest;
+  }
+  export interface Params$Resource$Projects$Locations$Dlptemplates$Delete extends StandardParameters {
+    /**
+     * Required. The location the template is used in. Format: `projects/{project\}/locations/{location\}`.
+     */
+    parent?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$DeleteDlpTemplateRequest;
+  }
+  export interface Params$Resource$Projects$Locations$Dlptemplates$Getlookup extends StandardParameters {
+    /**
+     * Required. The Cloud DLP template resource name, in the Cloud DLP location compatible with `parent`. Format: `projects/{project\}/locations/{location\}/inspectTemplates/{template\}`, `organizations/{organization\}/locations/{location\}/inspectTemplates/{template\}`, `projects/{project\}/locations/{location\}/deidentifyTemplates/{template\}`, or `organizations/{organization\}/locations/{location\}/deidentifyTemplates/{template\}`.
+     */
+    dlpTemplate?: string;
+    /**
+     * Required. The location the template is used in. Format: `projects/{project\}/locations/{location\}`.
+     */
+    parent?: string;
+  }
+  export interface Params$Resource$Projects$Locations$Dlptemplates$List extends StandardParameters {
+    /**
+     * Optional. Filter to be applied when listing the templates. See https://google.aip.dev/160 for more details. Currently supports `preset_id != ""` to return built-in regionalized CES redaction starter presets (with their full Cloud DLP `config` populated, regardless of whether templates with the same default names have already been created in Cloud DLP). Unsupported non-empty filters fail with `INVALID_ARGUMENT`.
+     */
+    filter?: string;
+    /**
+     * Optional. Organization ID (`{organization\}`) to list organization-level Cloud DLP templates under `organizations/{organization\}/locations/{location\}` instead of project-level templates.
+     */
+    organizationId?: string;
+    /**
+     * Optional. The maximum number of templates to return. The service may return fewer than this value. If unspecified, at most 50 templates will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000.
+     */
+    pageSize?: number;
+    /**
+     * Optional. The `next_page_token` value returned from a previous `ListDlpTemplates` call.
+     */
+    pageToken?: string;
+    /**
+     * Required. The location to list Cloud DLP templates for. Format: `projects/{project\}/locations/{location\}`.
+     */
+    parent?: string;
+    /**
+     * Optional. Filter by Cloud DLP template type. If unspecified, both inspect and de-identify templates are returned.
+     */
+    type?: string;
+  }
+  export interface Params$Resource$Projects$Locations$Dlptemplates$Update extends StandardParameters {
+    /**
+     * Required. The location the template is used in. Format: `projects/{project\}/locations/{location\}`.
+     */
+    parent?: string;
+
+    /**
+     * Request body metadata
+     */
+    requestBody?: Schema$UpdateDlpTemplateRequest;
   }
 
   export class Resource$Projects$Locations$Operations {
