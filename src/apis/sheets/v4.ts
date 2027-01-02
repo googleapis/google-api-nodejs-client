@@ -998,6 +998,10 @@ export namespace sheets_v4 {
    */
   export interface Schema$BooleanCondition {
     /**
+     * Optional. Whether multiple selections are allowed. Supported for data validation ONE_OF_LIST and ONE_OF_RANGE conditions with chip custom UI mode.
+     */
+    allowMultipleSelections?: boolean | null;
+    /**
      * The type of condition.
      */
     type?: string | null;
@@ -1669,6 +1673,10 @@ export namespace sheets_v4 {
    */
   export interface Schema$ConditionValue {
     /**
+     * Optional. The dropdown styling to use for the value. Supported for data validation ONE_OF_LIST condition.
+     */
+    dropdownStyle?: Schema$DropdownStyle;
+    /**
      * A relative date (based on the current date). Valid only if the type is DATE_BEFORE, DATE_AFTER, DATE_ON_OR_BEFORE or DATE_ON_OR_AFTER. Relative dates are not supported in data validation. They are supported only in conditional formatting and conditional filters.
      */
     relativeDate?: string | null;
@@ -2091,6 +2099,10 @@ export namespace sheets_v4 {
      */
     condition?: Schema$BooleanCondition;
     /**
+     * Optional. The custom UI mode to use for dropdowns. Will only be used if show_custom_ui is true.
+     */
+    customUiMode?: string | null;
+    /**
      * A message to show the user when adding data to the cell.
      */
     inputMessage?: string | null;
@@ -2462,6 +2474,19 @@ export namespace sheets_v4 {
      * The position of the drawing. Note that drawing can be positioned only on existing sheet. Also, width and height of drawing can be automatically adjusted to keep it within permitted limits.
      */
     position?: Schema$EmbeddedObjectPosition;
+  }
+  /**
+   * Styling for dropdowns.
+   */
+  export interface Schema$DropdownStyle {
+    /**
+     * Optional. Background color of the dropdown.
+     */
+    backgroundColorStyle?: Schema$ColorStyle;
+    /**
+     * Optional. Text color of the dropdown.
+     */
+    foregroundColorStyle?: Schema$ColorStyle;
   }
   /**
    * Duplicates a particular filter view.
