@@ -3353,7 +3353,7 @@
                   ],
                   "parameters": {
                     "name": {
-                      "description": "Output only. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope",
+                      "description": "Identifier. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope",
                       "location": "path",
                       "pattern": "^folders/[^/]+/locations/[^/]+/logScopes/[^/]+$",
                       "required": true,
@@ -6193,7 +6193,7 @@
                   ],
                   "parameters": {
                     "name": {
-                      "description": "Output only. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope",
+                      "description": "Identifier. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope",
                       "location": "path",
                       "pattern": "^organizations/[^/]+/locations/[^/]+/logScopes/[^/]+$",
                       "required": true,
@@ -8006,7 +8006,7 @@
                   ],
                   "parameters": {
                     "name": {
-                      "description": "Output only. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope",
+                      "description": "Identifier. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope",
                       "location": "path",
                       "pattern": "^projects/[^/]+/locations/[^/]+/logScopes/[^/]+$",
                       "required": true,
@@ -9147,7 +9147,7 @@
       }
     }
   },
-  "revision": "20260911",
+  "revision": "20261213",
   "rootUrl": "https://logging.googleapis.com/",
   "schemas": {
     "AppHub": {
@@ -10443,7 +10443,7 @@
           "type": "string"
         },
         "locked": {
-          "description": "Optional. Whether the bucket is locked.The retention period on a locked bucket cannot be changed. Locked buckets may only be deleted if they are empty.",
+          "description": "Optional. Whether the bucket is locked.The retention period on a locked bucket cannot be changed. Locked buckets cannot be deleted.",
           "type": "boolean"
         },
         "name": {
@@ -10846,8 +10846,7 @@
           "type": "string"
         },
         "name": {
-          "description": "Output only. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope",
-          "readOnly": true,
+          "description": "Identifier. The resource name of the log scope.Log scopes are only available in the global location. For example:projects/my-project/locations/global/logScopes/my-log-scope",
           "type": "string"
         },
         "resourceNames": {
@@ -10989,8 +10988,7 @@
           "type": "string"
         },
         "name": {
-          "description": "Output only. The resource name of the view.For example:projects/my-project/locations/global/buckets/my-bucket/views/my-view",
-          "readOnly": true,
+          "description": "Identifier. The resource name of the view.For example:projects/my-project/locations/global/buckets/my-bucket/views/my-view",
           "type": "string"
         },
         "updateTime": {
